@@ -11,23 +11,26 @@
 .opening>small,.opening>p,.opening>h1{animation:dusk .34s 1.84s reverse both}
 @keyframes dusk{from{opacity:0}to{opacity:1}}
 .opening .go{transition:opacity .3s;opacity:0}
-.arrival header,.arrival details,.arrival footer,.arrival #again{animation:arrive .46s both}
+.arrival header,.arrival details,.arrival #again{animation:arrive .46s both}
 .arrival .play{animation:arrive .4s both}
 .arrival .play:nth-of-type(2){animation-delay:.07s}
 .arrival .play:nth-of-type(3){animation-delay:.14s}
 .arrival .play:nth-of-type(4){animation-delay:.21s}
 @keyframes arrive{from{opacity:0;filter:brightness(1.65)}to{opacity:1;filter:none}}
 }
-#games header{padding:10px 0 18px}.play{display:flex;text-align:left;align-items:center;gap:15px;padding:10px 15px 10px 10px;background:#fff4db;color:#182a42;margin-bottom:12px;border-radius:17px;font:bold 21px/1.14 Georgia,serif}.play img{width:24%;max-width:87px;border-radius:22%}.play b{display:block;font:700 14px system-ui;color:#983a24;margin-top:6px}.play:hover{background:#ffe4b9}details{border:1px solid #617396;padding:14px;border-radius:16px;margin:20px 0;text-align:left}summary{font-weight:650;cursor:pointer;color:#ffd484;min-height:32px;line-height:32px}article{border-top:1px solid #445572;margin-top:15px;padding:18px 0 3px}article h2{font:600 23px Georgia;margin:7px 0}article img{display:block;margin:12px auto;max-width:100%;width:290px;max-height:200px;object-fit:contain;image-rendering:pixelated}footer{font-size:14px;color:#b6c6de}#card{display:none}
+#games header{padding:10px 0 18px}.play{display:flex;text-align:left;align-items:center;gap:15px;padding:10px 15px 10px 10px;background:#fff4db;color:#182a42;margin-bottom:12px;border-radius:17px;font:bold 21px/1.14 Georgia,serif}.play img{width:24%;max-width:87px;border-radius:22%}.play b{display:block;font:700 14px system-ui;color:#983a24;margin-top:6px}.play:hover{background:#ffe4b9}details{border:1px solid #617396;padding:14px;border-radius:16px;margin:20px 0;text-align:left}summary{font-weight:650;cursor:pointer;color:#ffd484;min-height:32px;line-height:32px}ol{padding-left:1.5em;color:#d0e2ef}li{margin:12px 0;padding-left:4px}li::marker,strong,svg{color:#ffda94;font-weight:700}svg{vertical-align:text-bottom}details p{border-top:1px solid #445572;padding-top:12px}summary{line-height:1.4;min-height:24px}
 </style>
 <main><section id="cover" hidden><small>✦　 POCKET ARCADE 　✦</small><h1>Merry Christmas!</h1><p>I made a little something for you.</p><button id="unwrap"><span class="land"><img alt="" class="box" src="../winter/box2.png"><img alt="" class="lid" src="../winter/lid2.png"></span><span class="go">Unwrap your gift</span></button><button class="skip" id="skip">Go straight to the games</button></section>
 <section id="games"><header><small>✦　 MERRY CHRISTMAS 　✦</small><h1>Your pocket arcade</h1><p>Two little games, yours to keep.</p></header>
 <a class="play" href="../Studio/coastal-crosswords.html"><img alt="" src="../icons/coastal-crosswords.png"><span>Coastal Crosswords<b>Play →</b></span></a><a class="play" href="../Arcade/friar-finish.html"><img alt="" src="../icons/friar-finish.png"><span>Friar Finish<b>Play →</b></span></a>
-<details><summary>How I made your games</summary><article><small>01　 THE IDEA</small><h2>Something you can open anywhere</h2><p>I wanted to make a stocking stuffer small enough to send in a text. I built these with help from Codex so you could play right in your browser.</p></article>
-<article><small>02　 THE DESIGN · 1 OF 2</small><h2>Coastal Crosswords</h2><img loading="lazy" src="../art/3da6b4f8e4.png" alt="Pixel art from Coastal Crosswords"><p>I made a crossword feel like a walk along the harbor. The little boat tracks progress across the water.</p></article><article><small>02　 THE DESIGN · 2 OF 2</small><h2>Friar Finish</h2><img loading="lazy" src="../art/0e4dd8c14f.png" alt="Pixel art from Friar Finish"><p>I put a probability question on a basketball court. A close finish gives the percentages a purpose.</p></article>
-<article><small>03　 FROM PIXELS TO PLAY</small><h2>Making it work on a phone</h2><p>I used a tiny grid for the artwork and kept the buttons and words separate so they stay sharp. JavaScript connects your taps to what happens in the game.</p></article>
-<article><small>04　 THE FINISHING TOUCHES</small><h2>From my screen to yours</h2><p>I tested phone layouts in two browsers, gave each game its own icon and made this page so one link could unwrap them all. I hope you find a favorite!</p></article></details>
-<footer>To keep a game on your iPhone, open it in Safari, tap Share and choose Add to Home Screen.</footer><button class="skip" id="again" hidden>Wrap it again</button></section></main>
+<details><summary>Add to your iPhone Home Screen</summary>
+<ol>
+<li>In <strong>Safari</strong>, tap Play above to give one game its own icon. For one icon that opens the whole arcade, stay here.</li>
+<li>Tap <strong>Share</strong> <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 15V2m-4 4 4-4 4 4M7 10H4v12h16V10h-3"/></svg>. If it’s hidden, open the page menu first.</li>
+<li>Scroll down and tap <strong>Add to Home Screen</strong>. If it’s missing, tap <strong>Edit Actions</strong> to add it.</li>
+<li>Turn on <strong>Open as Web App</strong> if available, then tap <strong>Add</strong>.</li>
+</ol><p>Tap the new icon on your Home Screen to play anytime.</p></details>
+<button class="skip" id="again" hidden>Wrap it again</button></section></main>
 <script>
 const el=id=>document.getElementById(id),cover=el('cover'),games=el('games')
 const reduce=matchMedia('(prefers-reduced-motion: reduce)'),land=cover.querySelector('.land')
