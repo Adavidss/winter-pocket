@@ -1,0 +1,93 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Paper to Code</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><script src="portable.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1140px;background:#f5f5ef;color:#162441;font:16px/1.5 system-ui;padding:25px;overflow-wrap:anywhere}a{color:#214fbb;text-underline-offset:3px}button,select,input,.go{font:600 15px system-ui;min-height:44px;border:1px solid #bbc2cc;background:white;padding:9px 13px;color:inherit;border-radius:8px;cursor:pointer;max-width:100%}button:hover,.go:hover{border-color:#2254ce;box-shadow:0 0 0 2px #acc1fb}button:disabled{opacity:.5;cursor:default}button[aria-pressed=true],.go{color:white;background:#194aca;border-color:#194aca}*:focus-visible{outline:3px solid #cd6517;outline-offset:3px}.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.brand{font: bold 21px Georgia;margin-right:auto}.brand b{background:#15284e;color:#ffdb62;padding:6px;border-radius:5px;font:700 17px monospace}select{width:min(100%,380px)}#title{position:sticky;top:0;background:#f5f5ef;z-index:2;padding:20px 0 14px;border-bottom:1px solid #b5bbc4}h1{letter-spacing:-.032em;font:normal clamp(27px,3vw,41px)/1.1 Georgia;max-width:920px;margin:0 0 12px}.tag,small,footer{color:#495673;font-size:14px}.tag{font:700 13px/1.45 monospace;letter-spacing:.08em;text-transform:uppercase}main{display:grid;grid-template-columns:40% 1fr;gap:32px;margin:23px 0}article{background:white;border-radius:14px;padding:26px;border:1px solid #d0d5db;min-width:0}aside{min-width:0}h2{margin:10px 0;font-size:23px;line-height:1.25}blockquote{font:22px/1.55 Georgia;margin:20px 0;border-left:3px solid #214fbb;padding-left:16px}mark{background:#ffe385;color:inherit}#graph{position:relative;padding-left:19%;margin:15px 0;display:grid;gap:10px;max-height:460px;overflow:auto;padding-right:4px;padding-block:4px}#graph svg{position:absolute;left:0;top:0;width:19%;height:100%}.node{text-align:left;background:transparent;padding:14px;font-size:17px}.node span{display:block;font:14px system-ui;margin-top:4px}.node[aria-pressed=true] span{color:#f8df8c}.go{display:inline-flex;align-items:center;text-decoration:none}hr{border:none;border-top:1px solid #ddd;margin:20px 0}summary{cursor:pointer;padding:12px 0;font-weight:600}footer{border-top:1px solid #b5bbc4;margin-top:25px;padding-top:15px}#msg:not(:empty){background:#ffebaa;padding:8px}label{display:flex;align-items:center;min-height:44px}input[type=checkbox]{width:20px;margin-right:8px}.push{margin-left:auto}#library button{text-align:left;margin:4px}
+@media(max-width:800px){body{padding:14px}main{grid-template-columns:1fr;gap:12px;margin:12px 0}article{padding:15px}#title{padding:12px 0 7px}h1{font-size:23px;max-height:110px;overflow:auto;margin-bottom:6px}.node{padding:8px 10px;font-size:16px}.node span{margin-top:1px}#graph{margin:5px 0;max-height:278px}blockquote{font-size:19px;margin:12px 0;padding-left:10px}h2{font-size:19px}.bar{gap:5px}button{padding:8px}select{width:100%;height:44px}#title .bar{font-size:14px}#title small{font-size:12px}.tag{font-size:12px}}
+@media(max-height:510px){#title{position:static}}
+body{container-type:inline-size}@container(max-width:290px){#title{position:static}h1{max-height:none}.brand{line-height:1.7}}
+#detail nav{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid #ccd5ea;color:#194aca;font:700 14px system-ui}
+#detail nav button{color:#194aca;background:#eef3ff;padding-inline:12px}
+#detail nav button:disabled{opacity:.42}
+#detail blockquote{background:#fff9df;border-left:4px solid #d3a325;padding:12px 15px;margin:12px 0}
+#detail>button{margin-bottom:12px}
+
+@media(max-width:760px){
+#choose,input{font-size:16px;min-height:44px}
+}
+#held{margin:10px 0 16px;overflow-wrap:anywhere;font-size:15px}
+#held:has(#release){border-left:5px solid #194aca;background:#e8efff;padding:12px;display:flow-root}
+#held small{display:block;margin:6px 0}
+#held p{font:17px/1.4 Georgia;margin:10px 0}
+#release{float:right;margin-left:8px}
+
+/* Responsive workspace */
+:root{--unit:12px;--rule:1px solid #80888e55}
+
+body{font-variant-numeric:tabular-nums}
+
+button,select,input:not([type=range]),form{border-radius:5px}
+
+input:not([type=checkbox]),select{font-size:16px}
+
+body{max-width:1340px;padding:0 2.5vw;background:#eef2f6}
+header.bar{background:#162541;color:white;padding:12px 16px;border-bottom:3px solid #6794fb}
+
+.brand{font:700 20px system-ui;letter-spacing:-.04em}
+.brand b{color:#92caff;background:#263f6c}
+header select,header button{color:#162541}
+
+#title{background:#eef2f6;padding:14px 0 8px}
+h1{font-size:clamp(22px,2.3vw,30px);max-width:100%}
+
+main{gap:16px;margin:15px 0}
+article{padding:18px;border-radius:4px}
+
+#graph{gap:4px}
+.node{background:white;border-radius:3px}
+.node[aria-pressed=true]{background:#1848b7;box-shadow:inset 5px 0 #ffcd64}
+
+#count{background:#dbe4f1;padding:12px;color:#243a5a}
+#detail nav{background:#eff4fa;padding:6px;border:var(--rule)}
+
+#detail nav button{background:white}
+#detail h2{font:700 clamp(18px,1.7vw,23px) monospace}
+#detail blockquote{font-size:20px}
+
+@media(max-width:800px){header.bar{padding:8px}
+.brand{font-size:17px}
+#detail{padding:10px}
+#count{padding:7px}
+}
+
+@media(min-width:1024px){main{grid-template-columns:33% 1fr}
+#detail{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:16px}
+#detail>*{grid-column:1/-1}
+#detail nav{grid-column:1}
+#held:has(>#hold:only-child){grid-column:2}
+}
+
+
+#detail .tag,#count{font:600 14px/1.5 system-ui;letter-spacing:0;text-transform:none}
+#detail .tag strong{color:#153f9d}
+#detail h2{margin:6px 0;font-size:22px;letter-spacing:-.02em}
+#detail blockquote{border:none;background:#f6f5ef;line-height:1.5;text-wrap:pretty;max-width:68ch}
+#detail mark{background:#ffdf80;color:#302100;overflow-wrap:anywhere}
+#citation{width:100%;min-width:0;margin:12px 0;font:16px/1.5 system-ui;color:#112f60;padding:10px;border:1px solid #426299}
+.node[aria-pressed=true]{box-shadow:none}
+.node:focus-visible{outline-offset:-3px}
+.node[aria-pressed=true]:focus-visible{outline-color:#ffdf80}
+@media(max-width:800px){#detail h2{font-size:18px}#detail blockquote{font-size:18px;padding:10px}
+#detail nav button{padding-inline:6px}#detail nav{font-size:13px}
+#held:has(#hold){margin:4px 0}#detail nav{margin-bottom:6px}}
+
+:focus-visible{outline:3px solid #135ccc;outline-offset:2px}button:active:not(:disabled){filter:brightness(.9)}
+@media(max-width:360px){.brand b{display:none}header.bar button{padding-inline:6px}.brand{font-size:16px}}
+:focus-visible{outline:3px solid #135ccc;outline-offset:2px}button:active:not(:disabled){filter:brightness(.9)}
+</style>
+<header class=bar><div class=brand><b>&lt;/&gt;</b> Paper to Code</div><button id=back disabled>← Back</button><button id=reset>Reset</button><select id=choose aria-label="Choose paper"></select></header>
+<div id=title></div><div id=msg role=status></div>
+<main><aside><div class=tag id=count>Loading article links…</div><div id=graph></div><div id=filters></div></aside>
+<article id=detail aria-live=polite></article></main>
+<details id=library><summary id=summary>Saved passages & watches</summary><div id=items></div></details>
+<form class=bar><input aria-label="PubMed Central ID" placeholder="PMC ID, e.g. PMC13250752" required pattern="(?:[Pp][Mm][Cc])?[0-9]{1,10}"><button>Load paper</button><button type=button id=refresh>Refresh current</button></form>
+<footer>Only explicit GitHub links in extracted text are considered. Roles use reviewed passage cues. Other links remain mentions. Independent use is unranked pending methods and affiliation review. Up to 12 roots checked per paper. Saved passages and watches stay in this browser. This edition includes a saved index. Use Refresh current to request the latest paper.<p>Article evidence via <a href="https://www.ncbi.nlm.nih.gov/research/bionlp/APIs/BioC-PMC/">PMC BioC · Comeau et al. 2019</a> or <a href="https://europepmc.org/RestfulWebService">Europe PMC</a>. Repository metadata via GitHub.</p></footer>
+<script src="app.js"></script></html>

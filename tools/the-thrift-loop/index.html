@@ -1,0 +1,28 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>The Thrift Loop · Raleigh</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><link rel=stylesheet href=style.css>
+<main>
+<header><h1>The Thrift Loop</h1><button id=undo disabled>↶ Undo</button><button id=reset>Reset</button></header>
+<div id=error hidden>Route data unavailable. <button onclick="location.reload()">Retry</button></div>
+<section id=controls>
+<label>Raleigh · ET<input id=day type=date></label><label>Leave<input type=time id=start></label><label>Home by<input type=time id=end></label>
+<label id=slider>Browse <b id=mins></b><input id=dwell type=range min=5 max=90 step=5></label>
+<label>Parking<select id=parking></select></label>
+</section>
+<div class=grid>
+<section class=route>
+<div class=headline aria-live=polite><strong id=result></strong><span id=status></span></div>
+<div id=ribbon></div>
+<div class="paceTitle"><b>Browse time per shop</b><a href="#shopTitle">Pin shops</a></div><div id=pace></div><div id=map></div>
+<small>East Morgan St · OSRM drive estimates · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></small>
+<p id=details></p>
+</section>
+<section class=shops>
+<h2 id="shopTitle" tabindex="-1">Which shops have to stay?</h2>
+<div id=list></div>
+<p id=notice></p>
+<div id=more></div>
+<details><summary>Data &amp; assumptions</summary>
+<p id=dates></p>Regular retail hours only. Check holiday changes and the customer entrance for your date. No live traffic. Lines show approximate roads, not directions. Time includes parking and waiting until open. More shops first, then less driving, then more new shops. Pins are required. Reset keeps your journal on this browser.
+<p>Places © <a href="https://docs.overturemaps.org/attribution/">Overture Maps Foundation &amp; contributors</a> · <a href=CDLA.txt>CDLA Permissive 2.0</a>. <span id=count></span> Raleigh locations.</p></details>
+</section></div></main>
+<script src=data.js></script><script src=plan.js></script><script src=app.js></script></html>

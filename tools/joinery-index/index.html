@@ -1,0 +1,82 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Joinery Index</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><style>:root{--ink:#553420;--bg:#f4eade;--pop:#edbd87}*{box-sizing:border-box;min-width:0}body{margin:auto;padding:3vw;max-width:1190px;background:var(--bg);color:var(--ink);font:1rem/1.5 system-ui;overflow-wrap:anywhere}
+header,.row{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}header{border-bottom:3px solid;padding:1rem 0 1.5rem;margin-bottom:1.4rem;gap:1.3rem}
+h1,h2,h3,p{margin:.4em 0}h1{font-size:clamp(2rem,5vw,4.6rem);letter-spacing:-.055em;line-height:1;margin:0 0 .15em}.brand{font-size:4rem;background:var(--pop);width:1.45em;text-align:center;border-radius:50%;line-height:1.45}
+main{display:grid;grid-template-columns:minmax(240px,29%) 1fr;gap:2vw;align-items:start}
+article,section,details{padding:clamp(.9rem,2vw,1.65rem);border:1px solid;border-radius:16px;margin-bottom:1rem}section{background:var(--pop);border:0}article{background:color-mix(in srgb,var(--ink) 4%,transparent)}
+button,a,select,input,textarea{display:inline-block;max-width:100%;background:var(--bg);color:var(--ink);font:inherit;padding:.55rem .72rem;border:1px solid;border-radius:.55rem;margin:.26rem .2rem .26rem 0}
+button,a,summary,select{font-weight:650;cursor:pointer}button:hover,a:hover,[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px dashed currentColor;outline-offset:2px}
+label{display:block;font-weight:600;margin:.5em 0}select,input,textarea{width:100%;font-weight:400}footer{margin:2rem 0;border-top:1px solid;padding-top:1rem;font-size:.88rem}h2{line-height:1.2;font-size:1.65rem}small{font: bold .83rem/1.4 ui-monospace,monospace;letter-spacing:.05em;text-transform:uppercase}
+.a2 h1,.a2 h2,.a3 h1,.a3 h2,.a7 h1{font-family:Georgia,serif;font-weight:400}.a2 article{border-width:1px 0;border-radius:0}.a1 h1,.a4 h1{text-transform:uppercase;font-weight:950}.a1 article{border-style:dashed;border-width:2px}.a4 article{box-shadow:4px 4px}.a5,.a6 small{font-family:ui-monospace,monospace}.a5 article{border-width:0 0 0 5px;border-radius:0}.a6 article{border-radius:2px;background-image:linear-gradient(#9751 1px,transparent 1px),linear-gradient(90deg,#9751 1px,transparent 1px);background-size:22px 22px}.a7 main,.a2 main{display:block}.a7 section,.a2 section{display:flex;flex-wrap:wrap;gap:.7em}.a7 section label,.a2 section label{flex:1 1 154px}.a7 .results,.a3 .results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1em}.wide{grid-column:1/-1}
+img,svg,canvas{max-width:100%}canvas{image-rendering:pixelated;touch-action:none}summary{padding:.5rem 0}
+@media(max-width:740px){main{display:block}.brand{font-size:2rem}header{gap:.6rem}body{padding:4vw}}
+.a6 .row label{flex:1 1 136px}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 16px) 50%,calc(100% - 10px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:1.7em;min-height:46px}
+input,button,a{min-height:44px}.a7 section label,.a2 section label{flex-basis:190px}
+</style><body class=a6><header><div class=brand aria-hidden=true>◩</div><div><h1>Joinery Index</h1>From the first shoulder line to the last cut.</div></header><main id=app>Opening saved workspace…</main><footer><span id=health></span> · <span id=save></span> <button id=retry>Check again</button><p id=msg role=status></p></footer><script>const $=id=>document.getElementById(id),app=$('app'),key='studio2/'+document.title
+let s={}
+try{s=JSON.parse(localStorage.getItem(key)||'{}')}catch{}
+function save(){try{localStorage.setItem(key,JSON.stringify(s));$('save').textContent='Saved on this device'}catch{$('save').textContent='Storage unavailable • session only'}}
+function check(){
+ const h=$('health');h.textContent='Checking edition…'
+ fetch('stamp.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
+ if(d.title!==document.title||d.date!=='2026-12-21')throw Error()
+ h.textContent=(Date.now()-Date.parse(d.date)>30*864e5?'Older than 30 days • recheck links • ':'Local edition • ')+d.date
+ }).catch(()=>h.textContent='Offline or missing source file • using bundled 2026-12-21 records')
+}
+$('retry').onclick=check;ononline=onoffline=check
+if('serviceWorker'in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>$('msg').textContent='Offline cache unavailable')
+const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
+const btn=(label,code,on=false)=>`<button aria-pressed="${on}" onclick="${code}">${label}</button>`
+const link=(label,url)=>`<a target="_blank" rel="noopener noreferrer" href="${esc(url)}">${esc(label)} ↗</a>`
+const pick=(k,label,items)=>`<label>${label}<select id="${k}" onchange="set('${k}',this.value)">${items.map(x=>`<option ${s[k]==x?'selected':''}>${esc(x)}</option>`).join('')}</select></label>`
+const num=(k,label,d,min=0,max=9999)=>`<label>${label}<input id="${k}" type=number min=${min} max=${max} value="${s[k]??=d}" onchange="set('${k}',Math.max(${min},Math.min(${max},Math.round(+this.value))))"></label>`
+function set(k,v){s[k]=v;render()}
+function toggle(k,x){let a=s[k]||[];set(k,a.includes(x)?a.filter(y=>y!==x):[...a,x])}
+const empty='<article>No matches. Widen a filter or change your starting point.</article>'
+function show(controls,result){
+ let el=document.activeElement,id=el.id,t=el.getAttribute('onclick')
+ app.innerHTML='<section>'+controls+'</section><div class=results>'+ (result||empty)+'</div>'
+ let next=id?$(id):t&&Array.from(app.querySelectorAll('button')).find(b=>b.getAttribute('onclick')===t)
+ next?.focus({preventScroll:true});save()
+}
+function draft(t){return '<label>Editable draft<textarea id=draft rows=7>'+esc(t)+'</textarea></label>'+btn('Copy draft',"navigator.clipboard.writeText($('draft').value).then(()=>$('msg').textContent='Copied').catch(()=>$('draft').select())")}
+
+const methods=[
+ ['Half lap','Frame','Woodwork Library','WfKaYBz6FxE',['Saw','Chisel','Marking kit'],[[70,'Mark'],[386,'Saw'],[895,'Chop'],[1062,'Pare']],'M10 18H100V36H190V54H10Z M100 16H280V52H192V34H100Z'],
+ ['Wedged through tenon','Frame','Sawdust Solutions','s9kXGEdMdwk',['Saw','Chisel','Marking kit','Mortise kit'],[[242,'Gauge'],[697,'Layout'],[1405,'Chop'],[2327,'Fit']],'M10 12H100V28H245V45H100V60H10Z M104 8H222V25H104Z M104 48H222V65H104Z'],
+ ['Box joint','Drawer','DIY and wood','DbxSH4Hyxhk',['Router table','Index jig'],[[0,'Jig base'],[169,'Assembly'],[262,'Size'],[588,'Edge pins']],'M10 8H160V22H110V36H160V50H110V64H10Z M164 8H256V64H114V54H164V32H114V26H164Z']
+]
+s.tools??=['Saw','Chisel','Marking kit'];s.active??=0;s.step??=0
+function fits(req,have){return req.every(t=>have.includes(t))}
+function pack(lengths,boards,kerf){
+ let bins=boards.map(left=>({left,pieces:[]}))
+ function visit(i){
+ if(i===lengths.length)return true
+ let seen=new Set(),piece=lengths[i]
+ for(let b of bins){if(seen.has(b.left))continue;seen.add(b.left)
+ let cost=piece===b.left?piece:piece+kerf
+ if(cost>b.left)continue
+ b.left-=cost;b.pieces.push(piece)
+ if(visit(i+1))return true
+ b.left+=cost;b.pieces.pop()}
+ return false}
+ return visit(0)?bins:null
+}
+const handle=(spacing,hole,t,width)=>spacing===128&&hole===5&&t>=16&&t<=21&&width>=143
+function project(i){
+ let fields=num('w','Outside width',480,150)+num('h',i===2?'Depth':'Height',300,100)+num('t','Thickness',18,6,60)+num('face','Stock face width',50,15,200)+num('kerf','Saw kerf',3,0,10)+num('stock','Board length',1000,1)+num('count','Boards',2,1,10)+num('scrap','Usable offcut length',0)
+ let {w,h,t,face,kerf,stock,count,scrap}=s,rail=i===1?w+6:w,list=[rail,rail,h,h].sort((a,b)=>b-a)
+ let plan=(i===2?w>t*2&&h>t*2:w>face*2&&h>face*2)&&pack(list,[...(scrap?[scrap]:[]),...Array(count).fill(stock)],kerf)
+ let hardware=num('spacing','Hole centers',128)+num('hole','Bore',5)+num('panel','Solid front thickness',t,1)+num('panelW','Solid front width',w,1)
+ return '<article><h2>Stock • mm</h2>'+(i===0?'Four full lengths. Lap depth '+t/2+' over '+face+' at each end.':i===1?'Full-height stiles. Rail shoulder span '+(w-2*face)+' plus two '+(face+3)+' through tenons. Allow separate wedge stock.':'Four full sides, flush fingers. Base excluded. Check bit depth against '+t+'.')+'<div class=row>'+fields+'</div><h3>'+list.join(' + ')+'</h3>'+(plan?plan.map((b,j)=>b.pieces.length?'<p>'+(scrap&&j===0?'Offcut':'Board '+(j+1-Number(!!scrap)))+' • '+b.pieces.join(' / ')+' → '+b.left+' left</p>':'').join(''):'No feasible layout. Check dimensions and available lengths.')+'Square ends assumed. One kerf per separation.<h3>Optional solid front • BAGGANÄS</h3><div class=row>'+hardware+'</div><strong>'+(handle(s.spacing,s.hole,s.panel,s.panelW)?'Nominal match':'Incompatible')+'</strong> • 128 centers / Ø5 / 16–21 thick / 143 wide. Allow 31 mm projection. Check clearance and screws separately. '+link('IKEA dimensions','https://www.ikea.com/gb/en/p/bagganaes-handle-black-80338413/')+link('Manufacturer drawing','https://www.ikea.com/gb/en/images/products/bagganaes-handle-black__1311383_pe940019_s5.jpg?f=s')+'</article>'
+}
+function render(){
+ let choices=methods.map((m,i)=>fits(m[4],s.tools)&&(s.task===m[1]||!s.task||s.task==='Either')?i:-1).filter(i=>i>=0)
+ if(!choices.includes(s.active)){s.active=choices[0]??0;s.step=0}
+ let [name,purpose,who,id,tools,steps,path]=methods[s.active]
+ let controls=pick('task','Purpose',['Either','Frame','Drawer'])+'<h3>Shop tools</h3>'+[...new Set(methods.flatMap(m=>m[4]))].map(t=>btn(t,"toggle('tools','"+t+"')",s.tools.includes(t))).join('')+'<p>Mortise kit includes a gauge, holdfast, mallet, flush saw and plane. Router method requires an indexing jig.</p><h3>Matching joints</h3>'+choices.map(i=>btn(methods[i][0],"s.step=0;set('active',"+i+")",i===s.active)).join('')
+ show(controls,choices.length?'<article><small>'+purpose+' / '+who+'</small><h2>'+name+'</h2><svg viewBox="0 0 300 74" role=img aria-label="'+name+' section"><path d="'+path+'" fill="#d19054" stroke="currentColor"/></svg>'+tools.join(' · ')+'<p>Concept section • adjustable project dimensions below, not instructor limits.</p>'+steps.map(([t,label],j)=>btn(label,"set('step',"+j+")",s.step===j)).join('')+'<p>'+link('Open '+steps[s.step][1]+' at '+Math.floor(steps[s.step][0]/60)+':'+String(steps[s.step][0]%60).padStart(2,'0'),'https://www.youtube.com/watch?v='+id+'&t='+steps[s.step][0]+'s')+(s.step+1<steps.length?btn('Next step',"set('step',s.step+1)"):'')+'</p></article>'+project(s.active):'')
+}
+
+ render();check()</script></body></html>

@@ -1,0 +1,127 @@
+*{box-sizing:border-box} [hidden]{display:none!important}
+body{margin:0 auto;max-width:1100px;padding:0 4% 30px;background:#fff9ee;color:#39291e;font:16px/1.45 system-ui,sans-serif;overflow-wrap:anywhere}
+header,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
+header{padding:26px 0;border-bottom:1px solid #dac9ae;margin-bottom:24px}
+h1,h2,h3,p{margin:0}h1,h2{font:normal 32px Georgia,serif;letter-spacing:-1px;color:#71301f}h2{font-size:28px}h3{font-size:18px}
+p,small,footer{color:#705945;font-size:14px}p{margin:6px 0 14px}
+button,.btn,summary,input,textarea,select{color:inherit;font:inherit;min-height:44px;max-width:100%}
+button,.btn,select{background:#fffdf6;border:1px solid #dfceb8;border-radius:12px;padding:8px 12px;cursor:pointer;font-weight:600;font-size:14px;white-space:normal;overflow-wrap:anywhere}
+.red{background:#ae3921;color:white;border-color:transparent}
+button:hover,.btn:hover{border-color:#9c361c}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible,.btn:focus-within{outline:3px solid #156481;outline-offset:2px}
+main{display:grid;grid-template-columns:34% 1fr;gap:32px;align-items:start}
+aside,form,article{min-width:0}article,form{background:#fffefa;border:1px solid #e8dac7;border-radius:22px;padding:22px}
+img{display:block;width:100%;object-fit:cover;border-radius:14px}
+.hero{height:clamp(154px,23vw,250px);margin-bottom:16px}
+#cards{display:grid;gap:10px}.card{display:flex;align-items:center;text-align:left;gap:12px;width:100%;font-size:17px}
+.card img{width:78px;height:72px}.card small{display:block;font-weight:500}
+[aria-pressed=true]{background:#f9e8cf;border-color:#b34e2c;box-shadow:inset 0 0 0 1px #b34e2c}
+summary{cursor:pointer;font-weight:600;padding:11px 0;color:#245949}details,.line,footer{border-top:1px solid #e8dac7;margin-top:12px}
+.line{display:flex;align-items:center;gap:12px;min-height:58px;padding:6px 0;margin:0;cursor:pointer}
+.line span{flex:1}.line small{display:block}.line em{font-style:normal;color:#843a23;max-width:38%;text-align:right}
+input[type=checkbox]{width:23px;height:23px;min-height:23px;accent-color:#266652;flex:none}
+form label{display:block;font-weight:600;margin-top:12px}input:not([type=checkbox]),textarea,select{display:block;width:100%;border:1px solid #c6ae93;background:white;border-radius:10px;padding:9px;font-weight:400;margin:5px 0}
+form .row,.actions{margin-top:15px;justify-content:flex-start}
+ol{padding-left:26px}li button{width:100%;text-align:left;margin:4px 0;font-weight:400}
+a,output{color:#225944}output{font-weight:600;display:block;margin-top:12px}
+footer{margin-top:32px;padding-top:18px;justify-content:flex-start}
+.sr{position:absolute;width:1px!important;height:1px;min-height:0;clip-path:inset(50%)}
+#error{color:#962e1b;font-weight:700}
+@media(max-width:750px){
+main{display:block}header{padding:16px 0;margin-bottom:14px}h1{font-size:23px}h2{font-size:23px}
+article,form{padding:14px;margin-top:13px}#cards{display:flex;overflow:auto;padding:4px;scrollbar-width:thin}
+.card{flex:none;width:172px;gap:6px;padding:6px;font-size:15px}.card img{width:52px;height:54px}.card small{font-size:12px}
+aside p{margin:2px 0 5px}.actions{gap:5px}.actions button{padding:7px 9px}.hero{height:139px}
+}
+#cards.empty{display:block}#cards.empty img{max-height:175px;margin-bottom:12px}
+#pairBody p{margin-top:10px}
+
+/* A personal recipe card and a live reading of the pasted lines. */
+body{background:linear-gradient(180deg,#fff6e6,#fffaf1 560px);min-height:100vh}
+h1{font-size:clamp(25px,3.5vw,42px);letter-spacing:-.045em}
+header{border-bottom:2px solid #81331e;padding:20px 0}
+#cards.empty img{max-height:none;aspect-ratio:2;object-fit:cover;border-radius:64px 16px 64px 16px}
+#cards.empty p{font-size:16px;max-width:33ch}
+form,article{box-shadow:0 8px 32px #6c34120a}
+#example{color:#852b16;background:#ffebce;border-color:#e6b580}
+#preview:not(:empty){background:#f1f5e9;color:#245747;padding:12px;border-radius:10px;font-size:14px;margin:10px 0}
+#preview div{display:grid;grid-template-columns:1fr 1fr auto;gap:6px;border-top:1px solid #d8e1cb;margin-top:6px;padding-top:5px}
+#preview div span{font-weight:650}
+progress{display:block;appearance:none;width:100%;height:7px;border:0;border-radius:8px;overflow:hidden;background:#f6e8d6;accent-color:#286652;margin:10px 0}
+progress::-webkit-progress-bar{background:#f6e8d6}
+progress::-webkit-progress-value{background:#286652}
+.filter output{margin:0;font-size:14px;flex:1;min-width:85px}
+.filter button{color:#225944}
+.line:has(input:checked){color:#215441;background:#f2f6eb}
+.shopping .line:has(input:checked){display:none}
+.ready{padding:12px;background:#f1f5e9;color:#245747}
+.card span{min-width:0}
+.card img{flex-shrink:0}
+.card{scroll-snap-align:start}
+#cards{scroll-snap-type:x proximity}
+.red:hover{background:#862c18}
+@media(max-width:750px){
+ header{padding:13px 0}
+ #cards.empty{display:grid;grid-template-columns:29% 1fr;align-items:center;column-gap:12px}
+ #cards.empty img{grid-row:1/3;aspect-ratio:1;border-radius:18px;margin:0}
+ #cards.empty p{font-size:13px;margin:3px 0}
+ #cards.empty h2{font-size:20px}
+ .hero{height:120px}
+ .line{gap:6px}
+ form label{margin-top:8px}
+ #editor>p{margin:4px 0}
+ #save{flex:1}
+}
+
+#impact{padding:14px;background:#fff5e2;border:1px solid #dcc8a7;border-radius:12px;margin-bottom:14px}
+#impact summary{font-weight:700;cursor:pointer}
+#lift section{display:flex;gap:6px;overflow:auto;padding:10px 0}
+#lift section button{flex:none;max-width:80%;overflow-wrap:anywhere}
+#lift figure{margin:8px 0;display:grid;grid-template-columns:60px 1fr;gap:10px;font-size:15px;overflow-wrap:anywhere}
+#lift figure img{width:60px;height:60px;object-fit:cover;border-radius:50%}
+#lift i{display:block;background:#eadcc9;height:9px;border-radius:6px;margin:5px 0;overflow:hidden}
+#lift i b,#lift i em{display:inline-block;vertical-align:top;height:9px;background:#34725c}
+#lift i em{background:#df8236}
+.work{min-width:0}
+#impact summary{min-height:44px;padding-block:10px}
+
+/* Studio layout */
+/* My Korean Kitchen */
+:root{--chili:#972e1b;--rice:#fffaf0;--bamboo:#254e43}
+body{background:#f6efe1;max-width:1170px}
+header{padding:14px 0;margin-bottom:16px;border-bottom:3px double var(--chili)}
+h1{font-weight:600;color:var(--chili)}
+aside{background:#f6e0bf}
+#cards.empty img{border-radius:0;margin-bottom:0}
+#cards.empty h2,#cards.empty p{margin:14px 16px}
+#collection,#stock,#cards:not(.empty){padding:12px}
+form,article{border-radius:4px;border-top:4px solid var(--bamboo);background:var(--rice);box-shadow:0 4px 0 #eadcc7}
+#parts{background:repeating-linear-gradient(white 0 27px,#e6dfd1 27px 28px) 0 7px;line-height:28px}
+button,.btn,input:not([type=checkbox]),textarea,select{border-radius:5px}
+#save{min-width:120px;background:var(--chili)}
+footer{border-top:1px solid #bca68b;margin-top:20px;padding-top:10px}
+@media(max-width:750px){#cards.empty h2,#cards.empty p{margin:4px 6px 4px 0}#cards.empty img{height:100%}#cards:not(.empty){padding:4px}}
+@media(min-width:980px){
+main{gap:0;background:#f6e0bf}#cards.empty img{aspect-ratio:1.45}form,article{padding:24px 32px}
+}
+
+/* Task controls */
+
+#lineTools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 0 10px}
+#lineTools span{font-size:.88rem;color:var(--bamboo);font-weight:600}
+#lineTools button{background:#e4eee3;border-color:#618477;color:var(--bamboo);min-height:44px}
+#preview:not(:empty){border-block:1px solid #c0b39f;background:#fff;padding:10px}
+#example{border:1px solid var(--chili);color:var(--chili);min-height:44px}
+#editor h2{font-size:1.8rem;color:var(--bamboo)}
+#editor label{color:var(--bamboo);font-weight:650}
+#editor :is(textarea,input){font-weight:400}
+#editor :is(textarea,input)::placeholder{color:#635b53}
+.btn:focus-within{outline:3px solid var(--bamboo)}
+@media(max-width:750px){#editor h2{font-size:1.4rem}#lineTools span{flex-basis:100%}#editor p{margin-block:6px}}
+
+:focus-visible{outline:3px solid #07599b;outline-offset:2px;box-shadow:0 0 0 2px white}
+button:enabled:active{filter:brightness(.9)}
+button:disabled{cursor:not-allowed}
+summary{cursor:pointer;min-height:44px;align-content:center}
+@media(hover:hover){summary:hover,button:enabled:hover{text-decoration:underline;text-underline-offset:3px}}

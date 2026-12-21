@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phrase radio</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><script src="portable.js"></script><link rel="stylesheet" href="style.css">
+<main>
+<header><b><span>◖)))</span> Phrase radio</b><small>日本語　/　Listening</small></header>
+<div class="layout">
+<aside>
+<div class="row"><strong>Episodes</strong><button id="retry">Reload</button></div>
+<select id="kind" aria-label="Attachment filter"><option>Timed attachments</option><option>Audio only</option></select>
+<input id="lookup" type="search" placeholder="Find by show or title" aria-label="Find by show or title in this group">
+<div id="matches" hidden><small role="status" id="found"></small><div id="picks"></div></div>
+<select id="episodes" aria-label="Episode"></select>
+<div class="row tuner"><button id="earlier" aria-label="Previous episode in list">‹ Prev</button><strong id="position"></strong><button id="later" aria-label="Next episode in list">Next ›</button></div>
+<div class="record"><img id="cover" hidden alt="" referrerpolicy="no-referrer"><div><a id="credit" target="_blank" rel="noreferrer"></a><div id="title" lang="ja"></div></div></div>
+<div id="info"></div>
+</aside>
+<section>
+<div id="dial" hidden>
+<div class="row"><span>◖)))　PHRASE RADIO</span><span id="band"></span></div>
+<div id="tuning" aria-hidden="true"></div>
+<h2 id="mode"></h2>
+<p id="steps"></p>
+</div>
+<div id="notice" role="status">Checking feeds…</div>
+<button id="check" class="primary" disabled>Check timing &amp; audio</button>
+<div id="practice" hidden>
+<div class="row"><strong id="number"></strong><small id="times"></small></div>
+<div lang="ja" id="phrase"></div>
+<div class="row"><button id="back">‹ Previous</button><button id="forward">Next ›</button><button id="extend">+ Extend</button></div>
+<div id="blocks" aria-label="Nearby cues"></div>
+</div>
+<div id="player"></div>
+<div id="actions" hidden>
+<div class="row"><button id="loop" class="primary">↻ Loop phrase</button><button id="resume">Return</button></div>
+<div class="row"><button id="undo">Undo</button><button id="reset">Reset</button><label>Find cue <input id="jump" type="number" min="1"></label></div>
+<div id="finder"><label>Search checked cues<input id="term" type="search" placeholder="日本語" lang="ja"></label>
+<div id="wave"></div><div class="row"><button id="prior">‹ Match</button><span id="hits" role="status"></span><button id="nextHit">Match ›</button></div></div><small>Pick a block to select a phrase. Loop saves your listening position. Publisher timing can split words.</small>
+</div>
+</section>
+</div>
+<footer id="dates"></footer>
+<small>Public RSS · Open an episode to check its cues locally. Only positions stay in this browser. <a href="https://listen.style/ai-policy" target="_blank" rel="noreferrer">LISTEN policy</a></small>
+</main><script src="app.js"></script></html>

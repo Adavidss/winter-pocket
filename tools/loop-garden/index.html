@@ -1,0 +1,99 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Loop Garden</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><style>:root{--ink:#144f43;--bg:#e8efdc;--pop:#f4bc75}*{box-sizing:border-box;min-width:0}body{margin:auto;padding:3vw;max-width:1190px;background:var(--bg);color:var(--ink);font:1rem/1.5 system-ui;overflow-wrap:anywhere}
+header,.row{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}header{border-bottom:3px solid;padding:1rem 0 1.5rem;margin-bottom:1.4rem;gap:1.3rem}
+h1,h2,h3,p{margin:.4em 0}h1{font-size:clamp(2rem,5vw,4.6rem);letter-spacing:-.055em;line-height:1;margin:0 0 .15em}.brand{font-size:4rem;background:var(--pop);width:1.45em;text-align:center;border-radius:50%;line-height:1.45}
+main{display:grid;grid-template-columns:minmax(240px,29%) 1fr;gap:2vw;align-items:start}
+article,section,details{padding:clamp(.9rem,2vw,1.65rem);border:1px solid;border-radius:16px;margin-bottom:1rem}section{background:var(--pop);border:0}article{background:color-mix(in srgb,var(--ink) 4%,transparent)}
+button,a,select,input,textarea{display:inline-block;max-width:100%;background:var(--bg);color:var(--ink);font:inherit;padding:.55rem .72rem;border:1px solid;border-radius:.55rem;margin:.26rem .2rem .26rem 0}
+button,a,summary,select{font-weight:650;cursor:pointer}button:hover,a:hover,[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px dashed currentColor;outline-offset:2px}
+label{display:block;font-weight:600;margin:.5em 0}select,input,textarea{width:100%;font-weight:400}footer{margin:2rem 0;border-top:1px solid;padding-top:1rem;font-size:.88rem}h2{line-height:1.2;font-size:1.65rem}small{font: bold .83rem/1.4 ui-monospace,monospace;letter-spacing:.05em;text-transform:uppercase}
+.a2 h1,.a2 h2,.a3 h1,.a3 h2,.a7 h1{font-family:Georgia,serif;font-weight:400}.a2 article{border-width:1px 0;border-radius:0}.a1 h1,.a4 h1{text-transform:uppercase;font-weight:950}.a1 article{border-style:dashed;border-width:2px}.a4 article{box-shadow:4px 4px}.a5,.a6 small{font-family:ui-monospace,monospace}.a5 article{border-width:0 0 0 5px;border-radius:0}.a6 article{border-radius:2px;background-image:linear-gradient(#9751 1px,transparent 1px),linear-gradient(90deg,#9751 1px,transparent 1px);background-size:22px 22px}.a7 main,.a2 main{display:block}.a7 section,.a2 section{display:flex;flex-wrap:wrap;gap:.7em}.a7 section label,.a2 section label{flex:1 1 154px}.a7 .results,.a3 .results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1em}.wide{grid-column:1/-1}
+img,svg,canvas{max-width:100%}canvas{image-rendering:pixelated;touch-action:none}summary{padding:.5rem 0}
+@media(max-width:740px){main{display:block}.brand{font-size:2rem}header{gap:.6rem}body{padding:4vw}}
+.a6 .row label{flex:1 1 136px}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 16px) 50%,calc(100% - 10px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:1.7em;min-height:46px}
+input,button,a{min-height:44px}.a7 section label,.a2 section label{flex-basis:190px}
+</style><body class=a0><header><div class=brand aria-hidden=true>✳</div><div><h1>Loop Garden</h1>A tiny studio for growing things.</div></header><main id=app>Opening saved workspace…</main><footer><span id=health></span> · <span id=save></span> <button id=retry>Check again</button><p id=msg role=status></p></footer><script>const $=id=>document.getElementById(id),app=$('app'),key='studio2/'+document.title
+let s={}
+try{s=JSON.parse(localStorage.getItem(key)||'{}')}catch{}
+function save(){try{localStorage.setItem(key,JSON.stringify(s));$('save').textContent='Saved on this device'}catch{$('save').textContent='Storage unavailable • session only'}}
+function check(){
+ const h=$('health');h.textContent='Checking edition…'
+ fetch('stamp.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
+ if(d.title!==document.title||d.date!=='2026-12-21')throw Error()
+ h.textContent=(Date.now()-Date.parse(d.date)>30*864e5?'Older than 30 days • recheck links • ':'Local edition • ')+d.date
+ }).catch(()=>h.textContent='Offline or missing source file • using bundled 2026-12-21 records')
+}
+$('retry').onclick=check;ononline=onoffline=check
+if('serviceWorker'in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>$('msg').textContent='Offline cache unavailable')
+const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
+const btn=(label,code,on=false)=>`<button aria-pressed="${on}" onclick="${code}">${label}</button>`
+const link=(label,url)=>`<a target="_blank" rel="noopener noreferrer" href="${esc(url)}">${esc(label)} ↗</a>`
+const pick=(k,label,items)=>`<label>${label}<select id="${k}" onchange="set('${k}',this.value)">${items.map(x=>`<option ${s[k]==x?'selected':''}>${esc(x)}</option>`).join('')}</select></label>`
+const num=(k,label,d,min=0,max=9999)=>`<label>${label}<input id="${k}" type=number min=${min} max=${max} value="${s[k]??=d}" onchange="set('${k}',Math.max(${min},Math.min(${max},Math.round(+this.value))))"></label>`
+function set(k,v){s[k]=v;render()}
+function toggle(k,x){let a=s[k]||[];set(k,a.includes(x)?a.filter(y=>y!==x):[...a,x])}
+const empty='<article>No matches. Widen a filter or change your starting point.</article>'
+function show(controls,result){
+ let el=document.activeElement,id=el.id,t=el.getAttribute('onclick')
+ app.innerHTML='<section>'+controls+'</section><div class=results>'+ (result||empty)+'</div>'
+ let next=id?$(id):t&&Array.from(app.querySelectorAll('button')).find(b=>b.getAttribute('onclick')===t)
+ next?.focus({preventScroll:true});save()
+}
+function draft(t){return '<label>Editable draft<textarea id=draft rows=7>'+esc(t)+'</textarea></label>'+btn('Copy draft',"navigator.clipboard.writeText($('draft').value).then(()=>$('msg').textContent='Copied').catch(()=>$('draft').select())")}
+
+const pal=['','#16473d','#4f8958','#acd577','#fad073','#e07468','#714138','#fff8e7'],blank=()=>Array(256).fill(0)
+function seed(n){
+ let a=blank(),b=blank()
+ for(let y=13;y>=10-n*2;y--)a[y*16+7]=1
+ for(let j=0;j<=n;j++)for(let x=0;x<3;x++){let k=16*(11-j*2-(x>>1))+7+(x+1)*(j%2?1:-1);b[k]=2;b[k-16]=3}
+ a[231]=a[232]=6
+ return {layers:[a,b],delay:[180,320,500][n]}
+}
+s.frames??=[0,1,2].map(seed);s.f??=0;s.layer??='Leaves';s.color??=2
+const F=()=>s.frames[s.f],painted=f=>f.layers[0].map((v,i)=>f.layers[1][i]||v)
+let timer,down=false,cursor=119,undo=[]
+function draw(c,f,x=0,alpha=1){
+ let g=c.getContext('2d');g.globalAlpha=alpha
+ painted(f).forEach((v,i)=>{if(v){g.fillStyle=pal[v];g.fillRect(x+i%16,i>>4,1,1)}})
+}
+function refresh(){
+ let c=$('board');c.width=16
+ if(!s.hide)draw(c,s.frames.at(s.f-1),0,.23)
+ draw(c,F());if(!down&&c===document.activeElement){let g=c.getContext('2d');g.globalAlpha=.6;g.fillStyle='#3878ff';g.fillRect(cursor%16,cursor>>4,1,1)}
+}
+function mark(i,start=true){
+ if(start){undo.push([s.f,JSON.stringify(F())]);if(undo.length>60)undo.shift()}
+ F().layers[+(s.layer==='Leaves')][i]=s.color;refresh();save()
+}
+function add(copy){s.frames.splice(++s.f,0,copy?structuredClone(s.frames[s.f-1]):{layers:[blank(),blank()],delay:200});undo=[];render()}
+function render(){
+ clearTimeout(timer)
+ show('<small>Mung bean • pin a stage</small>'+['Seed','Root','Shoot','Leaves'].map((v,i)=>btn('<img alt="" width=85 src="'+i+'.jpg"><br>'+v,'set(\'pin\','+i+')',s.pin===i)).join('')+
+ '<p>Frames cropped in time and resized from '+link('Wjh31 • Commons','https://commons.wikimedia.org/wiki/File:Mung_bean_germination.ogv')+link('CC BY-SA 3.0','https://creativecommons.org/licenses/by-sa/3.0/')+'</p>',
+ '<article><div class=row><canvas tabindex=0 aria-label="Pixel editor. Arrows move, space paints" id=board width=16 height=16 style="width:min(100%,352px);background:repeating-conic-gradient(#fff 0 25%,#eee 0 50%) 0/12.5% 12.5%"></canvas><div style="flex:1 1 176px">'+(s.pin!=null?'<img alt="Pinned growth stage" src="'+s.pin+'.jpg">':'')+pick('layer','Active layer',['Leaves','Stems'])+pal.map((v,i)=>btn(v?'<span style="display:block;background:'+v+';width:24px;height:24px"><span style="display:block;opacity:0;overflow:hidden">'+['Clear','Pine','Moss','Lime','Gold','Rose','Bark','Cream'][i]+'</span></span>':'Erase','set(\'color\','+i+')',s.color===i)).join('')+'<br>'+btn('Onion skin','set(\'hide\',!s.hide)',!s.hide)+btn('Undo stroke','restore()')+'<p>Arrow keys move • Space paints</p></div></div></article><article><small>Timeline • last → first</small><p>'+s.frames.map((f,i)=>btn((i+1)+' · '+f.delay+' ms','set(\'f\','+i+')',s.f===i)).join('')+'</p><label>Frame duration (ms)<input id=delay type=number min=20 max=60000 step=10 value='+F().delay+' onchange="F().delay=Math.min(60000,Math.max(20,Math.round(this.value/10)*10));render()"></label>'+ (s.frames.length<60?btn('Duplicate','add(true)')+btn('Blank frame','add(false)'):'')+(s.frames.length>1?btn('Remove','s.frames.splice(s.f,1);s.f=0;undo=[];render()'):'')+
+ '<p>Actual size · <canvas width=16 height=16 id=loop></canvas> '+btn(s.pause?'Play':'Pause','set(\'pause\',!s.pause)')+' '+btn('Check seam','seam()')+'</p>'+btn('Loop GIF','gif()')+btn('Sprite PNG','sheet()')+btn('Credits + timing','credits()')+'</article>')
+ let c=$('board');refresh();c.onfocus=c.onblur=refresh
+ c.onkeydown=e=>{let d={ArrowUp:-16,ArrowDown:16,ArrowLeft:-1,ArrowRight:1,' ':0}[e.key];if(d!=null){e.preventDefault();cursor=(256+cursor+d)%256;if(!d)mark(cursor);refresh()}}
+ function dab(e,start){let r=c.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)*16/r.width),y=Math.floor((e.clientY-r.top)*16/r.height);if(x>=0&&x<16&&y>=0&&y<16)mark(y*16+x,start)}
+ c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);down=true;dab(e,true)};c.onpointermove=e=>down&&dab(e,false);c.onlostpointercapture=()=>{down=false;c.blur();refresh()}
+ play(s.f)
+}
+function restore(){if(undo.length){let [i,v]=undo.pop();s.frames[i]=JSON.parse(v);set('f',i)}}
+function play(i,force=false){let f=s.frames[i];$('loop').width=16;draw($('loop'),f);if(force||!s.pause)timer=setTimeout(()=>play((i+1)%s.frames.length),f.delay)}
+function seam(){clearTimeout(timer);play(s.frames.length-1,true)}
+function dl(blob,name){let a=document.createElement('a');a.download=name;a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+const credit='Mung bean reference • Wjh31 • https://commons.wikimedia.org/wiki/File:Mung_bean_germination.ogv • resized stills CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ • original pixel drawing'
+function credits(){dl(new Blob([JSON.stringify({credit,frames:s.frames.map((f,i)=>({x:i*16,y:0,width:16,height:16,ms:f.delay}))},null,2)]),'garden.json')}
+function sheet(){let c=document.createElement('canvas');c.width=s.frames.length*16;c.height=16;s.frames.forEach((f,i)=>draw(c,f,i*16));c.toBlob(b=>dl(b,'garden.png'))}
+function gif(){
+ const str=t=>[...new TextEncoder().encode(t)],word=n=>[n&255,n>>8],note=str(credit)
+ let out=[...str('GIF89a'),16,0,16,0,242,0,0,...pal.flatMap(v=>(v||'#000000').slice(1).match(/../g).map(x=>parseInt(x,16))),33,254,note.length,...note,0,33,255,11,...str('NETSCAPE2.0'),3,1,0,0,0]
+ for(let f of s.frames){
+ let data=painted(f).map(p=>8+(p<<4))
+ out.push(33,249,4,9,...word(f.delay/10),0,0,44,0,0,0,0,16,0,16,0,0,3,255,...data.slice(0,255),2,data[255],9,0)
+ }
+ dl(new Blob([Uint8Array.from([...out,59])],{type:'image/gif'}),'garden.gif')
+}
+
+ render();check()</script></body></html>

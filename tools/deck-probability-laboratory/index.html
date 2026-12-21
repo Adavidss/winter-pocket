@@ -1,0 +1,41 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>First Draw • Deck probability lab</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<link rel=stylesheet href=style.css>
+<main>
+<header><h1>✦ First Draw</h1><button id=load>Import YDK</button><button id=save>Variants</button></header>
+<div id=alert role=status></div>
+<section class=workspace>
+<article>
+<div class=row><label>Opening target<select id=rule><option value=a>At least 1 starter</option><option value=aa>At least 2 starters</option><option value=ab>Starter + extender</option></select></label><label>Draw<select id=size></select></label></div>
+<div class=row id=odds aria-live=polite><div>○ Original<b id=base>…</b></div><div>◆ Revised<b id=now>…</b></div><div>Change (pp)<b id=delta>…</b></div></div>
+<div class=scale><i id=first></i><i id=second></i></div>
+<div class="row ticks"><span>0%</span><span>25</span><span>50</span><span>75</span><span>100%</span></div>
+<div class=tray><div id=fan></div><div id=readout aria-live=polite></div><div class=row><strong id=outcome></strong><button id=deal>↻ Deal again</button></div></div>
+<div class="row controls"><button id=undo>↶ Undo</button><button id=pin>Set original</button><button id=reset>Reset</button></div>
+<details id=curve><summary>Compare opening hand sizes</summary>
+<small>Hit chance 0–100%　○ Original　◆ Revised</small><div id=plot></div>
+<div id=explain></div><button id=applySize>Use draw size</button></details><details id=split><summary>Exact counts & starter breakdown</summary><div id=counts></div></details>
+</article>
+<aside><div class=row><h2>Main deck</h2><strong id=total></strong></div><p id=caption></p>
+<div id=editor>
+<div id=slotNav><button id=previousSlot aria-label="Previous deck slot">Prev</button>
+<div id=chosen aria-live=polite></div><button id=nextSlot aria-label="Next deck slot">Next</button></div>
+<div id=liveOdds role=status></div>
+<div id=roles></div>
+<div id=info></div>
+<div id=previewLabel>One-card swap · change from revised odds</div><div id=swaps></div>
+<details id=search><summary>Find a replacement by name or ID</summary><input id=query type=search aria-label="Card name or ID" placeholder="Search local cards"><div id=found></div></details>
+</div>
+<div id=slots></div>
+</aside>
+</section>
+<footer>
+<p>Change is measured in percentage points (pp). Tap a dealt card for its full name. Only the main deck counts. A + B needs two physical cards. Roles are yours to assign. A sample deal leaves every copy in the deck, so exact odds stay fixed.</p>
+<p><a href="https://ygoprodeck.com/api-guide/" target=_blank rel=noopener>YGOPRODeck</a> · <span id=status>Reading local data…</span> <button id=retry>Recheck</button></p>
+<p>Exploration only. No legality checks. <a href="https://www.yugioh-card.com/en/limited/list_2026-10-19/" target=_blank rel=noopener>TCG list · 19 Oct 2026</a> · <a href="https://www.yugioh-card.com/en/limited/" target=_blank rel=noopener>Current rules</a></p>
+</footer>
+</main>
+<dialog id=importBox><form method=dialog><button class=close>Close</button></form><h2>Import a deck</h2>
+<p>Use #main, #extra and !side with one ID per line. Main takes 1–60 cards. Roles start blank. Tag your cards and choose Set original.</p>
+<input id=file type=file accept=".ydk,.txt" aria-label="Choose YDK"><textarea id=ydk rows=9 placeholder="#main&#10;20932152" aria-label="YDK text"></textarea><p id=bad role=alert></p><button id=apply>Use deck</button></dialog>
+<dialog id=variants><form method=dialog><button class=close>Close</button></form><h2>Local variants</h2><p>Saved in this browser at this address. Use a new name for each snapshot.</p><input id=title maxlength=45 aria-label="Variant name" placeholder="Variant name"><button id=store>Save current</button><p id=warning role=alert></p><div id=list></div><button id=demo>Load example</button></dialog>
+<script src=breakdown.js></script><script src=app.js></script></html>

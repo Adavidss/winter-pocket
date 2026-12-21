@@ -1,0 +1,207 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Follow the Shelf</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><script src="portable.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#243935;background:#faf4e7;font:16px/1.46 system-ui;overflow-wrap:anywhere}button,select,input,summary{background:transparent;font:inherit;min-height:44px;color:inherit;border:1px solid #a89675;border-radius:7px;padding:7px 12px;cursor:pointer}summary{border:none;padding-inline:0}a{color:inherit;text-underline-offset:3px}button:hover,summary:hover{text-decoration:underline}button:disabled{opacity:.45;cursor:default}button[aria-pressed=true],.primary{background:#184e46;color:white;border-color:#184e46}button[aria-pressed=true]:before{content:'✓ '}:focus-visible{outline:3px solid #e88c31;outline-offset:2px}main{max-width:1320px;margin:auto;padding:0 4vw 60px}header,.line{display:flex;align-items:center;gap:7px;flex-wrap:wrap}header{padding:18px 0;border-bottom:1px solid #cabb9d}h1,h2,h3,p{margin:0}h1,h2,h3{font:normal 30px/1.1 Georgia}h1{margin-right:auto}h1:before{content:'❧ ';color:#914727}h2{font-size:clamp(25px,2.7vw,40px)}h3{font-size:23px}small,.note{font-size:14px}small{display:block}.eyebrow{font:bold 12px/1.6 system-ui;letter-spacing:.14em;text-transform:uppercase;color:#924827}.layout{display:grid;grid-template-columns:34% minmax(0,1fr);gap:4%;align-items:start;margin-top:20px}aside{position:sticky;top:10px;max-height:96vh;overflow:auto;scrollbar-width:thin}.anchor{background:radial-gradient(ellipse at top,#346657,#0f302f);border:6px double #cca970;color:#fff4d5;text-align:center;padding:20px;border-radius:12px}.anchor .eyebrow{color:#efd196}.anchor button{border-color:#cfb375}.anchor .line{justify-content:center;margin-top:12px}.anchor h2{margin:12px auto 6px}.cover{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:2/3;color:#ffe6ad;border:none;box-shadow:inset 0 0 0 5px var(--cloth),inset 0 0 0 6px #e3bb76,1px 2px 0 #fbecbd,3px 4px 0 #9c7045,5px 9px 12px #130d084a;background:linear-gradient(100deg,#fff1,transparent 65%,#0002),var(--cloth);border-radius:4px 2px 2px 4px;text-align:center;font:normal 16px/1.15 Georgia;padding:13px;overflow:hidden;margin:0 auto}.cover span{display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}.cover img,.cover:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.cover:after{content:'';background:linear-gradient(90deg,#0004,#fffa 2%,#0003 5%,transparent 9%);pointer-events:none}.anchor .cover{width:48%;max-width:170px;font-size:21px;margin:14px auto}.row{display:grid;grid-template-columns:110px minmax(0,1fr);gap:22px;background:linear-gradient(0deg,#71412621,transparent 32%);border-bottom:7px ridge #bb8556;padding:22px 12px 12px}.row .cover{width:100%;align-self:end}.row h3{margin:5px 0}.row p{font:17px/1.4 Georgia;margin:7px 0}.row button:not(.cover){font-size:14px}.row .line{margin-top:8px}.tabs{margin:10px 0}.tabs button{flex:auto}.hint{color:#665c4c;font-size:14px;margin:8px 0}mark{background:#ffdb8e}select,input{max-width:100%;min-width:0;background:#fffcf4}select{flex:1}details{margin:8px 0;border-bottom:1px solid #cabb9d}details p,details button{margin-bottom:8px}.drawer{padding:12px 0}.drawer button{text-align:left}form input{flex:1}#msg:not(:empty){position:sticky;top:0;background:#ffe7af;padding:10px;z-index:5}footer{padding:10px 0;font-size:14px}.ed{max-height:310px;overflow:auto}.ed button{width:100%;display:flex;align-items:center;text-align:left;gap:10px}.ed img{width:40px}.limit{max-height:230px;overflow:auto}aside .line select{width:100%}
+@media(max-width:740px){main{padding:0 13px 40px}header{padding:8px 0;gap:4px}h1{font-size:21px}header button{font-size:14px;padding:6px}.layout{display:block;margin-top:9px}aside{position:static;max-height:none;overflow:visible}.anchor{display:grid;grid-template-columns:26% 1fr;gap:14px;text-align:left;align-items:center;padding:11px}.anchor .cover{width:100%;margin:0;font-size:14px}.anchor h2{margin:4px 0;font-size:23px}.anchor .line{justify-content:start;margin-top:4px}.anchor button,.anchor a{font-size:14px}.anchor button{padding:5px 9px}.row{grid-template-columns:82px 1fr;gap:13px;padding:14px 3px 9px}.row .cover{align-self:start;font-size:13px}.row h3{font-size:21px}.row .line{gap:4px}.row button{padding:5px 8px}.tabs button{font-size:15px;padding-inline:5px}details{margin:0}section{margin-top:13px}section h2{font-size:24px}}
+@media(max-width:450px){.row{grid-template-columns:24% minmax(0,1fr)}.row .cover{max-height:160px}header{flex-wrap:wrap}h1{overflow-wrap:anywhere}.anchor{grid-template-columns:26% minmax(0,1fr)}.anchor .cover{max-height:170px}}
+
+.anchor{container-type:inline-size}
+.cover span{max-height:100%;overflow:hidden}
+@container(max-width:230px){.anchor .cover{font-size:11px;padding:6px}.anchor .cover span{display:none}.anchor .cover:before{content:'✦'}.anchor .line{display:block}}
+@media(max-width:740px){.anchor{position:sticky;top:0;z-index:2}aside{display:contents}.anchor:has(+details[open]){position:static}section :is(button,a,select){scroll-margin-top:190px}}
+@media(max-width:340px){.anchor{position:static}.row{display:block}.row .cover{width:90px;margin-bottom:12px}}
+[data-op=wordLink]{color:#763711;border-color:#bf9367;background:#fbecd3;border-radius:22px;padding:8px 12px;min-height:42px}
+.wordLinks{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0;align-items:center}
+.row .line [data-op=open]{background:#194943;color:#fffbeb;border-color:#194943}
+.row:focus-within,.row:hover{background-color:#fff8e9}
+#trail{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 18px}
+#trail button,#trail strong{max-width:100%;text-align:left;padding:9px 12px;border-left:6px double #ac7043;background:#f4e1bb;overflow-wrap:anywhere}
+#trail strong{background:#164943;color:white;align-content:center}
+#trail b{font:600 17px Georgia}
+#trail img{float:left;height:52px;max-width:44px;object-fit:cover;margin-right:9px}
+
+/* Responsive workspace */
+:root{--unit:12px;--rule:1px solid #80888e55}
+
+body{font-variant-numeric:tabular-nums}
+
+button,select,input:not([type=range]),form{border-radius:5px}
+
+input:not([type=checkbox]),select{font-size:16px}
+
+body{background:#f7f3ea;color:#33262a}
+main{padding-inline:3vw}
+header{padding:10px 0;border-bottom:3px double #8f6956}
+h1{color:#67243a}
+#find,.row .line [data-op=open],button[aria-pressed=true]{background:#6a243b;color:white;border-color:#6a243b}
+
+.anchor{border:none;border-radius:4px;background:linear-gradient(145deg,#69223c,#301a28);outline:1px solid #bc9768;outline-offset:-7px}
+
+.row{background:#fffdf8;border-bottom:var(--rule);padding:15px;grid-template-columns:92px 1fr;gap:18px}
+
+[data-op=wordLink]{border-radius:4px;background:#fff8e8}
+.layout{gap:2%}
+
+section h2{font-size:26px}
+.row h3{color:#601933}
+section>.eyebrow{padding:8px 12px;background:#ebdfce;color:#653641}
+
+@media(max-width:740px){.row{grid-template-columns:25% 1fr;padding:10px;gap:13px}
+}
+
+@media(min-width:1024px){.layout{grid-template-columns:30% 1fr}
+section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start}
+section>*:not(.row){grid-column:1/-1}
+.row{border-right:var(--rule);align-content:start}
+.row .cover{align-self:start}
+}
+
+
+.shelfHead{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px;background:#ece1d2;color:#492b28;padding:6px 10px;font-size:15px}
+.shelfHead button{flex:none;background:#fffaf2}
+.shelfHead button[aria-pressed=true]{background:#67233a}
+article.row h3{margin:0 0 6px;line-height:1.12;text-wrap:balance;order:-1}
+article.row>div:last-child{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+article.row .line{margin-top:auto;padding-top:10px}
+article.row small{font-size:14px}
+article.row:hover{background:#fcf4e7}
+.anchor h2{text-wrap:balance}
+#trail button{border-left:1px solid #ac7043}
+@media(max-width:740px){.anchor{position:static}section :is(button,a,select){scroll-margin-top:12px}}
+@media(max-width:340px){article.row{display:grid;grid-template-columns:22% minmax(0,1fr)}article.row .cover{width:100%}}
+
+:focus-visible{outline:3px solid #135ccc;outline-offset:2px}button:active:not(:disabled){filter:brightness(.9)}
+@media(max-width:350px){header h1:before{content:none}header h1{font-size:19px}header button{padding-inline:5px}}
+:focus-visible{outline:3px solid #135ccc;outline-offset:2px}button:active:not(:disabled){filter:brightness(.9)}
+</style>
+<main><header><h1>Follow the Shelf</h1><button id=undo>Undo</button><button id=reset>Reset</button><button id=find>Find</button></header>
+<div id=msg role=status></div><div id=panel></div><div id=app>Opening shelf…</div></main>
+<script>
+const $=id=>document.getElementById(id), esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const start={alphabetical:false,trail:[],id:'OL27448W',mode:'author',lang:'All',edition:'',term:'magic',a:'OL26320A',filter:'',n:8}
+let s=JSON.parse(localStorage.view||'null')||start, saved=JSON.parse(localStorage.saved||'{}'),historyStack=[],db,B,seq=0,online=true
+const list=()=>Object.values(B),name=a=>db.names[a]||a,src=(w,label='Work ↗',fragment='')=>'<a target="_blank" rel="noreferrer" href="https://openlibrary.org/works/'+w.id+fragment+'">'+label+'</a>'
+const btn=(label,action,v='',pressed)=>'<button data-op="'+action+'" data-v="'+esc(v)+'" '+(pressed===undefined?'':'aria-pressed="'+pressed+'"')+'>'+esc(label)+'</button>'
+function cover(w,e=w){
+ const colors=['#6a3330','#244e61','#345345','#624161','#845222']
+ return '<button class="cover" style="--cloth:'+colors[parseInt(w.id.slice(2))%5]+'" data-op="'+(s.id===w.id?'jacket':'open')+'" data-v="'+w.id+'" aria-label="'+(s.id===w.id?'Compare editions of ':'Follow ')+esc(w.title)+'"><span>✧<br>'+esc(e.title)+'<br>⁕</span>'+(e.cover?'<img loading=lazy referrerpolicy=no-referrer alt="" onerror="this.remove()" src="https://covers.openlibrary.org/b/id/'+e.cover+'-M.jpg?default=false">':'')+'</button>'
+}
+function snippet(w,t){
+ let i=w.body.search(new RegExp('\\b'+t+'\\b','i')),a=Math.max(0,i-54),b=i+t.length+72
+ return '<p>'+(a?'…':'')+esc(w.body.slice(a,i))+'<mark>'+esc(w.body.slice(i,i+t.length))+'</mark>'+esc(w.body.slice(i+t.length,b))+(b<w.body.length?'…':'')+' '+src(w,'Passage ↗','#:~:text='+encodeURIComponent(w.body.slice(i,i+t.length)))+'</p>'
+}
+function count(w){return w.ed.filter(e=>!saved[w.id]?.includes(e.id)).length}
+function save(w){return btn(saved[w.id]?'Saved':'Save','save',w.id,!!saved[w.id])+(saved[w.id]&&count(w)?btn(count(w)+' new to shelf','seen',w.id):'')}
+function options(vals,v,label=x=>x){return vals.map(x=>'<option value="'+esc(x)+'" '+(x===v?'selected':'')+'>'+esc(label(x))+'</option>').join('')}
+function page(base){
+ let i=0
+ while(db.pages[base+'.json?limit=50'+(i?'&offset='+i*50:'')]?.[1]===50)i++
+ return i
+}
+function render(){
+ const y=scrollY,w=B[s.id]||B[start.id]||list()[0]
+ if(!w){$('app').textContent='No works indexed. Use Find to look up a title.';return}
+ s={...s,id:w.id,a:w.authors.includes(s.a)?s.a:w.authors[0],term:w.terms.includes(s.term)?s.term:w.terms[0]}
+ const by=s.mode==='author',e=w.ed.find(x=>x.id===s.edition)||w
+ const langs=['All',...new Set(w.ed.map(x=>x.lang))]
+ const related=t=>list().filter(x=>x.id!==w.id&&x.terms.includes(t))
+ let results=(by?list().filter(x=>x.id!==w.id&&x.authors.includes(s.a)):related(s.term))
+ const collection=x=>/\b(collection|anthology|compilation)\b/i.test(x.title+' '+x.body)
+ const score=x=>Number(collection(x))*5+Number(!!x.cover)*2+Number(!!x.body)
+ results.sort((a,b)=>s.alphabetical?a.title.localeCompare(b.title):score(b)-score(a))
+ if(!langs.includes(s.lang))s.lang='All'
+ if(e===w)s.edition=''
+ const p=page('authors/'+s.a+'/works'),ep=page('works/'+w.id+'/editions')
+ const stale=Date.now()-Date.parse(w.updated)>35*86400000
+ $('app').innerHTML=`<div class=layout><aside><div class=anchor>${cover(w,e)}<div><h2>${esc(w.title)}</h2><small>${esc(w.authors.slice(0,2).map(name).join(' · ')||'No author ID')}${w.authors.length>2?' +'+(w.authors.length-2):''}</small>${e!==w?'<small>'+esc(e.lang)+' · '+e.id+'</small>':''}<div class=line>${save(w)} ${src(w,w.id+' ↗')}</div></div></div>
+ <details id=editions ${s.edOpen?'open':''}><summary>Compare editions · ${w.ed.length}</summary>
+ <div class=line><label for=lang>Language</label><select id=lang>${options(langs,s.lang)}</select></div>
+ <div class=ed>${btn('Original jacket','edition','',!s.edition)}${w.ed.filter(x=>s.lang==='All'||x.lang===s.lang).map(x=>'<button data-op=edition data-v="'+x.id+'" aria-pressed="'+(x.id===s.edition)+'">'+(x.cover?'<img loading=lazy alt="" referrerpolicy=no-referrer onerror="this.remove()" src="https://covers.openlibrary.org/b/id/'+x.cover+'-S.jpg?default=false">':'')+esc([x.lang,x.title,x.year,x.id].join(' · '))+'</button>').join('')}</div>
+ ${e!==w?'<a target=_blank rel=noreferrer href="https://openlibrary.org/books/'+e.id+'">Edition record ↗</a>':''}
+ <p class=hint>Language comes from edition records. Jackets do not establish text equivalence.</p>${btn('Look up edition page '+(ep+1),'edPage',ep)}</details>
+ <div class=line>${btn('Saved ('+Object.keys(saved).length+')','saved')} ${btn('Browse '+list().length+' works','browse')}</div>
+ </aside><section>
+ ${s.trail?.length?'<div class=eyebrow>Retrace your shelf</div><div id=trail>'+s.trail.map((t,i)=>B[t.id]?'<button data-op=rewind data-v="'+i+'">' + (B[t.id].cover?'<img alt="" referrerpolicy=no-referrer onerror="this.remove()" src="https://covers.openlibrary.org/b/id/'+B[t.id].cover+'-S.jpg?default=false">':'')+'<b>'+esc(B[t.id].title)+'</b><small>'+esc(t.why)+' →</small></button>':'').join('')+'<strong>'+esc(w.title)+'</strong></div>':''}
+ <h2>Where next?</h2><div class="line tabs">${btn('Author credit','mode','author',by)}${btn('Description word','mode','word',!by)}</div>
+ ${by?(s.a?`<div class=line><select id=a aria-label="Author credit">${options(w.authors,s.a,a=>db.names[a]?name(a)+' · '+a:a)}</select><a target=_blank rel=noreferrer href="https://openlibrary.org/authors/${s.a}">Credit ↗</a></div><p class=hint>Same author ID. Credits may include editors, translators and contributors.</p>`:'No author ID available.'):s.term?`<div class=line><label for=term>Word</label><select id=term>${options(w.terms,s.term,t=>t+' · '+related(t).length+(related(t).length===1?' other work':' other works'))}</select></div><div class=hint>${snippet(w,s.term)}</div>`:(w.body?'No tracked words in this description.':'No description available. Subjects are excluded.')}
+ ${by&&w.terms.some(t=>related(t).length)?'<div class=wordLinks><small>Shared words</small>'+w.terms.filter(t=>related(t).length).slice(0,3).map(t=>btn(t+' · '+related(t).length,'wordLink',t)).join('')+'</div>':''}
+ <div class=shelfHead><strong role=status>${results.length} other work${results.length===1?"":"s"} · ${esc(by?name(s.a)||'no credit':s.term||'no word')}</strong>
+ ${results.length>1?btn('Title A–Z','sort','',!!s.alphabetical):''}</div>
+ ${results.length?'':'<p>No other indexed work matches. Try another word or credit.</p>'}
+ ${results.slice(0,s.n).map(x=>`<article class=row>${cover(x)}<div><small>${collection(x)?'Collection · ':''}${x.authors.length>1?x.authors.length+' credits · ':''}${esc(name(by?s.a:x.authors[0])||'Unknown')}</small><h3>${esc(x.title)}</h3>${by?'<small>'+src(x,x.id+' ↗')+'</small>':snippet(x,s.term)}<div class=line>${btn('Follow','open',x.id)}${save(x)}</div></div></article>`).join('')}
+ <div class=line>${results.length>s.n?btn('Show more','more'):''}${by&&s.a?btn('Look up credit page '+(p+1),'authorPage',p):''}</div></section></div>
+ <footer>Metadata and jackets from <a href=https://openlibrary.org target=_blank rel=noreferrer>Open Library</a> · Partial local index · Starting book checked ${w.updated.slice(0,10)} ${stale?'· Stale record':''} ${btn('Refresh book','refresh')} <p>Distinct work IDs may include translations or duplicate catalog entries. Collection labels use explicit collection, anthology or compilation wording in titles or descriptions. Missing jackets use typeset titles.</p></footer>`
+ $('editions').ontoggle=ev=>{if(ev.target.isConnected){s.edOpen=ev.target.open;persist()}}
+ $('undo').disabled=!historyStack.length
+ persist();scrollTo(0,y)
+}
+function persist(){localStorage.view=JSON.stringify(s);localStorage.saved=JSON.stringify(saved)}
+function cancel(){seq++;$('msg').innerHTML=online?'':'Offline copy · '+btn('Retry','retry');$('panel').innerHTML=''}
+function change(diff,top=false){
+ s={...s,edOpen:!!$('editions')?.open}; historyStack.push({s:{...s},saved:{...saved},y:scrollY,ed:document.querySelector('.ed')?.scrollTop})
+ cancel();s={...s,...diff};render();if(top)scrollTo(0,0)
+}
+function panel(mode){
+ cancel()
+ $('panel').innerHTML='<div class=drawer>'+btn('Close','close')+' <form class=line><input aria-label="Title or ID" placeholder="Title or Open Library ID"><button>Filter</button>'+(mode==='saved'?'':'<button value="remote">Search Open Library</button>')+'</form><div class=limit id=choices></div></div>'
+ let input=$('panel').querySelector('input')
+ function filter(){
+ seq++;$('msg').textContent=''
+ let books=list().filter(w=>(mode!=='saved'||saved[w.id])&&(w.title+' '+w.id+' '+w.authors.map(name).join(' ')).toLowerCase().includes(input.value.trim().toLowerCase()))
+ $('choices').innerHTML=books.map(w=>btn(w.title+' · '+w.id+(saved[w.id]&&count(w)?' · '+count(w)+' new editions':''),'open',w.id)).join(' ')||'No local matches.'
+ }
+ input.oninput=filter
+ input.form.onsubmit=ev=>{ev.preventDefault();if(ev.submitter?.value==='remote'&&input.value.trim())request({q:input.value.trim()});else filter()}
+ filter();scrollTo(0,0);input.focus()
+}
+async function request(data){
+ let ticket=++seq
+ $('msg').textContent='Checking Open Library…'
+ try{
+ let res=await fetch(data.q?'/find':'/lookup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+ let out=await res.json()
+ if(ticket!==seq)return
+ if(!res.ok)throw Error()
+ if(data.q){
+ $('choices').innerHTML=out.filter(x=>/^\/works\/OL\d+W$/.test(x.key)).map(x=>btn(x.title+' · '+(x.author_name||[]).join(', '),'remote',x.key.slice(7))).join(' ')||'No results returned.'
+ }else{load(out);if(data.open)openBook(data.id);else render()}
+ $('msg').textContent='Retrieved · available in this tab'
+ }catch{if(ticket===seq)$('msg').textContent='Lookup unavailable or empty. Local records retained. Try again later.'}
+}
+function openBook(id){
+ const target=B[id]
+ const why=s.mode==='word'&&target?.terms.includes(s.term)?'Word · '+s.term:s.mode==='author'&&target?.authors.includes(s.a)?'Credit · '+name(s.a):'Selected work'
+ const trail=[...(s.trail||[]),{id:s.id,mode:s.mode,a:s.a,term:s.term,edition:s.edition,why}].filter(x=>B[x.id]).slice(-5)
+ change({...start,id,trail,edOpen:false},true);document.querySelector('.anchor .cover')?.focus({preventScroll:true})}
+document.onchange=ev=>{if(['a','lang','term'].includes(ev.target.id)){change({[ev.target.id]:ev.target.value,n:8});$(ev.target.id).focus({preventScroll:true})}}
+document.onclick=ev=>{
+ const el=ev.target.closest('button');if(!el)return
+ const op=el.dataset.op||el.id,v=el.dataset.v
+ if(op==='find'||op==='browse'||op==='saved')panel(op)
+ if(op==='close'){cancel();$('find').focus()}
+ if(op==='undo'&&historyStack.length){let prev=historyStack.pop();cancel();s=prev.s;saved=prev.saved;render();document.querySelector('.ed').scrollTop=prev.ed;scrollTo(0,prev.y)}
+ if(op==='reset')change({...start,edOpen:false},true)
+ if(op==='rewind')change({...start,...s.trail[+v],trail:s.trail.slice(0,+v),edOpen:false},true)
+ if(op==='open')openBook(v)
+ if(op==='save'||op==='seen'){change({});if(saved[v]&&op==='save')delete saved[v];else saved[v]=B[v].ed.map(e=>e.id);render()}
+ if(op==='sort'){change({alphabetical:!s.alphabetical,n:8});document.querySelector('[data-op=sort]').focus({preventScroll:true})}
+ if(op==='more')change({n:s.n+8})
+ if(op==='wordLink'){change({mode:'word',term:v,n:8});$('term').focus({preventScroll:true})}
+ if(op==='mode'){change({mode:v,n:8});document.querySelector('.tabs [aria-pressed=true]').focus({preventScroll:true})}
+ if(op==='edition')change({edition:v,edOpen:false},true)
+ if(op==='jacket'){change({edOpen:!s.edOpen});scrollTo(0,0)}
+ if(op==='remote')request({id:v,open:true})
+ if(op==='refresh')request({id:s.id})
+ if(op==='edPage')request({id:s.id,ed:true,page:+v})
+ if(op==='authorPage')request({id:s.a,page:+v})
+ if(op==='retry')init()
+ if(['mode','save','more'].includes(op))Array.from(document.querySelectorAll('[data-op]')).find(x=>x.dataset.op===op&&x.dataset.v===v)?.focus({preventScroll:true})
+}
+function load(out){db=out;B=out.books;online=true;try{localStorage.cache=JSON.stringify(out)}catch{localStorage.removeItem('cache')}}
+async function init(){
+ const ticket=++seq
+ try{let r=await fetch('/data');if(!r.ok)throw Error();let out=await r.json();if(ticket!==seq)return;load(out);cancel()}
+ catch{if(ticket!==seq)return;online=false;$('msg').innerHTML='Offline · '+btn('Retry','retry');if(!localStorage.cache){$('app').textContent='Reconnect to open your shelf.';return}db=JSON.parse(localStorage.cache);B=db.books}
+ render()
+}
+window.ononline=init;init()
+</script>

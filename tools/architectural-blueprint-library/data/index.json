@@ -1,0 +1,419 @@
+{
+  "updated": "2026-12-21T06:43:30.503256+00:00",
+  "sheets": [
+    {
+      "id": "ca1653-01",
+      "item": "ca1653",
+      "number": 1,
+      "resource": "https://www.loc.gov/resource/hhh.ca1653.sheet",
+      "pixels": [
+        14442,
+        9632
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ca/ca1600/ca1653/sheet/00001a.tif",
+      "file": "ca1653-01-fc6ac2c612796ddb.jpg",
+      "rev": "fc6ac2c612796ddb",
+      "size": [
+        5000,
+        3335
+      ],
+      "retrieved": "2026-12-21T06:38:07.093353+00:00",
+      "survey": "HAER CA-106",
+      "name": "Wawona Covered Bridge",
+      "view": "Elevation/Section, Plan",
+      "source": "https://www.loc.gov/item/ca1653/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html"
+    },
+    {
+      "id": "ca1653-02",
+      "item": "ca1653",
+      "number": 2,
+      "resource": "https://www.loc.gov/resource/hhh.ca1653.sheet",
+      "pixels": [
+        14436,
+        9632
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ca/ca1600/ca1653/sheet/00002a.tif",
+      "file": "ca1653-02-5de3ce13fa2651fd.jpg",
+      "rev": "5de3ce13fa2651fd",
+      "size": [
+        5000,
+        3336
+      ],
+      "retrieved": "2026-12-21T06:38:08.970430+00:00",
+      "survey": "HAER CA-106",
+      "name": "Wawona Covered Bridge",
+      "view": "Isometric Projection, Location Map",
+      "source": "https://www.loc.gov/item/ca1653/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html"
+    },
+    {
+      "id": "pa1690-01",
+      "item": "pa1690",
+      "number": 1,
+      "resource": "https://www.loc.gov/resource/hhh.pa1690.sheet",
+      "pixels": [
+        13632,
+        17677
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/pa/pa1600/pa1690/sheet/00001a.tif",
+      "file": "pa1690-01-ef63b1d07c8eab6a.jpg",
+      "rev": "ef63b1d07c8eab6a",
+      "size": [
+        5000,
+        3856
+      ],
+      "retrieved": "2026-12-21T06:38:15.041344+00:00",
+      "survey": "HABS PA-5346",
+      "name": "Fallingwater",
+      "view": "Title Sheet",
+      "source": "https://www.loc.gov/item/pa1690/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html"
+    },
+    {
+      "id": "pa1690-02",
+      "item": "pa1690",
+      "number": 2,
+      "resource": "https://www.loc.gov/resource/hhh.pa1690.sheet",
+      "pixels": [
+        13632,
+        17676
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/pa/pa1600/pa1690/sheet/00002a.tif",
+      "file": "pa1690-02-31d70e79c9dd9f14.jpg",
+      "rev": "31d70e79c9dd9f14",
+      "size": [
+        5000,
+        3856
+      ],
+      "retrieved": "2026-12-21T06:38:17.864479+00:00",
+      "survey": "HABS PA-5346",
+      "name": "Fallingwater",
+      "view": "Site Plan",
+      "source": "https://www.loc.gov/item/pa1690/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html"
+    },
+    {
+      "id": "pa1690-03",
+      "item": "pa1690",
+      "number": 3,
+      "resource": "https://www.loc.gov/resource/hhh.pa1690.sheet",
+      "pixels": [
+        13632,
+        17682
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/pa/pa1600/pa1690/sheet/00003a.tif",
+      "file": "pa1690-03-a2d8e59faa5fb0ea.jpg",
+      "rev": "a2d8e59faa5fb0ea",
+      "size": [
+        5000,
+        3855
+      ],
+      "retrieved": "2026-12-21T06:38:20.645277+00:00",
+      "survey": "HABS PA-5346",
+      "name": "Fallingwater",
+      "view": "Basement Plan",
+      "source": "https://www.loc.gov/item/pa1690/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html"
+    },
+    {
+      "id": "pa1690-04",
+      "item": "pa1690",
+      "number": 4,
+      "resource": "https://www.loc.gov/resource/hhh.pa1690.sheet",
+      "pixels": [
+        13632,
+        17683
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/pa/pa1600/pa1690/sheet/00004a.tif",
+      "file": "pa1690-04-91b0ae34e219f87d.jpg",
+      "rev": "91b0ae34e219f87d",
+      "size": [
+        5000,
+        3855
+      ],
+      "retrieved": "2026-12-21T06:38:23.322017+00:00",
+      "survey": "HABS PA-5346",
+      "name": "Fallingwater",
+      "view": "First Floor Plan",
+      "source": "https://www.loc.gov/item/pa1690/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html"
+    },
+    {
+      "id": "pa1690-05",
+      "item": "pa1690",
+      "number": 5,
+      "resource": "https://www.loc.gov/resource/hhh.pa1690.sheet",
+      "pixels": [
+        13632,
+        17685
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/pa/pa1600/pa1690/sheet/00005a.tif",
+      "file": "pa1690-05-8a256564602135da.jpg",
+      "rev": "8a256564602135da",
+      "size": [
+        5000,
+        3854
+      ],
+      "retrieved": "2026-12-21T06:38:25.975329+00:00",
+      "survey": "HABS PA-5346",
+      "name": "Fallingwater",
+      "view": "Second Floor Plan",
+      "source": "https://www.loc.gov/item/pa1690/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html"
+    },
+    {
+      "id": "pa1690-06",
+      "item": "pa1690",
+      "number": 6,
+      "resource": "https://www.loc.gov/resource/hhh.pa1690.sheet",
+      "pixels": [
+        13632,
+        17680
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/pa/pa1600/pa1690/sheet/00006a.tif",
+      "file": "pa1690-06-32efd9079996f934.jpg",
+      "rev": "32efd9079996f934",
+      "size": [
+        5000,
+        3855
+      ],
+      "retrieved": "2026-12-21T06:38:28.687944+00:00",
+      "survey": "HABS PA-5346",
+      "name": "Fallingwater",
+      "view": "Third Floor Plan",
+      "source": "https://www.loc.gov/item/pa1690/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html"
+    },
+    {
+      "id": "pa1690-07",
+      "item": "pa1690",
+      "number": 7,
+      "resource": "https://www.loc.gov/resource/hhh.pa1690.sheet",
+      "pixels": [
+        13632,
+        17702
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/pa/pa1600/pa1690/sheet/00007a.tif",
+      "file": "pa1690-07-0ebd902781e3c536.jpg",
+      "rev": "0ebd902781e3c536",
+      "size": [
+        5000,
+        3850
+      ],
+      "retrieved": "2026-12-21T06:38:31.463074+00:00",
+      "survey": "HABS PA-5346",
+      "name": "Fallingwater",
+      "view": "South Elevation",
+      "source": "https://www.loc.gov/item/pa1690/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html"
+    },
+    {
+      "id": "pa1690-08",
+      "item": "pa1690",
+      "number": 8,
+      "resource": "https://www.loc.gov/resource/hhh.pa1690.sheet",
+      "pixels": [
+        13632,
+        17661
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/pa/pa1600/pa1690/sheet/00008a.tif",
+      "file": "pa1690-08-234f3458c8314e00.jpg",
+      "rev": "234f3458c8314e00",
+      "size": [
+        5000,
+        3859
+      ],
+      "retrieved": "2026-12-21T06:38:34.174310+00:00",
+      "survey": "HABS PA-5346",
+      "name": "Fallingwater",
+      "view": "North & West Elevations",
+      "source": "https://www.loc.gov/item/pa1690/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html"
+    },
+    {
+      "id": "pa1690-09",
+      "item": "pa1690",
+      "number": 9,
+      "resource": "https://www.loc.gov/resource/hhh.pa1690.sheet",
+      "pixels": [
+        13632,
+        17687
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/pa/pa1600/pa1690/sheet/00009a.tif",
+      "file": "pa1690-09-af900b7d3f7db72a.jpg",
+      "rev": "af900b7d3f7db72a",
+      "size": [
+        5000,
+        3854
+      ],
+      "retrieved": "2026-12-21T06:38:36.865811+00:00",
+      "survey": "HABS PA-5346",
+      "name": "Fallingwater",
+      "view": "East Elevation",
+      "source": "https://www.loc.gov/item/pa1690/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html"
+    },
+    {
+      "id": "pa1690-10",
+      "item": "pa1690",
+      "number": 10,
+      "resource": "https://www.loc.gov/resource/hhh.pa1690.sheet",
+      "pixels": [
+        13632,
+        17702
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/pa/pa1600/pa1690/sheet/00010a.tif",
+      "file": "pa1690-10-8b68da4d2be94f46.jpg",
+      "rev": "8b68da4d2be94f46",
+      "size": [
+        5000,
+        3850
+      ],
+      "retrieved": "2026-12-21T06:38:39.585696+00:00",
+      "survey": "HABS PA-5346",
+      "name": "Fallingwater",
+      "view": "Sections",
+      "source": "https://www.loc.gov/item/pa1690/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html"
+    },
+    {
+      "id": "pa1690-11",
+      "item": "pa1690",
+      "number": 11,
+      "resource": "https://www.loc.gov/resource/hhh.pa1690.sheet",
+      "pixels": [
+        13632,
+        17682
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/pa/pa1600/pa1690/sheet/00011a.tif",
+      "file": "pa1690-11-e58857b2003b8573.jpg",
+      "rev": "e58857b2003b8573",
+      "size": [
+        5000,
+        3855
+      ],
+      "retrieved": "2026-12-21T06:38:42.368983+00:00",
+      "survey": "HABS PA-5346",
+      "name": "Fallingwater",
+      "view": "Details of Fireplaces, Living Room Hatch, Dressing Room Desk, and Lamps",
+      "source": "https://www.loc.gov/item/pa1690/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html"
+    },
+    {
+      "id": "nc0610-01",
+      "item": "nc0610",
+      "number": 1,
+      "pixels": [
+        13600,
+        17600
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/nc/nc0600/nc0610/sheet/00001a.tif",
+      "file": "nc0610-01-e27337f8eea04004.jpg",
+      "rev": "e27337f8eea04004",
+      "size": [
+        3864,
+        5000
+      ],
+      "retrieved": "2026-12-21T06:43:05.267062+00:00",
+      "survey": "HABS NC-203-A",
+      "name": "Cape Lookout Light Station",
+      "view": "Construction drawing (1857)",
+      "source": "https://www.loc.gov/item/nc0610/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.nc0610.sheet"
+    },
+    {
+      "id": "nc0610-02",
+      "item": "nc0610",
+      "number": 2,
+      "pixels": [
+        13600,
+        17600
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/nc/nc0600/nc0610/sheet/00002a.tif",
+      "file": "nc0610-02-52d684df2c99e966.jpg",
+      "rev": "52d684df2c99e966",
+      "size": [
+        3864,
+        5000
+      ],
+      "retrieved": "2026-12-21T06:43:07.945027+00:00",
+      "survey": "HABS NC-203-A",
+      "name": "Cape Lookout Light Station",
+      "view": "Plans (first to fourth levels) and section A-A",
+      "source": "https://www.loc.gov/item/nc0610/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.nc0610.sheet"
+    },
+    {
+      "id": "nc0610-03",
+      "item": "nc0610",
+      "number": 3,
+      "pixels": [
+        13600,
+        17600
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/nc/nc0600/nc0610/sheet/00003a.tif",
+      "file": "nc0610-03-31c8205b9d06fd31.jpg",
+      "rev": "31c8205b9d06fd31",
+      "size": [
+        3864,
+        5000
+      ],
+      "retrieved": "2026-12-21T06:43:10.571173+00:00",
+      "survey": "HABS NC-203-A",
+      "name": "Cape Lookout Light Station",
+      "view": "Plans (fifth level to roof) and section B-B",
+      "source": "https://www.loc.gov/item/nc0610/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.nc0610.sheet"
+    },
+    {
+      "id": "nc0610-04",
+      "item": "nc0610",
+      "number": 4,
+      "pixels": [
+        13600,
+        17600
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/nc/nc0600/nc0610/sheet/00004a.tif",
+      "file": "nc0610-04-9e7ddc5f535eef53.jpg",
+      "rev": "9e7ddc5f535eef53",
+      "size": [
+        3864,
+        5000
+      ],
+      "retrieved": "2026-12-21T06:43:22.661922+00:00",
+      "survey": "HABS NC-203-A",
+      "name": "Cape Lookout Light Station",
+      "view": "East and north elevations",
+      "source": "https://www.loc.gov/item/nc0610/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.nc0610.sheet"
+    },
+    {
+      "id": "nc0610-05",
+      "item": "nc0610",
+      "number": 5,
+      "pixels": [
+        13600,
+        17600
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/nc/nc0600/nc0610/sheet/00005a.tif",
+      "file": "nc0610-05-a1f3c89e482159ee.jpg",
+      "rev": "a1f3c89e482159ee",
+      "size": [
+        3864,
+        5000
+      ],
+      "retrieved": "2026-12-21T06:43:30.496658+00:00",
+      "survey": "HABS NC-203-A",
+      "name": "Cape Lookout Light Station",
+      "view": "West and south elevations; details",
+      "source": "https://www.loc.gov/item/nc0610/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.nc0610.sheet"
+    }
+  ]
+}

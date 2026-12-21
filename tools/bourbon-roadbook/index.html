@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Bourbon Roadbook</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<link rel=stylesheet href="style.css">
+<body>
+<header><b>Bourbon Roadbook</b><button id=undo>Undo</button><button id=reset>Reset</button></header>
+<p role=status id=warning></p>
+<main>
+<section>
+<article>
+<svg aria-hidden=true viewBox="0 0 100 200"><defs><linearGradient id=g><stop stop-color="#602307"/><stop offset=".38" stop-color="#d77416"/><stop offset=".8" stop-color="#8d3504"/><stop offset="1" stop-color="#521e01"/></linearGradient></defs>
+<path fill="url(#g)" stroke="#f1c697" d="M34 15h32v43q0 9 16 15t9 25v85q0 10-10 10H19q-10 0-10-10V98q-7-19 9-25t16-15Z"/>
+<path stroke="#ffe9bd" opacity=".65" stroke-width="4" fill=none d="M40 21v39q0 10-17 18t-7 20v84"/>
+<rect x="29" y="5" width="42" height="19" rx="5" fill="#d3a45e"/><path fill="#fee7bc" d="M11 99Q50 84 89 99v68Q50 181 11 167Z"/><circle cx="50" cy="133" r="25" fill="#9b4424"/><path fill="#fee7bc" d="m50 112 5 16 16 5-16 5-5 16-5-16-16-5 16-5Z"/></svg>
+<div><small>Pinned bottle</small><h1 id=bottle></h1><div id=spec></div><button id=pick>Change bottle</button></div>
+</article>
+<div class=tags>
+<div><b>Oregon · OLCC</b><span id=date></span><strong id=amount></strong>List per bottle</div>
+<div><label for=price id=where></label><span id=today></span><div class=input>$<input id=price aria-label="Shelf quote in dollars" type=number min=.01 max=999999 step=.01 inputmode=decimal placeholder="0.00"></div><span class=quoteLabel>Shelf quote <button id=clearPrice>Clear</button></span></div>
+</div>
+<div class=receipt aria-live=polite><div id=answer></div><div id=last></div></div>
+<label id=option hidden><input id=fuel type=checkbox> Include extra fuel for this stop</label>
+<div id=cost hidden><label>Extra mi<input type=number min=0 step=any value=8 inputmode=decimal></label><label>RV mpg<input type=number min=.1 step=any value=12 inputmode=decimal></label><label>$/gal<input type=number min=0 step=any value=3.5 inputmode=decimal></label></div>
+<style>
+#cost label{flex:1;min-width:70px}#meter{font-size:14px}#meter>div{display:flex;align-items:center;gap:6px;margin:8px 0}
+#meter i{flex:1;background:#e3dfd4;display:flex;height:16px;border-radius:3px;overflow:hidden}
+#meter b{display:block;background:#225447}#meter em{background:repeating-linear-gradient(120deg,#97491f 0 4px,#fab766 4px 7px)}
+#meter button{font-size:14px;padding:7px;margin:4px 4px 6px 0}
+</style><div id="ceiling" role="status"></div><div id="meter"></div><button class=primary id=save>Save quote</button>
+<h2>Price history</h2><div id=historyList></div>
+</section>
+<section>
+<div class=bar><small>RV stop</small><button id=back>Back</button><button id=change>Change stop</button></div>
+<h2 id=city></h2>
+<div id=merchant>
+<b id=shop></b><p id=address></p>
+<div class=bar><button id=copy>Copy bottle</button><a id=search target=_blank rel=noreferrer>Retailer search ↗</a></div>
+<p><a id=order target=_blank rel=noreferrer>Search ReserveBar to order ↗</a></p><p id=notice role=status></p>
+<p>Check the exact package, price, stock, hours and RV access with the seller. Entrance unverified.</p>
+<details><summary>Pickup &amp; delivery</summary>Checkout stays with the merchant. Confirm adult ID, fees, pickup rules and address eligibility. Check park acceptance and interstate restrictions before ordering. Enter an address only with the seller.</details>
+</div>
+<details open><summary>Source notes</summary><div id=notes></div></details>
+</section>
+</main>
+<dialog id=drawer><form method=dialog><button>Close</button></form><h2 id=heading></h2>
+<div id=filters>
+<input id=query type=search aria-label="Find bottle" placeholder="Search name or item code">
+<label><input type=checkbox id=bundles> Include gift packs &amp; possible bundles</label>
+<label><input type=checkbox id=size checked> 750 mL only</label>
+</div><div id=custom hidden><label>US city and state only<input maxlength=60 id=town placeholder="Boise, ID"></label><button id=add>Use city</button></div><div id=results></div></dialog>
+<script src=catalog.js></script><script src=shops.js></script><script src=fuel.js></script><script src=app.js></script>
+</body></html>

@@ -1,0 +1,98 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Correlation Observatory</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<style>
+*{box-sizing:border-box}body{background:#f3f2ec;color:#162f36;margin:auto;max-width:1100px;padding:20px;font:15px/1.4 system-ui}h1{font: normal 34px Georgia;margin:0 auto 0 0;letter-spacing:-1px}header,.row,label{display:flex;gap:9px;align-items:center;flex-wrap:wrap}label{gap:5px;font-size:13px;font-weight:600}
+button,select{background:#fffef9;color:inherit;max-width:100%;border:1px solid #b4beb9;border-radius:7px;font:inherit;padding:7px;min-height:39px;cursor:pointer}select{appearance:none;padding-right:20px;background-image:linear-gradient(45deg,transparent 50%,#163943 50%),linear-gradient(135deg,#163943 50%,transparent 50%);background-size:5px 5px;background-position:right 10px center,right 5px center;background-repeat:no-repeat}button:hover{border-color:#162f36}button[aria-pressed=true],#save{background:#163943;color:white}button:disabled{opacity:.5}input{accent-color:#187267;min-width:80px;flex:1}main{border-block:2px solid;margin-top:15px;padding:14px 0}section{background:#fffef9;border:1px solid #d6d9cf;border-radius:12px;padding:15px;min-width:0}.grid{display:grid;grid-template-columns:1.8fr 1fr;gap:14px;margin:12px 0}svg{display:block;width:100%;touch-action:pan-y;cursor:crosshair;font:11px ui-monospace,monospace}#lines{touch-action:none}small,summary,#note,footer{color:#475f63;font-size:13px}summary{cursor:pointer;padding:10px 0}a{color:#175974}#metric{background:#163943;color:white;padding:13px;border-radius:9px;margin-bottom:12px;font-variant-numeric:tabular-nums}#metric b{font:32px Georgia;color:#a6e1cb}#metric span{margin-left:auto}.grow{flex:1}#readout{min-height:30px;font-size:13px;font-variant-numeric:tabular-nums}table{width:100%;text-align:right;font-size:13px}td,th{padding:3px;border-bottom:1px solid #ddd}tr:focus-within,tr:hover{background:#d9ece5}.scroll{max-height:340px;overflow:auto}#note{background:#fff2be}#note:not(:empty){padding:8px}footer{margin:10px 0}#tools{justify-content:space-between}#lag{width:110px}
+@media(max-width:800px){body{padding:12px}h1{font-size:25px}.grid{grid-template-columns:1fr;gap:8px}section{padding:10px}main{margin-top:8px;padding:8px 0}.row,header{gap:6px}button,select{font-size:14px}#pair{width:100%}#metric span{margin-left:0;width:100%}#metric b{font-size:26px}#metric{padding:10px}#lag{width:85px}#tools label{flex:1}#tools{justify-content:start}.grid{margin:8px 0}}
+#metric{margin:0;border-radius:9px 9px 0 0}#metric span{width:100%;color:#d1eee7}
+#contrast{background:#dbede6;border:0;width:100%;font-weight:650;text-align:left;border-radius:0 0 9px 9px;margin-bottom:12px}
+#readout{background:#eef3ec;padding:7px;border-left:3px solid #00786d;margin:6px 0}
+#cancel{background:#ffecbc}svg{font-size:12px}#lines{margin-top:5px}
+@media(max-width:500px){#lag{width:95px}#tools label{flex-basis:100%}#lagval{min-width:46px}#readout{font-size:12px}}
+
+@media(max-width:760px){
+select{font-size:16px;min-height:44px}
+}
+
+/* Workspace layout */
+:root{--tone:#113743;--space:12px}
+button,select,input:not([type=range]){border-radius:5px}select,input:not([type=checkbox]){font-size:max(1em,16px)}header button:not(.primary){border:1px solid #ffffff66;background:#ffffff12;color:white}header button:not(.primary):hover:enabled{background:#ffffff33}header{background:var(--tone);color:white;padding:var(--space)}header :focus-visible{outline:3px solid #ffcd63;outline-offset:-3px}
+
+body{background:#e8edf1;padding:12px;max-width:1220px;font-variant-numeric:tabular-nums}
+h1{font:650 clamp(20px,2.45vw,29px) system-ui;letter-spacing:-.04em}
+header{border-left:5px solid #42d7bd}header #save{background:#b9fae4;color:#133c40;font-weight:650}
+main{margin:0;padding:0;border:none}
+#tools{padding:10px;background:#d6e1e6;border-bottom:1px solid #aabac5}
+.grid{gap:1px;background:#bccbd1;margin:0}
+section{border:0;border-radius:0;background:#fff}
+section>.row:first-child:not(#metric){border-bottom:1px solid #dbe3e8;padding-bottom:9px}
+#metric{background:var(--tone);border-radius:4px 4px 0 0}
+#metric b{font:600 29px ui-monospace,monospace}
+#readout{background:#e4f1f4;font:13px/1.5 ui-monospace,monospace}
+#summary{padding:10px;background:#d7e3e8;font-size:14px}
+@media(max-width:800px){body{padding:6px}header{padding:8px}#tools{padding:6px}#tools label{min-width:158px}#lag{min-width:45px}#tools button{padding:5px}}
+
+@media(min-width:960px){section+section{background:#f2f8fa}}
+#tools button[aria-pressed=true]{box-shadow:inset 0 -3px #46d5b3}#tools select{min-height:42px}
+
+.grid{grid-template-rows:auto 1fr}
+.grid section:first-of-type{grid-area:1/1/3/2}
+.scores{background:#f2f8fa;padding:12px}
+.scores #metric{gap:8px;font-size:16px}
+.scores #metric span{font-size:14px}
+.scores #contrast{margin:0;min-height:44px;color:#104641;font-weight:650}
+#readout,#summary{line-height:1.6;font-variant-numeric:tabular-nums}
+#lags>div button:hover{outline:2px solid #126d69;outline-offset:-2px}
+#lag{height:36px}
+@media(max-width:800px){
+.grid section:first-of-type{grid-area:auto}
+.scores{padding:0}
+.scores #metric{padding:6px 10px;border-radius:0}
+.scores #metric b{font-size:22px}
+.scores #metric span{width:auto;font-size:13px}
+header h1{width:100%;font-size:21px}
+header button{flex:auto;padding:4px}
+#tools label{flex:1 0 100%}
+#tools{justify-content:space-between}
+#tools #lag{flex:1}
+}
+
+:focus-visible{outline:3px solid #007975;outline-offset:2px;box-shadow:0 0 0 2px white}
+button:disabled{cursor:default}button:enabled:active{filter:brightness(.9)}
+button,select,summary{touch-action:manipulation}
+@media(pointer:coarse),(max-width:600px){button,select{min-height:44px}select,input{font-size:16px}}
+#lags>div button{min-width:36px}
+#lags>div button:focus-visible{outline-offset:-3px}
+.scores #contrast:hover{background:#bdede1}
+@media(min-width:801px){.scores #metric{padding:16px}.scores #metric b{font-size:32px}.scores #contrast{padding-left:16px}}
+@media(max-width:360px){#lags>div button{min-width:32px}}
+</style>
+<header inert><h1>Correlation Observatory</h1><button id=undo>Undo</button><button id=reset>Reset</button><button id=save>Save window</button><button id=replay>Replay</button></header>
+<div role=status id=note>Loading World Bank records…</div><button id=retry hidden>Retry</button>
+<main hidden>
+<div id=tools class=row><select id=pair aria-label="Series pair"></select><div><button id=level>Levels</button> <button id=diff>Changes</button></div><select id=method aria-label="Correlation method"><option>Pearson</option><option>Spearman</option></select><label>Lag B <input id=lag type=range min=-5 max=5><output id=lagval></output></label></div>
+<div class=grid><div class="scores">
+<div id=metric class=row aria-live=polite></div><button id=contrast></button></div>
+<section>
+<div class=row><label>From <select id=lo></select></label><label>To <select id=hi></select></label><button id=pin>Pin view</button></div>
+<svg id=lines role=img aria-label="Aligned series. Drag a window or tap two dates."></svg>
+<style>
+#lags{margin:8px 0;font-size:13px}#lags>div{display:flex;overflow:auto;gap:2px;padding:3px}
+#lags button{flex:1;min-width:26px;padding:0;background:#f1f1ea;color:#163943;font-size:12px}
+#lags button[aria-pressed=true]{background:#163943;color:white}
+#lags i{height:58px;display:block;position:relative;background:linear-gradient(transparent 49%,#abb9b7 49% 51%,transparent 51%)}
+#lags b{position:absolute;left:20%;width:60%;border-radius:2px}
+</style><div id="lags"></div><div id=readout aria-live=polite></div>
+<small id=hint>Tap two dates or drag to narrow · ○ Reserved · Gray = pinned</small> <button id=cancel hidden>Cancel start</button>
+</section>
+<section><strong>Paired observations</strong>
+<svg id=scatter role=img aria-label="Paired values. Select a dot to locate its period above."></svg>
+<div class=row><label>Inspect <select id=inspect></select></label><button id=omit>Omit pair</button></div>
+<small id=effect></small>
+</section></div>
+<div id=summary></div>
+<details><summary>Inspect paired rows & exclusions</summary><div class=scroll><table><thead><tr><th>A date</th><th>A</th><th>B date</th><th>B</th><th>Status</th></tr></thead><tbody></tbody></table></div></details>
+<small>Exploratory only. The newest fifth of the shared timeline is reserved before windowing. Either date in that range excludes the pair. B uses date A + lag. Changes subtract the previous consecutive observation within each shifted window. Changes are rounded to 12 significant digits before ranking to reduce floating-point noise. Spearman uses average ranks for ties. No significance test or correction for repeated comparisons.</small>
+</main>
+<footer></footer>
+<script src=math.js></script><script src=app.js></script></html>

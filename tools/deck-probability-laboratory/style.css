@@ -1,0 +1,144 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f5f0e6;color:#292339;font:15px/1.4 system-ui,sans-serif}
+main{max-width:1140px;margin:auto;padding:0 22px}
+header,.row,#roles,#swaps,#slots,#fan,.workspace{display:flex;align-items:center;gap:8px}
+header{padding:20px 0;border-bottom:2px solid;margin-bottom:24px}
+h1,h2{font: bold 32px Georgia;margin:0 auto 0 0;letter-spacing:-1px}
+h2{font-size:24px}
+.row{justify-content:space-between}
+button,input,textarea,select{font:600 14px system-ui;color:inherit;padding:9px 12px;min-height:44px;border:1px solid #bfb6ad;background:#fffcf6;border-radius:9px;cursor:pointer;max-width:100%}
+button:hover,select:hover{border-color:currentColor}
+button:disabled{opacity:.5;cursor:default}
+button[aria-pressed=true],#store,#apply,#save{background:#30253f;color:white}
+:focus-visible{outline:3px solid #ce6400;outline-offset:2px}
+.workspace{align-items:flex-start;gap:5%}
+article{width:49%;position:sticky;top:10px}
+aside{width:46%}
+label,#odds,.ticks,#caption,footer,#info,#chosen{font-size:13px;font-weight:550}
+select{display:block;font-size:16px;margin-top:4px}
+#odds{margin-top:24px;font-variant-numeric:tabular-nums}
+#odds b{display:block;font-size:clamp(19px,2.45vw,30px);letter-spacing:-.8px}
+#odds div+div{color:#07685d}
+.scale{margin-top:22px;position:relative;background:linear-gradient(#776e85,#776e85) center/100% 2px no-repeat,repeating-linear-gradient(90deg,#aaa 0 1px,transparent 1px 5%);height:10px;border-right:1px solid #aaa}
+.scale i{width:14px;height:14px;position:absolute;background:#fffcf6;border:3px solid;transform:translateX(-50%);top:-9px;border-radius:100%}
+#second{top:5px;transform:translateX(-50%) rotate(45deg);border-radius:0;background:#0d806e;border-color:#0d806e}
+.ticks{margin:10px 0 14px}
+.tray{background:radial-gradient(ellipse at top,#4d3d61,#251d36);color:white;padding:24px 15px 14px;border-radius:18px}
+#fan{justify-content:center;gap:0;margin:10px 0 22px;min-height:122px}
+.card{position:relative;background:#ffe5ad;color:#271c30;width:21%;flex:none;aspect-ratio:.64;border:3px solid #231933;box-shadow:0 0 0 1px #edcf92,0 5px 10px #150d21a8;font:bold clamp(11px,1vw,14px) Georgia;text-align:center;padding:6px 2px;overflow-wrap:any;border-radius:6px}
+.card svg{width:100%;display:block;height:51%;margin:3px auto;background:#322640}
+.card em{font:700 10px system-ui;text-transform:uppercase}
+.m0{background:#e5deef}.m2{background:#b7ede0}.m3{background:#ffc9ac}
+#deal{background:#ffda93;border:0;color:#271c30}
+.controls{margin:13px 0}
+summary{cursor:pointer;min-height:44px;padding:12px 0;font-weight:650;font-size:14px}
+#editor{background:#e9e1d5;padding:14px;border-radius:13px}
+#chosen{font-size:16px;font-weight:bold}
+#roles,#swaps{gap:5px;margin-top:10px}
+#roles button,#swaps button{flex:1;padding:6px 4px;font-size:13px}
+#swaps button{border-color:#198879;color:#085c50}
+#info{margin-top:7px}
+#search summary{padding-bottom:0}
+#slots{flex-wrap:wrap;gap:6px;margin-top:15px}
+#slots button{width:calc(20% - 5px);padding:6px 3px;min-height:72px;font-size:12px;overflow-wrap:any;align-self:stretch}
+#slots small{display:block;font:700 11px system-ui;margin-bottom:3px}
+p{margin:9px 0}
+footer{margin:28px auto;border-top:1px solid #c8bdaa;padding:10px 0;color:#585065}
+dialog{border:none;border-radius:16px;width:min(94%,420px);background:#f5f0e6;color:inherit}
+dialog::backdrop{background:#231d3799}
+.close{float:right}
+input,textarea,#found button,#list button{display:block;width:100%;margin:8px 0}
+#alert,#bad,#warning{color:#8b230b}
+@media(max-width:830px){
+main{max-width:550px;padding:0 14px}
+.workspace{display:block}
+article,aside{width:100%;position:static}
+header{padding:10px 0;margin-bottom:10px;gap:4px}
+h1{font-size:23px}
+button{padding:7px 9px;font-size:13px}
+#odds{margin-top:10px}
+.scale{margin-top:12px}
+.ticks{margin-bottom:6px}
+.tray{padding:14px 12px 9px}
+#fan{margin:7px 0 16px;min-height:105px}
+.controls{margin:7px 0 0}
+#editor{padding:10px}
+#slots button{width:calc(25% - 5px)}
+aside{margin-top:6px}
+}
+@media(max-width:355px){header,.row,#roles,#swaps{flex-wrap:wrap}h1{font-size:19px}.card{font-size:10px}#odds{font-size:11px}#odds b{font-size:16px}}
+main{container-type:inline-size}
+select{appearance:none;padding-right:29px;background:#fffcf6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1L6 6 11 1' fill='none' stroke='%23292339' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 9px center}
+#fan{flex-wrap:wrap;gap:14px 1.5%}
+.card{width:18%;padding:4px 1px;cursor:pointer;aspect-ratio:.59;overflow:hidden}
+.card span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.04}
+.card svg{height:46%}
+#readout:not(:empty){margin-bottom:10px}
+table{width:100%;text-align:right;margin:10px 0}
+td:first-child,th:first-child{text-align:left}
+@container(max-width:315px){
+header,.row,#roles,#swaps{flex-wrap:wrap}
+#odds{font-size:11px}
+#odds b{font-size:15px}
+#slots button{width:calc(33.33% - 4px)}
+.card{width:29%}
+}
+#previewLabel{font-size:13px;font-weight:650;margin:10px 0 4px}
+#swaps strong{display:block;margin-top:5px;font:700 14px/1.5 system-ui;font-variant-numeric:tabular-nums;border-radius:5px}
+.gain{background:#d2f3e8;color:#075449}
+.loss{background:#ffe2cf;color:#872a15}
+.same{background:#eee9df;color:#464052}
+
+@media(max-width:760px){
+#query{font-size:16px;min-height:44px}
+}
+
+#plot{display:flex;gap:2px;margin:16px 0 8px}
+#plot button{flex:1;min-width:0;padding:8px 0 4px;border:0}
+#plot button:before{display:none}
+#plot i{position:relative;display:block;height:96px;margin:6px 0 10px;background:repeating-linear-gradient(to top,#98899555 0 1px,transparent 1px 25%)}
+#plot i>*{position:absolute;transform:translate(-50%,50%);font:900 13px system-ui;text-shadow:0 0 2px white}
+#plot i span{left:30%;color:#803f11}
+#plot i b{left:70%;color:#08615a}
+#plot i u{width:66%;left:50%;bottom:0;transform:translateX(-50%);background:#9bd4ba77}
+#explain{font-size:14px;margin-bottom:8px}
+#curve summary{min-height:44px;padding-block:10px}
+
+/* Studio layout */
+/* First Draw */
+:root{--felt:#251e39;--gilt:#ffda93;--lavender:#e7e4f1}
+body{background:#e4e1eb}
+main{padding-top:12px}
+header{background:var(--felt);color:var(--gilt);margin:0;padding:10px 14px;flex-wrap:wrap;border:0}
+header button{color:var(--felt)}
+#save{border-color:var(--gilt);color:var(--gilt)}
+.workspace{gap:2%;margin-top:14px}
+article,aside{background:#fffcf7;padding:16px;border:1px solid #cbc7d6}
+article,aside{width:49%}
+.tray{border-radius:5px;background:radial-gradient(ellipse at top,#635185,var(--felt));border-top:3px solid #b99cce}
+#editor{background:var(--lavender);border-left:4px solid #75528c}
+button,select,#editor{border-radius:4px}
+input,textarea{font-size:16px}
+#odds{padding:10px 0;margin-top:12px;border-block:1px solid #d7d3dd}
+#slots button{border-color:#aaa1bb}
+@media(max-width:830px){article,aside{padding:9px;width:100%}header{padding:7px;gap:5px}}
+@media(min-width:980px){
+article{width:51%}aside{width:47%}#slots{gap:4px}#slots button{min-height:62px}
+}
+
+/* Task controls */
+
+#editor{border:0;padding:10px}
+#slotNav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;text-align:center}
+#chosen{overflow-wrap:anywhere}
+#slotNav button{background:var(--felt);color:var(--gilt);min-height:44px}
+#liveOdds{padding:6px;text-align:center;color:#164a43;font-weight:650;font-size:.93rem;font-variant-numeric:tabular-nums}
+#odds{background:#f3efe7;padding-inline:8px}
+#slots button[aria-pressed=true]{outline:2px solid var(--felt);outline-offset:0}
+@media(max-width:420px){#odds b{font-size:1.03rem;letter-spacing:-.02em}#odds{padding-inline:0}#chosen{font-size:.92rem}}
+
+:focus-visible{outline:3px solid #07599b;outline-offset:2px;box-shadow:0 0 0 2px white}
+button:enabled:active{filter:brightness(.9)}
+button:disabled{cursor:not-allowed}
+summary{cursor:pointer;min-height:44px;align-content:center}
+@media(hover:hover){summary:hover,button:enabled:hover{text-decoration:underline;text-underline-offset:3px}}

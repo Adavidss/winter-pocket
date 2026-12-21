@@ -1,0 +1,112 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Coffee on the way</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fbf8f0;color:#173d38;font:16px/1.4 system-ui}button,select,input{font:inherit;color:inherit;accent-color:#aa4326}button,select{background:#fffdf8;border:1px solid #d6d5c4;cursor:pointer;border-radius:12px;padding:9px;min-height:44px}button:hover,a:hover{border-color:#a24124;color:#a24124}:focus-visible{outline:3px solid #0085c6;outline-offset:1px}a{color:#924023}main{display:grid;grid-template-columns:1fr min(41%,486px);height:100dvh}section,aside{min-width:0;display:flex;flex-direction:column}aside{overflow:auto;border-left:1px solid #d9dbce}header,article,footer,#stops,#detail{padding:22px 26px}.row{display:flex;align-items:center;justify-content:space-between;gap:6px}h1,h2,h3,p{margin:0}h1,h2{font: bold 36px Georgia;letter-spacing:-1px}h2{font-size:27px}small,label{display:block;color:#51665e;font-size:14px}label{flex:1;min-width:0}select{width:100%;font-weight:bold;margin-top:4px}#swap{align-self:end;font-size:20px;padding:5px;width:48px}#trip{margin-top:16px}#map{position:relative;flex:1;min-height:240px;background:#e0e6d7;overflow:hidden}canvas{width:100%;height:100%;position:absolute}.key{padding:11px 20px;font-size:14px;background:#163e38;color:white;flex-wrap:wrap}article{background:#f2e9d7;border-bottom:1px solid #d6d5c4}output,.rust{color:#a23e22;font-weight:bold}input[type=range]{width:100%;height:36px;margin:4px 0 0}input[type=checkbox]{width:21px;height:21px;vertical-align:middle}#stops{padding-top:15px;display:grid;gap:9px}#stops button{text-align:left;display:flex;align-items:center;justify-content:space-between;padding:14px;gap:6px}#stops button strong{font-size:18px}#stops button b{white-space:nowrap}.dim{background:transparent;color:#52645d}#detail{background:white;border-bottom:2px solid #c4d3cb}#detail>*{margin-bottom:10px}#detail input{display:block;width:100%;padding:9px;border:1px solid #bbc7ba;border-radius:8px}#detail img{width:100%;max-height:180px;object-fit:contain}summary{cursor:pointer}footer{font-size:13px;overflow-wrap:anywhere}#error{background:#ffdeb0}#error:empty,#detail:empty{display:none}#actions button{font-size:14px}#actions{display:flex;gap:5px}section{min-height:0}#undo:disabled{opacity:.55}article label{color:#173d38;display:block;padding:6px 0}
+@media(max-width:850px){main{display:block;height:auto}section{position:sticky;top:0;z-index:2;background:#fbf8f0}header,article,footer,#detail,#stops{padding:12px 15px}h1{font-size:25px}#map{height:clamp(155px,26dvh,260px);flex:none;min-height:0}#trip{margin-top:6px}header{padding-top:7px}.key{font-size:12px;padding:8px 12px}aside{overflow:visible}#actions button{padding:6px;font-size:13px}select{padding:5px;font-size:15px}#stops button{padding:11px}html{scroll-padding-top:calc(26dvh + 205px)}}
+@media(max-height:650px),(max-width:340px){section{position:static}} 
+article{position:sticky;top:0;z-index:1}#stops,#stops button,.row,header,article,details{min-width:0;overflow-wrap:anywhere}#stops{grid-template-columns:minmax(0,1fr)}article .row,header>.row:first-child{flex-wrap:wrap}#stops button{flex-wrap:wrap}#stops button span{flex:1;min-width:100px}#stops button b{margin-left:auto}#dock{padding:6px 15px;background:#f2e9d7}#dock input{margin:0;display:block}#dock:empty{display:none}
+@media(max-width:850px){article{position:static}html{scroll-padding-top:calc(26dvh + 250px)}}
+#stops i{background:#983517;color:white;font:700 14px/25px system-ui;border-radius:50%;width:25px;text-align:center}
+#stops [aria-pressed=true]{border:2px solid #104e45;background:#eef6eb}
+#stops .rust{font-variant-numeric:tabular-nums}#count{font-weight:600}
+@media(max-width:365px){#stops button strong{font-size:16px}#stops small{font-size:13px}}
+
+@media(max-width:760px){
+#from,#to{font-size:16px;min-height:44px}
+summary{min-height:44px;padding-block:11px;cursor:pointer}
+}
+#compare:not(:empty){background:#eee9d9;padding:10px;border-radius:12px;margin-bottom:8px}
+#compare strong{display:block;padding:8px 0;font-size:14px}
+#compare button[data-stop]{clear:both;width:100%;display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;text-align:left;font-size:14px;margin-top:6px}
+#compare i{display:block;height:6px;background:#ae4824;border-radius:6px;margin-top:5px}
+#compare small{display:block;font-size:12px}
+#drop{float:right;font-size:13px}
+#compare button[aria-pressed=true]{outline:2px solid #16463d;background:#f1fff9}
+#compare button[aria-pressed=true] i{background:#16463d}
+
+/* Responsive workspace */
+:root{--unit:12px;--rule:1px solid #80888e55}
+
+body{font-variant-numeric:tabular-nums}
+
+button,select,input:not([type=range]),form{border-radius:5px}
+
+input:not([type=checkbox]),select{font-size:16px}
+
+body{color:#362520;background:#fcf8ef}
+header{background:#422a23;color:#fff9ef;padding:15px 20px}
+header label{color:#f8dcc7}
+header button,header select{color:#392820}
+
+h1{font-size:clamp(24px,2.5vw,34px)}
+#trip{margin-top:9px}
+.key{background:#173b35}
+
+article{background:#f7e8cd;padding:16px 18px;border-bottom:2px solid #c79c6c}
+
+#stops{padding:0;gap:0}
+#stops button{border:0;border-radius:0;border-bottom:var(--rule);padding:13px 16px;background:#fffcf7;gap:12px}
+
+#stops button:hover{background:#fff0dd}
+#stops button[aria-pressed=true]{background:#e0efe7;box-shadow:inset 5px 0 #1b5c4f}
+
+#stops button .rust{font:700 15px monospace}
+#stops button strong{font-size:17px}
+#slider output{font-family:monospace}
+
+@media(max-width:850px){header{padding:7px 12px}
+article{padding:10px 12px}
+#stops button{padding:10px 12px}
+}
+
+@media(min-width:1024px){main{grid-template-columns:1fr 40%;grid-template-rows:auto 1fr}
+section{display:contents}
+header{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between}
+#trip{width:53%;margin:0}
+aside{grid-area:2/2/4/3}
+header>.row:first-child{gap:22px}
+}
+
+#detail .row>button{white-space:nowrap;flex:none}
+
+#extend{margin-top:8px;background:#fffdf6;border:1px solid #ad7354;color:#793119;text-align:left;min-height:44px}
+article .row button[aria-pressed=true]{background:#663722;color:white}
+article .row button{min-width:44px;min-height:44px}
+#count{font-size:14px;font-weight:600}
+#stops>button .drive{flex:1;min-width:0}
+#stops>button .drive:after{content:"";display:block;margin-top:8px;height:4px;background:linear-gradient(to right,#9b3a20 var(--amount),#ede3d7 var(--amount))}
+#stops button .rust{font:750 16px system-ui;white-space:nowrap}
+#stops button:focus-visible{outline-offset:-3px}
+#stops button small{font-size:14px;line-height:1.35}
+#stops button{align-items:start;padding-block:14px}
+@media(max-width:400px){#stops button{gap:7px;padding-inline:9px}#stops button .rust{font-size:14px}}
+
+:focus-visible{outline:3px solid #135ccc;outline-offset:2px}button:active:not(:disabled){filter:brightness(.9)}
+
+#stops>button{display:grid;grid-template-columns:25px 1fr 5.5em}
+#stops>button .drive{grid-column:2}
+#stops>button .rust{text-align:right}
+#stops>button:not(:has(i)) .drive{grid-column:1/3}
+#stops>button .drive:after{margin-left:0}
+#stops>button:has(i) .drive:after{margin-left:-37px}
+summary{min-height:36px;padding:8px 0}
+@media(max-width:850px){summary{min-height:44px}}
+@media(max-width:400px){#stops>button{grid-template-columns:25px 1fr 4.5em}#stops>button:has(i) .drive:after{margin-left:-32px}}
+@media(max-width:350px){header h1{font-size:20px}}
+
+:focus-visible{outline:3px solid #135ccc;outline-offset:2px}button:active:not(:disabled){filter:brightness(.9)}
+</style>
+<main><section><header><div class=row><h1>Coffee on the way</h1><div id=actions><button id=undo>Undo</button><button id=reset>Reset</button></div></div>
+<div id=trip class=row><label>A · From Raleigh<select id=from></select></label><button id=swap aria-label="Reverse trip">⇄</button><label>B · To<select id=to></select></label></div></header>
+<div id=map><canvas role=img aria-label="Raleigh roads and selected driving route"></canvas></div>
+<div class="row key"><span id=direct>Loading drive…</span><span id=via></span><a style="color:inherit" href="https://www.openstreetmap.org/copyright">© OSM</a></div><div id=dock></div></section>
+<aside><div id=error role=status></div><article>
+<div id=slider><div class=row><b>Max extra driving</b><output id=budget for=limit></output></div>
+<input id=limit aria-label="Extra seconds" type=range min=0 max=900 step=1></div>
+<div class=row><button id=minus aria-label="Subtract one second">−1s</button><button id=forty>40 sec</button><button id=five>5 min</button><button id=plus aria-label="Add one second">+1s</button></div>
+<label><input type=checkbox id=only> Verified independent only</label>
+<small id=count role=status></small><button id=extend hidden></button></article>
+<div id=compare></div><div id=detail></div><div id=stops></div>
+<footer><b id=date></b><p>OSRM driving estimates exclude traffic, parking and service. Pins are road approaches. Entrances and opening status unconfirmed.</p><details><summary>Coverage & credits</summary>
+16 tracked Raleigh café pins between three trip anchors. Some leads may be closed or duplicated. Verified means dated evidence for independent ownership at that address. Multiple branches alone do not establish ownership.
+<p>Map and routing © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, Overture Maps Foundation · <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a> · <a href="data.json">adapted road data</a>. Modified Overture Places including Meta, Microsoft, Foursquare and Overture contributors · <a href="CDLA.txt">CDLA Permissive 2.0</a> · <a href="Apache.txt">Apache 2.0</a>. <a href="https://project-osrm.org/">OSRM</a></p></details></footer></aside></main>
+<script src="app.js"></script></html>

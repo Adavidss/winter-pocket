@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>My Korean Kitchen</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<link rel=stylesheet href=style.css>
+<header><h1>My Korean Kitchen</h1><button id=add class=red>＋ Add dish</button></header>
+<div id=error role=alert></div>
+<main hidden id=kitchen>
+<aside>
+<div id=collection>
+<h2>Recipe box</h2>
+<p>Fewest missing lines first</p>
+</div><div id=cards></div>
+<details id=stock><summary>My pantry</summary><div id=inventory></div></details>
+</aside>
+<div class=work><details id=impact hidden><summary>Which ingredient helps most?</summary><div id=lift></div></details><article id=dish></article>
+<form hidden id=editor>
+<h2 id=heading>Add your first dish</h2>
+<p>Start with your notes or <button type=button id=example>Fill with egg rice</button></p>
+<label>Dish name<input id=title required placeholder="간장계란밥"></label>
+<label>Ingredients · one per line<textarea id=parts required rows=4 placeholder="밥 1공기
+달걀 1개
+다진 대파 | 1큰술 | minced green onion"></textarea></label>
+<div id=lineTools>
+<button type=button id=separator aria-label="Insert separator">Insert |</button>
+<button type=button id=newLine>New line</button>
+<span>Name | Amount | Translation</span></div>
+<div id=preview aria-live=polite></div>
+<small>Keep preparation in the name. Amount and translation are optional.</small>
+<details id=extras><summary>Steps, link &amp; your photo</summary>
+<label>Steps · one per line<textarea id=steps rows=4></textarea></label>
+<label>Recipe link<input id=url type=url pattern="https?://.+" placeholder="https://"></label>
+<label>Photo you own<input id=photo type=file accept="image/png,image/jpeg,image/webp"></label>
+<label id=remove hidden><input type=checkbox id=clearPhoto> Remove current photo</label></details>
+<div class=row><button class=red id=save>Save dish</button><button type=button id=cancel>Cancel</button></div>
+</form></div>
+</main>
+<footer><span id=stamp></span><span>Private to this browser and address</span><button id=backup>Export recipe box</button><label class=btn>Restore backup<input id=restore type=file accept=".json" class=sr></label></footer>
+<script src=pair.js></script><script src=app.js></script></html>

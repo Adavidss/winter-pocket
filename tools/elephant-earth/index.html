@@ -1,0 +1,45 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Elephant Earth</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<link rel=stylesheet href=style.css>
+<main>
+<header><h1>Elephant Earth</h1><button id=reset>Reset</button></header>
+<p class=lead>Darker countries have more records. Do they have more elephants?</p>
+<div id=status role=status>Loading the atlas…</div>
+<section id=atlas hidden>
+<div id=species></div>
+<div class=layout>
+<div class=plate>
+<div class="location"><label for=country>Country</label><select id=country></select></div>
+<div id=legend><b>Records</b></div>
+<svg viewBox="-8 -6 840 480" aria-label="Country records across Africa and Asia">
+<defs><pattern id=hatch width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#ece8da"/><path d="M0 6L6 0" stroke="#bab6a7" stroke-width="1.4"/></pattern></defs>
+<g id=land></g>
+<text x="405" y="390">INDIAN OCEAN</text>
+</svg>
+<div id=periodLabel></div><div id=years></div><style>
+#compare{margin:10px 0;font-size:14px}#compare>div{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+#compare button{font-size:inherit;padding:6px}#compare i{display:block;height:9px;margin:4px 0;border-radius:0 4px 4px 0}
+#compare .active{outline:2px solid #184b43}#compare p{margin:6px 0}
+</style><div id="compare"></div><div id=coverage></div>
+</div>
+<article>
+<h2 id="place"></h2>
+<div aria-live=polite>
+<div id=stat></div>
+<div id=stack></div>
+<p id=impact></p>
+</div>
+<button id=toggle></button>
+<p class=note>One elephant can appear many times. Survey effort and sharing shape this map. It cannot tell us population size.</p>
+
+<button id=save>Save view</button> <button id=undo hidden>Undo</button>
+<div id=saved role=status></div><div id=rows></div>
+</article>
+</div>
+<details><summary>Coverage, credits & reading</summary>
+<p>Historical GBIF occurrences within mapped countries only. Each occurrence key counts once by accepted species, event year, country and dataset. All three decades are closed. Reporting can be incomplete or revised, and may include captive animals or specimens outside natural ranges. Hatching means no available records in this selection. A zero after filtering means all sources were hidden there.</p>
+<p>Dataset labels protect sensitive site names. The local credits index (store/credits.txt) lists titles and GBIF links by label. Where licenses vary, the most restrictive applies here. Made with <a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth</a> 1:110m. Small islands may be omitted. Cropped iNaturalist portraits illustrate species only. Personal noncommercial use.</p>
+<div id=credit></div><div id=paper></div>
+</details>
+</section>
+</main>
+<script src=app.js></script></html>

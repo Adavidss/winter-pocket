@@ -1,0 +1,25 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Used Car Detective</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><script src="portable.js"></script><link rel=stylesheet href=style.css>
+<main><header><h1>Used Car Detective</h1><button id=undo>Undo</button><button id=reset>Reset</button></header>
+<form id=query><label>Make<input id=make required maxlength=65></label><label>Model<input id=model required maxlength=90 list=models></label><datalist id=models></datalist><label>Year A<input id=a required pattern="[0-9]{4}" inputmode=numeric></label><label>Year B<input id=b required pattern="[0-9]{4}" inputmode=numeric></label><button class=primary>Compare</button></form>
+<div class=tools><button id=choose>Find models</button><button id=watch></button><button id=refresh>Refresh</button></div><div id=options role=status></div>
+<div id=layout><aside><section id=diagram>
+<div class=caption><strong id=car></strong><span>System map</span></div>
+<svg viewBox="0 0 400 154" aria-label="Generic vehicle, front at left" role=group>
+<defs><g id=wheel><circle r=31 fill="#132b38" stroke="#9bb7be" stroke-width=2/><circle r=21 fill="#476877" stroke="#ccdbdd"/><path d="M0 -19V19M-19 0H19M-14 -14L14 14M14 -14L-14 14" stroke="#98b6bd" stroke-width=4/><circle r=7 fill="#1c3544" stroke="white"/></g></defs>
+<g stroke="#bbd5da" fill="#416575" stroke-linejoin=round stroke-width=1.5>
+<path d="M11 113L16 81Q18 69 47 65L109 55L167 19Q181 12 275 14L337 25L332 31L359 63L380 73L387 112L349 121H49Z"/>
+<path d="M121 56L173 23Q182 20 214 20L211 55ZM224 20L270 20L283 54H222ZM278 21L321 30L342 55L292 54Z" fill="#142f40"/>
+<path d="M123 57L119 90L132 114H254L288 77L285 55M215 56L209 114M17 83L365 75M190 64h13M258 63h13" fill="none"/>
+<path d="M22 77L52 72L43 83H19Z" fill="#ffde86"/><path d="M350 65L380 74L381 83L357 80Z" fill="#fc8659"/>
+<path d="M57 65V51H92V69H76V83L54 80ZM103 80L143 82V101H99ZM160 100L193 96L206 54L194 51L182 84H160ZM232 96L265 93L280 51L268 48L255 82H230Z" fill="#759aa6"/>
+<path d="M128 80L155 56M143 46L167 68M16 147H387M140 105H297" stroke-width=3/>
+<use href="#wheel" x=80 y=114 /><use href="#wheel" x=321 y=114 /></g>
+<g id=targets></g></svg>
+</section>
+<div id=countKey></div><div id=controls></div><details id=scan><summary>Compare all systems</summary><div id=matrix></div><small>Records may cover several systems. Counts do not measure risk.</small></details><div id=pinArea></div></aside>
+<article><div class=heading><h2 id=part></h2><button id=pin>＋ Question</button></div>
+<p class=note>U.S. model-year records cannot establish failure rates or coverage for an individual car. <a href="https://www.nhtsa.gov/recalls" target=_blank rel=noopener>Check VIN ↗</a></p>
+<div id=status role=status></div><div id=extra></div><div id=columns></div></article></div>
+<footer>Source · <a href="https://vpic.nhtsa.dot.gov/api/">NHTSA vPIC</a> and <a href="https://www.nhtsa.gov/nhtsa-datasets-and-apis">NHTSA records</a>. Owner reports are unverified allegations. One report can appear under several systems. Brakes + includes tires, wheels and suspension. Other includes bodywork. Generic diagram, approximate locations.</footer></main>
+<dialog><button id=close>Close ×</button><div id=body></div></dialog>
+<script src=app.js></script></html>

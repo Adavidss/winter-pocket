@@ -1,0 +1,154 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f4f3ed;color:#183832;font:16px/1.45 system-ui}
+main{width:min(1180px,94%);margin:28px auto}
+h1,h2{font:normal 52px/1 Georgia,serif;letter-spacing:-.035em;margin:0}
+h2{font-size:clamp(27px,3vw,38px);margin:10px 0 6px}
+.row,header{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+header{margin-bottom:18px}
+button,select{font:600 15px system-ui;color:inherit;border:1px solid #17332e40;background:#ffffff70;min-height:44px;min-width:44px;padding:0 13px;border-radius:30px;cursor:pointer}
+button:hover,select:hover,button[aria-current=true]{background:#183832;color:white}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #974313;outline-offset:3px}
+.tag,label{font:bold 12px system-ui;letter-spacing:.12em;text-transform:uppercase}
+select{margin-left:5px}
+#birds{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:12px 0 22px}
+#birds button{position:relative;border:0;background:#56645c;display:flex;align-items:end;aspect-ratio:1/1.08;overflow:hidden;border-radius:16px;text-align:left;color:white;padding:14px;font:22px/1.05 Georgia,serif}
+img,#birds button:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#birds button:before{content:"";background:linear-gradient(transparent 28%,#071314ec);z-index:1}
+#birds span{position:relative;z-index:2}
+#birds [aria-pressed=true]{box-shadow:0 0 0 3px #f4f3ed,0 0 0 6px #136250}
+#birds [aria-pressed=true]:after{position:absolute;content:"✓";font:bold 19px/30px system-ui;text-align:center;width:30px;border-radius:50%;background:white;color:#15473d;top:9px;right:9px}
+.columns{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}
+section{padding:24px;background:white;border-radius:20px;min-width:0}
+#sky{background:linear-gradient(#f7dcad,#fff2da)}
+#sky.night{background:linear-gradient(#d8dfec,#ebedf4)}
+p,small,details,#scientific{font-size:14px;color:#415753}
+svg{display:block;width:100%;overflow:visible}
+#chart{margin:16px 0}
+#summary,#edges{font-weight:650}
+#light{margin:12px 8px 0}
+#ticks button{border:0;background:transparent;font-size:14px;padding:0}
+#ticks button:hover{color:#7f3214;text-decoration:underline}
+#hour{accent-color:#94431e;width:100%;margin:-15px 0 -12px;height:44px;display:block;position:relative;cursor:pointer}
+details{margin:16px 0}
+summary{cursor:pointer;padding:12px 0}
+a{color:#175e53}
+#nav{display:none}
+@media(max-width:980px){
+#birds{grid-template-columns:repeat(3,1fr)}
+#birds button{aspect-ratio:1.7}
+.columns{grid-template-columns:1fr}
+}
+@media(max-width:610px){
+main{margin:14px auto;width:92%}
+h1{font-size:35px}
+header{margin-bottom:4px}
+header .row{width:100%}
+#nav{display:block}
+#birds{display:flex;overflow:auto;scroll-snap-type:x mandatory;margin:0 -4vw 5px;padding:7px 4vw;gap:13px}
+#birds button{flex:0 0 44%;aspect-ratio:1.15;scroll-snap-align:center;font-size:19px;padding:10px}
+section{padding:15px}
+.columns{gap:10px}
+#chart{margin:8px 0}
+p,small{font-size:13px;margin:6px 0}
+button,select{padding:0 9px;font-size:14px}
+#error:empty{margin:0}
+}
+#ticks button[aria-current=true]{color:#772f14;text-decoration:underline;text-underline-offset:4px}
+#birds span{overflow-wrap:anywhere}
+#hour{margin:-12px 0 0}
+
+/* Keep the two independent time scales legible together. */
+#position{color:#526d63;margin-left:6px;font-variant-numeric:tabular-nums}
+#birds button{isolation:isolate}
+#birds [aria-pressed=true]:after{z-index:3}
+#birds small{position:absolute;top:9px;left:7px;background:#fcfbf4;color:#173832;padding:5px 7px;border-radius:8px;font:650 13px system-ui;z-index:2}
+#birds button:hover img{transform:scale(1.045)}
+#birds button:hover span{text-decoration:underline;text-underline-offset:3px}
+#scientific{font-family:Georgia;font-style:italic;font-size:16px}
+#chart{position:relative;margin:14px 0 4px}
+.targets{position:absolute;inset:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+.targets button{min-width:0;padding:0;border-radius:6px;background:transparent;border:0;outline-offset:-2px}
+.targets button:hover{background:#31746418}
+.targets button[aria-pressed=true]{background:#e7ac521f;box-shadow:inset 0 0 0 2px #92431b}
+.monthRow{font-size:14px;min-height:44px;color:#245e52;flex-wrap:nowrap}
+.monthRow button{flex:none;font-size:14px}
+#light{cursor:crosshair}
+#hour{margin-top:-16px}
+#ticks button{min-height:36px}
+#sky{background:linear-gradient(170deg,#f5cd91,#fff4de 78%)}
+#sky.night{background:linear-gradient(170deg,#c0cee4,#edf1f8 80%)}
+#sun,#cloud,#edges{font-variant-numeric:tabular-nums}
+#summary{border-top:1px solid #dee8e1;padding-top:10px}
+#summary+p{margin:5px 0}
+@media(prefers-reduced-motion:no-preference){#birds img{transition:transform .22s ease}}
+@media(max-width:610px){
+  #birds button{aspect-ratio:1.33}
+  #birds small{font-size:12px}
+  #birds [aria-pressed=true]:after{font-size:15px;line-height:24px;width:24px}
+  #chart{margin:6px -6px 0}
+  #sky h2{font-size:24px}
+  #sky .row{gap:2px}
+  #sky #now{font-size:13px}
+  .monthRow{font-size:13px}
+  #nav button{font-size:20px}
+}
+@media(max-width:360px){
+  #birds button{flex-basis:54%}
+  #ticks{gap:0}
+  .monthRow{flex-wrap:wrap}
+}
+
+@media(max-width:760px){
+#place,#day{font-size:16px;min-height:44px}
+}
+@media(max-width:330px){
+  #chart{margin-inline:-13px}
+  .targets button{min-height:44px}
+}
+
+#duet{display:flex;gap:8px;align-items:center;font-size:14px;flex-wrap:wrap;margin:12px 0}
+#reference{flex:1;min-width:90px;color:#8b4621;font-weight:bold}
+#reference img{width:42px;height:42px;float:left;object-fit:cover;border-radius:50%;margin-right:8px}
+#hold{background:#205948;color:white}
+#reference img{position:static}
+
+/* Studio layout */
+/* Birds in the Light */
+:root{--forest:#143d34;--moss:#cbd7c6;--ochre:#ce8e40}
+body{background:#eef1e8}
+main{margin:16px auto}
+header{background:var(--forest);padding:12px 18px;color:#fffbee;border-bottom:4px solid var(--ochre)}
+header select,header button{background:#f9f7ed;color:var(--forest)}
+h1{font-size:clamp(30px,3.7vw,46px)}
+#birds button,button,select,section{border-radius:5px}
+select{font-size:16px}
+#birds [aria-pressed=true]{box-shadow:0 0 0 2px white,0 0 0 5px var(--forest)}
+#birds button:before{background:linear-gradient(transparent 24%,#051c16f7)}
+section{border:1px solid var(--moss)}
+.columns{gap:12px}
+#scientific{font-style:italic}
+@media(max-width:670px){header{padding:9px 11px;margin-bottom:8px}header .row{width:100%}}
+@media(min-width:1150px){
+#view:not([hidden]){display:grid;grid-template-columns:22% minmax(0,1fr);gap:10px 18px}#view>.row{grid-column:1}#birds{grid-template-columns:1fr;margin:0;gap:9px}#birds button{aspect-ratio:2.6;font-size:19px}.columns{grid-column:2;grid-row:1/3;align-self:start;gap:10px}#view>details{grid-column:1/-1}section{padding:15px}#birds{grid-template-columns:1fr 1fr;align-content:start}#birds button{aspect-ratio:.73;font-size:17px;padding:8px}
+}
+
+/* Task controls */
+
+#hold{background:var(--forest);color:white}
+#duet button{min-height:44px}
+#peakMonth{background:#fbebd5;border-color:#9d5527;color:#673314}
+#peakMonth[aria-pressed=true]{background:#833d17;color:white}
+.period{font-weight:650;border-top:1px solid var(--moss);padding-top:12px}
+#reference:not(:empty){flex-basis:100%}
+#title{margin-top:0}
+.monthRow{background:#eef4eb;padding:8px;min-height:48px}
+#summary{font-size:1.1rem;line-height:1.3}
+@media(min-width:1150px){#view:not([hidden]){grid-template-columns:26% minmax(0,1fr)}#birds button{aspect-ratio:.94;font-size:1rem}}
+@media(max-width:450px){#duet{gap:6px}#duet button{font-size:.87rem;padding-inline:7px}#summary{font-size:1rem}}
+
+:focus-visible{outline:3px solid #07599b;outline-offset:2px;box-shadow:0 0 0 2px white}
+button:enabled:active{filter:brightness(.9)}
+button:disabled{cursor:not-allowed}
+summary{cursor:pointer;min-height:44px;align-content:center}
+@media(hover:hover){summary:hover,button:enabled:hover{text-decoration:underline;text-underline-offset:3px}}

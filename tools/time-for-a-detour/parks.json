@@ -1,0 +1,41 @@
+{
+  "updated": "2026-12-21T07:06:32.679851+00:00",
+  "parks": {
+    "gett": {
+      "url": "https://www.nps.gov/common/uploads/structured_data/3C8194A0-1DD8-B71B-0BD717F4FDE2A545.jpg",
+      "credit": "NPS Photo",
+      "alt": "The Mississippi Monument at sunrise",
+      "pic": "5b0156025e3a6545.jpg",
+      "links": {
+        "directions": "https://www.nps.gov/gett/planyourvisit/directions.htm",
+        "hours": "https://www.nps.gov/gett/planyourvisit/hours.htm",
+        "conditions": "https://www.nps.gov/gett/planyourvisit/conditions.htm"
+      },
+      "address": "1195 Baltimore Pike"
+    },
+    "anti": {
+      "url": "https://www.nps.gov/common/uploads/structured_data/3C8085D6-1DD8-B71B-0BBFD59E69D8F9F6.jpg",
+      "credit": "NPS",
+      "alt": "three arch stone bridge over Antietam Creek",
+      "pic": "3409bfc583cfc10d.jpg",
+      "links": {
+        "directions": "https://www.nps.gov/anti/planyourvisit/directions.htm",
+        "hours": "https://www.nps.gov/anti/planyourvisit/hours.htm",
+        "conditions": "https://www.nps.gov/anti/planyourvisit/conditions.htm"
+      },
+      "address": "P.O. Box 158"
+    },
+    "mono": {
+      "url": "https://www.nps.gov/common/uploads/structured_data/3C80BC8B-1DD8-B71B-0B7C449D99556A3F.jpg",
+      "credit": "NPS Photo",
+      "alt": "Federal style house with trees behind it during the fall season.",
+      "pic": "1e7b59adfe73671c.jpg",
+      "links": {
+        "directions": "https://www.nps.gov/mono/planyourvisit/directions.htm",
+        "hours": "https://www.nps.gov/mono/planyourvisit/hours.htm",
+        "conditions": "https://www.nps.gov/mono/index.htm"
+      },
+      "address": "4632 Araby Church Road"
+    }
+  }
+}

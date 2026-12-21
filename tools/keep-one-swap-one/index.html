@@ -1,0 +1,98 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Keep one, swap one</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:3vw 5vw;max-width:1190px;background:#faf7ee;color:#193d38;font:16px/1.42 system-ui}h1,h2,h3,p{margin:0}h1,h2{font:normal clamp(34px,5vw,62px)/1.08 Georgia;letter-spacing:-.04em}h2{font-size:clamp(24px,3vw,36px)}em{color:#a14125}header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}button,input,select,summary{cursor:pointer;border:1px solid #bcbfb3;background:white;border-radius:10px;padding:10px;color:inherit;font:inherit;min-height:46px;width:100%;min-width:0}button{width:auto;font-weight:600}button:disabled{opacity:.55;cursor:default}summary{background:none;border:none;padding-left:0}label,.tag{font-size:12px;font-weight:bold;letter-spacing:.08em;text-transform:uppercase}select,input{height:46px;display:block;font-size:16px;font-weight:400;margin-top:4px}nav,#pair,#options{display:grid;gap:12px}nav{grid-template-columns:1fr 1fr 1fr 1.3fr;margin:21px 0 12px}nav>*{min-width:0}#pair{grid-template-columns:1.35fr 110px 1fr;align-items:center;margin:12px 0 20px}article{min-width:0}figure{position:relative;margin:0 0 12px;background:#e2e5d9;border-radius:18px;overflow:hidden}img{width:100%;height:clamp(190px,21vw,288px);object-fit:cover;display:block}#second img{height:clamp(170px,18vw,245px)}.tag{position:absolute;left:12px;top:12px;background:#193d38;color:white;border-radius:6px;padding:5px 9px}#second .tag{background:#96391f}#drive{text-align:center;font-size:14px}svg{display:block;width:100%;height:72px}small{display:block;color:#49605b;font-size:14px}a{color:#1d6058;text-underline-offset:3px}article a{display:inline-block;min-height:40px;padding-top:6px}#options{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:10px 0 22px}#options button{text-align:left;display:flex;align-items:center;gap:12px;font-size:17px}#options button:hover,#options button:focus-visible{border-color:#193d38;background:#edf3e9}#options img{width:66px;height:70px;border-radius:7px}#options small{font-weight:400}#undo{background:#193d38;color:white;padding-inline:18px}details,footer{border-top:1px solid #cacaaf;padding:7px 0}details p{margin:8px 0}#warning{color:#923615;font-weight:600}.bad{color:#96391f}#weather{font-size:14px;margin-bottom:10px}
+@media(max-width:760px){body{padding:16px}h1{font-size:clamp(25px,7.6vw,35px)}nav{grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}#pair{display:block;margin-bottom:8px}img{height:168px}.tag{top:8px;left:8px}figure{margin-bottom:8px}#second{display:grid;grid-template-columns:36% 1fr;gap:12px;align-items:center}#second img{height:138px}#drive{display:flex;align-items:center;gap:12px;margin:-4px 0 6px}svg{height:40px;width:90px}#options{gap:7px;grid-template-columns:1fr}article{font-size:14px}#options img{height:48px;width:52px}#options button{padding:7px}#second .tag{font-size:10px}#second h2{font-size:22px}#second figure{margin:0}#drive small{font-size:13px}header button{font-size:14px}}
+#options button{border-left:4px solid #a14125}
+#options button:hover,#options button:focus-visible{background:#f9ecdb}
+#options .delta{display:block;font-size:.82rem;font-weight:650;color:#804023;margin-top:3px}
+#swapStatus{color:#20443c;font-weight:600;background:#e6ede3;padding:7px 10px;border-radius:6px;margin:0 0 9px;font-size:.9rem}
+#days{display:flex;gap:6px;margin-bottom:10px}
+#days button{flex:1;min-width:0;display:grid;grid-template-rows:auto 1fr 1fr;gap:6px;background:white;color:#244239;padding:7px;font-size:13px;text-align:left;overflow-wrap:anywhere}
+#days button[aria-pressed=true]{outline:2px solid #275145;background:#ecf3e9}
+#days small{display:block;font-size:12px}
+#days span{border-top:1px solid #c6cfc5;padding-top:5px}
+#days em{font-style:normal;font-weight:600}
+
+/* Responsive workspace */
+:root{--unit:12px;--rule:1px solid #80888e55}
+
+body{font-variant-numeric:tabular-nums}
+
+button,select,input:not([type=range]),form{border-radius:5px}
+
+input:not([type=checkbox]),select{font-size:16px}
+
+body{padding:1.5vw 3vw;max-width:1320px;color:#153756;background:#f7f6f1}
+
+header{padding-bottom:10px}
+h1{font-size:clamp(24px,3.2vw,42px)}
+h2{font-size:clamp(22px,2.3vw,32px)}
+
+nav{background:#153756;color:white;padding:12px;margin:0 0 16px;border-radius:4px}
+nav select,nav input{color:#12324f}
+
+figure,.tag{border-radius:3px}
+#pair{align-items:start}
+#drive{align-self:center}
+#first,#second{background:white;border:var(--rule);padding:6px}
+article>div{padding-inline:8px}
+
+.tag,#undo{background:#153756}
+#days button[aria-pressed=true]{background:#e4effa;border-color:#153756}
+#days{margin:10px 0}
+#options button{border-radius:4px}
+
+@media(max-width:760px){body{padding:10px}
+nav{padding:8px}
+#second{gap:4px}
+nav select,nav input{padding:4px}
+}
+
+@media(min-width:1024px){main{display:grid;grid-template-columns:1fr 30%;column-gap:20px}
+main>*{grid-column:1/-1}
+#pair{grid-column:1;grid-row:3/6;grid-template-columns:1fr 78px 1fr}
+#pair img{height:212px}
+main>h2,#days{grid-column:2}
+#days{display:grid}
+#days button{grid-template-rows:auto;gap:4px}
+}
+
+@media(min-width:1024px){#days button{width:100%}
+#pair{margin-top:0}
+#days{gap:5px;align-self:start}
+main{grid-template-rows:auto auto auto auto 1fr}
+}
+
+#options button{border:1px solid #b2bdbf;align-items:stretch;padding:0;overflow:hidden}
+#options button>span{padding:10px 8px 10px 0;flex:1}
+#options button img{width:30%;min-height:100%;height:auto;max-height:152px;border-radius:0}
+#options button.missingPhoto img{display:none}
+#options button.missingPhoto{padding-left:12px}
+#days button[aria-pressed=true]{background:#163953;color:white;outline:none}
+#days button[aria-pressed=true] :is(small,em){color:#f3f9ff}
+#days button[aria-pressed=true] .bad{color:#ffd899}
+#days button:focus-visible{outline:3px solid #ac4512;outline-offset:2px}
+#days button:hover{border-color:#123856}
+#days b{font-size:15px}
+#days small{font-size:13px}
+@media(min-width:1024px){main>h2{grid-row:3}#days{grid-row:4}#pair{grid-row:3/5}main{grid-template-rows:auto auto auto 1fr}}
+@media(max-width:760px){#first{display:grid;grid-template-columns:36% 1fr;gap:12px;align-items:center}
+#pair article img{height:146px}#first figure{margin:0}#first h2{font-size:22px}
+#pair .tag{left:4px;top:4px;font-size:10px;padding:4px}
+#days{display:grid}#days button{grid-template-columns:1fr 1fr;grid-template-rows:auto auto;font-size:14px}#days b{grid-column:1/-1}
+#options button img{max-height:140px}}
+
+:focus-visible{outline:3px solid #135ccc;outline-offset:2px}button:active:not(:disabled){filter:brightness(.9)}
+</style>
+<header><h1>Keep one, <em>swap one</em></h1><button id=reset>Reset</button></header>
+<p id=loading>Opening the local guide…</p>
+<main hidden>
+<nav><label>Base<select id=base></select></label><label>Visit date<input type=date id=date required></label><label>Going with<select id=party><option>Two adults</option><option>Friends</option><option>Grown children</option></select></label><label>Keep first<select id=pin></select></label></nav>
+<div id=warning role=status></div>
+<div id=pair><article id=first></article><div id=drive></div><article id=second aria-live=polite></article></div>
+<div class=row><h2>Swap the second stop</h2><button id=undo>↶ Undo</button></div>
+<div role=status id=swapStatus></div><div id=options></div><h2>Compare nearby dates</h2><div id=days></div>
+<div id=weather><button id=rain>Check rain &amp; sunset</button> <span role=status id=forecast></span></div>
+<details><summary>Visit notes & photo credits</summary><div id=notes></div></details>
+<footer><small id=checked></small><small>Local time • Check admission and exceptions before leaving. No bookings checked. Addresses are visitor references. Drives between approximate sites exclude parking and traffic. OSRM estimates • <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> • Dec 21, 2026.</small></footer>
+</main><script src=app.js></script></html>

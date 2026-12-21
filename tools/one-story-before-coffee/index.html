@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>One Story Before Coffee</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<header><h1>One Story Before Coffee</h1><div><button id="undo" disabled>↶ Undo</button><button id="reset">Reset</button></div></header>
+<div id="notice" role="status">Opening the shelf…</div>
+<section id="app" hidden>
+<div class="tools"><label for="budget">My break</label><select id="budget"></select>
+<label><input type="checkbox" id="full"> Unabridged only</label>
+<label id="pairLabel" hidden><input type="checkbox" id="pair"> Two stories</label></div>
+<div class="layout">
+<div class="left">
+<article>
+<svg width="118" height="84" viewBox="0 0 118 84" aria-hidden="true">
+<ellipse cx="57" cy="74" rx="53" ry="6" fill="#191228"/>
+<path d="M77 34C113 18 116 59 75 57" stroke="#ed976b" stroke-width="7" fill="none"/>
+<path d="M15 31H87Q86 74 52 74T15 31" fill="#fab88f"/>
+<ellipse cx="51" cy="31" rx="36" ry="8" fill="#ffe4cb"/><ellipse cx="51" cy="33" rx="31" ry="5" fill="#542f38"/>
+<path d="M43 27Q56 21 46 15T50 3M57 24Q66 21 60 15T64 6" fill="none" stroke="#ffe4cb" stroke-width="2"/>
+<path fill="#fff4cf" d="M25 3l2 8 7 2-7 2-2 7-2-7-8-2 8-2zM90 4l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM50 43l3 9 9 2-9 2-3 10-3-10-9-2 9-2z"/></svg>
+<div id="tag"></div><h2 id="title"></h2><p id="credit"></p>
+<p id="fit" aria-live="polite"></p>
+<style>
+#ribbon{margin:1rem auto;font-size:1rem}
+#ribbon>div{display:flex;background:#ffffff38;height:1rem;border-radius:1rem;overflow:hidden;margin:.45rem 0}
+#ribbon i{background:#fac494}#ribbon i:nth-child(2){background:white}#ribbon i:nth-child(3){background:#b9dbef}
+#ribbon button{background:#fff4df;color:#482239;font-weight:bold;margin:.25rem;padding:.5rem;min-height:46px}
+#ribbon p{margin:.6rem 0;color:#fff4df}
+</style><div id="ribbon"></div><div id="actions"><button id="browseShelf">Browse stories</button><button id="read">Read along</button><button id="next" hidden></button><a id="source" target="_blank" rel="noopener">LibriVox ↗</a></div>
+</article>
+<div id="player">
+<div id="seek"><output id="elapsed">0:00</output><input type="range" min="0" value="0" id="bar" aria-label="Playback position"><output id="duration"></output></div>
+<div class="controls"><button id="back" aria-label="Back 15 seconds">−15 s</button><button id="play">▶ Play</button><button id="ahead" aria-label="Forward 15 seconds">+15 s</button></div>
+<div id="error" role="alert"></div></div></div>
+<aside><h3 id="count"></h3><div id="list"></div></aside>
+</div></section>
+<footer><span id="updated"></span> <button id="retry">Reload shelf</button>
+<p>LibriVox audio · Public domain in the US. Check local rights elsewhere. Abridged stories run through the ending of the 1884 Worthington edition. Reading text from <a href="https://www.gutenberg.org/ebooks/2776" target="_blank" rel="noopener">The Four Million ↗</a>.</p></footer>
+</main>
+<dialog id="reader"><div><button id="close">Close reading ×</button></div><article id="prose"></article></dialog>
+<script src="pairs.js"></script><script src="app.js"></script></body></html>

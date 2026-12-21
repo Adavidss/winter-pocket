@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; object-src 'none'; style-src 'self' 'unsafe-inline'; base-uri 'none'">
+<title>Sound pairs · Phonetics lab</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><link rel="stylesheet" href="style.css">
+<script defer src="lab.js"></script><script defer src="takes.js"></script></head>
+<body><main>
+<header><h1><svg width="32" height="34" viewBox="0 0 32 34" aria-hidden="true"><path d="M2 14v6m7-13v20M16 2v30M23 9v16m7-12v8" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>Sound pairs</h1><div><button id="undo">↶ Undo</button> <button id="reset">Reset</button></div></header>
+<form><input id="word" aria-label="Dictionary word" placeholder="Try bird or flock" value="read" autocomplete="off" autocapitalize="off"><button>Find word</button></form>
+<div role="status" id="status">Opening dictionary…</div><button id="retry" hidden>Retry dictionary</button>
+<section id="lab" hidden>
+<div class="caption" id="pron"></div><div id="variants"></div>
+<article>
+<div class="cap">Choose a sound in either word to compare</div>
+<div id="score"></div>
+<strong id="result" aria-live="polite"></strong><div id="sounds"></div>
+</article>
+<div class="line"><h2 id="choices"></h2><button id="step">Step to word →</button></div>
+<button id="contrast">Next different sound →</button><style>
+#groups{display:flex;overflow:auto;padding:6px 3px;gap:5px}
+#groups button{min-width:62px;padding:6px;font-size:14px;white-space:nowrap}
+#groups i{display:block;height:6px;background:#dc9158;margin:5px 0}
+</style><div id="groups" role="group" aria-label="Filter by sound and stress"></div><div id="options"></div><div id="trail"></div>
+<details><summary>How to read the symbols</summary>CMUdict describes US English pronunciations. EH sounds like the vowel in bed, IY like the vowel in bee. Vowel digits mark stress (1 primary, 2 secondary, 0 unstressed). Every unselected sound, including stress, must match. The list also includes identical pronunciations and stress-only differences. <p>Vowels · AA odd, AE cat, AH cup, AO caught, AW cow, AY my, EH bed, ER her, EY day, IH sit, IY bee, OW go, OY toy, UH book, UW two.</p>Consonants · CH chin, DH this, HH hat, JH jump, NG sing, SH she, TH thin, Y yes, ZH the middle sound of vision. G is hard as in go.</details>
+<div class="line"><h2>Compare takes</h2><button id="clear">Clear takes</button></div>
+<div id="tracks"></div>
+<p id="notice" role="status">Record up to 15 seconds per lane. Tap a waveform to replay the marked range.</p>
+<p>Reset keeps both takes. Clear them or reload to discard unsaved audio. Nothing is uploaded.</p>
+<div class="line"><label><input type="checkbox" id="include"> Include current takes</label><button id="save">Save pair</button></div>
+<div id="saved"></div><p id="msg" role="status"></p>
+</section>
+<footer><span id="revision"></span> <a href="https://github.com/cmusphinx/cmudict" target="_blank" rel="noreferrer">CMUdict ↗</a> · <a href="LICENSE" download>License</a></footer>
+</main></body></html>

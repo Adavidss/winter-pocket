@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Second Serve</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><script src="portable.js"></script><link rel="stylesheet" href="court.css">
+<main>
+<header><h1><svg viewBox="0 0 40 40" width="34" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="currentColor"/><path d="M2 14Q26 26 21 0M18 40Q14 16 39 26" stroke="#101831" fill="none" stroke-width="2"/></svg> Second Serve</h1><button id="find">Find match <span>⌕</span></button></header>
+<div id="notice" role="status"></div><button id="retry" hidden>Retry</button>
+<article hidden>
+<div class="line"><div><small id="event"></small><h2 id="names"></h2></div><div class="tools"><button id="undo">↶ Undo</button><button id="reset">Reset</button></div></div>
+<div class="layout">
+<section>
+<div class="line control"><b>Server</b><div id="servers"></div></div>
+<div class="line control"><b>Set</b><div id="sets"></div></div>
+<div id="court">
+<svg viewBox="0 0 340 230" preserveAspectRatio="none" aria-hidden="true">
+<defs><pattern id="net" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5V0H5" stroke="#92b5ff" fill="none"/></pattern></defs>
+<path fill="#1858c2" stroke="#fff" stroke-width="2" d="M9 14H331V220H9Z"/>
+<path stroke="#fff" fill="none" stroke-width="2" d="M32 14V220M308 14V220M170 212V220M32 145H308M170 145V14"/>
+<path fill="url(#net)" d="M4 4H336V15H4Z"/><path stroke="white" stroke-width="3" d="M3 4H337"/>
+</svg>
+<div id="samples"><button></button><button></button></div>
+<div id="take" aria-live="polite"></div>
+</div>
+<div id="setsChart"></div><p>Choose a percentage to inspect the points. Second serves count in both samples, including double faults.</p>
+</section>
+<section id="ledger"><div class="line"><h3 id="listName"></h3><small id="tally"></small></div>
+<div class="reader"><div id="detail" role="status"></div>
+<div id="step"><button id="priorPoint">Previous</button><button id="nextPoint">Next point</button></div></div>
+<div class="line head"><span>Point</span><span>Games</span><span>Score</span><span>Serve</span><span>Result</span></div>
+<div id="points"></div>
+</section>
+</div>
+<footer><p id="fresh"></p>
+<details><summary>Scoring & source</summary>
+<p>One row per match ID and point number. A win means Svr equals PtWinner. A nonblank second code marks a second serve. Set number is Set1 + Set2 + 1. Games follow player order. Point scores are shown as charted, before play.</p>
+<p>Codes show each serve and any following rally. The boxes select samples only. No landing positions are estimated, and differences cannot establish tactical cause. Match charts may be incomplete.</p>
+<p id="source"></p>
+Adapted from <a href="https://github.com/JeffSackmann/tennis_MatchChartingProject">The Tennis Abstract Match Charting Project</a>, Jeff Sackmann and contributors. Data and adaptations under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Credit contributors, use non-commercially and share alike. <a href="https://github.com/JeffSackmann/tennis_MatchChartingProject/blob/master/data_dictionary.txt">Dictionary</a>
+</details></footer>
+</article>
+<dialog><div class="line"><h3>Find match</h3><button id="close">Close</button></div>
+<input type="search" aria-label="Search matches" placeholder="Player, tournament or year" autofocus><p>Showing up to 60 most recent matches</p><div id="results"></div></dialog>
+</main><script src="app.js"></script></html>

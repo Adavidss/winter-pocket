@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1">
+<title>Sailing Windows</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><script src="portable.js"></script><link rel=stylesheet href=style.css>
+<main>
+<header><h1><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 1L2 22H16Z" fill="#17629d"/><path d="M19 6V22H30Z" fill="#db5226"/><path d="M2 24H31L26 29H7Z" fill="currentColor"/></svg> Sailing Windows</h1><button id="reload">↻ Refresh</button></header>
+<section class="row"><select id="water" aria-label="Saved waters"></select><button id="add">+ Waters</button></section>
+<form hidden id="newplace"><label>Name<input id="place" required maxlength=32></label><label>Latitude<input required id="lat" type=number step=.00001 min=-90 max=90></label><label>Longitude<input required id="lon" type=number step=.00001 min=-180 max=180></label><button>Save &amp; view</button></form>
+<div id="status" role=status></div>
+<article>
+<section id="controls">
+<div><label for="limit">Gust limit · kn</label><div class="row"><button id="minus" aria-label="Lower gust limit">−</button><input type=number id="limit" min=0 max=150 step=.1 value=20><button id="plus" aria-label="Raise gust limit">+</button></div></div>
+<div><label for="speed">Wind max · kn</label><input type=number id="speed" min=0 max=150 step=.1 value=20></div>
+<input type=range min=0 max=150 step=.1 id="slide" aria-label="Adjust gust limit in knots">
+<div class="row"><button id="pin">Pin limits</button><button id="undo">Undo</button><button id="reset">Reset</button></div>
+</section>
+<div id="view" hidden>
+<section id="overview">
+<div class="row"><div><strong id="overviewTitle"></strong><small id="coverage"></small></div><button id="longest">Longest stretch →</button></div>
+<div id="strip"><div id="hours" aria-hidden="true"></div><input type="range" min="0" max="47" step="1" id="jump" aria-label="Select a forecast hour across 48 hours"></div>
+<div class="row" id="bounds"><span id="begin"></span><span id="end"></span></div>
+</section>
+<details id="starts"><summary>Compare starts · UTC <span id="fitCount"></span></summary>
+<label>Consecutive hourly samples <select id="need"><option>2</option><option selected>3</option><option>4</option><option>6</option><option>8</option><option>12</option></select></label>
+<div id="startNav"><button id="firstFit">First match</button><button id="nextFit">Next match</button></div>
+<div id="grid"></div><div id="read" role="status"></div><button id="returnTime">Return</button></details><div class="row key"><b>↗ Wind toward</b><b>● Gust</b><b>━ Matches</b><span>UTC →</span></div>
+<div id="chart"><div id="scroll" tabindex=0 role=group aria-label="48 hours UTC, use left and right arrows to select"><div id="plot"></div></div><span id="tag"></span></div>
+<div id="diff"></div>
+<div class="row" id="nav"><button id="prev" aria-label="Previous hour">←</button><strong id="when"></strong><button id="next" aria-label="Next hour">→</button></div>
+<section class="grid"><div>
+<div id="detail" aria-live=polite></div>
+<label class="check"><input id="shift" type=checkbox> Compare wind shifts</label>
+<div id="official"></div>
+</div><div><h2>Matching hours · UTC</h2><div id="runs"></div></div></section>
+<details open><summary>Sea &amp; station context</summary><div id="sea"></div></details>
+<details><summary>Forecast grids &amp; sources</summary><div id="source"></div></details>
+</div>
+</article>
+<footer>Hourly samples only. Conditions between points are unknown. Check official forecasts and warnings before departure. <a href="https://open-meteo.com/">Open-Meteo</a> &amp; <a href="https://www.mercator-ocean.eu/">Météo-France / Mercator Ocean</a> · adapted under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · NOAA. Saved on this browser.</footer>
+</main><script src=main.js></script></html>

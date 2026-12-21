@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Time for a Detour</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><script src="portable.js"></script>
+<link rel=stylesheet href=style.css>
+<main>
+<header><h1>Time for a Detour</h1><button id=undo>Undo</button><button id=reset>Reset</button></header>
+<section>
+<article>
+<div class=scene><img id=photo alt=""><strong id=empty aria-hidden="true">Photo unavailable</strong>
+<div class=overlay><small id=region></small><h2 id=title></h2><span id=windowTime></span></div>
+<a id=credit target=_blank></a></div>
+<div class=track><i></i><b id=slot></b><i></i></div>
+<div class=row><div><small id=origin></small><strong id=start></strong></div><div><small id=destination></small><strong id=end></strong></div></div>
+<p id=source></p></article>
+<aside>
+<div class=row><select id=code aria-label="Historic stop"><option value=gett>Gettysburg</option><option value=anti>Antietam</option><option value=mono>Monocacy</option></select><button id=pin></button></div>
+<div role=status><h2 id=result></h2><div id=proof></div><strong id=arrival></strong></div>
+<label for=visit>Minutes on site <output id=v></output></label><input type=range id=visit min=1 max=180>
+<label for=spare>Minutes beyond direct drive <output id=s></output></label><input type=range id=spare min=0 max=240>
+<p id=limit></p><button id=trim hidden></button><p id=access></p>
+</aside>
+<div id=choices hidden><strong>Compare visits</strong> · schedule only
+<div id=paths></div><small>Drive · stop · drive　│ Due</small></div>
+</section>
+<details id=trip><summary>Drive times & departure</summary>
+<div class=fields>
+<label>Day (Eastern)<input id=day type=date></label>
+<label>Depart (Eastern)<input id=depart type=time></label>
+<label>From<input id=from></label><label>To<input id=to></label>
+<label>Direct minutes<input id=direct type=number min=1 max=1440 step=any></label>
+<label>To stop (min)<input id=first type=number min=1 max=1440 step=any></label>
+<label>From stop (min)<input id=last type=number min=1 max=1440 step=any></label></div>
+<p>Enter driving times from your navigation app, including any parking approach. Use same-day Eastern times away from clock changes. Changing endpoints clears the estimates.</p>
+<details hidden><summary>Calculate with your own OSRM server</summary>
+<p>Requires OSRM_URL. Enter longitude,latitude and check the exact entrance independently.</p>
+<div class=fields><label>Start<input id=a></label><label>End<input id=b></label><label>Stop<input id=c></label></div><button id=route>Calculate drive</button><span id=message></span></details></details>
+<details open id=checks><summary>Before you stop</summary>
+<p id=address></p>
+<nav><a id=directions>Entrance</a><a id=hours>Opening hours</a><a id=conditions>Alerts</a><a id=rv href="https://www.nps.gov/gett/planyourvisit/oversized-vehicle-and-rv-parking.htm">RV parking</a></nav>
+<p>Car estimates only. RV clearance is separate and unknown. Recheck official alerts before departure.</p>
+<button id=alerts>Check NPS alerts</button> <button id=weather>Hourly forecast</button>
+<p id=news role=status></p>
+<label><input id=entrance type=checkbox> I verified the route to this entrance</label>
+<label><input id=clearance type=checkbox> I checked official alerts and the stop is accessible</label>
+<p>For your travel date, enter verified local hours and daylight. Checks expire on reload or a route change.</p>
+<div class=fields><label>Opens<input type=time id=opens></label><label>Closes<input type=time id=closes></label><label>Sunrise<input type=time id=rise></label><label>Sunset<input type=time id=set></label></div>
+<label><input type=checkbox id=margin> Compare arrival with a 15-minute sunset buffer</label>
+<p id=latest></p><p id=decision></p></details>
+<footer><span id=fresh></span> · <a href="https://www.nps.gov/aboutus/disclaimer.htm">NPS photo terms</a> · OSRM / <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></footer>
+</main><script src=app.js></script></html>

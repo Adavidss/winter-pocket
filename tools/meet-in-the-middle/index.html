@@ -1,0 +1,84 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Meet in the Middle</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><style>:root{--ink:#50206c;--bg:#fff0ee;--pop:#f9b1a5}*{box-sizing:border-box;min-width:0}body{margin:auto;padding:3vw;max-width:1190px;background:var(--bg);color:var(--ink);font:1rem/1.5 system-ui;overflow-wrap:anywhere}
+header,.row{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}header{border-bottom:3px solid;padding:1rem 0 1.5rem;margin-bottom:1.4rem;gap:1.3rem}
+h1,h2,h3,p{margin:.4em 0}h1{font-size:clamp(2rem,5vw,4.6rem);letter-spacing:-.055em;line-height:1;margin:0 0 .15em}.brand{font-size:4rem;background:var(--pop);width:1.45em;text-align:center;border-radius:50%;line-height:1.45}
+main{display:grid;grid-template-columns:minmax(240px,29%) 1fr;gap:2vw;align-items:start}
+article,section,details{padding:clamp(.9rem,2vw,1.65rem);border:1px solid;border-radius:16px;margin-bottom:1rem}section{background:var(--pop);border:0}article{background:color-mix(in srgb,var(--ink) 4%,transparent)}
+button,a,select,input,textarea{display:inline-block;max-width:100%;background:var(--bg);color:var(--ink);font:inherit;padding:.55rem .72rem;border:1px solid;border-radius:.55rem;margin:.26rem .2rem .26rem 0}
+button,a,summary,select{font-weight:650;cursor:pointer}button:hover,a:hover,[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px dashed currentColor;outline-offset:2px}
+label{display:block;font-weight:600;margin:.5em 0}select,input,textarea{width:100%;font-weight:400}footer{margin:2rem 0;border-top:1px solid;padding-top:1rem;font-size:.88rem}h2{line-height:1.2;font-size:1.65rem}small{font: bold .83rem/1.4 ui-monospace,monospace;letter-spacing:.05em;text-transform:uppercase}
+.a2 h1,.a2 h2,.a3 h1,.a3 h2,.a7 h1{font-family:Georgia,serif;font-weight:400}.a2 article{border-width:1px 0;border-radius:0}.a1 h1,.a4 h1{text-transform:uppercase;font-weight:950}.a1 article{border-style:dashed;border-width:2px}.a4 article{box-shadow:4px 4px}.a5,.a6 small{font-family:ui-monospace,monospace}.a5 article{border-width:0 0 0 5px;border-radius:0}.a6 article{border-radius:2px;background-image:linear-gradient(#9751 1px,transparent 1px),linear-gradient(90deg,#9751 1px,transparent 1px);background-size:22px 22px}.a7 main,.a2 main{display:block}.a7 section,.a2 section{display:flex;flex-wrap:wrap;gap:.7em}.a7 section label,.a2 section label{flex:1 1 154px}.a7 .results,.a3 .results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1em}.wide{grid-column:1/-1}
+img,svg,canvas{max-width:100%}canvas{image-rendering:pixelated;touch-action:none}summary{padding:.5rem 0}
+@media(max-width:740px){main{display:block}.brand{font-size:2rem}header{gap:.6rem}body{padding:4vw}}
+.a6 .row label{flex:1 1 136px}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 16px) 50%,calc(100% - 10px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:1.7em;min-height:46px}
+input,button,a{min-height:44px}.a7 section label,.a2 section label{flex-basis:190px}
+</style><body class=a7><header><div class=brand aria-hidden=true>◐</div><div><h1>Meet in the Middle</h1>Two favorites, one double vote.</div></header><main id=app>Opening saved workspace…</main><footer><span id=health></span> · <span id=save></span> <button id=retry>Check again</button><p id=msg role=status></p></footer><script>const $=id=>document.getElementById(id),app=$('app'),key='studio2/'+document.title
+let s={}
+try{s=JSON.parse(localStorage.getItem(key)||'{}')}catch{}
+function save(){try{localStorage.setItem(key,JSON.stringify(s));$('save').textContent='Saved on this device'}catch{$('save').textContent='Storage unavailable • session only'}}
+function check(){
+ const h=$('health');h.textContent='Checking edition…'
+ fetch('stamp.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
+ if(d.title!==document.title||d.date!=='2026-12-21')throw Error()
+ h.textContent=(Date.now()-Date.parse(d.date)>30*864e5?'Older than 30 days • recheck links • ':'Local edition • ')+d.date
+ }).catch(()=>h.textContent='Offline or missing source file • using bundled 2026-12-21 records')
+}
+$('retry').onclick=check;ononline=onoffline=check
+if('serviceWorker'in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>$('msg').textContent='Offline cache unavailable')
+const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
+const btn=(label,code,on=false)=>`<button aria-pressed="${on}" onclick="${code}">${label}</button>`
+const link=(label,url)=>`<a target="_blank" rel="noopener noreferrer" href="${esc(url)}">${esc(label)} ↗</a>`
+const pick=(k,label,items)=>`<label>${label}<select id="${k}" onchange="set('${k}',this.value)">${items.map(x=>`<option ${s[k]==x?'selected':''}>${esc(x)}</option>`).join('')}</select></label>`
+const num=(k,label,d,min=0,max=9999)=>`<label>${label}<input id="${k}" type=number min=${min} max=${max} value="${s[k]??=d}" onchange="set('${k}',Math.max(${min},Math.min(${max},Math.round(+this.value))))"></label>`
+function set(k,v){s[k]=v;render()}
+function toggle(k,x){let a=s[k]||[];set(k,a.includes(x)?a.filter(y=>y!==x):[...a,x])}
+const empty='<article>No matches. Widen a filter or change your starting point.</article>'
+function show(controls,result){
+ let el=document.activeElement,id=el.id,t=el.getAttribute('onclick')
+ app.innerHTML='<section>'+controls+'</section><div class=results>'+ (result||empty)+'</div>'
+ let next=id?$(id):t&&Array.from(app.querySelectorAll('button')).find(b=>b.getAttribute('onclick')===t)
+ next?.focus({preventScroll:true});save()
+}
+function draft(t){return '<label>Editable draft<textarea id=draft rows=7>'+esc(t)+'</textarea></label>'+btn('Copy draft',"navigator.clipboard.writeText($('draft').value).then(()=>$('msg').textContent='Copied').catch(()=>$('draft').select())")}
+
+const favorites={
+ 'Apollo 13':['Tom Hanks','rescue','teamwork','space'],
+ 'Finding Nemo':['Pixar','rescue','journey','family','friendship'],
+ 'The Incredibles':['Pixar','teamwork','family','action'],
+ 'Cast Away':['Tom Hanks','separation','survival','journey'],
+ 'The Lego Movie':['animation','toys','teamwork','adventure'],
+ 'Ratatouille':['Pixar','unlikely partners','ambition','friendship'],
+ 'The Fast and the Furious':['cars','racing','action','teamwork']
+}
+const films=[
+ ['Toy Story',81,'toy-story','Tom Hanks,toys,friendship,unlikely partners,adventure'],
+ ['Toy Story 2',92,'toy-story-2','Tom Hanks,toys,rescue,teamwork,friendship,adventure'],
+ ['Toy Story 3',103,'toy-story-3','Tom Hanks,toys,separation,teamwork,survival,friendship,family'],
+ ['Toy Story 4',100,'toy-story-4','Tom Hanks,toys,journey,rescue,friendship,adventure'],
+ ['Monsters, Inc.',92,'monsters-inc','unlikely partners,friendship,teamwork,rescue,family'],
+ ['Cars',117,'cars','cars,racing,ambition,friendship,journey']
+]
+s.a??='Apollo 13';s.b??='Finding Nemo';s.list??=[];s.region??='Choose region';s.service??='Any offer'
+function bridge(a,b,tags){
+ if(a===b)return
+ let connections=x=>favorites[x].filter(t=>tags.includes(t)),l=connections(a),r=connections(b)
+ let pair=l.flatMap(x=>r.filter(y=>y!==x).map(y=>[x,y])).sort((p,q)=>p.filter(t=>['animation','Pixar'].includes(t)).length-q.filter(t=>['animation','Pixar'].includes(t)).length)[0]
+ if(pair)return {pair,score:l.length+r.length+2*Math.min(l.length,r.length),counts:[l.length,r.length]}
+}
+function render(){
+ s.list=s.list.slice(-3)
+ let controls=pick('a','First favorite',Object.keys(favorites))+pick('b','Second favorite',Object.keys(favorites))+num('cap','Minutes together',120,1,500)+pick('region','Watching in',['Choose region','US','UK'])+pick('service','Watch via',['Any offer','Disney+','Hulu','Apple TV rental'])
+ let rows=films.map(([name,time,slug,tags],i)=>{
+ let fit=bridge(s.a,s.b,[...tags.split(','),'Pixar','animation']),us=s.region==='US',region=us||s.region==='UK',provider=us&&i===1?'Hulu':'Disney+',offers=[provider,'Apple TV rental']
+ if(!fit||time>s.cap||s.service!=='Any offer'&&(!region||!offers.includes(s.service)))return
+ let url='https://www.justwatch.com/'+s.region.toLowerCase()+'/movie/'+(us&&i===2?'toy-story-3-3d':us&&i===4?'monsters-incorporated':slug)
+ let reasons=s.a+' → '+fit.pair[0]+' • '+s.b+' → '+fit.pair[1],selected=s.list.includes(i)
+ return {i,score:fit.score,line:name+' ('+time+' min) • '+reasons+' • '+s.region+' '+(s.service==='Any offer'?offers.join(' or '):s.service)+' '+url,html:'<article><small>'+time+' min · '+fit.score+' points</small><h2>'+name+'</h2><p>'+reasons+'</p><p>'+fit.counts.join(' + ')+' shared credits or themes, plus twice the smaller count.</p>'+ (region?'<p>'+provider+' subscription · Apple TV rental</p>'+link('Watch options • '+s.region,url):'Choose a region for offers. ')+(us&&i===1?link('Hulu listing','https://www.hulu.com/movie/toy-story-2-55bb8618-baac-449e-9f63-f402f41371a2'):'')+link('Pixar','https://www.pixar.com/'+slug)+'<br>'+btn(selected?'Remove':'Shortlist',"toggle('list',"+i+")",selected)+'</article>'}
+ }).filter(Boolean).sort((a,b)=>b.score-a.score)
+ s.list=s.list.filter(i=>rows.some(r=>r.i===i)).slice(-3)
+ show(controls,(rows.length?'<div class=wide><small>Pixar collection · '+s.list.length+' / 3 selected</small><p>JustWatch snapshot • confirm offers before watching. Toy Story 4 uses a conservative 100 minutes.</p>'+btn('Pick top three',"set('list',["+rows.slice(0,3).map(r=>r.i)+"])")+(regionReady()?draft(rows.filter(r=>s.list.includes(r.i)).map(r=>r.line).join('\n\n')):'Choose a region and three films to share.')+'</div>':'')+rows.map(r=>r.html).join(''))
+}
+function regionReady(){return s.list.length===3&&s.region!=='Choose region'}
+
+ render();check()</script></body></html>

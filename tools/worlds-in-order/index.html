@@ -1,0 +1,62 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Worlds in Order</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><style>:root{--ink:#ebcf99;--bg:#142b38;--pop:#254856}*{box-sizing:border-box;min-width:0}body{margin:auto;padding:3vw;max-width:1190px;background:var(--bg);color:var(--ink);font:1rem/1.5 system-ui;overflow-wrap:anywhere}
+header,.row{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}header{border-bottom:3px solid;padding:1rem 0 1.5rem;margin-bottom:1.4rem;gap:1.3rem}
+h1,h2,h3,p{margin:.4em 0}h1{font-size:clamp(2rem,5vw,4.6rem);letter-spacing:-.055em;line-height:1;margin:0 0 .15em}.brand{font-size:4rem;background:var(--pop);width:1.45em;text-align:center;border-radius:50%;line-height:1.45}
+main{display:grid;grid-template-columns:minmax(240px,29%) 1fr;gap:2vw;align-items:start}
+article,section,details{padding:clamp(.9rem,2vw,1.65rem);border:1px solid;border-radius:16px;margin-bottom:1rem}section{background:var(--pop);border:0}article{background:color-mix(in srgb,var(--ink) 4%,transparent)}
+button,a,select,input,textarea{display:inline-block;max-width:100%;background:var(--bg);color:var(--ink);font:inherit;padding:.55rem .72rem;border:1px solid;border-radius:.55rem;margin:.26rem .2rem .26rem 0}
+button,a,summary,select{font-weight:650;cursor:pointer}button:hover,a:hover,[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px dashed currentColor;outline-offset:2px}
+label{display:block;font-weight:600;margin:.5em 0}select,input,textarea{width:100%;font-weight:400}footer{margin:2rem 0;border-top:1px solid;padding-top:1rem;font-size:.88rem}h2{line-height:1.2;font-size:1.65rem}small{font: bold .83rem/1.4 ui-monospace,monospace;letter-spacing:.05em;text-transform:uppercase}
+.a2 h1,.a2 h2,.a3 h1,.a3 h2,.a7 h1{font-family:Georgia,serif;font-weight:400}.a2 article{border-width:1px 0;border-radius:0}.a1 h1,.a4 h1{text-transform:uppercase;font-weight:950}.a1 article{border-style:dashed;border-width:2px}.a4 article{box-shadow:4px 4px}.a5,.a6 small{font-family:ui-monospace,monospace}.a5 article{border-width:0 0 0 5px;border-radius:0}.a6 article{border-radius:2px;background-image:linear-gradient(#9751 1px,transparent 1px),linear-gradient(90deg,#9751 1px,transparent 1px);background-size:22px 22px}.a7 main,.a2 main{display:block}.a7 section,.a2 section{display:flex;flex-wrap:wrap;gap:.7em}.a7 section label,.a2 section label{flex:1 1 154px}.a7 .results,.a3 .results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1em}.wide{grid-column:1/-1}
+img,svg,canvas{max-width:100%}canvas{image-rendering:pixelated;touch-action:none}summary{padding:.5rem 0}
+@media(max-width:740px){main{display:block}.brand{font-size:2rem}header{gap:.6rem}body{padding:4vw}}
+.a6 .row label{flex:1 1 136px}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 16px) 50%,calc(100% - 10px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:1.7em;min-height:46px}
+input,button,a{min-height:44px}.a7 section label,.a2 section label{flex-basis:190px}
+</style><body class=a3><header><div class=brand aria-hidden=true>✧</div><div><h1>Worlds in Order</h1>Start a journey with an ending in sight.</div></header><main id=app>Opening saved workspace…</main><footer><span id=health></span> · <span id=save></span> <button id=retry>Check again</button><p id=msg role=status></p></footer><script>const $=id=>document.getElementById(id),app=$('app'),key='studio2/'+document.title
+let s={}
+try{s=JSON.parse(localStorage.getItem(key)||'{}')}catch{}
+function save(){try{localStorage.setItem(key,JSON.stringify(s));$('save').textContent='Saved on this device'}catch{$('save').textContent='Storage unavailable • session only'}}
+function check(){
+ const h=$('health');h.textContent='Checking edition…'
+ fetch('stamp.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
+ if(d.title!==document.title||d.date!=='2026-12-21')throw Error()
+ h.textContent=(Date.now()-Date.parse(d.date)>30*864e5?'Older than 30 days • recheck links • ':'Local edition • ')+d.date
+ }).catch(()=>h.textContent='Offline or missing source file • using bundled 2026-12-21 records')
+}
+$('retry').onclick=check;ononline=onoffline=check
+if('serviceWorker'in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>$('msg').textContent='Offline cache unavailable')
+const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
+const btn=(label,code,on=false)=>`<button aria-pressed="${on}" onclick="${code}">${label}</button>`
+const link=(label,url)=>`<a target="_blank" rel="noopener noreferrer" href="${esc(url)}">${esc(label)} ↗</a>`
+const pick=(k,label,items)=>`<label>${label}<select id="${k}" onchange="set('${k}',this.value)">${items.map(x=>`<option ${s[k]==x?'selected':''}>${esc(x)}</option>`).join('')}</select></label>`
+const num=(k,label,d,min=0,max=9999)=>`<label>${label}<input id="${k}" type=number min=${min} max=${max} value="${s[k]??=d}" onchange="set('${k}',Math.max(${min},Math.min(${max},Math.round(+this.value))))"></label>`
+function set(k,v){s[k]=v;render()}
+function toggle(k,x){let a=s[k]||[];set(k,a.includes(x)?a.filter(y=>y!==x):[...a,x])}
+const empty='<article>No matches. Widen a filter or change your starting point.</article>'
+function show(controls,result){
+ let el=document.activeElement,id=el.id,t=el.getAttribute('onclick')
+ app.innerHTML='<section>'+controls+'</section><div class=results>'+ (result||empty)+'</div>'
+ let next=id?$(id):t&&Array.from(app.querySelectorAll('button')).find(b=>b.getAttribute('onclick')===t)
+ next?.focus({preventScroll:true});save()
+}
+function draft(t){return '<label>Editable draft<textarea id=draft rows=7>'+esc(t)+'</textarea></label>'+btn('Copy draft',"navigator.clipboard.writeText($('draft').value).then(()=>$('msg').textContent='Copied').catch(()=>$('draft').select())")}
+
+const worlds=[
+ ['The Lord of the Rings','The Fellowship of the Ring','J.R.R. Tolkien','A small community opens onto an entire continent.','The Two Towers • The Return of the King','The Hobbit · optional prelude','PRH • three parts','https://www.penguinrandomhouse.com/series/LOR/the-lord-of-the-rings/','https://www.tolkienestate.com/painting/maps/',['Shire','Bree','Rivendell'],true],
+ ['The Broken Earth','The Fifth Season','N. K. Jemisin','A fractured family introduces a continent shaped by recurring geological disaster.','The Obelisk Gate • The Stone Sky','None required','Hachette • explicitly concluding volume','https://www.hachettebookgroup.com/titles/n-k-jemisin/the-stone-sky/9780316229241/','',[],true],
+ ['Mistborn','The Final Empire','Brandon Sanderson','An imperial capital grows into a world spanning different eras.','Original trilogy complete • further eras announced','Keep the eras separate','Author • wider saga ongoing','https://www.brandonsanderson.com/blogs/blog/brandon-sanderson-reads-from-ghostbloods-at-worldcon-2025','',[],false],
+ ['The Stormlight Archive','The Way of Kings','Brandon Sanderson','Follow contrasting lives across a landscape shaped by storms.','First arc only • main ending unconfirmed','Edgedancer and Dawnshard · novellas','Author • no confirmed series ending here','https://www.brandonsanderson.com/pages/the-stormlight-archive-series','',[],false]
+]
+s.format??='Print';s.shelf??=[]
+function render(){
+ let rows=worlds.map(([name,first,author,blurb,later,comp,state,url,map,nodes,done],i)=>{
+ if(!done&&s.mode!=='Include open stories'||!map&&s.maps||s.mine&&!s.shelf.includes(i))return
+ let query=encodeURIComponent(first+' '+author),borrow=s.format==='Print'?'https://search.worldcat.org/search?q='+query:'https://www.overdrive.com/search?q='+query+'&f-formatClassification='+(s.format==='Ebook'?'eBook':'Audiobook')
+ let score=4*done+2*!!map+Number(s.shelf.includes(i))
+ return [score,'<article><small>'+state+'</small><h2>'+name+'</h2>'+blurb+'<h3>01 / '+first+'</h3>'+author+'<p>'+link('Find '+s.format,borrow)+btn('Keep',"toggle('shelf',"+i+")",s.shelf.includes(i))+'</p>'+(map?'<details><summary>Preview the map</summary>West → east · original sketch, not to scale<svg viewBox="0 0 300 85"><path d="M12 42 Q80 5 135 40 T280 40" stroke="currentColor" fill="none"/>'+nodes.map((n,j)=>'<text x="'+(10+100*j)+'" y="78" fill="currentColor">'+n+'</text>').join('')+'</svg>'+link('Estate maps',map)+'</details>':'Map unverified')+'<details><summary>Order & evidence · possible spoilers</summary>'+later+'<p>Companions • '+comp+'</p>'+link('Closure source',url)+(i===1?link('Trilogy guide','https://www.hachettebookgroup.com/articles/n-k-jemisin-broken-earth-trilogy-books-in-order/'):i===2?link('Original trilogy','https://www.brandonsanderson.com/pages/the-mistborn-saga-the-original-trilogy'):'')+'</details></article>']
+ }).filter(Boolean).sort((a,b)=>b[0]-a[0])
+ show(pick('mode','Ending',['Closed main stories','Include open stories'])+pick('format','Borrowing route',['Print','Ebook','Audiobook'])+btn('Mapped only',"set('maps',!s.maps)",s.maps)+btn('Kept only',"set('mine',!s.mine)",s.mine)+'<p>Closed +4 · map +2 · kept +1. Confirm format and loans in your library.</p>',rows.map(x=>x[1]).join(''))
+}
+
+ render();check()</script></body></html>
