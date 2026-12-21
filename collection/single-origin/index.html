@@ -1,0 +1,235 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name=viewport content="width=device-width,initial-scale=1"><title>Single Origin</title><style>*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--paper);color:var(--ink);font: 1.08rem/1.55 system-ui;overflow-wrap:anywhere}main{max-width:1100px;margin:auto;padding:clamp(16px,4vw,58px)}header{border-top:7px solid;padding:1.6rem 0}small,b{font: bold .84em/1.55 ui-monospace,monospace;letter-spacing:.065em;text-transform:uppercase;color:var(--accent)}h1,h2{font-family:var(--font);line-height:1.06;letter-spacing:-.035em;margin:.3em 0}h1{font-size:clamp(2.5rem,8vw,6rem)}h2{font-size:1.65em}p{margin:.6em 0;max-width:65ch}section,nav,#notice{display:flex;gap:.7rem;flex-wrap:wrap;align-items:end}section{padding:1rem;background:var(--ink);color:var(--paper);border-radius:var(--radius)}label{flex:1 1 160px;display:block;font-weight:600}input,select,textarea,audio{display:block;width:100%;margin-top:.3em}button,input,select,textarea,a,summary{font:inherit;padding:.62em;min-height:46px;border:1px solid;border-radius:var(--radius);max-width:100%}button,summary,a{cursor:pointer;background:transparent;color:inherit}button:hover,a:hover{background:var(--ink);color:var(--paper)}a{display:inline-block;color:var(--accent);margin:3px}#notice{align-items:center;font-size:.92em;padding:1rem 0}#out{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,365px),1fr));gap:1rem}article{padding:clamp(15px,3vw,32px);background:color-mix(in srgb,var(--paper),var(--ink) 5%);border-radius:var(--radius);border-top:3px solid var(--accent)}nav,footer{margin-top:1.5em}*:focus-visible{outline:4px solid #e66500;outline-offset:3px}meter{width:100%;height:1.8em}.wide{grid-column:1/-1}textarea{height:9em}
+
+@media(max-width:520px){header{padding:1.1em 0}h1{font-size:2.18em}label{flex-basis:100%}section{padding:.85em}.a19 section label{flex-basis:45%}.a19 section label:first-child{flex-basis:100%}#notice{gap:.35em}nav{margin-top:.6em}}
+@media(min-width:900px){.a1 main,.a5 main,.a8 main,.a10 main,.a11 main,.a16 main,.a20 main{display:grid;grid-template-columns:32% 1fr;column-gap:2em;align-items:start}.a1 header,.a5 header,.a8 header,.a10 header,.a11 header,.a16 header,.a20 header,footer{grid-column:1/-1}section{grid-row:2/4;align-content:start}section label{flex-grow:1}#out{grid-column:2}#notice{grid-column:2}}
+.a13 #out{display:block}.a13 #out>button{width:100%;background:#002e94;color:white}.a13 nav{display:block}.a13 a,.a13 button{width:100%}.a0 .bar{display:flex;width:min(90%,330px);gap:4px;margin:1em 0}
+.bar span{flex:1;aspect-ratio:.75;background:#4d2418;border:3px outset #794335}
+.family{text-align:center;margin-bottom:1.3em}
+.family>div{border-top:2px solid;margin-top:12px;display:flex;justify-content:center;gap:.5em;flex-wrap:wrap}
+.family button{margin-top:12px}
+.a7 article b:nth-of-type(2){display:inline-block;background:var(--ink);color:var(--paper);font-size:1.7em;padding:.18em .55em}
+.a7 article meter{margin-top:1em}
+.credit{padding:.8em 0;border-block:1px solid;margin:1.4em 0;color:var(--accent)}
+.window{height:18px;background:#d6c7d6;position:relative}
+.window strong{position:absolute;background:#8d2856;top:0;bottom:0}
+.courts{display:flex;gap:.5em;margin:1em 0;flex-wrap:wrap}
+.courts b{border:4px double;padding:1em}
+.courts.admit b{background:#1b3025;color:#ebf7cb}
+.courts.uncertain b{border-style:dashed}
+.a18 article h2{font-size:2em;font-style:italic}
+.a6 article h2{font-family:system-ui}
+.a6 article b{font-family:ui-monospace,monospace}
+.a12 article h3{font-variant-numeric:tabular-nums;color:#c2cddd}
+.a14 article h2{font-family:serif}
+@media(min-width:900px){.a2 article{display:grid;grid-template-columns:32% 1fr;column-gap:4%}.a2 article p,.a2 article nav{grid-column:2}.a2 article nav{margin-top:.6em}.a14 article{display:grid;grid-template-columns:36% 1fr;gap:1em}.a14 article h2,.a14 article b{grid-column:1}.a14 article p,.a14 article nav,.a14 article a{grid-column:2}.a14 article p{grid-row:1}.a14 article p+p{grid-row:2}.a14 article nav{margin:0}}
+.a20 section details{flex-basis:100%;width:100%}.a20 section details label{margin-top:.6em}.a20 #out .wide button{margin:.25em}
+.a13 #k,.a13 #lead{display:none}.a13 main{display:flex;flex-direction:column}.a13 #notice{order:3}.a13 footer{order:4}.a13 header{padding:.3rem 0}.a13 #out{margin-top:1em}.a13 article{padding:.8em}.a13 article b{text-transform:none;letter-spacing:0;font-family:inherit}
+@media(max-width:520px){.a13 h1{font-size:1.4em}.a13 #controls{padding:.55em;gap:.55em}.a13 label{font-size:.9em}.a13 input,.a13 select{padding:.35em;min-height:50px}.a13 article h2{font-size:1.3em}.a13 #out{margin-top:.6em}.a13 article{padding:.6em}.a13 article b{font-size:.91em}}
+#changes:empty{display:none}#changes{grid-column:1/-1;margin-bottom:1em}.change{display:block;margin:.5rem 0}.change b,.change a{color:inherit}.changes summary{font-weight:700}.a13 #changes{order:2}button[hidden]{display:none!important}
+.a15 .wind{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,7em),1fr));gap:.4em;margin-top:1em}.wind [aria-pressed=true]{background:var(--ink);color:var(--paper);font-weight:700}.a15 article{grid-column:1/-1}.a16 #out aside{padding:1em;border-block:2px solid}.a16 meter{display:block;width:100%;height:1.5em}.a16 #controls details{flex-basis:100%}.a14 .wide button{margin:.2em}
+select{-webkit-appearance:none;appearance:none;background:linear-gradient(45deg,transparent 50%,#242424 50%) right calc(.7em + 7px) center/7px 7px no-repeat,linear-gradient(135deg,#242424 50%,transparent 50%) right .7em center/7px 7px no-repeat #fff;color:#161616;padding-right:1.6em}select:focus-visible{outline-offset:3px}.a13 select{min-height:58px;padding-right:1.5em}@media(forced-colors:active){select{appearance:auto}}
+ :root{--paper:#f9eddf;--ink:#371e24;--accent:#993b23;--font:Georgia,serif;--radius:2px}header{padding-left:5%;border-left:12px double}article:first-child{grid-column:1/-1} .originTrail{border-bottom:2px solid;padding-bottom:1rem;display:flex;flex-wrap:wrap;gap:.55em;align-items:center}.originTrail span{flex-basis:100%}.a0 .bar{max-width:22em}.a0 #out article:first-of-type{grid-column:1/-1}.a0 .ribbon{border-left:5px double;padding:.5em;margin:1em 0;display:block}</style><body class="a0"><main><header><small id=k></small><h1>Single Origin</h1><p id=lead></p></header><section id=controls></section><div id=notice role=status>Loading local edition…</div><div id=changes></div><div id=out></div><footer><details><summary>Sources &amp; local data</summary><p id=cache></p><button id=refresh>Check local edition</button><p>Compare the latest records in this app folder. This replaces imported records if the edition differs.</p><p id=source></p><p>Local edition · 20 Dec 2026. Check originals for changes. Imports replace this browser’s edition after validation. Use only records you have permission to use.</p><button id=download>Export records</button><label>Import JSON<input type=file accept=".json" id=upload></label><button id=undo hidden>Undo last update</button><button id=restore>Restore edition</button></details></footer></main><script>const cfg={"k": "Madagascar + Tanzania / harvest notebook", "lead": "Start with a favorite bar or type the flavors you want. Compare single bars and check which harvest earned an award.", "source": "Cococlectic, Bar & Cocoa, Good Eggs, Dandelion Chocolate and International Chocolate Awards. Kokoa Kamili is a fermentary pooling local farms. Bejofo is an estate. Award matches require the maker, named origin, harvest and cocoa percentage. Only priced single bars enter the cost comparison.", "rows": [["Fresco \u00b7 74%", "Bejofo \u00b7 vanilla, brown sugar, raisins \u00b7 sold out", "https://cococlectic.com/products/madagascar-74", 2021, 0, "Fresco", 74, "Bejofo"], ["Chocolat Chocolate \u00b7 70%", "Bejofo \u00b7 citrus, ripe red fruit \u00b7 sold out", "https://cococlectic.com/products/madagascar-71", 2022, 0, "Chocolat Chocolate", 70, "Bejofo"], ["Soma \u00b7 70%", "Bejofo \u00b7 red fruit and citrus origin \u00b7 65 g single bar listed in stock at capture", "https://barandcocoa.com/products/soma-bejofo-madagascar-70", 0, 15, "Soma", 70, "Bejofo"], ["Dandelion \u00b7 Tanzania 70%", "Kokoa Kamili \u00b7 green grapes, sourdough, chocolate gelato \u00b7 historical listing", "https://www.goodeggs.com/dandelionchocolate/kokoa-kamili-tanzania-70-dark-chocolate-bar/5d8d3133672933000ece0a71", 2016, 0, "Dandelion", 70, "Kokoa Kamili"], ["Dandelion \u00b7 Tanzania 70%", "Kokoa Kamili \u00b7 tropical fruit, guava, yogurt and fudge \u00b7 batch 1", "https://www.dandelionchocolate.com/products/kokoa-kamili-tanzania-70-chocolate-bar", 2025, 13, "Dandelion", 70, "Kokoa Kamili"]], "awards": [["Dandelion", "Kokoa Kamili", 2016, 70, "World silver \u00b7 2019", "https://www.internationalchocolateawards.com/2019/11/world-final-winners-2019/"], ["Soma", "Bejofo", 0, 0, "Americas bronze \u00b7 2019", "https://www.internationalchocolateawards.com/2019/06/americas-bean-to-bar-and-chocolatier-competition-winners-2019/"]], "id": 0, "observed": "2026-12-20"};const $=id=>document.getElementById(id),esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),key='edition/'+document.title;
+const listingID=r=>Array.from(new TextEncoder().encode(r[2]),b=>b.toString(16).padStart(2,'0')).join('')
+let storageWarning='',state={},rows,view,summary='',error=''
+try{state=JSON.parse(localStorage.getItem(key))||{}}catch{}
+if(state.records&&state.date&&!/^\d{4}-\d{2}-\d{2}$/.test(state.date)){state.importDate=state.date;delete state.date}
+rows=state.records||cfg.rows
+state.saved ||= [];state.queries ||= {}
+function persist(){try{localStorage.setItem(key,JSON.stringify(state))}catch{storageWarning='Storage unavailable. Changes last this visit.'}}
+const input=(name,title,value='',type='text',extra='')=>'<label>'+esc(title)+'<input id="'+name+'" type="'+type+'" value="'+esc(state[name]??value)+'" '+extra+'></label>',
+select=(name,title,options)=>'<label>'+esc(title)+'<select id="'+name+'">'+options.map(x=>'<option '+(state[name]===x?'selected':'')+'>'+esc(x)+'</option>').join('')+'</select></label>',
+val=id=>$(id).value.trim(),num=id=>Number(val(id)),norm=x=>String(x).normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,''),
+match=(x,q)=>norm(x).includes(norm(q)),link=(url,label)=>/^https:\/\/[^\s]+$/.test(url)?'<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(label)+' ↗</a>':'',
+map=(place)=>link('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(place),'Map'),
+btn=(name,label)=>'<button data-action="'+esc(name)+'">'+esc(label)+'</button>',
+tag=x=>'<b>'+esc(x)+'</b>',p=x=>'<p>'+esc(x)+'</p>',
+card=(r,metric,body='',follow=r[0])=>'<article>'+tag(metric)+'<h2>'+esc(r[0])+'</h2>'+p(r[1])+body+'<nav>'+link(r[2],'Original')+btn('save:'+follow,(state.saved.includes(follow)?'★ Following ':'☆ Follow ')+follow)+'</nav></article>',
+list=(a,fn)=>a.map(fn).join(''),mins=t=>Number(t.slice(0,2))*60+Number(t.slice(3,5)),time=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+let action=()=>{},after=()=>{}
+function setup(fields,render){$('controls').innerHTML=fields;view=render}
+$('k').textContent=cfg.k;$('lead').textContent=cfg.lead;$('source').textContent=cfg.source
+const vocabulary={
+ fruit:['fruit','grape','raisin','guava','berry','berries','citrus','pineapple','mango','cherry','lemon','orange'],
+ citrus:['citrus','orange','lemon','lime','grapefruit'], creamy:['creamy','yogurt','gelato','milk'],caramel:['caramel','brown sugar']
+}
+const notesOf=r=>r[1].split(' · ')[1]||r[1]
+const hasFlavor=(r,t)=>(Object.hasOwn(vocabulary,t)?vocabulary[t]:[t]).some(word=>match(notesOf(r),word))
+const originAwards=r=>cfg.awards.filter(([maker,origin])=>norm(maker)===norm(r[5])&&norm(origin)===norm(r[7]))
+const awardMatch=(r,a)=>!!r[3]&&!!r[6]&&a[2]===r[3]&&a[3]===r[6]&&originAwards(r).includes(a)
+function medal(r){
+ return list(originAwards(r),a=>{
+ const exact=awardMatch(r,a)
+ const reason=!a[2]||!a[3]?'Award record lacks harvest or cocoa percentage':a[2]!==r[3]?'Separate award for the '+a[2]+' harvest':'Different cocoa percentage'
+ return '<div class=ribbon>'+tag(exact?'Award matched · '+r[3]+' · '+r[6]+'%':reason)+link(a[5],a[4])+'</div>'
+ })
+}
+setup(input('q','Origin or maker')+input('notes','Finish','fruit citrus')+input('fee','Estimated delivery · USD',0,'number','min=0 step=0.01')+select('availability','Include',['All harvests','Priced singles','Award matches']),()=>{
+if(num('fee')<0||!val('fee'))return p('Enter delivery of zero or more.')
+const words=[...new Set(val('notes').toLowerCase().split(/[\s,]+/).filter(x=>norm(x)))]
+const overlap=r=>words.filter(t=>hasFlavor(r,t)),score=r=>overlap(r).length,cost=r=>r[4]?r[4]+num('fee'):Infinity
+const matches=rows.filter(r=>match([r[0],r[5],r[7],r[3]].join(' '),val('q'))&&(val('availability')==='All harvests'||(val('availability')==='Priced singles'?r[4]>0:originAwards(r).some(a=>awardMatch(r,a)))))
+if(!matches.length)return ''
+const choices=rows.map((r,i)=>btn('taste'+i,r[5]+' '+(r[3]||r[6]+'%'))).join('')
+return '<aside class="wide originTrail"><span>Priced singles first, then flavor overlap and delivered cost.</span><span>Use a favorite’s tasting notes</span>'+choices+'</aside>'+list(matches.sort((a,b)=>Number(!!b[4])-Number(!!a[4])||score(b)-score(a)||cost(a)-cost(b)||b[3]-a[3]),r=>{
+const current=rows.filter(x=>norm(x[7])===norm(r[7])&&x[3]>r[3]&&x[4]>0).sort((a,b)=>b[3]-a[3])[0]
+return card(r,(r[3]||'Undated')+' · '+score(r)+' of '+words.length+' notes','<div class=bar aria-hidden=true>'+Array.from({length:10},(_,i)=>'<span style="opacity:'+Math.max(.13,Math.min(1,r[6]/10-i))+'"></span>').join('')+'</div>'+p('Shared notes · '+(overlap(r).join(', ')||'none'))+p(isFinite(cost(r))?'Bar + entered delivery $'+cost(r).toFixed(2):'Excluded from costs · no verified offer')+medal(r)+(current&&r[3]?link(current[2],'Open '+current[3]+' harvest at '+current[5]):''),r[7])
+})})
+action=a=>{
+ if(!a.startsWith('taste'))return
+ const r=rows[+a.slice(5)]
+ const flavors=Object.keys(vocabulary).filter(t=>hasFlavor(r,t))
+ state.notes=$('notes').value=[...new Set([...flavors,...notesOf(r).replace(/\band\b/g,'').toLowerCase().split(/[\s,]+/).filter(Boolean)])].join(' ')
+ state.q=$('q').value=''
+ state.availability=$('availability').value='All harvests'
+}
+
+function draw(){
+ let html=view();$('undo').hidden=!state.rollback
+ $('changes').innerHTML=state.unread?reviewChanges():''
+if(document.title==='A Seat at the Table')$('out').setAttribute('aria-live','polite')
+ $('out').innerHTML=html||'<article>No results. Try a broader search or restore the local edition.</article>'
+ summary=[...document.querySelectorAll('section input,section select')].filter(x=>x.value).map(x=>x.labels[0].firstChild.textContent+' · '+x.value).join('\n')+'\n'+$('out').innerText.replace(/(?:☆ Follow |★ Following |Cancel stop|Mark phrase).*$/gm,'')+'\n'+[...$('out').querySelectorAll('a')].map(a=>a.href).join('\n')
+ $('notice').innerHTML=(navigator.onLine?'':'Offline · originals require a connection. ')+esc(storageWarning+' '+error)+' '+(Date.now()-(Math.min(state.importTime||Infinity,Date.parse(state.observed||cfg.observed)))>604800000?'Older than a week · check originals. ':'')+(state.records?'Imported '+esc(state.importDate||new Date(state.importTime).toLocaleDateString())+(state.observed?' · source '+esc(state.observed):' · source date unverified'):esc(cfg.observed)+' · snapshot')+' · '+state.saved.length+' followed '+btn('copy','Copy results')+(state.saved.length?'<div>'+state.saved.map(x=>btn('jump:'+x,'Recall '+x)+btn('remove:'+x,'Forget '+x)).join('')+'</div>':'')
+ after()
+}
+$('controls').oninput=e=>{state.position=0;state[e.target.id]=e.target.value;persist();draw()}
+document.addEventListener('click',async e=>{
+ let a=e.target.dataset.action;if(!a)return
+ let x=a.slice(5)
+ if(a==='read'){delete state.previous;state.unread=false;state.lastBuilt=rows;persist();draw();return}
+ if(a==='copy'){try{await navigator.clipboard.writeText(summary);e.target.textContent='Copied'}catch{prompt('Copy results',summary)}return}
+ if(a.startsWith('save:')){
+state.queries['@'+x]=Object.fromEntries([...document.querySelectorAll('#controls input,#controls select,#controls textarea')].map(el=>[el.id,el.value]))
+if(document.title==='A Seat at the Table')state.queries['@'+x].position=state.position||0;state.saved=state.saved.includes(x)?state.saved.filter(y=>y!==x):[...state.saved,x]
+ }else if(a.startsWith('jump:')){
+for(let [id,value] of Object.entries(state.queries['@'+x]||{q:x})){if(id==="position")state.position=value;else if($(id))$(id).value=state[id]=value}
+}else if(a.startsWith('remove:'))state.saved=state.saved.filter(y=>y!==a.slice(7))
+ else action(a)
+ persist();draw();[...document.querySelectorAll('button')].find(b=>b.dataset.action===a)?.focus({preventScroll:true})
+})
+$('download').onclick=()=>{let a=document.createElement('a');a.download=document.title+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(rows,null,2)]));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b)
+const safeURL=u=>{try{let a=new URL(u);return a.protocol==='https:'&&!a.username&&!a.password&&!!a.hostname}catch{return false}}
+function validate(data){
+ const template=cfg.rows[0],clock=t=>/^([01]\d|2[0-3]):[0-5]\d$/.test(t)
+ const date=t=>/^\d{4}-\d\d-\d\d$/.test(t)&&new Date(t).toISOString().startsWith(t)
+ if(!Array.isArray(data)||!data.length||data.length>500)throw Error('Record count')
+ const unique=new Map()
+ for(const r of data){
+  if(!Array.isArray(r)||r.length!==template.length||!template.every((v,i)=>typeof r[i]===typeof v&&(!Array.isArray(v)||Array.isArray(r[i])&&r[i].every(y=>typeof y==='string')))||!r[0].trim()||!r[1].trim()||r.some(v=>typeof v==='number'&&(!Number.isFinite(v)||v<0))||!safeURL(r[2]))throw Error('Shape')
+  const extra={1:[6],2:[6],4:[7,8,9],6:[7],9:[6],12:[5,7,10],13:[6],14:[4],16:[6],17:[5],20:[8]}[cfg.id]||[]
+  if(extra.some(i=>r[i]&&!safeURL(r[i])))throw Error('Link')
+  let ok=true
+  switch(cfg.id){
+   case 0:ok=r[6]<=100&&Number.isInteger(r[3]);break
+   case 2:ok=['Observed encounter','Family update','Confirmed reunion','Passing mention'].includes(r[4])&&!!r[5].trim()&&!!r[6]&&/^\d{4}-(0[1-9]|1[0-2])$/.test(r[3]);break
+   case 3:ok=r[3]<1440&&(!r[5]&&!r[6]&&!r[7]||date(r[5])&&clock(r[6])&&(r[4]>0||r[7]>0));break
+   case 5:ok=cfg.rows.some(x=>x[3]===r[3]&&x[2]===r[2])&&r[4]<r[5];break
+   case 6:ok=r[6]>0&&r[4]<=r[6]&&(!r[5]||r[4]>r[3]);break
+   case 7:ok=!!r[3]&&!!r[5]&&r[4]>0&&r[6]>0&&Number.isInteger(r[7])&&r[7]>0;break
+   case 8:ok=r[4].length>0&&r[4].every(s=>/^[123]x .+/.test(s));break
+   case 9:ok=['Production','Replica'].includes(r[3])&&!!r[4].trim()&&!!r[5].trim();break
+   case 10:ok=r[3]<360;break
+   case 11:{let [a,b]=r[1].split('|').map(x=>x.trim());ok=clock(a)&&clock(b)&&a<b;break}
+   case 12:ok=!r[6]||!!r[7]&&Number.isFinite(Date.parse(r[6]));break
+   case 13:ok=['Online','Landline'].includes(r[3])&&(r[2].startsWith('https://vbpl.librarymarket.com/')?date(r[4])&&date(r[5])&&r[4]<r[5]&&r[6].startsWith('https://vbpl.librarymarket.com/')&&r[6]!==r[2]:!r[4]&&!r[5]&&!r[6]);break
+   case 15:ok=r[5].length===r[6].length&&[0,4].includes(r[5].length);break
+   case 16:ok=r[5]<=1440;break
+   case 17:ok=!r[7]||Number.isFinite(Date.parse(r[7]));break
+   case 18:ok=r[3]==='Interior'?!r[4]&&!r[5]:r[3]==='Exterior'&&r[4]&&/^-?[\d.]+,-?[\d.]+$/.test(r[5]);break
+   case 19:ok=!!r[3].trim()&&['InStock','OutOfStock','Unknown'].includes(r[10]);break
+   case 20:ok=date(r[3])&&clock(r[4])&&clock(r[5])&&r[4]<r[5]&&(!r[7]||!!r[8])&&!!r[9].trim()&&r[10].every(x=>x.split('|').length===2&&x.split('|')[0].trim()&&safeURL(x.split('|')[1]));break
+  }
+  if(!ok)throw Error('Fields')
+  unique.set(JSON.stringify(r),r)
+ }
+ const result=[...unique.values()]
+ if([19,20].includes(cfg.id)&&new Set(result.map(r=>r[2])).size!==result.length)throw Error('Conflicting listings')
+ return result
+}
+const recordKey=r=>JSON.stringify([norm(r[0]),cfg.id===7?r[5]:'',...[0,2,3,6,7,17,19,20].includes(cfg.id)?[r[2],cfg.id===6?r[3]:cfg.id===17?r[5]:'']:[]])
+function watched(subject,r){
+ if(match(r[0],subject))return true
+ const fields={0:[7],1:[5],2:[5],7:[3],9:[4,5],12:[3],17:[4],19:[3],20:[1,6,7,10]}[cfg.id]||[]
+ return fields.some(i=>match(r[i],subject))
+}
+function reviewChanges(){
+ let old=state.previous||state.lastBuilt
+ if(!old||same(old,rows))return ''
+ let before=new Map(old.map(r=>[recordKey(r),r])),changes=[]
+ for(const r of rows){
+  const prior=before.get(recordKey(r));before.delete(recordKey(r))
+  if(!same(r,prior))changes.push([r,prior?'Updated':'Added',prior])
+ }
+ before.forEach(r=>changes.push([r,'Removed']))
+ if(!changes.length)return ''
+ const tracked=([r])=>state.saved.some(s=>watched(s,r))
+ changes.sort((a,b)=>Number(tracked(b))-Number(tracked(a)))
+ return '<details class="changes"><summary>'+changes.length+(changes.length===1?' change':' changes')+' · '+changes.filter(tracked).length+' followed</summary>'+changes.map(([r,status,prior])=>{
+ let details=prior?r.map((v,i)=>same(v,prior[i])?'':p(String(prior[i]||'—')+' → '+String(v||'—'))).join(''):p(r[1])
+ return '<section class="change">'+tag(status+(tracked([r])?' · followed':''))+link(r[2],r[0])+details+'</section>'
+ }).join('')+btn('read','Mark changes read')+'</details>'
+}
+function applyRecords(data,sourceTime){
+ const next=validate(data),old=rows
+ if(same(old,next)&&sourceTime){error='Local edition is unchanged.';return}
+ const prior=JSON.stringify(state)
+ rows=next
+ try{
+  view()
+  if(!same(old,next)){
+   state.rollback={records:old,observed:state.observed||(state.records?null:cfg.observed),importDate:state.importDate||cfg.observed,importTime:state.importTime}
+   state.previous=old;state.unread=true
+  }
+  state.importTime=Date.now();state.observed=sourceTime||null;state.records=rows
+  state.importDate=new Date().toLocaleDateString()
+  localStorage.setItem(key,JSON.stringify(state))
+ }catch(e){rows=old;state=JSON.parse(prior);throw e}
+ error=''
+ if([11,19,20].includes(cfg.id)&&!same(old,next))location.reload()
+}
+$('upload').onchange=async e=>{
+ try{
+  $('notice').textContent='Loading records…'
+  const file=e.target.files[0];if(!file||file.size>1500000)throw Error()
+  applyRecords(JSON.parse(await file.text()))
+ }catch{error='Import failed. Kept previous records.'}
+ e.target.value='';draw()
+}
+$('undo').onclick=()=>{
+ const prior=JSON.stringify(state)
+ try{
+  Object.assign(state,state.rollback)
+  for(const k of ['previous','rollback','unread'])delete state[k]
+  localStorage.setItem(key,JSON.stringify(state));location.reload()
+ }catch{state=JSON.parse(prior);error='Restore failed. Kept previous records.';draw()}
+}
+$('restore').onclick=()=>{
+ for(let k of ['rollback','records','previous','lastBuilt','observed','importTime','importDate','unread'])delete state[k]
+ persist();location.reload()
+}
+$('refresh').onclick=async()=>{
+ const control=$('refresh');control.disabled=true
+ $('notice').textContent='Checking local edition…'
+ const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),9000)
+ try{
+  const response=await fetch('./edition.json',{cache:'no-store',signal:abort.signal,redirect:'error'})
+  if(!response.ok)throw Error()
+  const data=await response.json()
+  if(data.tool!==document.title||!Number.isFinite(Date.parse(data.observed))||Date.parse(data.observed)>Date.now()+86400000)throw Error()
+  if(Date.parse(data.observed)<Date.parse(state.observed||cfg.observed))throw Error()
+  applyRecords(data.rows,data.observed)
+ }catch{error='Update unavailable. Kept previous records. Retry when connected.'}
+ finally{clearTimeout(timer);control.disabled=false;draw()}
+}
+$('refresh').hidden=!/^https?:$/.test(location.protocol)
+if(!$('refresh').hidden&&'serviceWorker' in navigator){
+ navigator.serviceWorker.register('./worker.js').then(()=>navigator.serviceWorker.ready).then(()=>$('cache').textContent='Offline copy ready.').catch(()=>$('cache').textContent='Offline copy unavailable. Keep the local folder.')
+}
+if(!state.records){
+ if(state.lastBuilt&&!same(state.lastBuilt,rows)){state.previous=state.lastBuilt;state.unread=true}
+ state.lastBuilt=rows;persist()
+}
+
+window.onoffline=window.ononline=draw;draw()
+</script></body></html>
