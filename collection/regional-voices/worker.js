@@ -1,4 +1,4 @@
-const root=self.registration.scope, prefix='local-edition:'+root, version=prefix+'@2282c01223fb1bc3'
+const root=self.registration.scope, prefix='local-edition:'+root, version=prefix+'@2282c01223fb1bc3i'
 const assets=['index.html',"111.mp3","156.mp3","399.mp3"].map(p=>new URL(p,root).href)
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const store=await caches.open(version)
@@ -27,3 +27,5 @@ self.addEventListener('fetch',event=>{
   return cached
  })())
 })
+
+/*touch-v1*/
