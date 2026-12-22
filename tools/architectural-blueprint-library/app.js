@@ -51,6 +51,14 @@ function valid(s){
  return s?.pair?.length && s.pair.every(c=>sheet(c.id)?.rev===c.rev)
 }
 async function init(){
+ // Do not let a tap capture an undo entry before the index and saved crop exist.
+ const controls=document.querySelectorAll('button,select')
+ const lock=busy=>{
+   controls.forEach(el=>el.disabled=busy)
+   stage.inert=busy
+   $('main').setAttribute('aria-busy',String(busy))
+ }
+ lock(true)
  try{
  const response=await fetch('data/index.json')
  if(!response.ok)throw Error()
@@ -86,8 +94,11 @@ async function init(){
  btn.append(thumb,label,document.createElement('b'))
  btn.onclick=()=>select(r);nav.append(btn)
  }
+ lock(false)
  render()
  }catch{
+ lock(true)
+ $('main').setAttribute('aria-busy','false')
  $('#name').textContent='Library unavailable';$('#loading').hidden=true
  tell('No drawing records available. Reload to try again.')
  $('#message').append(Object.assign(document.createElement('button'),{textContent:'Retry',onclick:()=>location.reload()}))
