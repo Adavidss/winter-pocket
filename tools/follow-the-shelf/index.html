@@ -74,7 +74,7 @@ article.row:hover{background:#fcf4e7}
 :focus-visible{outline:3px solid #135ccc;outline-offset:2px}button:active:not(:disabled){filter:brightness(.9)}
 </style>
 <main><link rel="stylesheet" href="edition.css">
-<header><div class="signature"><small>READING TRAILS</small><h1>Follow the Shelf</h1></div><button id=undo>Undo</button><button id=reset>Reset</button><button id=find>Find</button><button id=surprise>Surprise me</button></header>
+<header><div class="signature"><small>READING TRAILS</small><h1>Follow the Shelf</h1></div><button disabled id=undo>Undo</button><button disabled id=reset>Reset</button><button disabled id=find>Find</button><button disabled id=surprise>Surprise me</button></header>
 <div id=msg role=status></div><div id=panel></div><div id=app>Opening shelf…</div></main>
 <script>
 const $=id=>document.getElementById(id), esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -410,6 +410,7 @@ async function init(){
  try{let r=await fetch('/data');if(!r.ok)throw Error();let out=await r.json();if(ticket!==seq)return;load(out);cancel()}
  catch{if(ticket!==seq)return;online=false;$('msg').innerHTML='Offline · '+btn('Retry','retry');const cached=restoreItem('cache',null);if(!cached){$('app').textContent='Reconnect to open your shelf.';return}db=cached;B=db.books}
  render()
+ for(const id of ['find','surprise','reset'])$(id).disabled=false
 }
 window.ononline=init;init()
 </script>
