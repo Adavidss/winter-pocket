@@ -107,7 +107,7 @@ summary{min-height:36px;padding:8px 0}
 <label><input type=checkbox id=only> Verified independent only</label>
 <small id=count role=status></small><button id=extend hidden></button></article>
 <div id=compare></div><div id=detail></div><div id=stops></div>
-<footer><b id=date></b><p>OSRM driving estimates exclude traffic, parking and service. Pins are road approaches. Entrances and opening status unconfirmed.</p><details><summary>Coverage & credits</summary>
+<style>main[aria-busy=true] footer{visibility:hidden}main[aria-busy=true] #map:after{content:"Tracing the Raleigh route…";position:absolute;inset:0;display:grid;place-items:center;background:#e3ead6;color:#23473b}</style><footer><b id=date></b><p>OSRM driving estimates exclude traffic, parking and service. Pins are road approaches. Entrances and opening status unconfirmed.</p><details><summary>Coverage & credits</summary>
 16 tracked Raleigh café pins between three trip anchors. Some leads may be closed or duplicated. Verified means dated evidence for independent ownership at that address. Multiple branches alone do not establish ownership.
 <p>Map and routing © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, Overture Maps Foundation · <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a> · <a href="data.json">adapted road data</a>. Modified Overture Places including Meta, Microsoft, Foursquare and Overture contributors · <a href="CDLA.txt">CDLA Permissive 2.0</a> · <a href="Apache.txt">Apache 2.0</a>. <a href="https://project-osrm.org/">OSRM</a></p></details></footer></aside></main>
 <script src="app.js"></script></html>

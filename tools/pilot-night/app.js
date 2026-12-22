@@ -90,7 +90,41 @@ const previous=read('lengths',{})
 let seen=read('known',null), dragging=false, loading=false
 const year=r=>r.premiered?.slice(0,4)||'Undated'
 /* bindings: cinema */
+// Work from the top of the current page. Discard any jobs from replaced
+// shelf rows before painting. Existing encoded impressions are reused.
 const jacketPrint=(()=>{
+ const queue=new Map()
+ let sequence=0,scheduled=false,rendered=new Map()
+ function drain(){
+   const start=performance.now()
+   for(const [job,entry] of queue){
+    const slot=document.querySelector('img[data-jacket="'+job+'"]')
+    queue.delete(job)
+    if(!slot)continue
+    slot.outerHTML=impression(entry)
+    if(performance.now()-start>8)break
+   }
+   scheduled=queue.size>0
+   if(scheduled)requestAnimationFrame(drain)
+ }
+ function impression({key,r,e}){
+   if(!rendered.has(key)){
+     if(rendered.size>=240)rendered.delete(rendered.keys().next().value)
+     rendered.set(key,cutJacket(r,e))
+   }
+   return rendered.get(key)
+ }
+ return (r,e=r)=>{
+   const key=JSON.stringify([r.id,r.name,r.title,r.genres,r.premiered,e.id,e.title,e.year,e.lang])
+   if(rendered.has(key))return rendered.get(key)
+   if(!scheduled){scheduled=true;requestAnimationFrame(drain)}
+   const id=++sequence
+   queue.set(id,{key,r,e})
+   return '<img class="woodcut" aria-hidden="true" alt="" data-jacket="'+id+'">'
+ }
+})()
+
+const cutJacket=(()=>{
  const cache=new Map(),ctx=document.createElement('canvas').getContext('2d')
  const seq=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
  const rect=(x,y,w,h,c,r=0)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>'

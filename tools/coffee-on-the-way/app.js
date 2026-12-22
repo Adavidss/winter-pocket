@@ -243,6 +243,12 @@ function draw(){
  }
 }
 async function init(){
+ // Keep the distance budget in the same place while the roads load.
+ const root=$('main')
+ root.inert=true
+ root.setAttribute('aria-busy','true')
+ if(innerWidth<=850)$('#dock').prepend($('#slider'))
+ $('#budget').textContent='…'
  d=JSON.parse(await loadArchive())
  d.shops.forEach((x,n)=>{
   x.i=n+3;x.snap=d.snap[x.i][0];x.status=classify(x)
@@ -272,9 +278,17 @@ async function init(){
  }
  render()
  function layout(){(innerWidth<=850?$('#dock'):$('article')).prepend($('#slider'));draw()}
- layout();window.addEventListener('resize',layout);new ResizeObserver(draw).observe($('#map'))
+ layout();root.inert=false;root.removeAttribute('aria-busy');window.addEventListener('resize',layout);new ResizeObserver(draw).observe($('#map'))
 }
-init().catch(e=>{$('#error').textContent='Route data unavailable. Reload to try again.';console.error(e)})
+init().catch(()=>{
+ const root=$('main')
+ root.inert=false;root.removeAttribute('aria-busy')
+ root.querySelectorAll('select,input,button').forEach(el=>el.disabled=true)
+ $('#direct').textContent='Routes unavailable.'
+ const retry=document.createElement('button')
+ retry.textContent='Retry routes';retry.onclick=()=>location.reload()
+ $('#error').replaceChildren(retry)
+})
 
 async function loadArchive(){
  async function payload(name){

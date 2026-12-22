@@ -75,7 +75,7 @@ async function init(){
  const btn=document.createElement('button')
  btn.title=r.name+' · '+r.view
  btn.setAttribute('aria-label',r.survey+' sheet '+r.number+' '+r.view)
- const thumb=new Image();thumb.src='data/s'+r.file;thumb.alt=''
+ const thumb=new Image();thumb.fetchPriority='low';thumb.src='data/s'+r.file;thumb.alt=''
  const label=document.createElement('span')
  label.textContent=String(r.number).padStart(2,'0')+' '+r.view
  if(r.number===1){
@@ -145,6 +145,11 @@ function render(){
  if(image?.dataset.id!==r.id){
  if(image)image.removeAttribute('src')
  const next=image=new Image()
+ const preview=new Image()
+ preview.fetchPriority='high';preview.alt='';preview.setAttribute('aria-hidden','true')
+ preview.id='quickPlate';preview.src='data/s'+r.file
+ next.fetchPriority='high'
+ next.style.visibility='hidden'
  next.dataset.id=r.id;next.alt=r.name+' · '+r.view
  $('#error').hidden=true;$('#loading').hidden=false
  $('#fallback').href=r.url
@@ -153,8 +158,9 @@ function render(){
  if(next!==image)return
  $('#loading').hidden=true;$('#error').hidden=!!next.naturalWidth
  next.hidden=!next.naturalWidth
+ if(next.naturalWidth){next.style.visibility='';preview.remove()}
  }
- $('#paper').replaceChildren(next);next.src='data/'+r.file
+ $('#paper').replaceChildren(next,preview);next.src='data/'+r.file
  }
  draw()
  if(!peek)store()
@@ -179,6 +185,8 @@ function draw(){
  $('output').value=Math.round(c.z*100)+'%'
  $('#detail').disabled=c.z===4
  $('#detail').setAttribute('aria-label',$('output').value+' of fit. Zoom to 400%')
+ const preview=$('#quickPlate')
+ if(preview){preview.width=w;preview.height=h;preview.style.transform=image.style.transform}
  $('#minus').disabled=c.z<=1;$('#plus').disabled=c.z>=16
  const dx=(swap?stage.clientHeight:stage.clientWidth)/(2*k*w),dy=(swap?stage.clientWidth:stage.clientHeight)/(2*k*h)
  c.bounds=[Math.max(0,c.x-dx),Math.max(0,c.y-dy),Math.min(1,c.x+dx),Math.min(1,c.y+dy)]
@@ -218,7 +226,7 @@ $('#plus').onclick=()=>zoom(1.5)
 $('#minus').onclick=()=>zoom(1/1.5)
 $('#fit').onclick=()=>{remember();Object.assign(current(),fresh(record()));render()}
 $('#rotate').onclick=()=>{remember();current().r=(current().r+90)%360;render()}
-$('#retry').onclick=()=>{image=null;render()}
+$('#retry').onclick=()=>{image=null;render();stage.focus({preventScroll:true})}
 $('#undo').onclick=()=>{state=undo.pop();tell('');render()}
 $('#pin').onclick=()=>{
  remember()

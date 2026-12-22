@@ -86,8 +86,18 @@ body{--bg:#fcf2d9;--fg:#123e4a}
   }
   .Press .scan-credit{display:none}
   #form select,#form input{min-height:46px}#form label{line-height:1.3}#out a{min-height:44px}#out article small{line-height:1.46}#out button[aria-pressed=true]{outline-offset:2px}.Press .export #print{min-height:46px}.Press #proof:not(.zoom) figure{touch-action:pan-x pan-y}.Press #proof.zoom{touch-action:pan-x pan-y}.Press #proof canvas{touch-action:pan-x pan-y}.Press .scan-credit{font-size:.92rem}.Press #sides button{min-height:44px}</style><body class=Press><main><header><div><small>American travel / Print workshop</small><h1>Postcard Press</h1></div><svg class="scene" aria-hidden="true" viewBox="0 0 320 128"><g transform="translate(69 31) rotate(-12)"><rect x="0" y="0" width="139" height="94" fill="#cd614e" rx="0"/><rect x="6" y="6" width="127" height="82" fill="#ffedc2" rx="0"/><path d="M12 81L39 34L53 50L70 24L119 81Z" fill="#427065" stroke="none" stroke-width="1"/><circle cx="94" cy="27" r="12" fill="#e4884d"/></g><g transform="translate(151 10) rotate(9)"><rect x="0" y="0" width="136" height="92" fill="#fff7da" rx="0"/><rect x="66" y="21" width="1" height="60" fill="#ac8065" rx="0"/><rect x="72" y="43" width="54" height="1" fill="#af7258" rx="0"/><rect x="72" y="54" width="54" height="1" fill="#af7258" rx="0"/><rect x="72" y="65" width="54" height="1" fill="#af7258" rx="0"/><rect x="72" y="76" width="54" height="1" fill="#af7258" rx="0"/><rect x="103" y="6" width="24" height="28" fill="#347574" rx="0"/><text x="11" y="17" font-family="monospace" font-size="10" fill="#be533b" font-weight="bold">POST CARD</text><path d="M55 18q15 -6 30 0t30 0" fill="none" stroke="#65382c" stroke-width="1"/><path d="M55 22q15 -6 30 0t30 0" fill="none" stroke="#65382c" stroke-width="1"/><path d="M55 26q15 -6 30 0t30 0" fill="none" stroke="#65382c" stroke-width="1"/><path d="M55 30q15 -6 30 0t30 0" fill="none" stroke="#65382c" stroke-width="1"/></g></svg></header>
-<div id="status" role=status>Reading the collection…</div><section id="form"></section><section id="out" aria-live="polite"></section><footer></footer></main>
-<script src="pdf.js"></script><script>const app="Press";
+<style>
+.Press main{min-height:60vh}
+.Press #form:empty{min-height:28rem}
+.Press .preparing{order:-2;display:grid;gap:12px;align-content:start;min-width:0}
+.Press .preparing:before{content:'POSTCARD PRESS  /  6 × 4';color:#623328;font:bold 12px/44px system-ui;letter-spacing:.1em}
+.Press .preparing span{display:grid;place-items:center;width:94%;aspect-ratio:1.5;background:#f9edcf;color:#16434a;border:2px dashed #965436;box-shadow:0 5px 14px #78371116;text-align:center;padding:10px}
+.Press .preparing button{min-height:44px}
+.Press #out[aria-busy=true] #proof{opacity:.68}
+.Press #out[aria-busy=true] #proof figure{pointer-events:none}
+</style>
+<div id="status" role=status>Reading the collection…</div><section id="form"></section><section id="out" aria-live="polite"><div class="preparing"><span>Opening the print shop…</span></div></section><footer></footer></main>
+<script defer src="pdf.js"></script><script>const app="Press";
 const fallback={"date": "2026-12-21", "links": [["Chicago", "https://www.loc.gov/pictures/item/97502889/"], ["St. Augustine", "https://www.loc.gov/pictures/item/2007676130/"], ["New York", "https://www.loc.gov/pictures/item/2011645088/"], ["Free to use & reuse", "https://www.loc.gov/free-to-use/travel-posters/"]], "rows": [["Chicago", 1939, "3g05158", "Buckingham Fountain", "Federal Art Project", "97502889"], ["St. Augustine", 1938, "13396", "Fort Marion", "National Park Service", "2007676130"], ["New York", 1960, "06845", "Fly TWA", "David Klein", "2011645088"]]};const $=q=>document.querySelector(q),form=$('#form'),out=$('#out'),statusBox=$('#status'),key='local-'+app
 let s={},rows,links,stamp,backup=false
 // Keep stale tabs from replacing a newer saved version. Read the actual
@@ -170,7 +180,7 @@ let imgs=[],seq=0
 function init(){
  let cities=rows.map(r=>r[0])
  form.innerHTML=field('city','Town',cities[0],cities)+field('era','Decade','1930s',['1930s','1960s','Any'])+field('second','Matching card',cities[1],['None',...cities])+field('font','Lettering','Limelight',['Limelight','Abril'])+field('hello','Front line','Greetings from','text','maxlength=22')+field('ink','Ink','Petrol',['Petrol','Rust'])+field('msg','Message','Wish you were here','text','maxlength=100')+field('addr','Address • commas split lines','','text','maxlength=80')
- imgs=rows.map(r=>{let im=new Image();im.src=r[2]+'.jpg';return im})
+ imgs=rows.map(()=>null)
  let change=form.onchange;form.onchange=e=>{if(e.target.type!=="text")change(e)}
  form.oninput=e=>{if(e.target.type==='text'){s[e.target.name]=e.target.value;refresh()}}
 }
@@ -196,16 +206,44 @@ function card(i,back){
  }
  return canvas
 }
+function loadScan(i){
+ let img=imgs[i]
+ if(!img){
+  img=imgs[i]=new Image()
+  img.src=rows[i][2]+'.jpg'
+ }
+ return img.decode().catch(e=>{if(imgs[i]===img)imgs[i]=null;throw e})
+}
+function pressStatus(message,retry){
+ out.removeAttribute('aria-busy')
+ const plate=document.createElement('div'),note=document.createElement('span')
+ plate.className='preparing';note.textContent=message;plate.append(note)
+ if(retry){
+  const b=document.createElement('button');b.textContent='Retry preview';b.onclick=draw;plate.append(b)
+ }
+ out.replaceChildren(plate)
+ return plate
+}
 async function draw(){
+ out.removeAttribute('aria-busy')
+ const lastProof=$('#proof'),offset=lastProof?.scrollLeft||0
+ const zoomed=lastProof?.classList.contains('zoom')
+
  let n=++seq,i=rows.findIndex(r=>r[0]===s.city),j=rows.findIndex(r=>r[0]===s.second)
- if(s.addr.split(',').length>6){out.textContent='Use up to six address lines.';return}
- if(i<0){out.textContent='Choose an available town.';return}
- if(s.era!=='Any'&&Math.floor(rows[i][1]/10)*10+'s'!==s.era){out.innerHTML='No scan in this decade. '+btn('any','Show all decades');$('#any').onclick=()=>{s.era='Any';form.querySelector('[name=era]').value='Any';refresh()};return}
+ if(s.addr.split(',').length>6){pressStatus('Use up to six address lines.');return}
+ if(i<0){pressStatus('Choose an available town.');return}
+ if(s.era!=='Any'&&Math.floor(rows[i][1]/10)*10+'s'!==s.era){pressStatus('No scan in this decade.').insertAdjacentHTML('beforeend',btn('any','Show all decades'));$('#any').onclick=()=>{s.era='Any';form.querySelector('[name=era]').value='Any';refresh()};return}
  let set=j<0||i===j?[i]:[i,j]
- out.textContent='Preparing scans…'
+ if(!lastProof)pressStatus('Preparing scans…')
+ else{
+  out.querySelectorAll('button').forEach(b=>b.disabled=true)
+  $('#print').textContent='Updating preview…'
+ }
+ out.setAttribute('aria-busy','true')
  try{
- await Promise.all([...set.map(k=>imgs[k].decode()),document.fonts.load('80px '+s.font)])
+ await Promise.all([...set.map(loadScan),document.fonts.load('80px '+s.font)])
  if(n!==seq)return
+ out.removeAttribute('aria-busy')
  out.innerHTML='<div class="row export">'+btn('print','Export '+set.length+' × two-sided PDF')+btn('zoom','Toggle full resolution')+'</div><p>6 × 4 in · 300 ppi · dashed ¼ in guide stays off the print. Print at 100%. Matching card uses the same ink and text across decades.</p><p>Library of Congress • no known publication restrictions. '+link(3)+' <a href="'+(s.font==='Abril'?'abril-fatface':'limelight')+'.txt">Font licence</a></p><div id="proof" tabindex="0" role="region" aria-label="Postcard preview"></div>'
  out.insertAdjacentHTML('beforeend','<p class=scan-credit>Poster scans · '+set.map(link).join(' · ')+'</p>')
  let pages=[];out.querySelector('.export').insertAdjacentHTML('beforeend','<button id=png>Save PNG</button>')
@@ -223,6 +261,8 @@ async function draw(){
  }
  ;['front','back','both'].forEach((id,i)=>$('#'+id).onclick=()=>{sides(i);save()})
  sides(s.proofMode??2)
+ if(zoomed){$('#proof').classList.add('zoom');$('#zoom').textContent='Fit preview'}
+ $('#proof').scrollLeft=offset
  for(const fig of out.querySelectorAll('figure')){
  fig.onclick=()=>{
    if($('#proof').classList.contains('zoom'))return
@@ -238,11 +278,12 @@ async function draw(){
  })
  $('#zoom').onclick=()=>{const zoomed=$('#proof').classList.toggle('zoom');$('#zoom').textContent=zoomed?'Fit preview':'Toggle full resolution'}
  $('#print').onclick=()=>{
+ if(!window.jspdf?.jsPDF){$('#print').textContent='PDF unavailable · save a PNG';return}
  let doc=new jspdf.jsPDF({unit:'in',format:[6,4],orientation:'landscape'})
  pages.forEach((p,i)=>{if(i)doc.addPage([6,4],'landscape');doc.addImage(p.toDataURL('image/jpeg',.98),'JPEG',0,0,6,4)})
  doc.save('Postcards.pdf')
  }
- }catch{if(n===seq)out.textContent='Scan or font unavailable. Reconnect and reload.'}
+ }catch{if(n===seq)pressStatus('Scan or font unavailable. Your changes are still here.',true)}
 }
 
 start()</script></body></html>

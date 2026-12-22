@@ -1,5 +1,5 @@
 // Only manage this app's cache. Install all the files as one matching edition.
-const scope=self.registration.scope, prefix=scope+'atelier-',name=prefix+'8e315e1b8944ec7e', legacy="Press-f231a3d6e367i"
+const scope=self.registration.scope, prefix=scope+'atelier-',name=prefix+'b799301ba997c5d8', legacy="Press-f231a3d6e367i"
 const files=["06845.jpg", "13396.jpg", "3g05158.jpg", "PDF-LICENSE.txt", "abril-fatface.txt", "abril-fatface.woff2", "index.html", "limelight.txt", "limelight.woff2", "pdf.js", "records.json", "./", "touch.png"]
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const bucket=await caches.open(name)

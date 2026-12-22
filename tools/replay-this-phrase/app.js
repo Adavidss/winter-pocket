@@ -55,6 +55,8 @@ function stop(){
  rows=[];history=[];origin=null;start=end=0
 }
 async function library(){
+ const section=document.querySelector('main section')||document.querySelector('section')
+ section.hidden=true
  stop()
  const id=seq
  $('dial').hidden=true
@@ -70,7 +72,7 @@ async function library(){
  try{saved=JSON.parse(notebook.getItem(key))}catch{}
  $('kind').disabled=false
  populate(true)
- }catch{if(id===seq)note('Library unavailable. Reconnect and reload.')}
+ }catch{if(id===seq)note('Library unavailable. Reconnect and reload.')}finally{if(id===seq||episode)section.hidden=false}
 }
 function searchLibrary(){
  const normalize=t=>t.normalize('NFKC').toLowerCase().trim()

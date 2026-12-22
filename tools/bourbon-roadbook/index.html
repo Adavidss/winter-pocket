@@ -6,6 +6,14 @@
 <link rel="stylesheet" href="edition.css">
 <header><div class="signature"><small>PRICE JOURNAL</small><h1>Bourbon Roadbook</h1></div><button id=undo>Undo</button><button id=reset>Reset</button></header>
 <p role=status id=warning></p>
+<style>
+#cellarLoad{display:grid;gap:12px;margin:14px 0;color:#64351d;align-content:start;min-height:75svh}
+#cellarLoad p{padding:22px;background:#f4e4ca;margin:0;border-block:2px solid #b58751;line-height:1.5}
+#cellarLoad strong{font-size:24px}
+#cellarLoad:not([hidden])~main{display:none}
+#cellarLoad[hidden]{display:none}
+</style>
+<div id="cellarLoad" role="status"><p><strong>Opening the cellar…</strong><br>Reading the bottle list and saved prices.</p></div>
 <main>
 <section>
 <article>
@@ -50,4 +58,13 @@
 <label><input type=checkbox id=size checked> 750 mL only</label>
 </div><div id=custom hidden><label>US city and state only<input maxlength=60 id=town placeholder="Boise, ID"></label><button id=add>Use city</button></div><div id=results></div></dialog>
 <script src=catalog.js></script><script src=shops.js></script><script src=fuel.js></script><script src=app.js></script>
+<script>
+const opening=document.getElementById('cellarLoad')
+if(document.getElementById('bottle').textContent.trim())opening.hidden=true
+else{
+ opening.querySelector('p').textContent='The bottle list did not load. Your saved prices are still on this device.'
+ const retryList=document.createElement('button')
+ retryList.textContent='Try again';retryList.onclick=()=>location.reload();opening.append(retryList)
+}
+</script>
 </body></html>
