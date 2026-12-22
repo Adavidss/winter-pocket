@@ -1,93 +1,219 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name=viewport content="width=device-width,initial-scale=1"><link rel="apple-touch-icon" sizes="180x180" href="touch.png"><title>Side Deck</title><style>*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--paper);color:var(--ink);font: 1.08rem/1.55 system-ui;overflow-wrap:anywhere}main{max-width:1100px;margin:auto;padding:clamp(16px,4vw,58px)}header{border-top:7px solid;padding:1.6rem 0}small,b{font: bold .84em/1.55 ui-monospace,monospace;letter-spacing:.065em;text-transform:uppercase;color:var(--accent)}h1,h2{font-family:var(--font);line-height:1.06;letter-spacing:-.035em;margin:.3em 0}h1{font-size:clamp(2.5rem,8vw,6rem)}h2{font-size:1.65em}p{margin:.6em 0;max-width:65ch}section,nav,#notice{display:flex;gap:.7rem;flex-wrap:wrap;align-items:end}section{padding:1rem;background:var(--ink);color:var(--paper);border-radius:var(--radius)}label{flex:1 1 160px;display:block;font-weight:600}input,select,textarea,audio{display:block;width:100%;margin-top:.3em}button,input,select,textarea,a,summary{font:inherit;padding:.62em;min-height:46px;border:1px solid;border-radius:var(--radius);max-width:100%}button,summary,a{cursor:pointer;background:transparent;color:inherit}button:hover,a:hover{background:var(--ink);color:var(--paper)}a{display:inline-block;color:var(--accent);margin:3px}#notice{align-items:center;font-size:.92em;padding:1rem 0}#out{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,365px),1fr));gap:1rem}article{padding:clamp(15px,3vw,32px);background:color-mix(in srgb,var(--paper),var(--ink) 5%);border-radius:var(--radius);border-top:3px solid var(--accent)}nav,footer{margin-top:1.5em}*:focus-visible{outline:4px solid #e66500;outline-offset:3px}meter{width:100%;height:1.8em}.wide{grid-column:1/-1}textarea{height:9em}
+<!doctype html><html lang=en><meta charset=utf-8><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name=viewport content="width=device-width,initial-scale=1"><link rel="icon" sizes="180x180" type="image/png" href="touch.png"><meta name="theme-color" content="#261c47"><link rel="apple-touch-icon" sizes="180x180" href="touch.png"><title>Side Deck</title><style>*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--paper);color:var(--ink);font: 1.08rem/1.55 system-ui;overflow-wrap:anywhere}main{max-width:1100px;margin:auto;padding:clamp(16px,4vw,58px)}header{border-top:7px solid;padding:1.6rem 0}small,b{font: bold .84em/1.55 ui-monospace,monospace;letter-spacing:.065em;text-transform:uppercase;color:var(--accent)}h1,h2{font-family:var(--font);line-height:1.06;letter-spacing:-.035em;margin:.3em 0}h1{font-size:clamp(2.5rem,8vw,6rem)}h2{font-size:1.65em}p{margin:.6em 0;max-width:65ch}section,nav,#notice{display:flex;gap:.7rem;flex-wrap:wrap;align-items:end}section{padding:1rem;background:var(--ink);color:var(--paper);border-radius:var(--radius)}label{flex:1 1 160px;display:block;font-weight:600}input,select,textarea,audio{display:block;width:100%;margin-top:.3em}button,input,select,textarea,a,summary{font:inherit;padding:.62em;min-height:46px;border:1px solid;border-radius:var(--radius);max-width:100%}button,summary,a{cursor:pointer;background:transparent;color:inherit}button:hover,a:hover{background:var(--ink);color:var(--paper)}a{display:inline-block;color:var(--accent);margin:3px}#notice{align-items:center;font-size:.92em;padding:1rem 0}#out{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,365px),1fr));gap:1rem}article{padding:clamp(15px,3vw,32px);background:color-mix(in srgb,var(--paper),var(--ink) 5%);border-radius:var(--radius);border-top:3px solid var(--accent)}nav,footer{margin-top:1.5em}*:focus-visible{outline:4px solid #e66500;outline-offset:3px}meter{width:100%;height:1.8em}.wide{grid-column:1/-1}textarea{height:9em}
 
-@media(max-width:520px){header{padding:1.1em 0}h1{font-size:2.18em}label{flex-basis:100%}section{padding:.85em}.a19 section label{flex-basis:45%}.a19 section label:first-child{flex-basis:100%}#notice{gap:.35em}nav{margin-top:.6em}}
-@media(min-width:900px){.a1 main,.a5 main,.a8 main,.a10 main,.a11 main,.a16 main,.a20 main{display:grid;grid-template-columns:32% 1fr;column-gap:2em;align-items:start}.a1 header,.a5 header,.a8 header,.a10 header,.a11 header,.a16 header,.a20 header,footer{grid-column:1/-1}section{grid-row:2/4;align-content:start}section label{flex-grow:1}#out{grid-column:2}#notice{grid-column:2}}
-.a13 #out{display:block}.a13 #out>button{width:100%;background:#002e94;color:white}.a13 nav{display:block}.a13 a,.a13 button{width:100%}.a0 .bar{display:flex;width:min(90%,330px);gap:4px;margin:1em 0}
-.bar span{flex:1;aspect-ratio:.75;background:#4d2418;border:3px outset #794335}
-.family{text-align:center;margin-bottom:1.3em}
-.family>div{border-top:2px solid;margin-top:12px;display:flex;justify-content:center;gap:.5em;flex-wrap:wrap}
-.family button{margin-top:12px}
-.a7 article b:nth-of-type(2){display:inline-block;background:var(--ink);color:var(--paper);font-size:1.7em;padding:.18em .55em}
-.a7 article meter{margin-top:1em}
-.credit{padding:.8em 0;border-block:1px solid;margin:1.4em 0;color:var(--accent)}
-.window{height:18px;background:#d6c7d6;position:relative}
-.window strong{position:absolute;background:#8d2856;top:0;bottom:0}
-.courts{display:flex;gap:.5em;margin:1em 0;flex-wrap:wrap}
-.courts b{border:4px double;padding:1em}
-.courts.admit b{background:#1b3025;color:#ebf7cb}
-.courts.uncertain b{border-style:dashed}
-.a18 article h2{font-size:2em;font-style:italic}
-.a6 article h2{font-family:system-ui}
-.a6 article b{font-family:ui-monospace,monospace}
-.a12 article h3{font-variant-numeric:tabular-nums;color:#c2cddd}
-.a14 article h2{font-family:serif}
-@media(min-width:900px){.a2 article{display:grid;grid-template-columns:32% 1fr;column-gap:4%}.a2 article p,.a2 article nav{grid-column:2}.a2 article nav{margin-top:.6em}.a14 article{display:grid;grid-template-columns:36% 1fr;gap:1em}.a14 article h2,.a14 article b{grid-column:1}.a14 article p,.a14 article nav,.a14 article a{grid-column:2}.a14 article p{grid-row:1}.a14 article p+p{grid-row:2}.a14 article nav{margin:0}}
-.a20 section details{flex-basis:100%;width:100%}.a20 section details label{margin-top:.6em}.a20 #out .wide button{margin:.25em}
-.a13 #k,.a13 #lead{display:none}.a13 main{display:flex;flex-direction:column}.a13 #notice{order:3}.a13 footer{order:4}.a13 header{padding:.3rem 0}.a13 #out{margin-top:1em}.a13 article{padding:.8em}.a13 article b{text-transform:none;letter-spacing:0;font-family:inherit}
-@media(max-width:520px){.a13 h1{font-size:1.4em}.a13 #controls{padding:.55em;gap:.55em}.a13 label{font-size:.9em}.a13 input,.a13 select{padding:.35em;min-height:50px}.a13 article h2{font-size:1.3em}.a13 #out{margin-top:.6em}.a13 article{padding:.6em}.a13 article b{font-size:.91em}}
-#changes:empty{display:none}#changes{grid-column:1/-1;margin-bottom:1em}.change{display:block;margin:.5rem 0}.change b,.change a{color:inherit}.changes summary{font-weight:700}.a13 #changes{order:2}button[hidden]{display:none!important}
-.a15 .wind{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,7em),1fr));gap:.4em;margin-top:1em}.wind [aria-pressed=true]{background:var(--ink);color:var(--paper);font-weight:700}.a15 article{grid-column:1/-1}.a16 #out aside{padding:1em;border-block:2px solid}.a16 meter{display:block;width:100%;height:1.5em}.a16 #controls details{flex-basis:100%}.a14 .wide button{margin:.2em}
-select{-webkit-appearance:none;appearance:none;background:linear-gradient(45deg,transparent 50%,#242424 50%) right calc(.7em + 7px) center/7px 7px no-repeat,linear-gradient(135deg,#242424 50%,transparent 50%) right .7em center/7px 7px no-repeat #fff;color:#161616;padding-right:1.6em}select:focus-visible{outline-offset:3px}.a13 select{min-height:58px;padding-right:1.5em}@media(forced-colors:active){select{appearance:auto}}
- :root{--paper:#151b1e;--ink:#f0fcff;--accent:#8ee4ff;--font:system-ui;--radius:18px}article p{border-bottom:1px dotted;padding:.3em}#out{grid-template-columns:1fr}</style><body class="a8"><main><header><small id=k></small><h1>Side Deck</h1><p id=lead></p></header><section id=controls></section><div id=notice role=status>Loading local edition…</div><div id=changes></div><div id=out></div><footer><details><summary>Sources &amp; local data</summary><p id=cache></p><button id=refresh>Check local edition</button><p>Compare the latest records in this app folder. This replaces imported records if the edition differs.</p><p id=source></p><p>Local edition · 20 Dec 2026. Check originals for changes. Imports replace this browser’s edition after validation. Use only records you have permission to use.</p><button id=download>Export records</button><label>Import JSON<input type=file accept=".json" id=upload></label><button id=undo hidden>Undo last update</button><button id=restore>Restore edition</button></details></footer></main><script>const cfg={"k": "Edison / March 2010 list", "lead": "Rebuild the Quickdraw main deck. Count every copy and price a one-off before changing slots.", "source": "Konami Edison profiles, April 2010 and Format Library IMNCS03. Same March 2010 restrictions. Ranking counts additions and adds entered cost for a pick appearing in one list. Reference prices are YGOPRODeck TCGplayer estimates at capture. Copy limits apply to known main deck cards only.", "rows": [["Quickdraw \u00b7 Dandywarrior", "40-card starting list", "https://yugiohblog.konami.com/2010/sjc/10-04-75thsjc/deck-profile-sorosh-saberians-quickdraw-dandywarrior-deck/", "2010-03", ["3x Ryko, Lightsworn Hunter", "3x Caius the Shadow Monarch", "3x Debris Dragon", "2x Quickdraw Synchron", "2x Dandylion", "2x Lonefire Blossom", "1x Cyber Valley", "1x Morphing Jar", "1x Battle Fader", "1x Gorz the Emissary of Darkness", "1x Tytannial, Princess of Camellias", "2x Pot of Avarice", "2x Book of Moon", "1x Charge of the Light Brigade", "1x Brain Control", "1x Heavy Storm", "1x Mystical Space Typhoon", "1x Foolish Burial", "3x Dimensional Prison", "2x Bottomless Trap Hole", "2x Dust Tornado", "1x Call of the Haunted", "1x Mirror Force", "1x Torrential Tribute", "1x Solemn Judgment"]], ["Quickdraw \u00b7 Light & Darkness", "Dragon variant", "https://yugiohblog.konami.com/2010/sjc/10-04-75thsjc/deck-profile-michael-smith-grants-quickdraw-light-darkness-deck/", "2010-03", ["3x Light and Darkness Dragon", "1x Tytannial, Princess of Camellias", "3x Caius the Shadow Monarch", "3x Ryko, Lightsworn Hunter", "2x Super-Nimble Mega Hamster", "2x Dandylion", "2x Debris Dragon", "1x Treeborn Frog", "2x Lonefire Blossom", "3x Quickdraw Synchron", "1x Sangan", "1x Soul Exchange", "1x Brain Control", "1x Charge of the Light Brigade", "1x Foolish Burial", "2x Book of Moon", "2x Pot of Avarice", "1x Heavy Storm", "1x Mystical Space Typhoon", "2x Trade-in", "1x Card Destruction", "2x Dimensional Prison", "1x Bottomless Trap Hole", "1x Torrential Tribute", "1x Mirror Force", "1x Trap Dustshoot"]], ["Quickdraw Plant \u00b7 HERO package", "IMNCS03 \u00b7 second place \u00b7 uploaded 29 March 2026", "https://formatlibrary.com/decks/73852", "2010-03", ["2x Caius the Shadow Monarch", "1x Card Trooper", "1x Cyber Valley", "1x D.D. Crow", "2x Dandylion", "3x Debris Dragon", "1x Destiny HERO - Plasma", "1x Elemental HERO Neos Alius", "1x Elemental HERO Stratos", "1x Evil HERO Infernal Prodigy", "1x Gorz the Emissary of Darkness", "2x Lonefire Blossom", "1x Necro Gardna", "2x Quickdraw Synchron", "1x Sangan", "1x Tytannial, Princess of Camellias", "1x Allure of Darkness", "1x Brain Control", "1x Foolish Burial", "1x Future Fusion", "1x Heavy Storm", "1x Mystical Space Typhoon", "1x Pot of Avarice", "1x Reinforcement of the Army", "1x Scapegoat", "2x Bottomless Trap Hole", "1x Dimensional Prison", "1x Mirror Force", "1x Raigeki Break", "1x Solemn Judgment", "1x Torrential Tribute", "1x Trap Dustshoot", "1x Trap Stun"]]], "limits": {"Ryko, Lightsworn Hunter": 3, "Caius the Shadow Monarch": 3, "Debris Dragon": 3, "Quickdraw Synchron": 3, "Dandylion": 2, "Lonefire Blossom": 2, "Cyber Valley": 3, "Morphing Jar": 1, "Battle Fader": 3, "Gorz the Emissary of Darkness": 1, "Tytannial, Princess of Camellias": 3, "Pot of Avarice": 3, "Book of Moon": 3, "Charge of the Light Brigade": 1, "Brain Control": 1, "Heavy Storm": 1, "Mystical Space Typhoon": 1, "Foolish Burial": 1, "Dimensional Prison": 3, "Bottomless Trap Hole": 2, "Dust Tornado": 3, "Call of the Haunted": 1, "Mirror Force": 1, "Torrential Tribute": 1, "Solemn Judgment": 1, "Light and Darkness Dragon": 3, "Super-Nimble Mega Hamster": 3, "Treeborn Frog": 2, "Sangan": 1, "Soul Exchange": 3, "Trade-in": 3, "Card Destruction": 1, "Trap Dustshoot": 1, "Card Trooper": 1, "D.D. Crow": 3, "Destiny HERO - Plasma": 3, "Elemental HERO Neos Alius": 3, "Elemental HERO Stratos": 1, "Evil HERO Infernal Prodigy": 3, "Necro Gardna": 1, "Allure of Darkness": 1, "Future Fusion": 1, "Reinforcement of the Army": 1, "Scapegoat": 1, "Raigeki Break": 3, "Trap Stun": 3}, "prices": {"allure of darkness": 0.2, "battle fader": 0.42, "book of moon": 0.18, "bottomless trap hole": 0.27, "brain control": 0.32, "caius the shadow monarch": 7.99, "call of the haunted": 0.1, "card destruction": 0.25, "card trooper": 0.1, "charge of the light brigade": 0.17, "cyber valley": 0.1, "d.d. crow": 0.44, "dandylion": 0.87, "debris dragon": 0.96, "destiny hero - plasma": 0.26, "dimensional prison": 9.28, "dust tornado": 0.38, "elemental hero neos alius": 0.2, "elemental hero stratos": 3.34, "evil hero infernal prodigy": 0.26, "foolish burial": 0.11, "future fusion": 0.2, "gorz the emissary of darkness": 3.19, "heavy storm": 0.1, "light and darkness dragon": 1.89, "lonefire blossom": 0.1, "mirror force": 0.65, "morphing jar": 3.49, "mystical space typhoon": 0.26, "necro gardna": 0.43, "pot of avarice": 0.64, "quickdraw synchron": 0.16, "raigeki break": 0.17, "reinforcement of the army": 0.16, "ryko, lightsworn hunter": 0.24, "sangan": 0.3, "scapegoat": 0.15, "solemn judgment": 1.17, "soul exchange": 0.17, "super-nimble mega hamster": 0.24, "torrential tribute": 0.2, "trade-in": 0.09, "trap dustshoot": 1.27, "trap stun": 3.44, "treeborn frog": 2.03, "tytannial, princess of camellias": 1.01}, "id": 8, "observed": "2026-12-20"};const $=id=>document.getElementById(id),esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),key='edition/'+document.title;
+select{-webkit-appearance:none;appearance:none;background:linear-gradient(45deg,transparent 50%,#242424 50%) right calc(.7em + 7px) center/7px 7px no-repeat,linear-gradient(135deg,#242424 50%,transparent 50%) right .7em center/7px 7px no-repeat #fff;color:#161616;padding-right:1.6em}#changes:empty{display:none}#changes{grid-column:1/-1;margin-bottom:1em}.change{display:block;margin:.5rem 0}.change b,.change a{color:inherit}.changes summary{font-weight:700}:root{--paper:#151b1e;--ink:#f0fcff;--accent:#8ee4ff;--font:system-ui;--radius:18px}:root{--line:color-mix(in srgb,var(--ink) 20%,transparent);--wash:color-mix(in srgb,var(--ink) 6%,var(--paper));--card:white;--font:Georgia,serif;--radius:8px}
+html{color-scheme:light;scroll-padding-block:18px}
+body{font-size:1rem;line-height:1.52}
+main{padding:clamp(14px,3vw,38px);max-width:1160px;margin:auto}
+header{padding:0 0 18px;border:none;display:grid;gap:7px;align-content:center;text-align:left}
+header small#k{display:block;font:700 .76rem/1.45 ui-monospace,monospace;letter-spacing:.08em}
+header h1{font-size:clamp(2.14rem,6vw,4.2rem);margin:0;text-wrap:balance}
+header p#lead{display:block;font:1rem/1.45 system-ui;margin:0;max-width:53ch}
+.plate{display:block;width:100%;margin:0 0 6px;border-radius:var(--radius)}
+main #controls{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:11px;background:var(--wash);border:1px solid var(--line);color:var(--ink);padding:14px}
+#controls label{font:600 .87rem/1.35 system-ui}
+#controls small,#controls label:first-child,#controls .whole,#controls details,#controls .quick,#controls .wide{grid-column:1/-1}
+#controls input,#controls select,#controls textarea{font:1rem/1.3 system-ui;color:#121c25;background-color:#fff;border:1px solid color-mix(in srgb,var(--ink) 42%,#fff);padding:.55em}
+#controls select{padding-right:32px}
+#controls input[type=time],#controls input[type=date]{padding-inline:.3em}
+#controls textarea{height:7.8em}
+.quick{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+button,a,summary{touch-action:manipulation}
+.quick button,#notice button{font-size:.89rem}
+button,a,summary{border-color:var(--line);padding:.56em .72em;transition:background .16s,color .16s}
+a{font-weight:560;margin:3px 3px 3px 0;text-decoration-thickness:1px;text-underline-offset:3px}
+button:hover,button[aria-pressed=true],a:hover,button:active{background:var(--ink);color:var(--paper)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#notice{padding:12px 0;line-height:1.4;font-size:.84rem;gap:7px}
+#notice>div{display:flex;flex-wrap:wrap;gap:4px}
+#out{align-items:start;gap:14px;counter-reset:ticket}
+article{background:var(--card);border:1px solid var(--line);padding:clamp(15px,2vw,26px);margin:0}
+article h2{margin:.36em 0;font-size:1.66em}
+article h3{font-size:1.15em}
+article>b{font-size:.79em}
+article nav{display:flex;align-items:center;margin-top:12px;gap:6px;border-top:1px solid var(--line);padding-top:10px}
+nav a,nav button{margin:0;font-size:.94em}
+#out aside{padding:.25em 0 .8em}
+#out aside button,.family button{margin:3px 3px 3px 0}
+#out details summary,footer summary{font-weight:650}
+footer{margin-top:2rem;border-top:1px solid var(--line);padding-top:15px}
+footer details{max-width:68ch}
+footer p{font-size:.96rem}
+#controls .quick output{font-size:.9em;flex-basis:100%}
+article .route{padding:.6em 0 .6em 1.6em;border-left:2px dotted var(--accent)}
+article .route li{margin:.45em 0}
+@media(min-width:900px){
+ main:not(.skip){display:grid;grid-template-columns:clamp(275px,29vw,334px) 1fr;gap:18px 32px;align-items:start}
+ main>header{grid-column:1/-1;grid-template-columns:1fr 42%;grid-template-rows:auto auto auto;column-gap:28px;padding-bottom:8px}
+ .plate{grid-column:2;grid-row:1/4;margin:0;align-self:center}
+ #controls{grid-column:1;grid-row:2/6}
+ main>#out,main>#notice,main>#changes{grid-column:2}main>#notice{padding:0}
+ footer{grid-column:1/-1}
+ .a2 article{display:block}
+ .a0 #controls,.a12 #controls,.a9 #controls{grid-column:1/-1;grid-row:auto;grid-template-columns:repeat(4,1fr)}
+ .a0 main>#out,.a0 main>#notice,.a0 main>#changes,.a12 main>#out,.a12 main>#notice,.a12 main>#changes,.a9 main>#out,.a9 main>#notice,.a9 main>#changes{grid-column:1/-1}
+ .a0 #controls label:first-child{grid-column:auto}
+ .a12 #controls label:first-child,.a9 #controls label:first-child{grid-column:span 2}
+ .a9 #controls label:nth-child(2){grid-column:span 2}
+}
+@media(max-width:899px){
+ #controls{margin-bottom:4px}
+ main{max-width:640px}
+ #out{grid-template-columns:1fr}
+}
+@media(max-width:370px){
+ main #controls{padding:10px;gap:8px}
+ #controls label:has([type=date]),#controls label:has([type=date])+label{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{body,main,#out,article,#controls{display:block!important;color:black!important;background:white!important}article{break-inside:avoid}header .plate,footer,button,#notice{display:none!important}}
+body{--ink:#f6f1fc;--accent:#93f2ee;--paper:#101328;--card:#1b213e;--radius:4px;--font:system-ui}
+article{border-left:4px solid var(--accent)}article h2{letter-spacing:-.02em}
+article p{margin:0;padding:.52rem .23rem;border-bottom:1px solid var(--line)}
+article p.add{color:#86ecd4}article p.cut{color:#ffc09a}
+article p.add,article p.cut{font: .94rem/1.4 ui-monospace,monospace}
+#controls label{grid-column:1/-1}
+#out details p{font-variant-numeric:tabular-nums}
+#out details{border:1px solid var(--line)}
+ body{--line:color-mix(in srgb,var(--ink) 26%,transparent);--wash:color-mix(in srgb,var(--ink) 6%,var(--paper))}
+ #controls [hidden]{display:none}
+ main #controls input::placeholder{color:#51595f}
+ .a2 #controls label,.a0 #controls label:last-of-type,.a5 #controls label:last-of-type,.a11 #controls label:last-of-type{grid-column:1/-1}
+ .a11 #controls label:nth-child(6){grid-column:auto}
+ #controls details{border:0}#controls details summary{font-weight:650}
+ #controls details label{margin:.6em 0}
+ #controls textarea{height:7.9rem}
+ #controls .quick button{min-height:44px}
+ .a13 #notice{order:initial}
+ .a13 #out button{min-height:52px}
+ .a12 #controls .quick{margin-bottom:2px}
+ .a9 #out aside{display:flex;flex-wrap:wrap}
+ @media(min-width:900px){
+ .a12 main #controls label:first-child{grid-column:1/3}
+ .a12 main #controls label:nth-child(2){grid-column:3}
+ .a12 main #controls label:nth-child(3){grid-column:4}
+ .a9 main #controls label:first-child{grid-column:1/3}
+ .a9 main #controls label:nth-child(2){grid-column:3/5}
+ .a0 main #controls label:last-of-type{grid-column:auto}}
+ @media(max-width:899px){
+ .a13 #notice{order:3}
+ .a12 main #controls label:not(:first-child){grid-column:auto}
+ .a12 main #controls{grid-template-columns:2fr 3fr}
+ .a5 main #controls label:last-of-type{grid-column:auto}
+ }
+ .swap{display:flex;align-items:center;gap:.8em;border-bottom:1px solid var(--line);font:1rem/1.4 ui-monospace,monospace;padding:.6em 0;min-height:46px;cursor:pointer}.swap input{margin:0;width:24px;height:24px;min-height:0;flex:none;accent-color:#8cfeef}.swap input:checked+span{text-decoration:line-through;color:#b9b1c6}.swap.add{color:#92eed3}.swap.cut{color:#ffc59f}.swaps output{display:block;margin-top:1rem;font-weight:600}
+ #jumpResults{display:none}
+ #out:focus{outline:none}
+ @media(max-width:899px){
+ .a11 #jumpResults,.a3 #jumpResults{display:block;width:100%;background:var(--ink);color:var(--paper);font-weight:700;margin:9px 0}
+ }
+ .quick button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ca6727;outline-offset:3px}
+ .a5 button:focus-visible,.a9 button:focus-visible,.a8 button:focus-visible,.a12 button:focus-visible{outline:3px solid #ffea88}
+
+
+ .jump{border:0;border-radius:0;background:transparent;color:var(--accent);font:600 .92rem system-ui;padding:8px 0}
+ #controls summary{min-height:44px;border-color:transparent;padding:.6em .2em}
+ #controls details{margin:0}
+ #controls details[open]>summary{border-bottom-color:var(--line);margin-bottom:8px}
+ #controls .quick button[aria-pressed=true]{font-weight:650}
+ [hidden]{display:none!important}
+ body #notice {font-variant-numeric:tabular-nums}
+ body #notice div button {font-size:.89rem;min-height:43px}
+ #notice>button[data-action=copy]{min-height:44px;padding:.3em .8em}
+ #notice>div {flex-basis:100%}
+ #out article>nav button[data-action^=save]{flex:1;max-width:100%}
+ #out article>nav button.selected{background:var(--ink);color:var(--paper)}
+ #out article>nav button:focus-visible{outline-offset:1px}
+ #out button:disabled{opacity:.65}
+ @media(max-width:450px){
+ #controls textarea{height:6.7em}
+ #controls input,#controls select{font-size:16px}
+ #controls .quick{column-gap:6px}
+ #controls .quick button{font-size:.9rem;padding:.5em .6em}
+ }
+ @media(min-width:900px){#controls>details{grid-column:1/-1}}
+
+#updateResult:not(:empty){display:block;font-weight:650;margin-bottom:10px}
+
+  .a8 #controls{background:#1d2443;border-left:4px solid #ba99d6}
+  .a8 article>p:nth-of-type(2){font-weight:700}
+  .a8 article>p{font-variant-numeric:tabular-nums}
+  .a8 .swaps h3{text-transform:uppercase;font:700 .87rem ui-monospace,monospace;letter-spacing:.16em}
+  .a8 .swaps h3:first-of-type{color:#92eed3}
+  .a8 .swaps h3:last-of-type{color:#ffc59f}
+  .a8 #out article>b{display:block}
+  .a8 #out article .swaps output{display:block;padding:.55rem .75rem;background:#101328}
+  .a8 .plate{max-height:142px}
+
+
+ #editView{display:none}
+ #out h2,#notice,#editView,.costline{overflow-wrap:anywhere}
+ #out .costline{font-weight:650;font-size:1.08rem;line-height:1.35}
+ #out .costline strong{font-size:1.35em;font-variant-numeric:tabular-nums}
+ #out .costline small{display:block;color:inherit;letter-spacing:0;font-family:system-ui;font-size:.87rem;line-height:1.45;text-transform:none;font-weight:500}
+ #controls button[aria-expanded=true]{outline-offset:1px}
+ @media(max-width:899px){
+ body main header{gap:5px;padding:0 0 11px}
+ body main header .plate{margin:0 auto 5px;width:min(100%,420px)}
+ body main header h1{font-size:clamp(1.85rem,8vw,3rem)}
+ body main header #lead{font-size:.965rem;line-height:1.4}
+ body main #controls{padding:8px;gap:7px}
+ main #controls:not(.expanded)>.secondary,#controls:not(.expanded)+#jumpResults{display:none}
+ main #controls.expanded+#jumpResults{display:block}
+ main #controls:not(.expanded)>label{grid-column:auto}
+
+ .a0 main #controls:not(.expanded) label,.a10 main #controls:not(.expanded) label{grid-column:1/-1}
+ body main #editView{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;gap:1px 7px;align-items:center;min-width:0;width:100%;text-align:left;padding:8px 10px;min-height:44px;font-weight:650}
+ #editView::after{content:'+';grid-column:2;grid-row:1/3;font-size:1.25rem}
+ #editView[aria-expanded=true]::after{content:'−'}
+ #editView span{font:500 .86rem/1.44 system-ui}
+ #editView span:empty{display:none}
+ body main #notice{padding:7px 0;gap:4px}
+ #notice button{padding-inline:8px}
+ .a4 #controls:not(.expanded) label:has(#arrival),.a4 #controls:not(.expanded) label:has(#visitMinutes){grid-column:auto}
+ #out article{padding:14px}
+ }
+ @media(max-width:360px){body main #controls{padding-inline:7px}}
+
+.a8 #out .variants{display:flex;gap:8px;margin:0;flex-wrap:wrap}
+.a8 #out .variants a{flex:1;text-align:center;margin:0;border-color:var(--accent);text-decoration:none}
+.a8 #out .variants a:last-child{border-color:#c0acee}
+.a8 #out article:target{border-color:var(--accent)}
+.a8 #out .swaps output{padding-block:4px}.a8 #out .swaps h3{margin:.5em 0}
+
+ body main #controls>label:has(#q){grid-column:1/-1}
+ @media(min-width:900px){
+ .a0 main #controls{grid-template-columns:1fr 1fr 2fr}
+ .a0 main #controls>label:has(#q){grid-column:1}
+ .a0 main #controls #quick{grid-column:3;grid-row:1}
+ .a0 main #controls details[open]{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+ .a0 main #controls details[open] summary{grid-column:1/-1}
+ .a9 main #controls>label:has(#q),.a12 main #controls>label:has(#q){grid-column:1/3}
+ .a9 main #controls>label:has(#kind){grid-column:3/5}
+ .a12 main #controls>label:has(#path){grid-column:3}
+ .a12 main #controls>label:has(#zone){grid-column:4}
+ }
+ @media(max-width:899px){
+ body main #controls.expanded+#jumpResults{color:var(--paper);background:var(--ink);font-size:1rem;width:100%}
+ body main #controls.expanded>label:has(#q){grid-column:1/-1}
+ .a0 main #controls.expanded>label:has(#notes){grid-column:1/-1}
+ }
+
+
+ #otherSave{
+  position:fixed;z-index:1000;inset:auto 0 0;margin:0 auto;max-width:690px;
+  background:var(--paper);color:var(--ink);border:2px solid currentColor;
+  padding:10px 14px calc(10px + env(safe-area-inset-bottom));font:500 1rem/1.35 system-ui;
+  overflow:auto;max-height:38vh;max-height:38dvh;overscroll-behavior:contain;
+  display:flex;flex-wrap:wrap;align-items:center;gap:9px
+ }
+ #otherSave span{flex:1 1 220px;overflow-wrap:anywhere}
+ #otherSave button{font-weight:700;color:var(--paper);background:var(--ink);min-height:44px}
+ body:has(#otherSave){padding-bottom:40vh}
+ html:has(#otherSave){scroll-padding-bottom:40vh}
+ @media print{#otherSave{display:none}}
+</style><body class="a8"><main><header><svg class="plate" aria-hidden="true" viewBox="0 0 400 135" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="400" height="135" rx="0" fill="#121830"/><path d="M0 0l25 55v32l-10 13v34" stroke="#273352" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M16 0l25 55v32l-10 13v34" stroke="#273352" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M32 0l25 55v32l-10 13v34" stroke="#273352" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M48 0l25 55v32l-10 13v34" stroke="#273352" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M64 0l25 55v32l-10 13v34" stroke="#273352" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M80 0l25 55v32l-10 13v34" stroke="#273352" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M96 0l25 55v32l-10 13v34" stroke="#273352" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M112 0l25 55v32l-10 13v34" stroke="#273352" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M128 0l25 55v32l-10 13v34" stroke="#273352" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M144 0l25 55v32l-10 13v34" stroke="#273352" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M160 0l25 55v32l-10 13v34" stroke="#273352" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M176 0l25 55v32l-10 13v34" stroke="#273352" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M192 0l25 55v32l-10 13v34" stroke="#273352" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M208 0l25 55v32l-10 13v34" stroke="#273352" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M224 0l25 55v32l-10 13v34" stroke="#273352" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M240 0l25 55v32l-10 13v34" stroke="#273352" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M256 0l25 55v32l-10 13v34" stroke="#273352" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M272 0l25 55v32l-10 13v34" stroke="#273352" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M288 0l25 55v32l-10 13v34" stroke="#273352" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M304 0l25 55v32l-10 13v34" stroke="#273352" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M320 0l25 55v32l-10 13v34" stroke="#273352" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M336 0l25 55v32l-10 13v34" stroke="#273352" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M352 0l25 55v32l-10 13v34" stroke="#273352" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M368 0l25 55v32l-10 13v34" stroke="#273352" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M384 0l25 55v32l-10 13v34" stroke="#273352" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M400 0l25 55v32l-10 13v34" stroke="#273352" fill="none" stroke-linecap="round" stroke-width="1"/><g transform="translate(119 75) rotate(-23) scale(1)"><rect x="-38" y="-54" width="76" height="108" rx="5" fill="#6be7df"/><rect x="-35" y="-51" width="70" height="102" rx="4" fill="#252449"/><g transform="translate(0 0) rotate(0) scale(1)"><path d="M-27 0L0 -24L27 0L0 24Z" stroke="#6be7df" fill="none" stroke-linecap="round" stroke-width="1"/></g><g transform="translate(0 0) rotate(30) scale(1)"><path d="M-27 0L0 -24L27 0L0 24Z" stroke="#6be7df" fill="none" stroke-linecap="round" stroke-width="1"/></g><g transform="translate(0 0) rotate(60) scale(1)"><path d="M-27 0L0 -24L27 0L0 24Z" stroke="#6be7df" fill="none" stroke-linecap="round" stroke-width="1"/></g><g transform="translate(0 0) rotate(90) scale(1)"><path d="M-27 0L0 -24L27 0L0 24Z" stroke="#6be7df" fill="none" stroke-linecap="round" stroke-width="1"/></g><g transform="translate(0 0) rotate(120) scale(1)"><path d="M-27 0L0 -24L27 0L0 24Z" stroke="#6be7df" fill="none" stroke-linecap="round" stroke-width="1"/></g><g transform="translate(0 0) rotate(150) scale(1)"><path d="M-27 0L0 -24L27 0L0 24Z" stroke="#6be7df" fill="none" stroke-linecap="round" stroke-width="1"/></g><circle cx="0" cy="0" r="16" fill="#252449"/><path d="M0 -16L11 0L0 16L-11 0Z" fill="#6be7df" /><rect x="-26" y="35" width="52" height="1" rx="0" fill="#6be7df"/><rect x="-26" y="-36" width="52" height="1" rx="0" fill="#6be7df"/></g><g transform="translate(281 75) rotate(23) scale(1)"><rect x="-38" y="-54" width="76" height="108" rx="5" fill="#f69b6a"/><rect x="-35" y="-51" width="70" height="102" rx="4" fill="#252449"/><g transform="translate(0 0) rotate(0) scale(1)"><path d="M-27 0L0 -24L27 0L0 24Z" stroke="#f69b6a" fill="none" stroke-linecap="round" stroke-width="1"/></g><g transform="translate(0 0) rotate(30) scale(1)"><path d="M-27 0L0 -24L27 0L0 24Z" stroke="#f69b6a" fill="none" stroke-linecap="round" stroke-width="1"/></g><g transform="translate(0 0) rotate(60) scale(1)"><path d="M-27 0L0 -24L27 0L0 24Z" stroke="#f69b6a" fill="none" stroke-linecap="round" stroke-width="1"/></g><g transform="translate(0 0) rotate(90) scale(1)"><path d="M-27 0L0 -24L27 0L0 24Z" stroke="#f69b6a" fill="none" stroke-linecap="round" stroke-width="1"/></g><g transform="translate(0 0) rotate(120) scale(1)"><path d="M-27 0L0 -24L27 0L0 24Z" stroke="#f69b6a" fill="none" stroke-linecap="round" stroke-width="1"/></g><g transform="translate(0 0) rotate(150) scale(1)"><path d="M-27 0L0 -24L27 0L0 24Z" stroke="#f69b6a" fill="none" stroke-linecap="round" stroke-width="1"/></g><circle cx="0" cy="0" r="16" fill="#252449"/><path d="M0 -16L11 0L0 16L-11 0Z" fill="#f69b6a" /><rect x="-26" y="35" width="52" height="1" rx="0" fill="#f69b6a"/><rect x="-26" y="-36" width="52" height="1" rx="0" fill="#f69b6a"/></g><g transform="translate(200 64) rotate(0) scale(1)"><rect x="-38" y="-54" width="76" height="108" rx="5" fill="#d9bbff"/><rect x="-35" y="-51" width="70" height="102" rx="4" fill="#252449"/><g transform="translate(0 0) rotate(0) scale(1)"><path d="M-27 0L0 -24L27 0L0 24Z" stroke="#d9bbff" fill="none" stroke-linecap="round" stroke-width="1"/></g><g transform="translate(0 0) rotate(30) scale(1)"><path d="M-27 0L0 -24L27 0L0 24Z" stroke="#d9bbff" fill="none" stroke-linecap="round" stroke-width="1"/></g><g transform="translate(0 0) rotate(60) scale(1)"><path d="M-27 0L0 -24L27 0L0 24Z" stroke="#d9bbff" fill="none" stroke-linecap="round" stroke-width="1"/></g><g transform="translate(0 0) rotate(90) scale(1)"><path d="M-27 0L0 -24L27 0L0 24Z" stroke="#d9bbff" fill="none" stroke-linecap="round" stroke-width="1"/></g><g transform="translate(0 0) rotate(120) scale(1)"><path d="M-27 0L0 -24L27 0L0 24Z" stroke="#d9bbff" fill="none" stroke-linecap="round" stroke-width="1"/></g><g transform="translate(0 0) rotate(150) scale(1)"><path d="M-27 0L0 -24L27 0L0 24Z" stroke="#d9bbff" fill="none" stroke-linecap="round" stroke-width="1"/></g><circle cx="0" cy="0" r="16" fill="#252449"/><path d="M0 -16L11 0L0 16L-11 0Z" fill="#d9bbff" /><rect x="-26" y="35" width="52" height="1" rx="0" fill="#d9bbff"/><rect x="-26" y="-36" width="52" height="1" rx="0" fill="#d9bbff"/></g></svg><small id=k></small><h1>Side Deck</h1><p id=lead></p></header><section id=controls></section><button id=jumpResults>Show results ↓</button><div id=notice role=status>Loading local edition…</div><div id=changes></div><div id=out tabindex="-1"></div><footer><details><summary>Sources &amp; local data</summary><p id=cache></p><output id=updateResult role=status></output><button id=refresh>Check for an update</button><p>Compare the published snapshot with this browser’s copy. An update replaces imported records if they differ.</p><p id=source></p><p>Local edition · 20 Dec 2026. Check originals for changes. Imports replace this browser’s edition after validation. Use only records you have permission to use.</p><button id=download>Export records</button><label>Import JSON<input type=file accept=".json" id=upload></label><button id=undo hidden>Undo last update</button><button id=restore>Restore original records</button></details></footer></main><script>const cfg={"k": "Edison / March 2010 list", "lead": "Rebuild the Quickdraw main deck. Count every copy and price a one-off before changing slots.", "source": "Konami Edison profiles, April 2010 and Format Library IMNCS03. Same March 2010 restrictions. Ranking counts additions and adds entered cost for a pick appearing in one list. Reference prices are YGOPRODeck TCGplayer estimates at capture. Copy limits apply to known main deck cards only.", "rows": [["Quickdraw \u00b7 Dandywarrior", "40-card starting list", "https://yugiohblog.konami.com/2010/sjc/10-04-75thsjc/deck-profile-sorosh-saberians-quickdraw-dandywarrior-deck/", "2010-03", ["3x Ryko, Lightsworn Hunter", "3x Caius the Shadow Monarch", "3x Debris Dragon", "2x Quickdraw Synchron", "2x Dandylion", "2x Lonefire Blossom", "1x Cyber Valley", "1x Morphing Jar", "1x Battle Fader", "1x Gorz the Emissary of Darkness", "1x Tytannial, Princess of Camellias", "2x Pot of Avarice", "2x Book of Moon", "1x Charge of the Light Brigade", "1x Brain Control", "1x Heavy Storm", "1x Mystical Space Typhoon", "1x Foolish Burial", "3x Dimensional Prison", "2x Bottomless Trap Hole", "2x Dust Tornado", "1x Call of the Haunted", "1x Mirror Force", "1x Torrential Tribute", "1x Solemn Judgment"]], ["Quickdraw \u00b7 Light & Darkness", "Dragon variant", "https://yugiohblog.konami.com/2010/sjc/10-04-75thsjc/deck-profile-michael-smith-grants-quickdraw-light-darkness-deck/", "2010-03", ["3x Light and Darkness Dragon", "1x Tytannial, Princess of Camellias", "3x Caius the Shadow Monarch", "3x Ryko, Lightsworn Hunter", "2x Super-Nimble Mega Hamster", "2x Dandylion", "2x Debris Dragon", "1x Treeborn Frog", "2x Lonefire Blossom", "3x Quickdraw Synchron", "1x Sangan", "1x Soul Exchange", "1x Brain Control", "1x Charge of the Light Brigade", "1x Foolish Burial", "2x Book of Moon", "2x Pot of Avarice", "1x Heavy Storm", "1x Mystical Space Typhoon", "2x Trade-in", "1x Card Destruction", "2x Dimensional Prison", "1x Bottomless Trap Hole", "1x Torrential Tribute", "1x Mirror Force", "1x Trap Dustshoot"]], ["Quickdraw Plant \u00b7 HERO package", "IMNCS03 \u00b7 second place \u00b7 uploaded 29 March 2026", "https://formatlibrary.com/decks/73852", "2010-03", ["2x Caius the Shadow Monarch", "1x Card Trooper", "1x Cyber Valley", "1x D.D. Crow", "2x Dandylion", "3x Debris Dragon", "1x Destiny HERO - Plasma", "1x Elemental HERO Neos Alius", "1x Elemental HERO Stratos", "1x Evil HERO Infernal Prodigy", "1x Gorz the Emissary of Darkness", "2x Lonefire Blossom", "1x Necro Gardna", "2x Quickdraw Synchron", "1x Sangan", "1x Tytannial, Princess of Camellias", "1x Allure of Darkness", "1x Brain Control", "1x Foolish Burial", "1x Future Fusion", "1x Heavy Storm", "1x Mystical Space Typhoon", "1x Pot of Avarice", "1x Reinforcement of the Army", "1x Scapegoat", "2x Bottomless Trap Hole", "1x Dimensional Prison", "1x Mirror Force", "1x Raigeki Break", "1x Solemn Judgment", "1x Torrential Tribute", "1x Trap Dustshoot", "1x Trap Stun"]]], "limits": {"Ryko, Lightsworn Hunter": 3, "Caius the Shadow Monarch": 3, "Debris Dragon": 3, "Quickdraw Synchron": 3, "Dandylion": 2, "Lonefire Blossom": 2, "Cyber Valley": 3, "Morphing Jar": 1, "Battle Fader": 3, "Gorz the Emissary of Darkness": 1, "Tytannial, Princess of Camellias": 3, "Pot of Avarice": 3, "Book of Moon": 3, "Charge of the Light Brigade": 1, "Brain Control": 1, "Heavy Storm": 1, "Mystical Space Typhoon": 1, "Foolish Burial": 1, "Dimensional Prison": 3, "Bottomless Trap Hole": 2, "Dust Tornado": 3, "Call of the Haunted": 1, "Mirror Force": 1, "Torrential Tribute": 1, "Solemn Judgment": 1, "Light and Darkness Dragon": 3, "Super-Nimble Mega Hamster": 3, "Treeborn Frog": 2, "Sangan": 1, "Soul Exchange": 3, "Trade-in": 3, "Card Destruction": 1, "Trap Dustshoot": 1, "Card Trooper": 1, "D.D. Crow": 3, "Destiny HERO - Plasma": 3, "Elemental HERO Neos Alius": 3, "Elemental HERO Stratos": 1, "Evil HERO Infernal Prodigy": 3, "Necro Gardna": 1, "Allure of Darkness": 1, "Future Fusion": 1, "Reinforcement of the Army": 1, "Scapegoat": 1, "Raigeki Break": 3, "Trap Stun": 3}, "prices": {"allure of darkness": 0.2, "battle fader": 0.42, "book of moon": 0.18, "bottomless trap hole": 0.27, "brain control": 0.32, "caius the shadow monarch": 7.99, "call of the haunted": 0.1, "card destruction": 0.25, "card trooper": 0.1, "charge of the light brigade": 0.17, "cyber valley": 0.1, "d.d. crow": 0.44, "dandylion": 0.87, "debris dragon": 0.96, "destiny hero - plasma": 0.26, "dimensional prison": 9.28, "dust tornado": 0.38, "elemental hero neos alius": 0.2, "elemental hero stratos": 3.34, "evil hero infernal prodigy": 0.26, "foolish burial": 0.11, "future fusion": 0.2, "gorz the emissary of darkness": 3.19, "heavy storm": 0.1, "light and darkness dragon": 1.89, "lonefire blossom": 0.1, "mirror force": 0.65, "morphing jar": 3.49, "mystical space typhoon": 0.26, "necro gardna": 0.43, "pot of avarice": 0.64, "quickdraw synchron": 0.16, "raigeki break": 0.17, "reinforcement of the army": 0.16, "ryko, lightsworn hunter": 0.24, "sangan": 0.3, "scapegoat": 0.15, "solemn judgment": 1.17, "soul exchange": 0.17, "super-nimble mega hamster": 0.24, "torrential tribute": 0.2, "trade-in": 0.09, "trap dustshoot": 1.27, "trap stun": 3.44, "treeborn frog": 2.03, "tytannial, princess of camellias": 1.01}, "id": 8, "observed": "2026-12-20"};const $=id=>document.getElementById(id),esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),key='edition/'+document.title;
 const listingID=r=>Array.from(new TextEncoder().encode(r[2]),b=>b.toString(16).padStart(2,'0')).join('')
 let storageWarning='',state={},rows,view,summary='',error=''
-try{state=JSON.parse(localStorage.getItem(key))||{}}catch{}
-if(state.records&&state.date&&!/^\d{4}-\d{2}-\d{2}$/.test(state.date)){state.importDate=state.date;delete state.date}
-rows=state.records||cfg.rows
-state.saved ||= [];state.queries ||= {}
-function persist(){try{localStorage.setItem(key,JSON.stringify(state))}catch{storageWarning='Storage unavailable. Changes last this visit.'}}
-const input=(name,title,value='',type='text',extra='')=>'<label>'+esc(title)+'<input id="'+name+'" type="'+type+'" value="'+esc(state[name]??value)+'" '+extra+'></label>',
-select=(name,title,options)=>'<label>'+esc(title)+'<select id="'+name+'">'+options.map(x=>'<option '+(state[name]===x?'selected':'')+'>'+esc(x)+'</option>').join('')+'</select></label>',
-val=id=>$(id).value.trim(),num=id=>Number(val(id)),norm=x=>String(x).normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,''),
-match=(x,q)=>norm(x).includes(norm(q)),link=(url,label)=>/^https:\/\/[^\s]+$/.test(url)?'<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(label)+' ↗</a>':'',
-map=(place)=>link('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(place),'Map'),
-btn=(name,label)=>'<button data-action="'+esc(name)+'">'+esc(label)+'</button>',
-tag=x=>'<b>'+esc(x)+'</b>',p=x=>'<p>'+esc(x)+'</p>',
-card=(r,metric,body='',follow=r[0])=>'<article>'+tag(metric)+'<h2>'+esc(r[0])+'</h2>'+p(r[1])+body+'<nav>'+link(r[2],'Original')+btn('save:'+follow,(state.saved.includes(follow)?'★ Following ':'☆ Follow ')+follow)+'</nav></article>',
-list=(a,fn)=>a.map(fn).join(''),mins=t=>Number(t.slice(0,2))*60+Number(t.slice(3,5)),time=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
-let action=()=>{},after=()=>{}
-function setup(fields,render){$('controls').innerHTML=fields;view=render}
-$('k').textContent=cfg.k;$('lead').textContent=cfg.lead;$('source').textContent=cfg.source
-const counts=r=>Object.fromEntries(r[4].map(s=>[s.slice(3),+s[0]]))
-setup(input('q','Variant')+input('cost','Expensive card','Light and Darkness Dragon')+input('price','Override · USD per copy','','number'),()=>{
-let base=counts(rows[0])
-let price=x=>val('price')&&val('cost')&&match(x,val('cost'))?num('price'):cfg.prices[x.toLowerCase()]||0
-let limits=r=>Object.entries(counts(r)).every(([x,n])=>Number.isInteger(n)&&n>0&&n<=cfg.limits[x])&&new Set(r[4].map(t=>t.slice(3))).size===r[4].length
-if(!limits(rows[0]))return p('Baseline contains unknown cards, duplicate lines or excess copies.')
-
-function delta(r,old=base){let c=counts(r);return [...new Set([...Object.keys(c),...Object.keys(old)])].map(x=>[x,(c[x]||0)-(old[x]||0)]).filter(x=>x[1])}
-function penalty(r){return delta(r).reduce((s,[x,n])=>s+Math.max(0,n)*(1+(rows.filter(t=>counts(t)[x]).length===1?price(x):0)),0)}
-return '<details class=wide><summary>Starting deck · '+esc(rows[0][0])+'</summary>'+list(rows[0][4],p)+link(rows[0][2],'Original deck')+link('https://www.edisonformat.com/banlist.html','Banlist')+link('https://yugipedia.com/wiki/March_2010_Lists_%28TCG%29','Copy limits')+link('https://app.ygoprodeck.com/api-guide/','Price source')+'</details>'+list(rows.slice(1).filter(r=>r[3]===rows[0][3]&&match(r[0],val('q'))).sort((a,b)=>penalty(a)-penalty(b)),r=>{
-if(!limits(r))return p(r[0]+' · unknown or restricted copies, comparison withheld.');let d=delta(r),old=state.previous?.find(t=>t[0]===r[0]),lines=d=>list(d,([x,n])=>p((n>0?'+':'')+n+' '+x))
-let packageName=Object.keys(counts(r)).some(x=>x.includes('HERO'))?'HERO':counts(r)['Light and Darkness Dragon']?'Dragon':'Plant'
-return card(r,packageName+' · '+d.reduce((s,x)=>s+Math.max(0,x[1]),0)+' additions · '+penalty(r).toFixed(2)+' weighted with one-offs',p('Estimated additions $'+d.reduce((s,[x,n])=>s+Math.max(0,n)*price(x),0).toFixed(2)+' · known copy limits pass')+p(d.reduce((s,x)=>s-Math.min(0,x[1]),0)+' removals · '+Object.values(counts(r)).reduce((a,b)=>a+b,0)+' cards after changes')+lines(d)+(old?'<h3>Since last list</h3>'+lines(delta(r,counts(old))):''))})})
-
-function draw(){
- let html=view();$('undo').hidden=!state.rollback
- $('changes').innerHTML=state.unread?reviewChanges():''
-if(document.title==='A Seat at the Table')$('out').setAttribute('aria-live','polite')
- $('out').innerHTML=html||'<article>No results. Try a broader search or restore the local edition.</article>'
- summary=[...document.querySelectorAll('section input,section select')].filter(x=>x.value).map(x=>x.labels[0].firstChild.textContent+' · '+x.value).join('\n')+'\n'+$('out').innerText.replace(/(?:☆ Follow |★ Following |Cancel stop|Mark phrase).*$/gm,'')+'\n'+[...$('out').querySelectorAll('a')].map(a=>a.href).join('\n')
- $('notice').innerHTML=(navigator.onLine?'':'Offline · originals require a connection. ')+esc(storageWarning+' '+error)+' '+(Date.now()-(Math.min(state.importTime||Infinity,Date.parse(state.observed||cfg.observed)))>604800000?'Older than a week · check originals. ':'')+(state.records?'Imported '+esc(state.importDate||new Date(state.importTime).toLocaleDateString())+(state.observed?' · source '+esc(state.observed):' · source date unverified'):esc(cfg.observed)+' · snapshot')+' · '+state.saved.length+' followed '+btn('copy','Copy results')+(state.saved.length?'<div>'+state.saved.map(x=>btn('jump:'+x,'Recall '+x)+btn('remove:'+x,'Forget '+x)).join('')+'</div>':'')
- after()
-}
-$('controls').oninput=e=>{state.position=0;state[e.target.id]=e.target.value;persist();draw()}
-document.addEventListener('click',async e=>{
- let a=e.target.dataset.action;if(!a)return
- let x=a.slice(5)
- if(a==='read'){delete state.previous;state.unread=false;state.lastBuilt=rows;persist();draw();return}
- if(a==='copy'){try{await navigator.clipboard.writeText(summary);e.target.textContent='Copied'}catch{prompt('Copy results',summary)}return}
- if(a.startsWith('save:')){
-state.queries['@'+x]=Object.fromEntries([...document.querySelectorAll('#controls input,#controls select,#controls textarea')].map(el=>[el.id,el.value]))
-if(document.title==='A Seat at the Table')state.queries['@'+x].position=state.position||0;state.saved=state.saved.includes(x)?state.saved.filter(y=>y!==x):[...state.saved,x]
- }else if(a.startsWith('jump:')){
-for(let [id,value] of Object.entries(state.queries['@'+x]||{q:x})){if(id==="position")state.position=value;else if($(id))$(id).value=state[id]=value}
-}else if(a.startsWith('remove:'))state.saved=state.saved.filter(y=>y!==a.slice(7))
- else action(a)
- persist();draw();[...document.querySelectorAll('button')].find(b=>b.dataset.action===a)?.focus({preventScroll:true})
-})
-$('download').onclick=()=>{let a=document.createElement('a');a.download=document.title+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(rows,null,2)]));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
-const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b)
 const safeURL=u=>{try{let a=new URL(u);return a.protocol==='https:'&&!a.username&&!a.password&&!!a.hostname}catch{return false}}
 function validate(data){
  const template=cfg.rows[0],clock=t=>/^([01]\d|2[0-3]):[0-5]\d$/.test(t)
@@ -126,6 +252,219 @@ function validate(data){
  if([19,20].includes(cfg.id)&&new Set(result.map(r=>r[2])).size!==result.length)throw Error('Conflicting listings')
  return result
 }
+
+let blocked=false,lastSave=null,stale=false,temporary=false
+try{
+ const raw=lastSave=localStorage.getItem(key)
+ if(raw!=null){
+  const saved=JSON.parse(raw)
+  if(!saved||typeof saved!=='object'||Array.isArray(saved))throw Error('Saved state')
+  for(const data of [saved.records,saved.previous,saved.lastBuilt,saved.rollback?.records]){
+   if(data!==undefined)validate(data)
+  }
+  if(saved.history&&!Array.isArray(saved.history))throw Error('History')
+  if(saved.flight&&!Array.isArray(saved.flight))throw Error('Tasting')
+  if(saved.position!=null&&(!Number.isSafeInteger(saved.position)||saved.position<0))throw Error('Position')
+  state=saved
+ }
+}catch{
+ blocked=true
+ storageWarning='Could not read saved data. Using the built-in records for this visit. Earlier data is untouched.'
+}
+if(state.records&&state.date&&!/^\d{4}-\d{2}-\d{2}$/.test(state.date)){state.importDate=state.date;delete state.date}
+rows=state.records||cfg.rows
+if(!Array.isArray(state.saved))state.saved=[]
+if(!state.queries||typeof state.queries!=='object'||Array.isArray(state.queries))state.queries={}
+for(const id of Object.keys(state.queries))if(id.startsWith('@')&&!state.saved.includes(id.slice(1)))delete state.queries[id]
+if(!Array.isArray(state.checked))state.checked=[]
+if(!Array.isArray(state.journal))state.journal=[]
+
+function reviewOtherSave(){
+ if((temporary||false)&&!confirm('Reload the saved version? Temporary edits in this view will be lost.'))return
+ location.reload()
+}
+function pauseSaving(edited=false){
+ stale=true
+ temporary=temporary||edited
+ storageWarning='Another view changed this app. Saving paused here.'
+ let panel=$('otherSave')
+ if(!panel){
+  panel=document.createElement('div')
+  panel.id='otherSave'
+  const message=document.createElement('span')
+  message.setAttribute('role','alert')
+  const refresh=document.createElement('button')
+  refresh.textContent='Reload saved version'
+  refresh.onclick=reviewOtherSave
+  panel.append(message,refresh)
+  document.body.append(panel)
+ }
+ const message=panel.firstElementChild
+ const text=storageWarning+((temporary||false)?' Edits here are temporary.':'')
+ if(message.textContent!==text)message.textContent=text
+}
+function changedElsewhere(){
+ if(blocked||stale)return stale
+ if(localStorage.getItem(key)===lastSave)return false
+ pauseSaving()
+ return true
+}
+function checkOtherSave(){
+ try{changedElsewhere()}catch{/* Original read and write paths report unavailable storage. */}
+}
+window.addEventListener('storage',event=>{if(event.key===key||event.key===null)checkOtherSave()})
+window.addEventListener('pageshow',checkOtherSave)
+window.addEventListener('focus',checkOtherSave)
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkOtherSave()})
+function writeCurrent(){
+ const next=JSON.stringify(state)
+ // A storage event can arrive late in a suspended iframe. Read again before every write.
+ if(blocked||changedElsewhere()){
+  if(stale)pauseSaving(true)
+  throw Error('Save changed')
+ }
+ if(next!==lastSave)localStorage.setItem(key,next)
+ lastSave=next
+}
+function persist(){if(blocked)return;try{writeCurrent();storageWarning=''}catch{if(!stale)storageWarning='Storage unavailable. Changes last this visit.'}}
+const input=(name,title,value='',type='text',extra='')=>'<label>'+esc(title)+'<input id="'+name+'" type="'+type+'" value="'+esc(state[name]??value)+'" '+extra+'></label>',
+select=(name,title,options)=>'<label>'+esc(title)+'<select id="'+name+'">'+options.map(x=>'<option '+(state[name]===x?'selected':'')+'>'+esc(x)+'</option>').join('')+'</select></label>',
+val=id=>$(id).value.trim(),num=id=>Number(val(id)),norm=x=>String(x).normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,''),
+match=(x,q)=>norm(x).includes(norm(q)),link=(url,label)=>/^https:\/\/[^\s]+$/.test(url)?'<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(label)+' ↗</a>':'',
+map=(place)=>link('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(place),'Map'),
+btn=(name,label)=>'<button data-action="'+esc(name)+'">'+esc(label)+'</button>',
+tag=x=>'<b>'+esc(x)+'</b>',p=x=>'<p>'+esc(x)+'</p>',
+card=(r,metric,body='',follow=r[0])=>'<article id="variant-'+rows.indexOf(r)+'">'+tag(metric)+'<h2>'+esc(r[0])+'</h2>'+body+'<nav>'+link(r[2],'Original')+btn('save:'+follow,(state.saved.includes(follow)?'★ Following ':'☆ Follow ')+follow)+'</nav></article>',
+list=(a,fn)=>a.map(fn).join(''),mins=t=>Number(t.slice(0,2))*60+Number(t.slice(3,5)),time=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+let action=()=>{},after=()=>{}
+function setup(fields,render){
+ $('controls').innerHTML=fields+'<div class="quick" id="quick"><button id="clearQuery" type="button">Clear search</button></div>'
+ view=render
+ const choicesList=document.createElement('datalist');choicesList.id='known'
+ $('cost').setAttribute('list','known');$('cost').after(choicesList)
+ $('price').min=0;$('price').step='.01'
+
+ $('q').placeholder='e.g. HERO'; $('q').type='search'
+
+ const preferences=document.createElement('details')
+ const head=document.createElement('summary')
+ head.textContent='Price a specific card'
+ preferences.append(head)
+ $('controls').insertBefore(preferences,$('quick'))
+ for(const id of ['cost', 'price'])preferences.append($(id).closest('label'))
+ preferences.open=!!val('price')
+
+ const choices=[["Clear override", "price", ""]]
+ const set=(id,v)=>{$(id).value=v;state[id]=$(id).value}
+ function change(id,v){
+   if(v==='sat'||v==='sun'){
+    const d=new Date(val('date')?val('date')+'T12:00:00':Date.now())
+    d.setDate(d.getDate()+((v==='sat'?6:7)-d.getDay()+7)%7)
+    v=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')
+   }
+   if(document.title==='Elephant Lines'&&id!=='clear'){set('type','All');set('q','')}
+   if(id==='clear'){set('q','');$('q').focus()}
+   else set(id,v)
+   state.position=0;persist();draw()
+ }
+ $('clearQuery').onclick=()=>change('clear','')
+ for(let [text,id,value] of choices){
+   let b=document.createElement('button')
+   b.type='button';b.textContent=text;if(id==='price')b.id='resetCost'
+   b.onclick=()=>change(id,value)
+   if(!['sat','sun',''].includes(value)){b.dataset.field=id;b.dataset.choice=value}
+   $('quick').insertBefore(b,$('clearQuery'))
+ }
+ if(document.title==='Regional Voices'){
+   $('controls').addEventListener('input',e=>{
+    if(e.target.id!=='rate')return
+    e.stopImmediatePropagation();state.rate=val('rate');persist()
+    document.querySelectorAll('audio').forEach(a=>a.playbackRate=num('rate'))
+   },true)
+ }
+}
+$('k').textContent=cfg.k;$('lead').textContent="Check off the swaps from Quickdraw Dandywarrior.";$('source').textContent=cfg.source
+const counts=r=>Object.fromEntries(r[4].map(s=>[s.slice(3),+s[0]]))
+setup(input('q','Variant')+input('cost','Expensive card','Light and Darkness Dragon')+input('price','Override · USD per copy','','number'),()=>{
+if(val('price')&&(num('price')<0||!Number.isFinite(num('price'))))return p('Use a nonnegative price per copy.');const names=[...new Set(rows.flatMap(r=>Object.keys(counts(r))))]
+const exact=names.filter(n=>norm(n)===norm(val('cost'))),found=exact.length?exact:names.filter(n=>match(n,val('cost')))
+if(val('price')&&(!val('cost')||found.length!==1))return p('Choose one card name to override. '+found.length+' matching cards.')
+let base=counts(rows[0])
+let price=x=>val('price')&&val('cost')&&x===found[0]?num('price'):cfg.prices[x.toLowerCase()]||0
+let limits=r=>Object.entries(counts(r)).every(([x,n])=>Number.isInteger(n)&&n>0&&n<=cfg.limits[x])&&new Set(r[4].map(t=>t.slice(3))).size===r[4].length
+if(!limits(rows[0]))return p('Baseline contains unknown cards, duplicate lines or excess copies.')
+
+function delta(r,old=base){let c=counts(r);return [...new Set([...Object.keys(c),...Object.keys(old)])].map(x=>[x,(c[x]||0)-(old[x]||0)]).filter(x=>x[1])}
+function penalty(r){return delta(r).reduce((s,[x,n])=>s+Math.max(0,n)*(1+(rows.filter(t=>counts(t)[x]).length===1?price(x):0)),0)}
+const starter='<details class=wide><summary>Starting deck · '+esc(rows[0][0])+'</summary>'+list(rows[0][4],p)+link(rows[0][2],'Original deck')+link('https://www.edisonformat.com/banlist.html','Banlist')+link('https://yugipedia.com/wiki/March_2010_Lists_%28TCG%29','Copy limits')+link('https://app.ygoprodeck.com/api-guide/','Price source')+'</details>'
+const variants=rows.slice(1).filter(r=>r[3]===rows[0][3]&&match(r[0]+' '+r[1],val('q'))).sort((a,b)=>penalty(a)-penalty(b))
+if(!variants.length)return p('No variant matches. Try HERO or Dragon.')+starter
+const lanes=variants.length>1?'<nav class="variants wide" aria-label="Go to deck">'+variants.map(r=>{
+ const n=Object.keys(counts(r)).some(x=>x.includes('HERO'))?'HERO':'Dragon'
+ return '<a href="#variant-'+rows.indexOf(r)+'">'+n+' · $'+delta(r).reduce((s,[x,k])=>s+Math.max(0,k)*price(x),0).toFixed(2)+'</a>'
+}).join('')+'</nav>':''
+return (val('price')?p('Override applied only to '+found[0]+'.'):'')+lanes+list(variants,r=>{
+if(!limits(r))return p(r[0]+' · unknown or restricted copies, comparison withheld.');let d=delta(r),old=state.previous?.find(t=>t[0]===r[0]),lines=(d,interactive=false)=>['In','Out'].map((label,i)=>'<h3>'+label+'</h3>'+list(d.filter(([,n])=>i?n<0:n>0),([x,n])=>{const label=(i?'':'+')+n+' '+x
+  if(!interactive)return p(label)
+  const id=JSON.stringify([r[0],n,x]);return '<label class="swap '+(i?'cut':'add')+'"><input type=checkbox data-swap="'+esc(id)+'" '+(state.checked?.includes(id)?'checked':'')+'><span>'+esc(label)+'</span></label>'})).join('')
+let packageName=Object.keys(counts(r)).some(x=>x.includes('HERO'))?'HERO':counts(r)['Light and Darkness Dragon']?'Dragon':'Plant'
+const incoming=d.reduce((s,x)=>s+Math.max(0,x[1]),0),outgoing=d.reduce((s,x)=>s-Math.min(0,x[1]),0)
+const priceTag=d.reduce((s,[x,n])=>s+Math.max(0,n)*price(x),0).toFixed(2)
+const details='<details><summary>Deck &amp; pricing notes</summary>'+p(r[1])+p('Known copy limits pass · '+Object.values(counts(r)).reduce((a,b)=>a+b,0)+' cards after changes')+p('Sorted by additions plus cost of unique cards · '+penalty(r).toFixed(2))+'</details>'
+return card(r,packageName+' · '+incoming+' in / '+outgoing+' out · $'+priceTag+' estimate','<div class="swaps"><output></output>'+lines(d,true)+'</div>'+(old?'<h3>Since last list</h3>'+lines(delta(r,counts(old))):'')+details)})+starter})
+
+
+after=()=>document.querySelectorAll('.swaps').forEach(group=>{
+ function count(){
+ const boxes=[...group.querySelectorAll('input')]
+ const progress=boxes.filter(b=>b.checked).length
+ group.querySelector('output').textContent=progress===boxes.length?'All changes checked':'Checked '+progress+' of '+boxes.length+' changes'
+ }
+ count();group.onchange=e=>{
+ const box=e.target,id=box.dataset.swap,checked=new Set(state.checked||[])
+ if(box.checked)checked.add(id);else checked.delete(id)
+ state.checked=[...checked];persist();count()
+ if(storageWarning)group.querySelector('output').textContent+= ' · '+storageWarning
+ }
+})
+function draw(){
+ $('clearQuery').hidden=!val('q');$('resetCost').hidden=!val('price')
+ $('quick').hidden=!choicesVisible()
+ for(const b of $('quick').querySelectorAll('[data-field]'))b.setAttribute('aria-pressed',String(val(b.dataset.field)===b.dataset.choice))
+ function choicesVisible(){return !!$('quick').querySelector('button:not([hidden])')}
+
+  changer.querySelector('span').textContent=[val('q')&&'“'+val('q')+'”',val('price')?'$'+val('price')+' · '+val('cost'):''].filter(Boolean).join(' · ')
+let html=view();$('undo').hidden=!state.rollback
+ $('changes').innerHTML=state.unread?reviewChanges():''
+if(document.title==='A Seat at the Table')$('out').setAttribute('aria-live','polite')
+ $('out').innerHTML=html||'<article>No matches. Clear the search or broaden the filters.</article>'
+ summary=[...document.querySelectorAll('section input,section select')].filter(x=>x.value&&x.labels?.length).map(x=>x.labels[0].firstChild.textContent+' · '+x.value).join('\n')+'\n'+$('out').innerText.replace(/(?:☆ Follow |★ Following |Cancel stop|Mark phrase).*$/gm,'')+'\n'+[...$('out').querySelectorAll('a')].filter(a=>!a.download&&!a.getAttribute('href').startsWith('#')&&a.getClientRects().length).map(a=>a.href).join('\n')
+ $('notice').innerHTML=(navigator.onLine?'':'Offline · originals require a connection. ')+esc(storageWarning+' '+error)+' '+(Date.now()-(Math.min(state.importTime||Infinity,Date.parse(state.observed||cfg.observed)))>604800000?'Verify · ':'')+(state.records?'Imported '+esc(state.importDate||new Date(state.importTime).toLocaleDateString())+(state.observed?' · source '+esc(state.observed):' · source date unverified'):esc(cfg.observed)+' · snapshot')+(state.saved.length?' · '+state.saved.length+' followed ':' ')+btn('copy','Copy results')+(state.saved.length?'<div>'+state.saved.map(x=>btn('jump:'+x,'Recall '+x)+btn('remove:'+x,'Forget '+x)).join('')+'</div>':'')
+ after()
+ for(const b of document.querySelectorAll('button[data-action^="save:"]')){
+ const yes=state.saved.includes(b.dataset.action.slice(5));b.classList.toggle('selected',yes)
+ b.setAttribute('aria-pressed',String(yes))
+}
+  $('known').innerHTML=[...new Set(rows.flatMap(r=>Object.keys(counts(r))))].sort().map(n=>'<option value="'+esc(n)+'"></option>').join('')
+}
+$('controls').oninput=e=>{state.position=0;state[e.target.id]=e.target.value;persist();draw()}
+document.addEventListener('click',async e=>{
+ let a=e.target.closest('button[data-action]')?.dataset.action;if(!a)return
+ let x=a.slice(5)
+ if(a==='read'){delete state.previous;state.unread=false;state.lastBuilt=rows;persist();draw();return}
+ if(a==='copy'){try{await navigator.clipboard.writeText(summary);e.target.textContent='Copied'}catch{prompt('Copy results',summary)}return}
+ if(a.startsWith('save:')){
+state.queries['@'+x]=Object.fromEntries([...document.querySelectorAll('#controls input,#controls select,#controls textarea')].map(el=>[el.id,el.value]))
+if(document.title==='A Seat at the Table')state.queries['@'+x].position=state.position||0;state.saved=state.saved.includes(x)?state.saved.filter(y=>y!==x):[...state.saved,x];if(!state.saved.includes(x))delete state.queries['@'+x]
+ }else if(a.startsWith('jump:')){
+toggleForm(true)
+for(let [id,value] of Object.entries(state.queries['@'+x]||{q:x})){if(id==="position")state.position=value;else if($(id)&&$('controls').contains($(id))&&$(id).matches('input,select,textarea'))$(id).value=state[id]=value}
+}else if(a.startsWith('remove:')){state.saved=state.saved.filter(y=>y!==a.slice(7));delete state.queries['@'+a.slice(7)]}
+ else action(a)
+ persist();draw();[...document.querySelectorAll('button')].find(b=>b.dataset.action===a)?.focus({preventScroll:true})
+})
+$('download').onclick=()=>{let a=document.createElement('a');a.download=document.title+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(rows,null,2)]));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b)
 const recordKey=r=>JSON.stringify([norm(r[0]),cfg.id===7?r[5]:'',...[0,2,3,6,7,17,19,20].includes(cfg.id)?[r[2],cfg.id===6?r[3]:cfg.id===17?r[5]:'']:[]])
 function watched(subject,r){
  if(match(r[0],subject))return true
@@ -150,6 +489,8 @@ function reviewChanges(){
  }).join('')+btn('read','Mark changes read')+'</details>'
 }
 function applyRecords(data,sourceTime){
+ if(changedElsewhere()){error=storageWarning;return}
+ if(blocked)throw Error('Storage')
  const next=validate(data),old=rows
  if(same(old,next)&&sourceTime){error='Local edition is unchanged.';return}
  const prior=JSON.stringify(state)
@@ -162,7 +503,7 @@ function applyRecords(data,sourceTime){
   }
   state.importTime=Date.now();state.observed=sourceTime||null;state.records=rows
   state.importDate=new Date().toLocaleDateString()
-  localStorage.setItem(key,JSON.stringify(state))
+  writeCurrent()
  }catch(e){rows=old;state=JSON.parse(prior);throw e}
  error=''
  if([11,19,20].includes(cfg.id)&&!same(old,next))location.reload()
@@ -173,22 +514,25 @@ $('upload').onchange=async e=>{
   const file=e.target.files[0];if(!file||file.size>1500000)throw Error()
   applyRecords(JSON.parse(await file.text()))
  }catch{error='Import failed. Kept previous records.'}
- e.target.value='';draw()
+ e.target.value='';if(stale)$('updateResult').textContent=storageWarning;draw()
 }
 $('undo').onclick=()=>{
+ checkOtherSave();if(blocked||stale){$('updateResult').textContent=storageWarning;return}
  const prior=JSON.stringify(state)
  try{
   Object.assign(state,state.rollback)
   for(const k of ['previous','rollback','unread'])delete state[k]
-  localStorage.setItem(key,JSON.stringify(state));location.reload()
+  writeCurrent();location.reload()
  }catch{state=JSON.parse(prior);error='Restore failed. Kept previous records.';draw()}
 }
 $('restore').onclick=()=>{
+ checkOtherSave();if(blocked||stale){$('updateResult').textContent=storageWarning;return}
+ if(blocked)return
  for(let k of ['rollback','records','previous','lastBuilt','observed','importTime','importDate','unread'])delete state[k]
- persist();location.reload()
+ persist();if(!storageWarning)location.reload();else draw()
 }
 $('refresh').onclick=async()=>{
- const control=$('refresh');control.disabled=true
+ const control=$('refresh');control.disabled=true;$('updateResult').textContent='Checking…'
  $('notice').textContent='Checking local edition…'
  const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),9000)
  try{
@@ -199,16 +543,46 @@ $('refresh').onclick=async()=>{
   if(Date.parse(data.observed)<Date.parse(state.observed||cfg.observed))throw Error()
   applyRecords(data.rows,data.observed)
  }catch{error='Update unavailable. Kept previous records. Retry when connected.'}
- finally{clearTimeout(timer);control.disabled=false;draw()}
+ finally{clearTimeout(timer);control.disabled=false;draw();$('updateResult').textContent=error||'Records updated in this browser.'}
 }
 $('refresh').hidden=!/^https?:$/.test(location.protocol)
 if(!$('refresh').hidden&&'serviceWorker' in navigator){
+ if(navigator.serviceWorker.controller){
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{
+   const update=document.createElement('button')
+   update.textContent='New version ready · reload'
+   update.onclick=reviewOtherSave
+   $('controls').after(update)
+  },{once:true})
+ }
  navigator.serviceWorker.register('./worker.js').then(()=>navigator.serviceWorker.ready).then(()=>$('cache').textContent='Offline copy ready.').catch(()=>$('cache').textContent='Offline copy unavailable. Keep the local folder.')
 }
 if(!state.records){
  if(state.lastBuilt&&!same(state.lastBuilt,rows)){state.previous=state.lastBuilt;state.unread=true}
  state.lastBuilt=rows;persist()
 }
+
+$('jumpResults').onclick=()=>{$('out').focus({preventScroll:true});$('out').scrollIntoView({block:'start'})}
+if(blocked){
+ for(const id of ['upload','restore','refresh','undo'])$(id).disabled=true
+ $('updateResult').textContent=storageWarning
+}
+
+const changer=document.createElement('button')
+changer.id='editView';changer.type='button';changer.setAttribute('aria-expanded','false')
+changer.innerHTML="Find a variant or set a price<span></span>"
+for(const el of $('controls').children){
+ if(![].some(id=>el.contains($(id)))&&!(document.title==='A Seat at the Table'&&el.tagName==='BUTTON'))el.classList.add('secondary')
+}
+$('controls').prepend(changer)
+function toggleForm(open){
+ $('controls').classList.toggle('expanded',open)
+ changer.setAttribute('aria-expanded',String(open))
+}
+changer.onclick=()=>toggleForm(!expandState())
+function expandState(){return $('controls').classList.contains('expanded')}
+$('jumpResults').addEventListener('click',()=>{toggleForm(false);changer.scrollIntoView({block:'start'})})
+if(val('q'))toggleForm(true)
 
 window.onoffline=window.ononline=draw;draw()
 </script></body></html>

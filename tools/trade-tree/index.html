@@ -1,15 +1,126 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><link rel="apple-touch-icon" sizes="180x180" href="touch.png"><title>Trade Tree</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><link rel="icon" sizes="180x180" type="image/png" href="touch.png"><meta name="theme-color" content="#0c3044"><link rel="apple-touch-icon" sizes="180x180" href="touch.png"><title>Trade Tree</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <style>:root{--bg:#e6eff9;--fg:#102948;--a:#93dcca}
 *{box-sizing:border-box}body{background:var(--bg);color:var(--fg);margin:0;font:1.04rem/1.48 system-ui;overflow-wrap:anywhere}main{max-width:1080px;margin:auto;padding:4vw}header{border-top:5px solid;padding-top:1em}small,summary,label{font:bold .83rem/1.5 ui-monospace,monospace;letter-spacing:.04em}small{text-transform:uppercase}h1,h2,h3,p{margin:.45em 0}h1{font: bold clamp(2.6rem,7vw,5.6rem)/1 Georgia;letter-spacing:-.055em;margin:.22em 0}h2{font-size:1.65rem;line-height:1.16}.Moto h1,.Trade h1,.Crag h1{font-family:system-ui;font-weight:900}.Moto h1{font-style:italic;text-transform:uppercase}.Moto header{border-color:var(--a)}#status,footer{font-size:.88em;padding:.6em 0}#form,.grid,.row{display:flex;gap:1rem;align-items:end;flex-wrap:wrap}#form{padding:1.25rem 0;border-block:1px solid;margin:1rem 0 1.5rem}.grid{align-items:stretch}.grid>*,label{flex:1 1 10rem;min-width:0}.grid>*{flex-basis:17rem}input,select,textarea,button{font:inherit;color:inherit;background:transparent;padding:.7em;border:1px solid;border-radius:.4em;width:100%;display:block;margin:.35em 0;min-height:44px;font-size:1rem}button,mark{background:var(--a);color:#191922;font-weight:750;border:0}button{cursor:pointer;width:auto;max-width:100%}mark{padding:.25em .6em;display:inline-block}button:hover{filter:brightness(1.12)}a{color:inherit;text-underline-offset:.22em;display:inline-block;padding:.42em .45em .42em 0}article{border:1px solid;padding:clamp(.9rem,3vw,2rem);margin:.6em 0;background:color-mix(in srgb,var(--bg),white 6%)}.Odd article{border:2px dashed;border-radius:1.4rem}.Odd h2,.Press h2{font-family:Georgia}.Crag article{border-radius:1rem;border-top:7px solid}.Moto article{border:0;border-top:5px solid var(--a)}.Trade article{background:#fff;border:0;box-shadow:0 3px 0 #b3c6dc}.edge{border-left:4px solid #328576;padding:.5em 0 .5em 1.4em;margin-left:.5em;position:relative}.edge:before{content:'';position:absolute;left:-9px;top:.8em;background:#328576;width:14px;height:14px;border-radius:100%}strong.big{font-size:clamp(1.8rem,6vw,4rem);letter-spacing:-.04em;display:block}footer{margin-top:2em;border-top:1px solid}summary{cursor:pointer;padding:1em 0}canvas{width:100%;display:block}figure{position:relative;margin:1em 0;box-shadow:0 4px 16px #0002}figure:after{content:'';position:absolute;inset:6.25% 4.1667%;border:1px dashed #c34742;pointer-events:none}.zoom{overflow:auto}.zoom figure{width:1800px}textarea{min-height:6rem}option{color:black;background:white}:focus-visible{outline:4px solid #287bfd;outline-offset:3px}
 @font-face{font-family:Limelight;src:url(limelight.woff2)}@font-face{font-family:Abril;src:url(abril-fatface.woff2)}.Press h1{font-family:Limelight;font-weight:400}
 @media(min-width:820px){.Press main{display:grid;grid-template-columns:19rem 1fr;gap:0 2rem}.Press header,.Press #status,.Press footer{grid-column:1/-1}.Press #form{align-self:start;gap:.2em}.Press #out{min-width:0;margin-top:1em}.Odd #out{display:grid;grid-template-columns:1fr 1fr;column-gap:1rem}.Odd #out>:not(article){grid-column:1/-1}.Trade #out{max-width:50rem;margin:auto}.Trade article{border-left:6px solid #328576}.Crag #form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.Moto article{background:repeating-linear-gradient(135deg,#242730 0 14px,#262932 14px 28px)}}
-</style><body class=Trade><main><header><small>NBA / Transaction desk</small><h1>Trade Tree</h1></header>
+:root {--soft:color-mix(in srgb,var(--ink) 18%,var(--bg));--fg2:var(--ink)}
+*{min-width:0}
+header{border:0;display:grid;grid-template-columns:1fr min(42%,360px);align-items:center;gap:.7rem;padding:14px 1.5%;margin:0 0 18px}
+header h1{font-size:clamp(36px,5.1vw,69px);text-wrap:balance;letter-spacing:-.044em;margin:5px 0}
+header .scene{width:100%;display:block}
+button,a,input,select,summary{touch-action:manipulation}
+small,header small,summary{letter-spacing:.055em;font-size:.76rem;line-height:1.5}
+h2{font-size:clamp(1.45rem,3vw,2rem);line-height:1.13;letter-spacing:-.025em;text-wrap:balance}
+article{padding:clamp(1rem,2.2vw,1.7rem)}
+article>small:first-child{display:block}
+button,input,select,textarea,a{line-height:1.35}
+a{border:0;background:none;padding:.6em .6em .6em 0;text-decoration-thickness:1px;text-underline-offset:.22em;font-size:.92rem}
+button,a{transition:background-color .15s,color .15s}
+details{padding:0;margin:.5rem 0 0;border:none;border-top:1px solid var(--soft);border-radius:0}
+summary{min-height:44px;padding:.8rem .1rem;cursor:pointer;font-weight:bold;font-family:ui-monospace,monospace}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+input,select,textarea{font-size:16px;min-height:46px;max-width:100%}
+label{font-size:.9rem;line-height:1.3}
+input[type=date],input[type=time]{appearance:none;min-width:0}
+button{min-height:44px}
+#status{font-size:.82rem;line-height:1.5;padding:.8em 0}
+#form{margin:0 0 1rem;gap:.6em}
+footer{font-size:.87rem;padding:1em 0;margin:1em 0}
+.mini{font-size:.88rem}
+button[disabled]{opacity:.55;cursor:default}
+meter,progress{width:100%;height:12px;accent-color:currentColor}
+.row{gap:.65rem}
+.stash{border:0;display:inline-block;min-height:auto}
+.hide{display:none}
+@media(max-width:760px){header{grid-template-columns:minmax(0,1fr) 32%;padding:9px 0}header .scene{width:100%}header h1{font-size:clamp(1.78rem,7.6vw,2.6rem)}header small{font-size:.68rem}main:not(#app){padding:4vw}article{padding:16px}header{margin-bottom:12px}body{font-size:1rem}}
+@media(max-width:430px){#form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.36em .7em}#form label{font:600 .85rem/1.22 system-ui;letter-spacing:0}#form input,#form select{margin-top:.25rem;padding:.6rem .4rem}#form label:has(input[type=date]),#form label:has(input[type=text]),#form button{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+#form select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-repeat:no-repeat;background-position:calc(100% - 14px) 50%,calc(100% - 9px) 50%;background-size:5px 5px;padding-right:1.48rem;min-height:46px}
+body button:focus-visible,body a:focus-visible{outline-offset:2px}
+@media(max-width:375px){article h2{font-size:1.4rem}.a3 article{padding:28px 17px 19px}.a3 section label{flex-basis:125px}.a5 section form{flex-wrap:wrap}#form label:nth-last-child(1):nth-child(odd){grid-column:1/-1}}
+a,summary,button,select,input{min-height:44px}
+#app :is(input,textarea,select){margin-right:0}
+#app article a{padding:.68rem .46rem .68rem 0}
+#app article a:hover{background:none;color:inherit;text-decoration-thickness:2px}
+#out article a,footer a{min-height:44px}
+html{scroll-padding-block:2rem}
+@media (forced-colors:active){:focus-visible{outline:3px solid Highlight!important}button[aria-pressed=true]{outline:2px solid Highlight}}
+@media print{header svg{max-height:64px}body,body main,section,article{color:black!important;background:white!important}article{break-inside:avoid}footer{display:none}}
+body{--bg:#edf3f9;--fg:#132b48}
+.Trade header{background:#142e51;color:#ebf5ff;padding:1.1rem}
+.Trade h1{font-weight:950}.Trade header small{color:#a8dacb}.Trade #form{border-top:0}
+.Trade article{border-radius:0;border-left:6px solid #268573;background:white}.Trade .edge{margin-left:8px;border-width:2px}.Trade .edge p{font-size:1.03rem}
+.Trade mark{background:#b2e9d7}
+.Trade .edge small{color:#254f63}
+.Trade article a{font-size:.84rem}.Trade article button{background:#123455;color:#fff}.Trade .edge:before{background:#f59251}
+.Trade .practice{padding:.45rem 1rem;background:#e1eaf5;border:1px solid #92aec8;margin-bottom:1em}.practice button{display:inline-block;margin-right:.5em}.practice button[hidden]{display:none}.practice output{display:block;margin:1rem 0}.Trade article .edges{display:grid;grid-template-columns:repeat(auto-fit,minmax(75px,1fr));align-items:start;position:relative;margin:1rem 0}
+ .Trade article .edges:before{content:'';position:absolute;left:0;right:0;top:11px;height:2px;background:#2d796c}
+ .Trade article .edges button{display:block;text-align:center;background:none;color:#1b4560;font:600 .81rem system-ui;padding:0;margin:0}
+ .Trade article .edges button:before{content:'';display:block;position:relative;background:linear-gradient(90deg,#fa9153 45%,#113046 46% 54%,#fa9153 55%);width:19px;height:19px;border:2px solid;border-radius:50%;margin:0 auto 8px}
+ .Trade .edge{scroll-margin-top:14px;outline-offset:4px}.Trade .edge:focus{outline:2px solid #db7135}
+ .Trade .practice output{color:#0c3d47}
+ .Trade #form label{display:block}.Trade #form{padding-top:.6rem}.Trade article h2{font-size:clamp(1.4rem,3vw,2.2rem)}.Trade header h1{margin-bottom:0}.Trade .practice summary{font-size:.9rem;letter-spacing:0;padding-block:.75rem}.Trade article a{min-height:44px}#form select,#form input{min-height:46px}#form label{line-height:1.3}#out a{min-height:44px}#out article small{line-height:1.46}#out button[aria-pressed=true]{outline-offset:2px}.Trade article a{min-height:44px}.Trade article .edges button{min-height:44px}.Trade article .edges:before{top:13px}.Trade .practice button:disabled{opacity:.76}</style><body class=Trade><main><header><div><small>NBA / Transaction desk</small><h1>Trade Tree</h1></div><svg class="scene" aria-hidden="true" viewBox="0 0 320 128"><path d="M14 21L107 21V102H15ZM15 38H46V86H15Z" fill="#255682" stroke="#9bdcd0" stroke-width="2"/><circle cx="44" cy="61" r="12" fill="#a7deca"/><path d="M108 62H145V26H198 M145 62V98H198 M203 26H253V62H286 M203 98H253V62" fill="none" stroke="#abdaca" stroke-width="4"/><circle cx="108" cy="62" r="18" fill="#ff9457"/><g transform="translate(108 62) rotate(0)"><path d="M0 -17V17M-17 0H17M-12 -12Q1 0 -12 12M12 -12Q-1 0 12 12" fill="none" stroke="#653226" stroke-width="1.6"/></g><circle cx="201" cy="26" r="18" fill="#ff9457"/><g transform="translate(201 26) rotate(0)"><path d="M0 -17V17M-17 0H17M-12 -12Q1 0 -12 12M12 -12Q-1 0 12 12" fill="none" stroke="#653226" stroke-width="1.6"/></g><circle cx="201" cy="98" r="18" fill="#ff9457"/><g transform="translate(201 98) rotate(0)"><path d="M0 -17V17M-17 0H17M-12 -12Q1 0 -12 12M12 -12Q-1 0 12 12" fill="none" stroke="#653226" stroke-width="1.6"/></g><circle cx="286" cy="62" r="18" fill="#ff9457"/><g transform="translate(286 62) rotate(0)"><path d="M0 -17V17M-17 0H17M-12 -12Q1 0 -12 12M12 -12Q-1 0 12 12" fill="none" stroke="#653226" stroke-width="1.6"/></g></svg></header>
 <div id="status" role=status>Reading the collection…</div><section id="form"></section><section id="out" aria-live="polite"></section><footer></footer></main>
 <script>const app="Trade";
 const fallback={"date": "2026-12-21", "links": [["Draft board", "https://www.nba.com/news/2019-nba-draft-results-picks-1-60"], ["Davis deal", "https://www.nba.com/lakers/releases/190706-lakers-acquire-davis"], ["Hawks confirmation", "https://www.nba.com/hawks/news/atlanta-hawks-sign-deandre-hunter"], ["Draft-night report", "https://www.nba.com/news/report-hawks-pelicans-trade-no-4-pick"], ["Bane terms", "https://www.nba.com/magic/news/orlando-magic-acquire-desmond-bane-memphis-grizzlies-release-20250615"], ["Gee terms", "https://www.nba.com/cavaliers/releases/cavs-acquire-second-round-pick-pelicans"], ["Draft order", "https://atlantahawkspr.wordpress.com/wp-content/uploads/2016/04/ties-broken-2016-nba-draft-4-15-16.pdf#page=3"]], "rows": [["2019 LAL • 04", "Conveyed", "Anthony Davis", "De’Andre Hunter", [["20 Jun 2019", "Los Angeles selects Hunter fourth. The draft board records the selecting team.", 0, 3], ["06 Jul 2019", "Lakers → Pelicans. The rights travel with Ball, Hart and Ingram for Davis.", 1, 2], ["07 Jul 2019", "Pelicans → Hawks. Atlanta receives the same draft rights for a package including the rights to picks 8, 17 and 35.", 2, 3]]], ["2029 ORL • swap", "Protected · unresolved", "Desmond Bane", "Orlando → Memphis", [["15 Jun 2025", "Memphis gets a swap option with top-two protection. No extra selection. The separate 2030 first is a different asset.", 4]]], ["2016 LAC • 55", "Extinguished", "Alonzo Gee", "New Orleans → Cleveland", [["11 Jul 2014", "Clippers second, protected 1–55. The obligation expires if it does not convey in 2016.", 5], ["15 Apr 2016", "LA lands at 55, inside the protection. Cleveland gets nothing from this right.", 6]]]]};const $=q=>document.querySelector(q),form=$('#form'),out=$('#out'),statusBox=$('#status'),key='local-'+app
 let s={},rows,links,stamp,backup=false
-try{s=JSON.parse(localStorage.getItem(key))||{}}catch{}
-function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{statusBox.textContent='Storage unavailable • session only'}}
+// Keep stale tabs from replacing a newer saved version. Read the actual
+// bytes again before writing, even when storage events have been delayed.
+const deviceSave=(()=>{
+ const baseline=new Map()
+ let blocked=false
+ function read(id){
+  const raw=localStorage.getItem(id)
+  baseline.set(id,raw)
+  return raw
+ }
+ function current(){
+  if(blocked)return false
+  for(const [id,raw] of baseline){
+   if(localStorage.getItem(id)===raw)continue
+   blocked=true
+   const bar=document.createElement('section')
+   bar.id='otherDeviceSave'
+   bar.setAttribute('role','status')
+   bar.setAttribute('aria-label','Save conflict')
+   bar.style.cssText='position:sticky;top:0;z-index:50;display:flex;flex-flow:row nowrap;align-items:center;gap:10px;padding:10px;background:#fff1ce;color:#352218;border-bottom:2px solid #a26935;font:15px/1.35 system-ui;letter-spacing:normal;grid-column:1/-1'
+   const message=document.createElement('span')
+   message.textContent='Another tab saved changes. Edits here are temporary. Copy what you need before reloading.'
+   const restore=document.createElement('button')
+   restore.type='button'
+   restore.style.cssText='min-height:44px;border:none;background:#492f24;color:#fff4dc;font:600 15px/1.25 system-ui;padding:8px 12px;border-radius:5px;flex:0 0 90px'
+   restore.textContent='Load latest'
+   restore.onclick=()=>location.reload()
+   bar.append(message,restore)
+   document.body.prepend(bar)
+   const status=document.getElementById('save')
+   if(status?.tagName==='SPAN')status.textContent='This tab only'
+   const info=document.getElementById('status')
+   if(info?.textContent.includes('Saved on this device'))info.textContent=info.textContent.replace('Saved on this device','This tab only')
+   return false
+  }
+  return true
+ }
+ function write(id,value){
+  if(!baseline.has(id))throw Error('Storage unavailable')
+  if(!current())return false
+  if(value!==baseline.get(id))localStorage.setItem(id,value)
+  baseline.set(id,value)
+  return true
+ }
+ function check(event){
+  if(event.key&&!baseline.has(event.key))return
+  try{current()}catch{} // Each app already handles denied storage.
+ }
+ addEventListener('storage',check)
+ addEventListener('pageshow',check)
+ return {read,write,get blocked(){return blocked}}
+})()
+
+try{s=JSON.parse(deviceSave.read(key))||{}}catch{}
+if(!s||Array.isArray(s)||typeof s!=='object')s={}
+let storageOK=false
+function save(){try{storageOK=deviceSave.write(key,JSON.stringify(s))}catch{storageOK=false}banner()}
 const esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
 const link=i=>`<a href="${links[i][1]}" target="_blank" rel="noopener noreferrer">${links[i][0]} ↗</a>`
 function field(k,title,v,opts,attrs=''){
@@ -20,12 +131,12 @@ const btn=(id,t)=>`<button id="${id}">${t}</button>`,clock=n=>String(Math.floor(
 function share(t){out.insertAdjacentHTML('beforeend',btn('copy','Copy plan')+'<div id="note" role=status></div>');$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(t);$('#note').textContent='Plan copied'}catch{$('#note').innerHTML='<textarea aria-label="Plan">'+esc(t)+'</textarea>'}}}
 function refresh(){save();draw()}
 form.onchange=e=>{s[e.target.name]=e.target.value;refresh()}
-function banner(){statusBox.textContent=(backup?'Source unavailable • bundled copy • ':navigator.onLine?'':'Offline • ')+stamp+' UTC extract'+(Date.now()-Date.parse(stamp)>86400000*14?' • Older than two weeks. Recheck sources.':'')+' · Saved on this device'}
+function banner(){statusBox.textContent=(backup?'Source unavailable • bundled copy • ':navigator.onLine?'':'Offline • ')+stamp+' · edition'+(Date.now()-Date.parse(stamp)>86400000*14?' • Older than two weeks. Recheck sources.':'')+(storageOK&&!deviceSave.blocked?' · Saved on this device':' · Session only')}
 async function start(){
- if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{})
- try{let r=await fetch('records.json',{cache:'no-store'});if(!r.ok)throw Error();let d=await r.json();if(!d.rows?.length||!d.links?.length)throw Error();({rows,links,date:stamp}=d)}
+ if('serviceWorker'in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('./sw.js').catch(()=>{})
+ try{let abort=new AbortController(),limit=setTimeout(()=>abort.abort(),4000);let r=await fetch('records.json',{cache:'no-store',signal:abort.signal});if(!r.ok)throw Error();let d=await r.json();clearTimeout(limit);if(!Array.isArray(d.rows)||!d.rows.length||!d.rows.every(r=>Array.isArray(r)&&fallback.rows.some(ex=>ex.length===r.length&&r.every((v,j)=>typeof v===typeof ex[j]&&Array.isArray(v)===Array.isArray(ex[j]))))||!Array.isArray(d.links)||d.links.length<fallback.links.length||!d.links.every(l=>Array.isArray(l)&&typeof l[0]==='string'&&typeof l[1]==='string'&&/^https?:/.test(l[1])&&!/[<>"\x00-\x1f]/.test(l[1])))throw Error();({rows,links,date:stamp}=d)}
  catch{backup=true;({rows,links,date:stamp}=fallback)}
- banner();window.onoffline=banner;window.ononline=()=>location.reload()
+ banner();window.onoffline=banner;window.ononline=banner
  $('footer').innerHTML='<details><summary>Sources & recovery</summary>'+links.map((_,i)=>link(i)).join(' · ')+'<p>Dated selection. Check original listings for changes. Reconnect and reload to retry.</p></details>'
  init();refresh()
 }
@@ -33,10 +144,30 @@ function init(){
  form.innerHTML=field('case','Trade', 'All',['All',...rows.map(x=>x[2])])+field('filter','Asset status','All',['All','Conveyed','Protected','Extinguished','Following'])
 }
 function count(a){return new Set(a.filter(x=>x[1]==='Conveyed').map(x=>x[0])).size}
+function testPick(slot,selection){
+ const row=rows[slot]
+ const hit=selection===row[1].split(' ')[0]
+ const card=document.getElementById('prompt')
+ card.querySelector('output').textContent=(hit?'Right. ':'This one is '+row[1].toLowerCase()+'. ')+row[4].at(-1)[1]
+ if(hit){s.study=Array.from(new Set([...(s.study||[]),slot]));save()}
+ card.querySelector('small').textContent=(s.study||[]).length+' / '+rows.length+' solved'
+ card.querySelectorAll('button[data-option]').forEach(el=>el.disabled=true)
+ card.querySelector('#another').hidden=false
+}
+function nextPick(slot){
+ let pool=rows.map((r,i)=>i).filter(i=>!(s.study||[]).includes(i)&&i!==slot)
+ const idx=pool[0]??((slot+1)%rows.length),r=rows[idx]
+ document.getElementById('prompt').innerHTML='<small>'+(s.study||[]).length+' / '+rows.length+' solved</small><h2>'+r[0]+'</h2><p>'+['Los Angeles selected Hunter and later transferred his draft rights. Did the slot change hands?','A future swap option has a top-two exception. How should it be tracked today?','The pick is protected 1–55, lands at 55 and cannot roll over. What happens?'][idx]+'</p>'+['Conveyed','Protected','Extinguished'].map(x=>'<button data-option onclick="testPick('+idx+',this.textContent)">'+x+'</button>').join('')+'<output role=status></output><button hidden id=another onclick="nextPick('+idx+')">Another right →</button>'
+}
+
 function draw(){
  let set=rows.filter(([id,state,name])=>(s.case==='All'||s.case===name)&&(s.filter==='All'||state.includes(s.filter)||s.filter==='Following'&&s[id])).sort((a,b)=>Number(!!s[b[0]])-Number(!!s[a[0]])||b[4].length-a[4].length)
- out.innerHTML='<small>'+count(set)+' unique selections conveyed · followed first, then longest chain</small>'+(set.length?'':'<h2>No matching rights</h2>')+set.map(([id,state,name,end,edges],i)=>`<article><mark>${state}</mark> ${id}<h2>${name} / ${end}</h2>${edges.map(([date,t,...sources])=>'<div class="edge"><small>'+date+'</small><p>'+t+'</p>'+sources.map(link).join(' ')+'</div>').join('')}${btn('f'+i,s[id]?'Following ✓':'Follow this right')}</article>`).join('')+'<p>Each chain isolates one asset. Count the original slot once across all transfers. Follow saves it locally for your next review.</p>'
- set.forEach(([id],i)=>$('#f'+i).onclick=()=>{s[id]=!s[id];refresh();$('#f0')?.focus()})
+ out.innerHTML='<details class=practice><summary>Test yourself · Where did the pick go?</summary><div id=prompt></div></details><small>'+count(set)+' unique selections conveyed · followed first, then longest chain</small>'+(set.length?'':'<h2>No matching rights</h2>')+set.map(([id,state,name,end,edges],i)=>`<article><mark>${state}</mark> ${id}<h2>${name} / ${end}</h2>${edges.length>1?'<div class="edges">'+edges.map(([date],j)=>'<button data-jump="chain'+i+'-'+j+'">'+date+'</button>').join('')+'</div>':''}${edges.map(([date,t,...sources],j)=>'<div class="edge" tabindex="-1" id="chain'+i+'-'+j+'"><small>'+date+'</small><p>'+t+'</p>'+sources.map(link).join(' ')+'</div>').join('')}${btn('f'+i,s[id]?'Following ✓':'Follow this right')}</article>`).join('')+'<p>Each chain isolates one asset. Count the original slot once across all transfers. Follow saves it locally for your next review.</p>'
+ nextPick(-1)
+ out.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>{
+ const dest=document.getElementById(b.dataset.jump);dest.focus();dest.scrollIntoView({block:'center'})
+ })
+ set.forEach(([id],i)=>$('#f'+i).onclick=()=>{s[id]=!s[id];refresh();(Array.from(out.querySelectorAll('article')).find(el=>el.textContent.includes(id))?.querySelector('[id^=f]')||$('#f0')||form.querySelector('select')).focus({preventScroll:true})})
 }
 
 start()</script></body></html>

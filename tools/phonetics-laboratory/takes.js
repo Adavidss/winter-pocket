@@ -21,16 +21,56 @@ const lanes=['a','b'].map((key,i)=>{
 })
 let ctx,source,busy,recorder,timer
 function context(){return ctx??=new AudioContext()}
-function stop(){source?.stop();source=null}
+let sequence=[],playToken=0,compareTimer
+function stop(){
+ playToken++
+ source?.stop();source=null
+ clearTimeout(compareTimer)
+ sequence.forEach(n=>{n.onended=null;n.stop()});sequence=[]
+ $('alternating').textContent='Play A → B'
+ lanes.forEach(l=>l.el.classList.remove('listening'))
+}
+$('alternating').onclick=async()=>{
+ if(sequence.length){stop();$('notice').textContent='Comparison stopped.';return}
+ stop()
+ const generation=playToken
+ try{
+   const ac=context()
+   await ac.resume()
+   if(generation!==playToken||busy||!lanes.every(l=>l.take))return
+   const rate=+$('tempo').value
+   let when=ac.currentTime+0.03
+   for(const [i,l] of lanes.entries()){
+     const t=l.take,n=ac.createBufferSource()
+     n.buffer=t.buffer;n.playbackRate.value=rate;n.connect(ac.destination)
+     sequence.push(n)
+     if(!i)l.el.classList.add('listening')
+     else{
+       compareTimer=setTimeout(()=>{lanes[0].el.classList.remove('listening');l.el.classList.add('listening')},1000*(when-ac.currentTime))
+       n.onended=()=>{if(generation===playToken){stop();$('notice').textContent='Heard both takes. Adjust the trim or replay.'}}
+     }
+     n.start(when,t.start,t.end-t.start);when+=(t.end-t.start)/rate+0.32
+   }
+   $('alternating').textContent='Stop A → B'
+   $('notice').textContent=lanes.map(l=>l.take.label).join(' → ')+' · '+rate+'×'
+ }catch{stop();$('notice').textContent='Comparison could not play. Try each take separately.'}
+}
+$('tempo').onchange=stop
+function hush(){
+ stop()
+ if(recorder?.state==='recording')recorder.stop()
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hush()})
+addEventListener('pagehide',hush)
 async function play(l){
   stop()
   try{
-    const ac=context(),t=l.take
+    const ac=context(),t=l.take,generation=playToken
     await ac.resume()
-    if(l.take!==t)return
+    if(l.take!==t||generation!==playToken||busy)return
     stop()
     source=ac.createBufferSource()
-    source.buffer=t.buffer
+    source.buffer=t.buffer;source.playbackRate.value=+$('tempo').value
     source.connect(ac.destination)
     source.start(0,t.start,t.end-t.start)
     $('notice').textContent='Replay · '+t.label+' · '+t.start.toFixed(3)+'–'+t.end.toFixed(3)+' s'
@@ -44,7 +84,12 @@ function updateLanes(){
     l.wave.disabled=!!busy||!l.take
     l.wave.setAttribute('aria-label','Replay '+l.title.textContent)
   }
-  $('clear').disabled=!!busy
+  $('clear').disabled=!!busy||!lanes.some(l=>l.take)
+  $('alternating').disabled=!!busy||!lanes.every(l=>l.take)
+  $('tempo').disabled=!!busy
+  $('sequence').hidden=!lanes.some(l=>l.take)
+  $('include').disabled=!lanes.some(l=>l.take)
+  if($('include').disabled)$('include').checked=false
 }
 function draw(l){
   const t=l.take
@@ -86,6 +131,7 @@ async function record(l){
   const finish=()=>{busy=recorder=null;updateLanes()}
   try{
     stream=await navigator.mediaDevices.getUserMedia({audio:true})
+    if(document.hidden){release();finish();$('notice').textContent='Recording cancelled while away.';return}
     recorder=new MediaRecorder(stream)
     recorder.ondataavailable=e=>chunks.push(e.data)
     recorder.onstop=async()=>{
@@ -107,6 +153,7 @@ async function record(l){
   }
 }
 $('clear').onclick=()=>{
+  if(lanes.some(l=>l.take)&&!confirm('Clear the current recordings? Your saved pairs will stay.'))return
   stop()
   for(const l of lanes){l.take=null;draw(l)}
   $('notice').textContent='Current takes cleared. Saved pairs are unchanged.'
@@ -131,6 +178,10 @@ function failed(){$('msg').textContent='Browser storage unavailable. Check free 
 $('save').onclick=async()=>{
   if(busy){$('msg').textContent='Finish recording before saving.';return}
   try{
+    if($('include').checked&&lanes.some(l=>l.take&&l.take.label!==state[l.key])){
+      $('msg').textContent='A recording is for a different word. Retake it or uncheck Include current takes.'
+      return
+    }
     const takes=$('include').checked?lanes.map(({take:t})=>t?{blob:t.blob,start:t.start,end:t.end,label:t.label}:null):[]
     const item={state,phones:[words.get(state.a),words.get(state.b)],takes}
     for(const t of takes)if(t){
@@ -183,3 +234,8 @@ async function refreshList(){
 }
 refreshList().catch(failed)
 load()
+
+$('jumpTakes').onclick=()=>{
+ $('recording').scrollIntoView({block:'start'})
+ $('tracks').querySelector('button').focus({preventScroll:true})
+}

@@ -1,3 +1,37 @@
+'use strict'
+// Keep tabs and the in-world player from replacing one another's saved work.
+// Accesses only keys read by this product. Never enumerates the host's storage.
+const notebook=(()=>{
+ const seen=new Map()
+ let prompt
+ function getItem(k){
+   const raw=localStorage.getItem(k)
+   if(!seen.has(k))seen.set(k,raw)
+   return raw
+ }
+ function write(k,value){
+   const now=localStorage.getItem(k)
+   if(now!==value&&seen.has(k)&&now!==seen.get(k)){
+     if(!prompt){
+       prompt=document.createElement('dialog')
+       prompt.className='conflict'
+       prompt.setAttribute('aria-labelledby','conflictTitle')
+       prompt.innerHTML='<h2 id="conflictTitle">Another window saved changes</h2><p>This window still has your version. New edits here won’t replace the other copy. Keep this window open to copy your edits or reload to open the newer save.</p><form method="dialog"><button>Keep this view</button> <button type="button">Reload newer save</button></form>'
+       document.body.append(prompt)
+       prompt.querySelector('button[type=button]').onclick=()=>location.reload()
+       prompt.showModal()
+     }
+     throw new Error('Save changed in another window')
+   }
+   if(now!==value){
+     if(value===null)localStorage.removeItem(k)
+     else localStorage.setItem(k,value)
+   }
+   seen.set(k,value)
+ }
+ return {getItem,setItem:(k,v)=>write(k,String(v)),removeItem:k=>write(k,null)}
+})()
+
 const $=s=>document.querySelector(s), stage=$('#canvas'), nav=$('nav'), key='measured.v1', copy=o=>JSON.parse(JSON.stringify(o))
 const desktop=matchMedia('(min-width:1000px)')
 let sheets=[], state, saved, undo=[], image, peek=false, start, timer
@@ -10,7 +44,7 @@ function remember(){
  $('#undo').disabled=false;tell('')
 }
 function store(){
- try{localStorage.setItem(key,JSON.stringify({state,saved}));return true}
+ try{notebook.setItem(key,JSON.stringify({state,saved}));return true}
  catch{tell('Storage unavailable. Keep this tab open.')}
 }
 function valid(s){
@@ -25,7 +59,7 @@ async function init(){
  sheets=data.sheets
  $('#date').textContent=(Date.now()-Date.parse(data.updated)>604800000?'Stale · ':'Updated ')+data.updated.slice(0,10)
  let previous={}
- try{previous=JSON.parse(localStorage.getItem(key))||{}}catch{tell('Storage unavailable')}
+ try{previous=JSON.parse(notebook.getItem(key))||{}}catch{tell('Storage unavailable')}
  state={pair:[fresh(sheets[0],stage.clientWidth<600?2:1)],active:0,crops:{}}
  saved=previous.saved
  if(valid(previous.state))state=previous.state
@@ -211,6 +245,10 @@ hold.onpointerdown=e=>{hold.setPointerCapture(e.pointerId);showPeek()}
 hold.onlostpointercapture=hold.onpointerup=hold.onblur=window.onblur=release
 hold.onkeydown=e=>{if([' ','Enter'].includes(e.key))showPeek()}
 hold.onkeyup=release
+$('#guides').onclick=()=>{
+ const active=stage.classList.toggle('registration')
+ $('#guides').setAttribute('aria-pressed',String(active))
+}
 stage.onpointerdown=e=>{
  if(!image||peek||e.button||e.target.closest('button,a')||start)return
  stage.setPointerCapture(e.pointerId);start={x:e.clientX,y:e.clientY,c:copy(current()),id:e.pointerId};remember()
@@ -248,3 +286,71 @@ $('#about').onclick=()=>{
 }
 new ResizeObserver(()=>{if(image){draw();store()}}).observe(stage)
 init()
+
+// A comparison print preserves visible drawing extents, including rotation.
+// It never implies matching architectural scales.
+let printURL='',plateRequest=0
+const plateDialog=$('#plateDialog')
+plateDialog.addEventListener('close',()=>{
+ plateRequest++
+ if(printURL)URL.revokeObjectURL(printURL)
+ printURL='';$('#plateImage').removeAttribute('src');$('#plateDownload').removeAttribute('href')
+})
+$('#plate').onclick=async()=>{
+ if(!image||!state)return
+ const request=++plateRequest
+ $('#plateDownload').hidden=$('#plateImage').hidden=true
+ $('#plateStatus').textContent='Preparing your drawing…'
+ plateDialog.showModal()
+ const pair=copy(state.pair)
+ const canvas=document.createElement('canvas')
+ canvas.width=1600;canvas.height=pair.length===2?2160:1370
+ const ctx=canvas.getContext('2d')
+ function paint(x,y,w,h,ink){ctx.fillStyle=ink;ctx.fillRect(x,y,w,h)}
+ function type(label,x,y,font,ink,w=1456){
+   ctx.fillStyle=ink;ctx.font=font;ctx.fillText(label,x,y,w)
+ }
+ try{
+  const navy='#123759',amber='#ffcc87',paper='#fffbef'
+  paint(0,0,canvas.width,canvas.height,navy)
+  for(let x=21;x<1600;x+=20){
+   const h=(x-21)%100?10:24
+   paint(x,0,2,h,amber);paint(x,canvas.height-h,2,h,amber)
+  }
+  type('M E A S U R E D   W O R K S',60,78,'bold 32px monospace',amber)
+  type(pair.length===2?'STUDY   /   02':'STUDY   /   01',1250,78,'bold 32px monospace',paper)
+  const height=pair.length===2?838:1055
+  for(const [i,c] of pair.entries()){
+   const r=sheet(c.id),img=new Image()
+   img.src='data/'+r.file;await img.decode()
+   if(request!==plateRequest)return
+   const top=115+i*(height+144)
+   paint(55,top,1490,height,paper)
+   const [w,h]=r.size,swap=c.r%180!==0
+   // Fit the same crop in the plate without exposing adjacent details.
+   const m=c.z*Math.min((stage.clientWidth-12)/(swap?h:w),(stage.clientHeight-12)/(swap?w:h))
+   const dx=stage.clientWidth/m,dy=stage.clientHeight/m
+   const k=Math.min(1490/dx,height/dy)
+   ctx.save()
+   ctx.translate(800,top+height/2)
+   ctx.beginPath();ctx.rect(-dx*k/2,-dy*k/2,dx*k,dy*k);ctx.clip()
+   ctx.rotate(c.r*Math.PI/180);ctx.scale(k,k)
+   ctx.imageSmoothingQuality='high';ctx.drawImage(img,-c.x*w,-c.y*h,w,h)
+   ctx.restore()
+   const floor=top+height
+   type((i?'B':'A')+'   /   '+r.name,60,floor+50,'bold 39px Georgia',paper,1050)
+   type(r.survey+'   /   '+r.number,1130,floor+50,'bold 30px monospace',amber,415)
+   type(r.view,60,floor+95,'31px Georgia',paper)
+  }
+  type('Library of Congress   /   National Park Service     •     Detail views, not to scale',60,canvas.height-44,'26px monospace',amber)
+  const blob=await new Promise(r=>canvas.toBlob(r,'image/png'))
+  if(!blob)throw Error()
+  if(request!==plateRequest)return
+  printURL=URL.createObjectURL(blob)
+  $('#plateImage').src=$('#plateDownload').href=printURL
+  $('#plateImage').alt=pair.map(c=>sheet(c.id).name+' · '+sheet(c.id).view).join(' compared with ')
+  $('#plateDownload').download='study-'+pair.map(s=>s.id).join('-')+'.png'
+  $('#plateDownload').hidden=$('#plateImage').hidden=false
+  $('#plateStatus').textContent='Press and hold the image or save a PNG. Check source notes before sharing.'
+ }catch{if(request===plateRequest)$('#plateStatus').textContent='Could not prepare this print. Close and reload the sheet to retry.'}
+}

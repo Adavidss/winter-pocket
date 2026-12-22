@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel="apple-touch-icon" sizes="180x180" href="touch.png"><title>Opening Act</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><style>:root{--ink:#ffbc57;--bg:#1b1622;--pop:#562849}*{box-sizing:border-box;min-width:0}body{margin:auto;padding:3vw;max-width:1190px;background:var(--bg);color:var(--ink);font:1rem/1.5 system-ui;overflow-wrap:anywhere}
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel="icon" sizes="180x180" type="image/png" href="touch.png"><meta name="theme-color" content="#35152a"><link rel="apple-touch-icon" sizes="180x180" href="touch.png"><title>Opening Act</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><style>:root{--ink:#ffbc57;--bg:#1b1622;--pop:#562849}*{box-sizing:border-box;min-width:0}body{margin:auto;padding:3vw;max-width:1190px;background:var(--bg);color:var(--ink);font:1rem/1.5 system-ui;overflow-wrap:anywhere}
 header,.row{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}header{border-bottom:3px solid;padding:1rem 0 1.5rem;margin-bottom:1.4rem;gap:1.3rem}
 h1,h2,h3,p{margin:.4em 0}h1{font-size:clamp(2rem,5vw,4.6rem);letter-spacing:-.055em;line-height:1;margin:0 0 .15em}.brand{font-size:4rem;background:var(--pop);width:1.45em;text-align:center;border-radius:50%;line-height:1.45}
 main{display:grid;grid-template-columns:minmax(240px,29%) 1fr;gap:2vw;align-items:start}
@@ -13,10 +13,128 @@ img,svg,canvas{max-width:100%}canvas{image-rendering:pixelated;touch-action:none
 .a6 .row label{flex:1 1 136px}
 select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 16px) 50%,calc(100% - 10px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:1.7em;min-height:46px}
 input,button,a{min-height:44px}.a7 section label,.a2 section label{flex-basis:190px}
-</style><body class=a1><header><div class=brand aria-hidden=true>✺</div><div><h1>Opening Act</h1>Trace a DC bill back to the first set.</div></header><main id=app>Opening saved workspace…</main><footer><span id=health></span> · <span id=save></span> <button id=retry>Check again</button><p id=msg role=status></p></footer><script>const $=id=>document.getElementById(id),app=$('app'),key='studio2/'+document.title
+:root {--soft:color-mix(in srgb,var(--ink) 18%,var(--bg));--fg2:var(--ink)}
+*{min-width:0}
+header{border:0;display:grid;grid-template-columns:1fr min(42%,360px);align-items:center;gap:.7rem;padding:14px 1.5%;margin:0 0 18px}
+header h1{font-size:clamp(36px,5.1vw,69px);text-wrap:balance;letter-spacing:-.044em;margin:5px 0}
+header .scene{width:100%;display:block}
+button,a,input,select,summary{touch-action:manipulation}
+small,header small,summary{letter-spacing:.055em;font-size:.76rem;line-height:1.5}
+h2{font-size:clamp(1.45rem,3vw,2rem);line-height:1.13;letter-spacing:-.025em;text-wrap:balance}
+article{padding:clamp(1rem,2.2vw,1.7rem)}
+article>small:first-child{display:block}
+button,input,select,textarea,a{line-height:1.35}
+a{border:0;background:none;padding:.6em .6em .6em 0;text-decoration-thickness:1px;text-underline-offset:.22em;font-size:.92rem}
+button,a{transition:background-color .15s,color .15s}
+details{padding:0;margin:.5rem 0 0;border:none;border-top:1px solid var(--soft);border-radius:0}
+summary{min-height:44px;padding:.8rem .1rem;cursor:pointer;font-weight:bold;font-family:ui-monospace,monospace}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+input,select,textarea{font-size:16px;min-height:46px;max-width:100%}
+label{font-size:.9rem;line-height:1.3}
+input[type=date],input[type=time]{appearance:none;min-width:0}
+button{min-height:44px}
+#status{font-size:.82rem;line-height:1.5;padding:.8em 0}
+#form{margin:0 0 1rem;gap:.6em}
+footer{font-size:.87rem;padding:1em 0;margin:1em 0}
+.mini{font-size:.88rem}
+button[disabled]{opacity:.55;cursor:default}
+meter,progress{width:100%;height:12px;accent-color:currentColor}
+.row{gap:.65rem}
+.stash{border:0;display:inline-block;min-height:auto}
+.hide{display:none}
+@media(max-width:760px){header{grid-template-columns:minmax(0,1fr) 32%;padding:9px 0}header .scene{width:100%}header h1{font-size:clamp(1.78rem,7.6vw,2.6rem)}header small{font-size:.68rem}main:not(#app){padding:4vw}article{padding:16px}header{margin-bottom:12px}body{font-size:1rem}}
+@media(max-width:430px){#form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.36em .7em}#form label{font:600 .85rem/1.22 system-ui;letter-spacing:0}#form input,#form select{margin-top:.25rem;padding:.6rem .4rem}#form label:has(input[type=date]),#form label:has(input[type=text]),#form button{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+#form select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-repeat:no-repeat;background-position:calc(100% - 14px) 50%,calc(100% - 9px) 50%;background-size:5px 5px;padding-right:1.48rem;min-height:46px}
+body button:focus-visible,body a:focus-visible{outline-offset:2px}
+@media(max-width:375px){article h2{font-size:1.4rem}.a3 article{padding:28px 17px 19px}.a3 section label{flex-basis:125px}.a5 section form{flex-wrap:wrap}#form label:nth-last-child(1):nth-child(odd){grid-column:1/-1}}
+a,summary,button,select,input{min-height:44px}
+#app :is(input,textarea,select){margin-right:0}
+#app article a{padding:.68rem .46rem .68rem 0}
+#app article a:hover{background:none;color:inherit;text-decoration-thickness:2px}
+#out article a,footer a{min-height:44px}
+html{scroll-padding-block:2rem}
+@media (forced-colors:active){:focus-visible{outline:3px solid Highlight!important}button[aria-pressed=true]{outline:2px solid Highlight}}
+@media print{header svg{max-height:64px}body,body main,section,article{color:black!important;background:white!important}article{break-inside:avoid}footer{display:none}}
+body{--bg:#17131d;--ink:#ffedca;--pop:#342239}header{border-block:2px solid #f4b248}header h1{color:#ffc362;letter-spacing:-.06em;transform:skew(-6deg)}
+.a1 article{border:1px solid #ffbb6544;border-left:6px solid #fc6a57;background:linear-gradient(104deg,#2e2330,#201a26);border-radius:3px}
+.a1 article small,.a1 a{color:#ffc262}.a1 a:hover{background:#5b2c43}
+.a1 article h2{font-size:clamp(1.65rem,4vw,3.2rem);font-weight:900}
+.a1 section{border-radius:3px}
+.a1 button{border:1px solid #ffbc55;border-radius:3px}
+.a1 button[onclick^=listen]{background:#ffbc55;color:#261320}
+@media(max-width:740px){.a1 section{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px}.a1 section label{flex:1 1 8rem}.a1 section p{display:none}.a1 section a{font-size:13px}.a1 section a:last-child{display:none}}
+#player{position:sticky;bottom:0;background:#221928;box-shadow:0 -8px 30px #0005;padding:.7rem;border:1px solid #c28668;color:#ffefcf;z-index:3}#player[hidden]{display:none}
+ #player iframe{display:block;border:0;width:100%;height:120px;margin-top:.4rem}
+ #player .deck{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+ #player button{flex:none}
+ #player small{display:block;color:#ffd491}
+ .a1 article details a{font-size:.9rem}
+ .a1 .stats{color:#e8caad}
+ @media(max-width:740px){.a1 section p{display:block;font-size:.82rem}.a1 section a:last-child{display:inline-block}.a1 section details{flex-basis:100%}}
+ .a1 .record{width:42px;height:42px;display:inline-block;float:right;border-radius:50%;margin:0 0 8px 8px;background:radial-gradient(circle,#24182a 0 5%,var(--record) 6% 33%,transparent 34%),repeating-radial-gradient(#150e18 0 3px,#57405a 4px 5px)}
+  .a1 article.tuned{border-color:#ffc262;box-shadow:0 0 0 2px #ffad6133}
+  .a1 .tuned .record{border:2px solid var(--record)}.a1 article.tuned small:after{content:" · player open"}
+  @media(max-width:390px){.a1 #player .deck{flex-wrap:wrap}.a1 #player .deck div{width:100%}}
+  .a1 .deck button{padding:.5rem}.a1 .deck div{font-weight:600}.a1 .deck{gap:.42rem}.a1 details a{display:inline-block}
+  @media(max-width:390px){.a1 #player .deck div{width:auto;flex:1}.a1 #player .deck{gap:.36em}.a1 #player .deck small{font-size:11px}.a1 #player .deck div{font-size:14px}}.a1 #app section a:hover{background:none;color:#ffd387}.a1 #app article button:hover{background:#ffcf83;color:#1d1229}#app article.tuned small{color:#ffd387}.a1 #player button:hover{color:#170c1c}</style><body class=a1><header><div><small>Washington, DC · Live bills</small><h1>Opening Act</h1></div><svg class="scene" aria-hidden="true" viewBox="0 0 320 128"><path d="M15 87L24 8L307 32L304 100Z" fill="#eb7555" stroke="none" stroke-width="1"/><g transform="translate(164 61) rotate(0)"><circle cx="0" cy="0" r="61" fill="#150f1e"/><circle cx="0" cy="0" r="58" fill="#3e2949"/><circle cx="0" cy="0" r="57" fill="#150f1e"/><circle cx="0" cy="0" r="52" fill="#422b47"/><circle cx="0" cy="0" r="51" fill="#150f1e"/><circle cx="0" cy="0" r="43" fill="#422b47"/><circle cx="0" cy="0" r="42" fill="#150f1e"/><circle cx="0" cy="0" r="32" fill="#422b47"/><circle cx="0" cy="0" r="31" fill="#150f1e"/><circle cx="0" cy="0" r="22" fill="#f9c554"/><circle cx="0" cy="0" r="17" fill="#f26553"/><circle cx="0" cy="0" r="4" fill="#152634"/><path d="M-20 -14L-49 -29L-32 -43Z M20 14L49 29L32 43Z" fill="#ffffff25" stroke="none" stroke-width="1"/></g><g transform="translate(4 67) rotate(0)"><rect x="0" y="-2" width="4" height="4" fill="#f9c554" rx="2"/></g><g transform="translate(14 67) rotate(0)"><rect x="0" y="-7" width="4" height="14" fill="#f9c554" rx="2"/></g><g transform="translate(24 67) rotate(0)"><rect x="0" y="-7" width="4" height="14" fill="#f9c554" rx="2"/></g><g transform="translate(34 67) rotate(0)"><rect x="0" y="-5" width="4" height="10" fill="#f9c554" rx="2"/></g><g transform="translate(44 67) rotate(0)"><rect x="0" y="-8" width="4" height="16" fill="#f9c554" rx="2"/></g><g transform="translate(54 67) rotate(0)"><rect x="0" y="-16" width="4" height="32" fill="#f9c554" rx="2"/></g><g transform="translate(64 67) rotate(0)"><rect x="0" y="-19" width="4" height="38" fill="#f9c554" rx="2"/></g><g transform="translate(74 67) rotate(0)"><rect x="0" y="-15" width="4" height="30" fill="#f9c554" rx="2"/></g><g transform="translate(84 67) rotate(0)"><rect x="0" y="-6" width="4" height="12" fill="#f9c554" rx="2"/></g><g transform="translate(244 67) rotate(0)"><rect x="0" y="-17" width="4" height="34" fill="#f9c554" rx="2"/></g><g transform="translate(254 67) rotate(0)"><rect x="0" y="-19" width="4" height="38" fill="#f9c554" rx="2"/></g><g transform="translate(264 67) rotate(0)"><rect x="0" y="-13" width="4" height="26" fill="#f9c554" rx="2"/></g><g transform="translate(274 67) rotate(0)"><rect x="0" y="-5" width="4" height="10" fill="#f9c554" rx="2"/></g><g transform="translate(284 67) rotate(0)"><rect x="0" y="-2" width="4" height="4" fill="#f9c554" rx="2"/></g><g transform="translate(294 67) rotate(0)"><rect x="0" y="-3" width="4" height="6" fill="#f9c554" rx="2"/></g><g transform="translate(304 67) rotate(0)"><rect x="0" y="-9" width="4" height="18" fill="#f9c554" rx="2"/></g><g transform="translate(314 67) rotate(0)"><rect x="0" y="-17" width="4" height="34" fill="#f9c554" rx="2"/></g><path d="M270 18V61L227 78" fill="none" stroke="#ffedc2" stroke-width="5"/><circle cx="270" cy="18" r="10" fill="#152634"/><circle cx="270" cy="18" r="5" fill="#ffedc2"/><g transform="translate(226 78) rotate(-20)"><rect x="-12" y="-6" width="22" height="12" fill="#ffedc2" rx="0"/></g></svg></header><main id=app>Opening saved workspace…</main><aside id="player" aria-label="Selected recording" hidden></aside><footer><span id=health></span> · <span id=save></span> <button id=retry>Check again</button><p id=msg role=status></p></footer><script>const $=id=>document.getElementById(id),app=$('app'),key='studio2/'+document.title
 let s={}
-try{s=JSON.parse(localStorage.getItem(key)||'{}')}catch{}
-function save(){try{localStorage.setItem(key,JSON.stringify(s));$('save').textContent='Saved on this device'}catch{$('save').textContent='Storage unavailable • session only'}}
+// Keep stale tabs from replacing a newer saved version. Read the actual
+// bytes again before writing, even when storage events have been delayed.
+const deviceSave=(()=>{
+ const baseline=new Map()
+ let blocked=false
+ function read(id){
+  const raw=localStorage.getItem(id)
+  baseline.set(id,raw)
+  return raw
+ }
+ function current(){
+  if(blocked)return false
+  for(const [id,raw] of baseline){
+   if(localStorage.getItem(id)===raw)continue
+   blocked=true
+   const bar=document.createElement('section')
+   bar.id='otherDeviceSave'
+   bar.setAttribute('role','status')
+   bar.setAttribute('aria-label','Save conflict')
+   bar.style.cssText='position:sticky;top:0;z-index:50;display:flex;flex-flow:row nowrap;align-items:center;gap:10px;padding:10px;background:#fff1ce;color:#352218;border-bottom:2px solid #a26935;font:15px/1.35 system-ui;letter-spacing:normal;grid-column:1/-1'
+   const message=document.createElement('span')
+   message.textContent='Another tab saved changes. Edits here are temporary. Copy what you need before reloading.'
+   const restore=document.createElement('button')
+   restore.type='button'
+   restore.style.cssText='min-height:44px;border:none;background:#492f24;color:#fff4dc;font:600 15px/1.25 system-ui;padding:8px 12px;border-radius:5px;flex:0 0 90px'
+   restore.textContent='Load latest'
+   restore.onclick=()=>location.reload()
+   bar.append(message,restore)
+   document.body.prepend(bar)
+   const status=document.getElementById('save')
+   if(status?.tagName==='SPAN')status.textContent='This tab only'
+   const info=document.getElementById('status')
+   if(info?.textContent.includes('Saved on this device'))info.textContent=info.textContent.replace('Saved on this device','This tab only')
+   return false
+  }
+  return true
+ }
+ function write(id,value){
+  if(!baseline.has(id))throw Error('Storage unavailable')
+  if(!current())return false
+  if(value!==baseline.get(id))localStorage.setItem(id,value)
+  baseline.set(id,value)
+  return true
+ }
+ function check(event){
+  if(event.key&&!baseline.has(event.key))return
+  try{current()}catch{} // Each app already handles denied storage.
+ }
+ addEventListener('storage',check)
+ addEventListener('pageshow',check)
+ return {read,write,get blocked(){return blocked}}
+})()
+
+try{s=JSON.parse(deviceSave.read(key)||'{}')}catch{}
+if(!s||Array.isArray(s)||typeof s!=='object')s={}
+function save(){try{$('save').textContent=deviceSave.write(key,JSON.stringify(s))?'Saved on this device':'This tab only'}catch{$('save').textContent='Storage unavailable • session only'}}
 function check(){
  const h=$('health');h.textContent='Checking edition…'
  fetch('stamp.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
@@ -30,17 +148,24 @@ const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll
 const btn=(label,code,on=false)=>`<button aria-pressed="${on}" onclick="${code}">${label}</button>`
 const link=(label,url)=>`<a target="_blank" rel="noopener noreferrer" href="${esc(url)}">${esc(label)} ↗</a>`
 const pick=(k,label,items)=>`<label>${label}<select id="${k}" onchange="set('${k}',this.value)">${items.map(x=>`<option ${s[k]==x?'selected':''}>${esc(x)}</option>`).join('')}</select></label>`
-const num=(k,label,d,min=0,max=9999)=>`<label>${label}<input id="${k}" type=number min=${min} max=${max} value="${s[k]??=d}" onchange="set('${k}',Math.max(${min},Math.min(${max},Math.round(+this.value))))"></label>`
+const num=(k,label,d,min=0,max=9999)=>`<label>${label}<input id="${k}" type=number min=${min} max=${max} value="${esc(s[k]??=d)}" onchange="set('${k}',Math.max(${min},Math.min(${max},Math.round(+this.value))))"></label>`
 function set(k,v){s[k]=v;render()}
 function toggle(k,x){let a=s[k]||[];set(k,a.includes(x)?a.filter(y=>y!==x):[...a,x])}
 const empty='<article>No matches. Widen a filter or change your starting point.</article>'
 function show(controls,result){
+ let openPanels=new Set(Array.from(app.querySelectorAll('details[open]'),d=>(d.closest('article')?.querySelector('h2')?.textContent||'')+d.querySelector('summary').textContent))
  let el=document.activeElement,id=el.id,t=el.getAttribute('onclick')
  app.innerHTML='<section>'+controls+'</section><div class=results>'+ (result||empty)+'</div>'
+ for(let d of app.querySelectorAll('details'))if(openPanels.has((d.closest('article')?.querySelector('h2')?.textContent||'')+d.querySelector('summary').textContent))d.open=true
  let next=id?$(id):t&&Array.from(app.querySelectorAll('button')).find(b=>b.getAttribute('onclick')===t)
  next?.focus({preventScroll:true});save()
 }
-function draft(t){return '<label>Editable draft<textarea id=draft rows=7>'+esc(t)+'</textarea></label>'+btn('Copy draft',"navigator.clipboard.writeText($('draft').value).then(()=>$('msg').textContent='Copied').catch(()=>$('draft').select())")}
+async function copyDraft(field){
+ const el=$(field)
+ try{await navigator.clipboard.writeText(el.value);el.parentElement.querySelector('output').textContent='Copied'}
+ catch{el.focus();el.select();el.parentElement.querySelector('output').textContent='Select Copy to finish'}
+}
+function draft(t){return '<label>Editable draft<textarea id=draft rows=5>'+esc(t)+'</textarea><output aria-live=polite></output></label>'+btn('Copy draft',"copyDraft('draft')")}
 
 const artists=[
  ['easternstandardtime','Eastern Standard Time','DC','Are You Ready?',3879217080,'are-you-ready','Black Cat • 23 Jan 2027 • doors 8 pm'],
@@ -59,15 +184,34 @@ const bills=[
 ]
 const venue=k=>'https://www.blackcatdc.com/shows/'+k+'.html',slots=id=>bills.filter(b=>b[3].includes(id))
 s.follow??=[];s.band??='All headliners'
-function render(){
+let queued=null;function render(){
+ const selected=bills.filter(b=>headMatch(s.band,b))
  let rows=artists.map(([id,name,city,title,track,path,note])=>{
  let hits=slots(id),local=city==='DC',follow=s.follow.includes(id)
  if((s.band!=='All headliners'&&!hits.some(b=>headMatch(s.band,b)))||s.area==='DC only'&&!local||s.only&&!follow)return
  let upcoming=hits.some(b=>b[1]>=new Date().toISOString().slice(0,10));let score=4*upcoming+hits.length*3+2*local+Number(!!track)+Number(follow)
- return [score,'<article><small>Black Cat • '+city+' / '+score+' pts</small><h2>'+name+'</h2>'+note+'<p>'+hits.length+' support bill(s) × 3 '+(local?' + 2 local':'')+(upcoming?' + 4 upcoming':'')+' + 1 sample'+(follow?' + 1 following':'')+'</p>'+btn(follow?'Following':'Follow',"toggle('follow','"+id+"')",follow)+btn('Listen • '+title,'listen('+track+')')+'<div id=p'+track+'></div>'+link('Artist recording','https://'+id+'.bandcamp.com/track/'+path)+'<hr>'+hits.map(([head,date,k])=>link(date+' · supporting '+head,venue(k))).join('')+(poster.support.includes(id)&&hits.some(b=>b[4]===poster.head)?'<p>Poster and venue agree • DC record release.</p>'+link('Poster',poster.url)+link('Date listing','https://happeningnext.com/event/the-fuss-record-release-party-w-eastern-standard-time-andamp-palmardy-eid3a0ecvar21'):'')+(id==='lightbeams'?link('Release show','https://www.viewcy.com/event/light_beams__we_got'):id==='badmoves'?link('Farewell',venue('bad-moves')):'')+'</article>']
+ return [score,'<article data-track="'+track+'" class="'+(queued===track?'tuned':'')+'"><span class=record aria-hidden=true style="--record:'+['#ff7069','#8bc8d8','#d9a8f3','#ffc655'][artists.findIndex(a=>a[0]===id)]+'"></span><small>Black Cat • '+city+' / '+(upcoming?'Coming up':'Archive')+'</small><h2>'+name+'</h2>'+'<p>'+note+'</p>'+btn(follow?'Following':'Follow',"toggle('follow','"+id+"')",follow)+btn('Listen • '+title,'listen('+track+')')+'<div id=p'+track+'></div>'+link('Artist recording','https://'+id+'.bandcamp.com/track/'+path)+'<details><summary>Show history · '+hits.length+'</summary>'+hits.map(([head,date,k])=>link(date+' · supporting '+head,venue(k))).join('')+(poster.support.includes(id)&&hits.some(b=>b[4]===poster.head)?'<p>Poster and venue agree • DC record release.</p>'+link('Poster',poster.url)+link('Date listing','https://happeningnext.com/event/the-fuss-record-release-party-w-eastern-standard-time-andamp-palmardy-eid3a0ecvar21'):'')+(id==='lightbeams'?link('Release show','https://www.viewcy.com/event/light_beams__we_got'):id==='badmoves'?link('Farewell',venue('bad-moves')):'')+'</details></article>']
  }).filter(Boolean).sort((a,b)=>b[0]-a[0])
- show(pick('band','Who do you love?',['All headliners',...Object.keys(aliases),...bills.slice(1).map(b=>b[0])])+(aliases[s.band]?link('Check headliner','https://'+aliases[s.band]+'.bandcamp.com/'):'')+pick('area','Home base',['DC + region','DC only'])+btn('Following only',"set('only',!s.only)",s.only)+'<p>Selected DC bills • past and announced. Check dates before heading out.</p>'+link('Live venue calendar','https://www.blackcatdc.com/schedule.html')+link('2024 show report','https://parklifedc.com/2024/11/27/live-review-velocity-girl-w-bad-moves-and-outer-world-black-cat-11-23-24/'),rows.map(r=>r[1]).join(''))
+ show(pick('band','Who do you love?',['All headliners',...Object.keys(aliases),...bills.slice(1).map(b=>b[0])])+(aliases[s.band]?link('Check headliner','https://'+aliases[s.band]+'.bandcamp.com/'):'')+pick('area','Home base',['DC + region','DC only'])+btn('Following only',"set('only',!s.only)",s.only)+'<details><summary>Dates &amp; sources</summary><p>Selected DC bills, past and announced. Confirm dates before heading out.</p>'+link('Live venue calendar','https://www.blackcatdc.com/schedule.html')+link('2024 show report','https://parklifedc.com/2024/11/27/live-review-velocity-girl-w-bad-moves-and-outer-world-black-cat-11-23-24/')+'</details>',rows.map(r=>r[1]).join('')||(s.only?'<article>Follow a band to keep it here, or show the full bill. '+btn('Show all artists',"s.only=false;s.band='All headliners';set('area','DC + region')")+'</article>':!selected.length?'<article>The Des Moines band has no verified opening bill in this DC selection. '+btn('See DC headliners',"set('band','All headliners')")+'</article>':''))
 }
-function listen(track){document.querySelectorAll('iframe').forEach(i=>i.remove());$('p'+track).innerHTML='<iframe title="Bandcamp player" style="border:0;width:100%;height:120px" src="https://bandcamp.com/EmbeddedPlayer/track='+track+'/size=large/bgcol=ffffff/linkcol=0687f5/tracklist=false/artwork=small/transparent=true/"></iframe>'}
-
+function tune(track){
+ queued=track
+ document.querySelectorAll('article').forEach(el=>el.classList.toggle('tuned',Number(el.dataset.track)===track))
+}
+function closeDeck(){const before=queued;tune(null);
+  const target=document.querySelector('article[data-track="'+before+'"] [onclick^=listen]')||$('band')
+  target.focus({preventScroll:true})
+ $('player').hidden=true;$('player').replaceChildren()}
+function listen(track){
+ const idx=artists.findIndex(a=>a[4]===track)
+ if(idx<0)return
+ const [id,name,city,title]=artists[idx]
+ tune(track)
+ const allowed=[...document.querySelectorAll('article[data-track]')].map(el=>Number(el.dataset.track))
+ const next=allowed[(allowed.indexOf(track)+1)%allowed.length]
+ $('player').hidden=false
+ $('player').innerHTML='<div class=deck><div><small>'+name+'</small>'+title+'</div>'+(next&&next!==track?btn('Next', 'listen('+next+')'):'')+btn('Close','closeDeck()')+'</div><iframe title="Bandcamp player" src="https://bandcamp.com/EmbeddedPlayer/track='+track+'/size=large/bgcol=ffffff/linkcol=0687f5/tracklist=false/artwork=small/transparent=true/"></iframe>'
+ $('player').querySelector('button').focus({preventScroll:true})
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('player').hidden)closeDeck()})
  render();check()</script></body></html>

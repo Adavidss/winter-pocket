@@ -1,7 +1,70 @@
+'use strict'
+// Keep tabs and the in-world player from replacing one another's saved work.
+// Accesses only keys read by this product. Never enumerates the host's storage.
+const notebook=(()=>{
+ const seen=new Map()
+ let prompt
+ function getItem(k){
+   const raw=localStorage.getItem(k)
+   if(!seen.has(k))seen.set(k,raw)
+   return raw
+ }
+ function write(k,value){
+   const now=localStorage.getItem(k)
+   if(now!==value&&seen.has(k)&&now!==seen.get(k)){
+     if(!prompt){
+       prompt=document.createElement('dialog')
+       prompt.className='conflict'
+       prompt.setAttribute('aria-labelledby','conflictTitle')
+       prompt.innerHTML='<h2 id="conflictTitle">Another window saved changes</h2><p>This window still has your version. New edits here won’t replace the other copy. Keep this window open to copy your edits or reload to open the newer save.</p><form method="dialog"><button>Keep this view</button> <button type="button">Reload newer save</button></form>'
+       document.body.append(prompt)
+       prompt.querySelector('button[type=button]').onclick=()=>location.reload()
+       prompt.showModal()
+     }
+     throw new Error('Save changed in another window')
+   }
+   if(now!==value){
+     if(value===null)localStorage.removeItem(k)
+     else localStorage.setItem(k,value)
+   }
+   seen.set(k,value)
+ }
+ return {getItem,setItem:(k,v)=>write(k,String(v)),removeItem:k=>write(k,null)}
+})()
+
 const $=s=>document.querySelector(s),key='coffee-trip:1',seed={keep:null,a:0,b:1,max:300,id:null,only:false},names=['Dan Allen Dr','Brookside Dr','Fayetteville St']
-let s=JSON.parse(localStorage.getItem(key)||'null')||seed,prev,d,current,token=0,leaders=[]
+const tripRead=k=>{try{return notebook.getItem(k)}catch{return null}}
+
+
+function openSession(){
+ const key='coffee-trip:1'
+ const fallback=seed
+ let raw=null,alt=key+'.recovered'
+ try{
+   raw=notebook.getItem(key)
+   if(raw===null)return [key,fallback]
+   const data=JSON.parse(raw)
+   if(accept(data))return [key,data]
+ }catch{}
+ function accept(t){return t&&(Number.isInteger(t.a)&&Number.isInteger(t.b)&&names[t.a]&&names[t.b]&&t.a!==t.b&&Number.isFinite(t.max)&&t.max>=0&&t.max<=900)}
+ function notice(msg){
+   const p=document.createElement('p')
+   p.setAttribute('role','status');p.textContent=msg
+   p.style.cssText='padding:12px;margin:8px 0;background:#fff1cb;color:#442912;font:15px/1.4 system-ui'
+   document.querySelector('header').after(p)
+ }
+ if(raw===null){notice('Storage blocked. Changes last for this visit.');return [key,fallback]}
+ try{
+   const v=JSON.parse(notebook.getItem(alt))
+   if(accept(v))return [alt,v]
+ }catch{}
+ notice('An older save could not be read. It has been left untouched. New changes use a separate save.')
+ return [alt,fallback]
+}
+const [storageAddress,restored]=openSession()
+let s=restored,prev,d,current,token=0,leaders=[]
 const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
-function save(k,v){try{localStorage.setItem(k,v)}catch{$('#error').textContent='Storage full. Changes may not persist.'}}
+function save(k,v){try{notebook.setItem(k,v)}catch{$('#error').textContent='Storage full. Changes may not persist.'}}
 function change(o,record=true){
  if(record)prev=s
  s={...s,...o}
@@ -27,14 +90,22 @@ function render(){
  $('#limit').value=s.max
  $('#budget').textContent=secs(s.max)+' · '+s.max+'s'
  const list=d.shops.map(x=>({...x,extra:delta(x.i)})).sort((x,y)=>x.extra-y.extra)
- const matches=list.filter(x=>x.extra<=s.max&&(!s.only||x.status.startsWith('Verified')))
+ const orders=$('#myOrders')||document.createElement('button')
+ orders.id='myOrders'
+ const familiar=list.filter(x=>tripRead('coffee:'+x.id)?.trim())
+ orders.textContent='My orders ('+familiar.length+')'
+ orders.hidden=!familiar.length;orders.setAttribute('aria-pressed',!!s.familiar)
+ if(!familiar.length)s.familiar=false
+ $('#count').after(orders)
+ orders.onclick=()=>change({familiar:!s.familiar})
+ const matches=(s.familiar?familiar:list).filter(x=>x.extra<=s.max&&(!s.only||x.status.startsWith('Verified')))
  leaders=matches.slice(0,3)
  current=list.find(x=>x.id===s.id)
  if(!current)s={...s,id:null}
- save(key,JSON.stringify(s))
+ save(storageAddress,JSON.stringify(s))
  $('#count').textContent=matches.length+' of '+list.length+' within limit & filters · drive only'
  for(const [id,max] of [['#five',300],['#forty',40]])$(id).setAttribute('aria-pressed',s.max===max)
- const next=list.find(x=>x.extra>s.max&&x.extra<=900&&(!s.only||x.status.startsWith('Verified')))
+ const next=(s.familiar?familiar:list).find(x=>x.extra>s.max&&x.extra<=900&&(!s.only||x.status.startsWith('Verified')))
  const extend=$('#extend')
  extend.hidden=!next
  if(next){
@@ -79,16 +150,20 @@ function openShop(x){
  $('#detail').innerHTML='<div class=row><h2>'+esc(x.name)+'</h2><button id=clear>Clear</button></div><p>'+esc(x.address)+' · '+x.status+'</p><b id=math></b><small id=return></small><small>'+esc(street||'Unnamed road')+' · '+Math.round(dist)+' m from pin · entrance unknown</small><p>'+evidence+'</p><small id=hours>Confirm hours before leaving</small>'+(url?link(url,'Shop hours')+'':'')+'<details><summary>Branch evidence</summary><small style="overflow-wrap:anywhere">GERS '+x.id+'<br>'+esc(x.sites.join(', ')||'Website unknown')+' · Brand '+esc(x.brand.names?.primary||'unknown')+'<br>'+esc(status(x))+' · OSRM '+pt.join(', ')+'</small></details><label>My order here<input id=order placeholder="Drink & preferences"></label><label>Drink photo · stored in this browser<input id=photo type=file accept="image/*"></label><div id=preview></div>'
  $('#clear').onclick=()=>{change({id:null});$('#limit').focus()}
  const k='coffee:'+x.id
- $('#order').value=localStorage.getItem(k)||''
+ $('#order').value=tripRead(k)||''
  $('#order').oninput=e=>save(k,e.target.value)
+ $('#order').onchange=()=>{const n=d.shops.filter(z=>tripRead('coffee:'+z.id)?.trim()).length
+  $('#myOrders').textContent='My orders ('+n+')';$('#myOrders').hidden=!n
+  if(s.familiar)render()
+ }
  function show(){
-  const pic=localStorage.getItem(k+'img')
+  const pic=tripRead(k+'img')
   if(current?.id!==x.id)return
   $('#preview').innerHTML=''
   if(pic){
    const img=new Image();img.src=pic;img.alt='Saved drink'
    const remove=document.createElement('button');remove.textContent='Remove photo'
-   remove.onclick=()=>{localStorage.removeItem(k+'img');show()}
+   remove.onclick=()=>{try{notebook.removeItem(k+'img');show()}catch{$('#error').textContent='Photo could not be removed.'}}
    $('#preview').append(img,remove)
   }
  }
@@ -168,7 +243,7 @@ function draw(){
  }
 }
 async function init(){
- d=await (await fetch('data.json')).json()
+ d=JSON.parse(await loadArchive())
  d.shops.forEach((x,n)=>{
   x.i=n+3;x.snap=d.snap[x.i][0];x.status=classify(x)
   x.multi=d.shops.some(y=>y.id!==x.id&&(x.name===y.name||y.sites.some(u=>u&&x.sites.includes(u))))
@@ -200,3 +275,19 @@ async function init(){
  layout();window.addEventListener('resize',layout);new ResizeObserver(draw).observe($('#map'))
 }
 init().catch(e=>{$('#error').textContent='Route data unavailable. Reload to try again.';console.error(e)})
+
+async function loadArchive(){
+ async function payload(name){
+  const res=await fetch(name+'?v=30e9383059c3',{signal:AbortSignal.timeout(15000)})
+  if(!res.ok)throw Error('Missing data')
+  return res
+ }
+ if(typeof DecompressionStream==='function'){
+  try{
+   const res=await payload('fast.bin')
+   const bytes=await new Response(res.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
+   if(bytes.byteLength===949501)return new TextDecoder('utf-8',{fatal:true}).decode(bytes)
+  }catch{}
+ }
+ return (await payload('data.json')).text()
+}

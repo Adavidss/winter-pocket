@@ -1,3 +1,37 @@
+'use strict'
+// Keep tabs and the in-world player from replacing one another's saved work.
+// Accesses only keys read by this product. Never enumerates the host's storage.
+const notebook=(()=>{
+ const seen=new Map()
+ let prompt
+ function getItem(k){
+   const raw=localStorage.getItem(k)
+   if(!seen.has(k))seen.set(k,raw)
+   return raw
+ }
+ function write(k,value){
+   const now=localStorage.getItem(k)
+   if(now!==value&&seen.has(k)&&now!==seen.get(k)){
+     if(!prompt){
+       prompt=document.createElement('dialog')
+       prompt.className='conflict'
+       prompt.setAttribute('aria-labelledby','conflictTitle')
+       prompt.innerHTML='<h2 id="conflictTitle">Another window saved changes</h2><p>This window still has your version. New edits here won’t replace the other copy. Keep this window open to copy your edits or reload to open the newer save.</p><form method="dialog"><button>Keep this view</button> <button type="button">Reload newer save</button></form>'
+       document.body.append(prompt)
+       prompt.querySelector('button[type=button]').onclick=()=>location.reload()
+       prompt.showModal()
+     }
+     throw new Error('Save changed in another window')
+   }
+   if(now!==value){
+     if(value===null)localStorage.removeItem(k)
+     else localStorage.setItem(k,value)
+   }
+   seen.set(k,value)
+ }
+ return {getItem,setItem:(k,v)=>write(k,String(v)),removeItem:k=>write(k,null)}
+})()
+
 const $=s=>document.querySelector(s), el=id=>$('#'+id)
 function hours(i,d){
  const w=new Date(d+'T12:00:00').getDay(),m=d.slice(5),x=m==='12-25',t=['2026-11-26','2027-11-25'].includes(d),n=m==='01-01',eve=m==='12-24',z='Closed',q='Check hours',normal='9 am–5 pm'
@@ -29,14 +63,14 @@ const link=(u,t)=>'<a target="_blank" rel="noopener" href="'+u+'">'+t+' ↗</a>'
 const today=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'America/New_York'})
 const initial=()=>({base:'Newport, RI',date:today(),party:'Two adults',a:0,b:16})
 let s,prev,data,places,groups
-const read=()=>{try{return JSON.parse(localStorage.getItem('pair1'))||{}}catch{return {}}}
+const read=()=>{try{return JSON.parse(notebook.getItem('pair1'))||{}}catch{return {}}}
 const options=(arr,fn)=>arr.map(v=>'<option value="'+v+'">'+fn(v)+'</option>').join('')
 function apply(change){
  prev=s;s={...s,...change};draw()
 }
 function draw(){
  const {a,b,base,date,party}=s;refreshWeather()
- try{localStorage.setItem('pair1',JSON.stringify({s,prev}))}catch{}
+ try{notebook.setItem('pair1',JSON.stringify({s,prev}))}catch{el('notes').textContent='Storage unavailable. Trip changes are temporary.'}
  const ids=groups[base],road=i=>[a,i].includes(14)?null:data.roads[a+'-'+i],mins=i=>road(i)?(road(i).sec/60).toFixed(1)+' min':'Unknown'
  const status=i=>hours(i,date),pending=i=>/closed|^Check|Seasonal|Outside/i.test(status(i))
  el('base').value=base;el('date').value=date;el('party').value=party
@@ -56,6 +90,10 @@ function draw(){
   h.textContent=(pending(i)||[0,1,9,15,16].includes(i)||[4,8,10].includes(i)&&date.startsWith('2026-12-24')?'':'Usual ')+status(i)
  }
  card('first',a,'01 · Keep');card('second',b,'02 · Swap')
+ const switchOrder=el('reverseStops')||document.createElement('button')
+ switchOrder.id='reverseStops';switchOrder.textContent='Reverse stops'
+ switchOrder.onclick=()=>apply({a:b,b:a})
+ el('pair').after(switchOrder)
  const path=road(b)?.line
  let map='↓'
  if(path){

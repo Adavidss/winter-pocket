@@ -1,5 +1,66 @@
+'use strict'
+// Keep tabs and the in-world player from replacing one another's saved work.
+// Accesses only keys read by this product. Never enumerates the host's storage.
+const notebook=(()=>{
+ const seen=new Map()
+ let prompt
+ function getItem(k){
+   const raw=localStorage.getItem(k)
+   if(!seen.has(k))seen.set(k,raw)
+   return raw
+ }
+ function write(k,value){
+   const now=localStorage.getItem(k)
+   if(now!==value&&seen.has(k)&&now!==seen.get(k)){
+     if(!prompt){
+       prompt=document.createElement('dialog')
+       prompt.className='conflict'
+       prompt.setAttribute('aria-labelledby','conflictTitle')
+       prompt.innerHTML='<h2 id="conflictTitle">Another window saved changes</h2><p>This window still has your version. New edits here won’t replace the other copy. Keep this window open to copy your edits or reload to open the newer save.</p><form method="dialog"><button>Keep this view</button> <button type="button">Reload newer save</button></form>'
+       document.body.append(prompt)
+       prompt.querySelector('button[type=button]').onclick=()=>location.reload()
+       prompt.showModal()
+     }
+     throw new Error('Save changed in another window')
+   }
+   if(now!==value){
+     if(value===null)localStorage.removeItem(k)
+     else localStorage.setItem(k,value)
+   }
+   seen.set(k,value)
+ }
+ return {getItem,setItem:(k,v)=>write(k,String(v)),removeItem:k=>write(k,null)}
+})()
+
 const $=id=>document.getElementById(id), enc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-const get=(k,d)=>JSON.parse(localStorage.getItem(k)||'null')??d,set=(k,v)=>localStorage.setItem(k,JSON.stringify(v))
+// Keep older installations intact. Never adopt another tool's shared-origin data.
+const prefix='winter.v2.paper-to-code.'
+function storageNote(){
+ if(document.getElementById('noStore'))return
+ const note=document.createElement('p')
+ note.id='noStore';note.role='status'
+ note.textContent='Device storage unavailable. Changes may last only for this visit.'
+ note.style='background:#fff1ca;color:#42270f;padding:12px;margin:6px 0;font:15px/1.4 system-ui'
+ document.querySelector('header').after(note)
+}
+function restoreItem(k,d){
+ try{
+  const raw=notebook.getItem(prefix+k)??notebook.getItem(k)
+  if(raw===null)return d
+  const v=JSON.parse(raw)
+  if(v==null)return d
+  const valid=k==='view'?/^PMC[0-9]+$/.test(v.id):
+  k==='saved'?Array.isArray(v)&&v.every(r=>r?.repo&&r?.id):
+  k==='watch'?typeof v==='object'&&!Array.isArray(v)&&Object.entries(v).every(([id,a])=>/^PMC[0-9]+$/.test(id)&&Array.isArray(a)):
+  Array.isArray(v)&&v.every(p=>Array.isArray(p?.links)&&/^PMC[0-9]+$/.test(p.id))
+  return valid?v:d
+ }catch{storageNote();return d}
+}
+function recordItem(k,v){
+ try{notebook.setItem(prefix+k,JSON.stringify(v));return true}
+ catch{storageNote();return false}
+}
+const get=restoreItem,set=recordItem
 let data=[],state=get('view',{}),saved=get('saved',[]),watch=get('watch',{}),epoch=0,offline=false
 const date=x=>x?.slice(0,10)||'unavailable', stale=x=>Date.now()-Date.parse(x)>86400000
 const active=()=>data.find(p=>p.id===state.id)||data.find(p=>p.id==='PMC13250752'&&p.links.length)||data.find(p=>p.links.length)||data[0]
@@ -7,18 +68,24 @@ const confirmed=a=>!!a.meta?.data
 const diff=p=>watch[p.id]?p.links.filter(a=>!watch[p.id].includes(a.repo)):[]
 function persist(){
  set('view',state);set('saved',saved);set('watch',watch)
- history.replaceState({...state,y:scrollY},'')
+ if(!embedded)history.replaceState({...state,y:scrollY},'')
 }
+const embedded=window.self!==window.top,trail=[]
 history.scrollRestoration='manual'
 function move(next,y=0){
+ if(embedded)trail.push({...state,y:scrollY})
  persist()
  state={hold:next.id===state.id?state.hold:null,depth:(state.depth||0)+1,...next}
- history.pushState(state,'')
+ if(!embedded)history.pushState(state,'')
  render()
  scrollTo(0,y)
 }
 window.onpopstate=e=>{if(e.state){state=e.state;render();scrollTo(0,state.y)}}
-$('back').onclick=()=>history.back()
+$('back').onclick=()=>{
+ if(!embedded)return history.back()
+ if(!trail.length)return
+ state=trail.pop();render();scrollTo(0,state.y||0)
+}
 $('reset').onclick=()=>move({})
 $('choose').onchange=e=>move({id:e.target.value})
 function render(){
@@ -127,6 +194,16 @@ function evidence(p,a){
  $('save').onclick=()=>{if(has)saved=saved.filter(s=>s.key!==key);else saved.push({key,id:p.id,repo:a.repo,text:r.text,role:r.role,all:state.all});render();$('save').focus()}
 }
 function library(){
+ let exportNotes=$('exportNotes')||document.createElement('button')
+ exportNotes.id='exportNotes';exportNotes.hidden=!saved.length
+ exportNotes.textContent='Download saved passages'
+ $('summary').after(exportNotes)
+ exportNotes.onclick=()=>{
+   const note=saved.map(p=>[p.id+' · '+p.repo,p.role,p.text,'https://pmc.ncbi.nlm.nih.gov/articles/'+p.id+'/'].join('\n')).join('\n\n')
+   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([note],{type:'text/plain;charset=utf-8'}));a.download='paper-notes.txt'
+   a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
+ }
+
  $('summary').textContent=`Saved passages (${saved.length}) · Watching ${Object.keys(watch).length} papers`
  $('items').innerHTML=''
  for(let s of [...saved,...Object.keys(watch).map(id=>({id}))]){
@@ -145,16 +222,40 @@ async function load(id){
  try{
  let d=await post(id)
  if(token!==epoch)return
+ const prior=data.find(p=>p.id===id)
+ if(prior){
+   for(const link of d.links){
+     const last=prior.links.find(a=>a.repo.toLowerCase()===link.repo.toLowerCase())
+     if(!last)continue
+     if(!link.meta?.data&&last.meta?.data)link.meta={...last.meta,error:true}
+     for(const excerpt of link.passages){
+       const found=last.passages.find(x=>x.text===excerpt.text)
+       if(found)excerpt.role=found.role
+     }
+   }
+ }
  data=[...data.filter(p=>p.id!==id),d].sort((a,b)=>a.id==='PMC13250752'?-1:b.id==='PMC13250752'?1:a.id.localeCompare(b.id))
  set('papers',data);offline=false
  if(state.id===id)render();else move({id})
  $('msg').textContent+=(d.error?' Refresh failed. Last successful records retained.':' Index refreshed.')
- }catch{if(token===epoch)$('msg').textContent='Offline or refresh failed. Try again.'}
+ }catch{if(token===epoch)$('msg').textContent='Could not read this open-access paper. Check the PMC ID or try again later.'}
 }
 document.querySelector('form').onsubmit=e=>{e.preventDefault();load('PMC'+e.target.querySelector('input').value.replace(/^pmc/i,''))}
 $('refresh').onclick=()=>state.id&&load(state.id)
+function mergePapers(records,personal){
+ const map=new Map(records.map(p=>[p.id,p]))
+ for(const paper of personal){
+   const old=map.get(paper.id)
+   if(!old||Date.parse(paper.date)>Date.parse(old.date))map.set(paper.id,paper)
+ }
+ return [...map.values()]
+}
 async function init(){
- try{data=await (await fetch('/papers')).json();set('papers',data)}
+ try{
+   data=await (await fetch('/papers')).json()
+   data=mergePapers(data,get('papers',[]))
+   set('papers',data)
+ }
  catch{offline=true;data=get('papers',[])}
  state.depth=0;render()
 }

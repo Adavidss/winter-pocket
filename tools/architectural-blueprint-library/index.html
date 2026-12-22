@@ -1,12 +1,13 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="apple-touch-icon" sizes="180x180" href="touch.png"><title>Measured Works · Drawing Library</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><link rel="stylesheet" href="style.css">
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" sizes="180x180" type="image/png" href="touch.png"><meta name="theme-color" content="#112d51"><link rel="apple-touch-icon" sizes="180x180" href="touch.png"><title>Measured Works · Drawing Library</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><link rel="stylesheet" href="style.css">
 <body>
+<link rel="stylesheet" href="edition.css">
 <header><div><small id="survey">MEASURED WORKS</small><h1 id="name">Opening library…</h1></div>
 <button id="pin" class="primary">Pin & compare</button></header>
 <div id="message" role="status" hidden></div>
 <main>
 <nav aria-label="Sheets"></nav>
 <section>
-<div id="pair" hidden><button id="a">A</button><button id="b">B</button><button id="peek">Hold to peek</button></div>
+<div id="pair" hidden><button id="a">A</button><button id="b">B</button><button id="peek">Hold to peek</button><button id="save" class="primary">Save pair</button></div>
 <div id="browse"><button id="prior" aria-label="Previous sheet">←</button><select id="jump" aria-label="Jump to drawing"></select><button id="following" aria-label="Next sheet">→</button></div>
 <div id="work"><button id="other" hidden><span></span><img alt=""></button><div id="canvas" tabindex="0" role="group" aria-label="Drawing. Arrow keys pan, plus and minus zoom. Tap to center."><div id="paper"></div>
 <style>
@@ -14,10 +15,15 @@
 #locator img{display:block;width:100%;pointer-events:none}
 #locator i{position:absolute;box-sizing:border-box;border:2px solid #b8441c;background:#ffad442e;box-shadow:0 0 0 200px #0e282e6b}
 </style><button hidden id="locator" aria-label="Locate detail on upright sheet. Enter to center"><img alt=""><i></i></button><div id="error" hidden>Scan unavailable · <a id="fallback" target="_blank" rel="noopener">Original TIFF</a> <button id="retry">Retry</button></div><span id="loading">Loading scan…</span></div>
-</div><div id="bar">
-<button id="minus" aria-label="Zoom out">−</button><button id="detail" title="Zoom to 400%"><output></output><span>4×</span></button><button id="plus" aria-label="Zoom in">+</button><button id="fit">Fit</button><button id="rotate" aria-label="Rotate clockwise">↻</button><button id="undo">Undo</button><button id="save" class="primary">Save pair</button>
+</div><div id="bar"><button id="guides" aria-pressed="false" aria-label="Toggle alignment guides">⌖</button>
+<button id="minus" aria-label="Zoom out">−</button><button id="detail" title="Zoom to 400%"><output></output><span>4×</span></button><button id="plus" aria-label="Zoom in">+</button><button id="fit">Fit</button><button id="rotate" aria-label="Rotate clockwise">↻</button><button id="undo">Undo</button>
 </div>
 </section></main>
-<footer><button id="about">Source & scale</button><span id="date"></span><button id="open">Saved pair</button></footer>
-<dialog><form method="dialog"><button>Close</button></form><small>MEASURED WORKS</small><h2></h2><p id="credit"></p><p>Read the printed dimensions on each drawing. Zoom is relative to fit. The views have independent scales.</p><p>Tap to center, drag to move or use arrow keys. Pin the current view, then choose another sheet for B. Saving replaces the previous pair in this browser.</p><p id="rights"></p><a id="item" target="_blank" rel="noopener">Survey record</a> · <a id="original" target="_blank" rel="noopener">Original TIFF</a></dialog>
-<script src="app.js"></script></body></html>
+<footer><button id="about">Source & scale</button><button id="plate">Make print</button><button id="open">Saved pair</button></footer>
+<dialog><form method="dialog"><button>Close</button></form><small>MEASURED WORKS</small><h2></h2><span id="date"></span><p id="credit"></p><p>Read the printed dimensions on each drawing. Zoom is relative to fit. The views have independent scales.</p><p>Tap to center, drag to move or use arrow keys. Pin the current view, then choose another sheet for B. Saving replaces the previous pair in this browser.</p><p id="rights"></p><a id="item" target="_blank" rel="noopener">Survey record</a> · <a id="original" target="_blank" rel="noopener">Original TIFF</a></dialog>
+<dialog id=plateDialog aria-label="Drawing print">
+ <form method=dialog><button>Close</button></form>
+ <strong>Measured works</strong>
+ <p id=plateStatus role=status></p><img id=plateImage hidden alt="">
+ <a id=plateDownload hidden>Save PNG</a>
+ </dialog><script src="app.js"></script></body></html>

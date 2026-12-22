@@ -1,15 +1,18 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel="apple-touch-icon" sizes="180x180" href="touch.png"><title>Elephant Earth</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel="icon" sizes="180x180" type="image/png" href="touch.png"><meta name="theme-color" content="#143f35"><link rel="apple-touch-icon" sizes="180x180" href="touch.png"><title>Elephant Earth</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <link rel=stylesheet href=style.css>
 <main>
-<header><h1>Elephant Earth</h1><button id=reset>Reset</button></header>
+<link rel="stylesheet" href="edition.css">
+<header><div class="signature"><small>THE ELEPHANT ATLAS</small><h1>Elephant Earth</h1></div><button id=reset>Reset</button></header>
 <p class=lead>Darker countries have more records. Do they have more elephants?</p>
 <div id=status role=status>Loading the atlas…</div>
 <section id=atlas hidden>
 <div id=species></div>
+ <dialog id=portrait aria-labelledby=portraitTitle><form method=dialog><button>Close</button></form><h2 id=portraitTitle></h2>
+ <img id=portraitPhoto alt=""><p id=photoNotes></p><small>Illustrative portrait. The map shows historical records for the species.</small></dialog>
 <div class=layout>
 <div class=plate>
 <div class="location"><label for=country>Country</label><select id=country></select></div>
-<div id=legend><b>Records</b></div>
+<button id=plateName></button><div id=legend><b>Records</b></div>
 <svg viewBox="-8 -6 840 480" aria-label="Country records across Africa and Asia">
 <defs><pattern id=hatch width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#ece8da"/><path d="M0 6L6 0" stroke="#bab6a7" stroke-width="1.4"/></pattern></defs>
 <g id=land></g>
@@ -19,7 +22,7 @@
 #compare{margin:10px 0;font-size:14px}#compare>div{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
 #compare button{font-size:inherit;padding:6px}#compare i{display:block;height:9px;margin:4px 0;border-radius:0 4px 4px 0}
 #compare .active{outline:2px solid #184b43}#compare p{margin:6px 0}
-</style><div id="compare"></div><div id=coverage></div>
+</style><div id="compare"></div><div id=finding aria-live=polite></div><div id=coverage></div>
 </div>
 <article>
 <h2 id="place"></h2>
@@ -37,7 +40,7 @@
 </div>
 <details><summary>Coverage, credits & reading</summary>
 <p>Historical GBIF occurrences within mapped countries only. Each occurrence key counts once by accepted species, event year, country and dataset. All three decades are closed. Reporting can be incomplete or revised, and may include captive animals or specimens outside natural ranges. Hatching means no available records in this selection. A zero after filtering means all sources were hidden there.</p>
-<p>Dataset labels protect sensitive site names. The local credits index (store/credits.txt) lists titles and GBIF links by label. Where licenses vary, the most restrictive applies here. Made with <a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth</a> 1:110m. Small islands may be omitted. Cropped iNaturalist portraits illustrate species only. Personal noncommercial use.</p>
+<p>Dataset labels protect sensitive site names. Source labels and licenses appear below each country’s total. Counts reflect reporting effort, not population size. Where licenses vary, the most restrictive applies here. Made with <a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth</a> 1:110m. Small islands may be omitted. Cropped iNaturalist portraits illustrate species only. Personal noncommercial use.</p>
 <div id=credit></div><div id=paper></div>
 </details>
 </section>

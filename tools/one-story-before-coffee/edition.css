@@ -1,0 +1,89 @@
+body{background-color:#fcf5e6;-webkit-text-size-adjust:100%}[hidden]{display:none!important}button,select,summary{touch-action:manipulation}:is(a,button,select,input,summary,textarea):focus-visible{outline:3px solid #137a98;outline-offset:2px;box-shadow:0 0 0 3px white}button:disabled{cursor:default}button:not(:disabled):active{filter:brightness(.92)}@media(max-width:580px){body input:not([type=range]),body textarea,body select{font-size:16px}button,select,summary{min-height:44px}}
+body header,body header.bar{background:#462038;color:#fff4da;display:flex;flex-wrap:wrap;align-items:center;gap:7px;padding:0 14px;justify-content:flex-start}
+body header .signature{position:relative;isolation:isolate;display:flex;justify-content:center;align-items:flex-start;flex-direction:column;gap:5px;min-height:100px;flex:1 1 365px;max-width:none;padding:10px 0;margin:0}
+body header .signature:after{content:"";position:absolute;inset:0 -1px 0 auto;width:min(44%,250px);z-index:-1;background:url(illustration.svg) right center/contain no-repeat;pointer-events:none}
+body header .signature h1{display:block;max-width:none;width:58%;min-width:0;font:400 clamp(23px,2.75vw,36px)/1.04 Georgia,serif;color:#fff4da;letter-spacing:-.035em;text-wrap:balance;margin:0}
+body header .signature small{font:700 10px/1.3 system-ui;max-width:59%;letter-spacing:.12em;color:#ffd48e;text-transform:uppercase}
+@media(max-width:770px){body header,body header.bar{padding:0 10px 9px;gap:6px}body header .signature{flex-basis:100%;min-height:76px;padding:9px 0 5px}body header .signature h1{font-size:clamp(22px,6.6vw,29px)}body header .signature small{font-size:9px;letter-spacing:.085em}body header button{padding-inline:10px}}
+@media(max-width:360px){body header .signature h1{font-size:21px}body header button{font-size:14px;padding:6px}}
+body header .signature:after{display:none}body header .signature h1{width:100%}body header .signature{min-height:0}body header{padding-block:10px}@media(max-width:770px){body header>button{flex:1}body header>div:not(.signature){display:flex;width:100%;max-width:none}body header>div:not(.signature)>button{flex:1}}body article>svg{display:none}body article:before{display:block;content:"";height:95px;background:url(illustration.svg) center center/auto 100% no-repeat}body #title{font:normal clamp(28px,4vw,44px)/1.09 Georgia,serif;text-wrap:balance}body #player{background:#fff9eb;border-top:3px double #cda476}#play{background:#4b203b;color:#fff2ce}body #reader{background:#fffaf0}#prose{font:1.16rem/1.75 Georgia,serif;max-width:60ch}body #list button{border-radius:0}#list button[aria-pressed=true]{box-shadow:inset 4px 0 #cea25f}body #tag{letter-spacing:.075em}#bar{accent-color:#72334a}
+@media(max-width:600px){body article:before{height:67px}#app .tools{padding:8px 0}}
+#another{background:#f7dcad;color:#45223b;border-color:#f7dcad}#actions{flex-wrap:wrap}body #reader{max-height:90dvh}
+/* bindings: reading */
+body{background:#f7efdf;color:#35212c}
+body main{padding-top:max(.45rem,env(safe-area-inset-top))}
+body header{border-bottom:3px double #ddb27b}
+body #app .tools{padding:.5rem .8rem;background:#fff9ed;border-bottom:1px solid #d5b78e;margin-bottom:.65rem}
+#app .tools select{background:#fffdf8;color:#482136;border-radius:4px;border:1px solid #987257;padding-inline:.42rem;min-height:44px}
+body .left article{position:relative;border:1px solid #966343;background-color:#472237;background-image:radial-gradient(ellipse at 50% 0,#613148,#412136 74%);border-radius:5px 5px 0 0;outline:3px double #b98858;outline-offset:-7px;padding:1.15rem 1.45rem 1.35rem}
+body .left article:before{height:95px;background:url(illustration.svg) center/auto 100% no-repeat}
+body #title{color:#fff2d5;font:400 clamp(1.95rem,3.6vw,3rem)/1.03 Georgia,serif;letter-spacing:-.028em}
+body #tag{font:600 .79rem/1.4 system-ui;text-transform:uppercase;letter-spacing:.13em;color:#ffce89}
+body #credit{font:italic 1.16rem/1.35 Georgia,serif;color:#ffe7c5}
+body #fit{font-size:.91rem;font-weight:500;margin-bottom:.45rem;color:#fff4da}
+body .left #ribbon>div{height:.52rem;border-radius:3px}
+body #ribbon button,body #actions button,body #actions #browseShelf:not([hidden]){border-radius:4px;min-height:44px;padding:.44rem .65rem;background:transparent;color:#fff3db;border:1px solid #be9a91;font-weight:500}
+body #ribbon button{border-color:transparent;color:#ffd18f;text-decoration:underline;text-underline-offset:4px}
+body #actions{border-top:1px solid #caa16d99;margin-top:.35rem;gap:.52rem}
+body #actions #read{background:#f9d08d;color:#452037;font-weight:bold;border-color:#ffe6be}
+body #actions a{font-size:.93rem;text-underline-offset:3px}
+body #ribbon button:hover,body #actions button:hover,body #actions #browseShelf:hover,body #actions #read:hover{background:#fff5dc;color:#361429}
+body #list .story{padding-block:3px;border-color:#d2b58b}
+body #list .story button:first-child{font:600 1.1rem/1.24 Georgia,serif}
+body #list .story button:first-child span{font:600 .86rem system-ui;color:#633348}
+body #list .story small{font:400 .84rem/1.35 system-ui;margin-top:4px;color:#644352}
+body #list .story:has([aria-pressed=true]),body #list .story [aria-pressed=true]{border-radius:0;background:#f9e8cc}
+body #list .story .quick{border-radius:50%}
+body aside{background:#fffbf1;border:1px solid #d8bf98}
+body #count{padding:.55rem .75rem;font:normal 1.42rem/1.28 Georgia,serif;border-block:3px double #b19262;background:#482236;color:#fff2d8}
+body #player{background:#fffaed}
+body #player #play{border-radius:5px}
+body #reader{margin:auto;width:min(96%,43rem);max-height:92dvh;color:#39262a;background:#fff8e9;border-radius:7px;overscroll-behavior:contain;border:1px solid #b68a5b}
+body:has(#reader[open]){overflow:hidden}
+body #reader::backdrop{background:#26101fba}
+body #folioTools{display:grid;grid-template-columns:minmax(0,1fr) 48px 48px auto;gap:0 4px;align-items:center;padding:.4rem .55rem .18rem;z-index:3;position:sticky;top:0;background:#492237;color:#fff4da}
+#folioTools button{font:600 .98rem/1.15 system-ui;min-height:44px;border:1px solid transparent;border-radius:4px;color:inherit;padding:.4rem}
+#folioTools button:hover{background:#ffe3b1;color:#3c192e}
+#folioTools #folioListen{background:#f5ce8f;color:#402136}
+#folioTools :is(#largerType,#smallerType){font:600 1.18rem Georgia;border-color:#bd9678}
+#folioTools #folioInfo{grid-column:1/-1;text-align:left;color:#ffedd1;font-size:.86rem}
+#folioInfo:not(:empty){padding:.35rem 0}
+#folioProgress{grid-column:1/-1;display:block;width:100%;height:4px;background:#80556b;border:0;accent-color:#ecc88a;appearance:none;margin-top:5px}
+#folioProgress::-webkit-progress-bar{background:#80556b}
+#folioProgress::-webkit-progress-value{background:#ecc88a}
+body #prose{max-width:58ch;padding:clamp(1rem,5%,2rem) clamp(1.05rem,6%,2.45rem) .25rem;margin:auto;font:1.2rem/1.63 Georgia,serif;overflow-wrap:anywhere}
+body #prose:before{display:none}
+body #prose>svg{display:block;width:140px;height:70px;margin:0 auto .4rem}
+body #prose h2{font:normal 1.73em/1.09 Georgia,serif;letter-spacing:-.025em;text-align:center;color:#562235;text-wrap:balance}
+body #prose>small{display:block;width:max-content;max-width:100%;margin:.75rem auto 1.25rem;padding-bottom:.56rem;font:italic 1.02em/1.2 Georgia,serif;text-align:center;color:#72462d;border-bottom:3px double #b18a53}
+#prose p{margin:.8em 0}
+#prose p:first-of-type:first-letter{float:left;font:normal 3.85em/.85 Georgia,serif;color:#742841;margin:.055em .09em 0 0}
+#prose p:last-child:after{display:block;content:"✦";text-align:center;margin-top:1rem;font-size:1.45em;color:#95552e}
+#reader #folioStart{display:block;margin:0 auto 2rem;font:600 1rem system-ui;border:1px solid #b99969;color:#5e2838;border-radius:4px}
+@media(max-width:48rem){
+ body #app .tools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 4px;padding:.2rem .45rem;font-size:15px}
+ body .tools #budget{justify-self:end}
+ body #app .tools label{line-height:1.18;min-height:43px;gap:.35rem}
+ body #app .tools #pairLabel{justify-self:end}
+ body .left article{padding:.7rem 1rem .95rem}
+ body .left article:before{height:60px}
+ body #title{font-size:clamp(1.65rem,7.2vw,2.25rem)}
+ body #tag{font-size:.73rem}
+ body #credit{font-size:1.06rem}
+ body #ribbon button{margin:.05rem .15rem;font-size:.9rem}
+ body .left #ribbon{margin:.3rem auto}
+ body #actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding-top:.55rem}
+ body #actions button,body #actions #browseShelf:not([hidden]){font-size:.9rem;padding-inline:.27rem}
+ body #actions #read{order:-2}
+ body #actions #another{order:-1}
+ body #actions a{min-height:44px}
+ body #prose>svg{width:116px;height:54px}
+ body #prose h2{font-size:1.48em}
+}
+@media(max-width:370px){
+ #folioTools button{font-size:.88rem;padding:.24rem}
+ body #folioTools{grid-template-columns:1fr 44px 44px auto}
+ body #app .tools{font-size:14px}
+ body #app .tools input{width:1.1rem;height:1.1rem}
+}
+/* end bindings: reading */

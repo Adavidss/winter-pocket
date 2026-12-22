@@ -1,8 +1,42 @@
+'use strict'
+// Keep tabs and the in-world player from replacing one another's saved work.
+// Accesses only keys read by this product. Never enumerates the host's storage.
+const notebook=(()=>{
+ const seen=new Map()
+ let prompt
+ function getItem(k){
+   const raw=localStorage.getItem(k)
+   if(!seen.has(k))seen.set(k,raw)
+   return raw
+ }
+ function write(k,value){
+   const now=localStorage.getItem(k)
+   if(now!==value&&seen.has(k)&&now!==seen.get(k)){
+     if(!prompt){
+       prompt=document.createElement('dialog')
+       prompt.className='conflict'
+       prompt.setAttribute('aria-labelledby','conflictTitle')
+       prompt.innerHTML='<h2 id="conflictTitle">Another window saved changes</h2><p>This window still has your version. New edits here won’t replace the other copy. Keep this window open to copy your edits or reload to open the newer save.</p><form method="dialog"><button>Keep this view</button> <button type="button">Reload newer save</button></form>'
+       document.body.append(prompt)
+       prompt.querySelector('button[type=button]').onclick=()=>location.reload()
+       prompt.showModal()
+     }
+     throw new Error('Save changed in another window')
+   }
+   if(now!==value){
+     if(value===null)localStorage.removeItem(k)
+     else localStorage.setItem(k,value)
+   }
+   seen.set(k,value)
+ }
+ return {getItem,setItem:(k,v)=>write(k,String(v)),removeItem:k=>write(k,null)}
+})()
+
 const $=id=>document.getElementById(id), pairs=[['annual',0,1],['annual',0,2],['annual',1,2],['monthly',0,1]]
 const num=v=>v==null?'—':v.toLocaleString('en-US',{maximumFractionDigits:4})
 const score=v=>v==null?'—':v.toFixed(3),delta=(r,b)=>r==null||b==null?'—':(r>b?'+':'')+score(r-b)
 let db,d,s,base,current,cache,focusIndex,anchor=null,historyStack=[],saved,drag
-const initial=p=>({p,a:pairs[p][1],b:pairs[p][2],lo:0,hi:db[pairs[p][0]].dates.length-1,diff:false,k:0,ranks:false,omit:null})
+const initial=p=>({p,country:s?.country||"USA",a:pairs[p][1],b:pairs[p][2],lo:0,hi:db[pairs[p][0]].dates.length-1,diff:false,k:0,ranks:false,omit:null})
 function snapshot(){
  return {s:{...s},rows:current.rows,r:current.r,vintage:d.vintage,checked:d.checked}
 }
@@ -14,7 +48,7 @@ function change(patch={},newBase=null){
  render(true)
 }
 function render(recalc){
- d=db[pairs[s.p][0]]
+ d=s.p===3?db.monthly:db.countries[s.country||'USA']
  const n=s.p===3?12:5
  if(recalc){
    cache=Array.from({length:2*n+1},(_,i)=>align(d,s,i-n))
@@ -22,6 +56,7 @@ function render(recalc){
  current=cache[n+s.k]
  if(!base)base=snapshot()
  if(!current.rows.some(r=>r.i===focusIndex))focusIndex=current.used.at(-1)?.i??s.lo
+ fieldGuide()
  $('pair').value=s.p
  $('method').selectedIndex=+s.ranks
  $('lag').min=-n;$('lag').max=n;$('lag').value=s.k
@@ -36,7 +71,7 @@ function render(recalc){
  $('undo').disabled=!historyStack.length
  $('replay').disabled=!saved
  const {r,rows,used,cut}=current
- $('metric').innerHTML=`${s.ranks?'ρ':'r'} <b>${score(r)}</b> · ${used.length} ${used.length===1?'pair':'pairs'} <span>Δ ${s.ranks===base.s.ranks?delta(r,base.r):'— (different method)'} vs pin ${score(base.r)}</span>`+(r==null?'<small style="color:white">Need two pairs with variation in both series.</small>':'')
+ $('metric').innerHTML=`<small>${s.diff?'Changes':'Levels'}</small> ${s.ranks?'ρ':'r'} <b>${score(r)}</b> · ${used.length} ${used.length===1?'pair':'pairs'} <span>Δ ${s.ranks===base.s.ranks?delta(r,base.r):'— (different method)'} vs pin ${score(base.r)}</span>`+(r==null?'<small style="color:white">Need two pairs with variation in both series.</small>':'')
  const strip=document.createElement('div')
  $('lags').replaceChildren('B earlier ← Lag profile → B later · '+(s.ranks?'ρ':'r')+' from −1 to +1',strip)
  cache.forEach(({r,used},i)=>{
@@ -52,8 +87,19 @@ function render(recalc){
  strip.scrollLeft=(s.k+n+.5)*strip.scrollWidth/cache.length-strip.clientWidth/2
  const other=align(d,{...s,diff:!s.diff},s.k)
  $('contrast').textContent='View '+(s.diff?'Levels':'Changes')+' · '+score(other.r)+' · '+other.used.length+' pairs →'
+
+ const annual=s.p!==3, unit=annual?'year':'month'
+ $('leverage').querySelector('summary').textContent='Which '+unit+' changes the result most?'
+ const pick=used.length>=3&&r!=null?used.map(row=>({row,test:corr(used.filter(v=>v!==row),s.ranks)}))
+   .filter(x=>x.test!=null).sort((a,b)=>Math.abs(b.test-r)-Math.abs(a.test-r))[0]:null
+ const excluded=s.omit!=null
+ $('drop').hidden=!excluded&&!pick
+ $('sensitivity').textContent=excluded?'Leaving out '+d.dates[s.omit]+'. The chart and counts use the remaining pairs.':
+  pick?'Without '+d.dates[pick.row.i]+', '+(s.ranks?'ρ':'r')+' moves from '+score(r)+' to '+score(pick.test)+' ('+delta(pick.test,r)+').':'Choose a longer window with at least three varying pairs.'
+ $('drop').textContent=excluded?'Restore '+d.dates[s.omit]:pick?'Test without '+d.dates[pick.row.i]:''
+ $('drop').onclick=()=>{if(excluded)change({omit:null});else if(pick){focusIndex=pick.row.i;change({omit:focusIndex})}}
  const pin=base.s
- $('summary').textContent=`Pinned ${d.dates[pin.lo]} – ${d.dates[pin.hi]} · ${pin.diff?'changes':'levels'} · lag ${pin.k} · ${pin.ranks?'Spearman':'Pearson'}${pin.omit==null?'':' · omitted '+d.dates[pin.omit]} · vintage ${base.vintage}. Reserved from ${d.dates[cut]}. `+['Missing','Start','Reserved','Omitted'].map(k=>[k,rows.filter(r=>r.reason===k).map(r=>d.dates[r.i])]).filter(([,a])=>a.length).map(([k,a])=>k+' '+(a.length>7?a.length+' periods':a.join(', '))).join(' · ')
+ $('summary').textContent=`Pinned ${s.p===3?'World':pin.country||'USA'} · ${d.dates[pin.lo]} – ${d.dates[pin.hi]} · ${pin.diff?'changes':'levels'} · lag ${pin.k} · ${pin.ranks?'Spearman':'Pearson'}${pin.omit==null?'':' · omitted '+d.dates[pin.omit]} · vintage ${base.vintage}. Reserved from ${d.dates[cut]}. `+['Missing','Start','Reserved','Omitted'].map(k=>[k,rows.filter(r=>r.reason===k).map(r=>d.dates[r.i])]).filter(([,a])=>a.length).map(([k,a])=>k+' '+(a.length>7?a.length+' periods':a.join(', '))).join(' · ')
  document.querySelector('tbody').innerHTML=rows.map(t=>`<tr><td><button data-i="${t.i}">${d.dates[t.i]}</button></td><td>${num(t.a)}</td><td>${d.dates[t.i+s.k]||'—'}</td><td>${num(t.b)}</td><td>${t.reason}</td></tr>`).join('')
  const stale=Date.now()-Date.parse(d.checked)>(n===5?7:30)*86400000
  document.querySelector('footer').innerHTML=`The World Bank · ${n===5?'World Development Indicators':'Pink Sheet · ICCO / ICO'} · vintage ${d.vintage} · checked ${d.checked.slice(0,10)} ${stale?'· Refresh overdue':''}<br>`+d.urls.map((u,i)=>`<a href="${u}" target="_blank" rel="noopener">${n===5?d.ids[i]:['Commodity Markets','Monthly workbook'][i]}</a>`).join(' · ')+' · <a href="https://www.worldbank.org/ext/en/legal/terms-conditions/datasets">Dataset terms</a>'
@@ -184,23 +230,95 @@ $('reset').onclick=()=>{historyStack.push({s,base});s=initial(s.p);base=null;anc
 $('save').onclick=()=>{
  try{
    const value=snapshot()
-   localStorage.setItem('observatory1',JSON.stringify(value));saved=value
-   $('replay').disabled=false;$('note').textContent='Window saved on this browser. Replay compares fresh data to this snapshot.'
+   notebook.setItem('observatory1',JSON.stringify(value));saved=value
+   $('replay').disabled=false;$('note').textContent='Saved here. Replay to compare with this pin.'
  }catch{$('note').textContent='Browser storage unavailable.'}
 }
 $('replay').onclick=()=>{change(saved.s,saved);$('note').textContent='Recomputed against saved window from '+saved.checked.slice(0,10)}
-window.onresize=draw
+window.onresize=()=>{if(current)draw()}
+// Each country shares a year axis. A pin is a snapshot, even after a refresh.
+const locations={USA:'United States',ISL:'Iceland',BRA:'Brazil',GHA:'Ghana',JPN:'Japan'}
+let survey=0
+function choosePlace(code){
+ if(!db.countries[code]||s.p===3)return
+ survey++
+ $('renew').disabled=false
+ $('bankStatus').textContent=''
+ change({country:code,omit:s.omit})
+}
+function indexLocations(){
+ $('location').replaceChildren(...Object.keys(db.countries).map(k=>new Option(locations[k],k)))
+ $('location').onchange=e=>choosePlace(e.target.value)
+}
+function fieldGuide(){
+ $('stations').hidden=s.p===3
+ if(s.p===3)return
+ const name=s.country||'USA'
+ $('location').value=name
+ $('countries').replaceChildren()
+ for(const code of Object.keys(db.countries)){
+  const obs=align(db.countries[code],s,s.k)
+  const b=document.createElement('button'),label=document.createElement('span'),sign=document.createElement('i'),n=document.createElement('strong')
+  b.setAttribute('aria-pressed',code===name)
+  label.textContent=locations[code]
+  n.textContent=score(obs.r)+' · '+obs.used.length
+  if(obs.r!=null){
+    const m=document.createElement('b')
+    m.style.left=(50+Math.min(0,50*obs.r))+'%'
+    m.style.width=Math.abs(50*obs.r)+'%'
+    m.style.background=obs.r<0?'#bd572e':'#117468'
+    sign.append(m)
+  }
+  b.append(label,sign,n);b.onclick=()=>{choosePlace(code);$('countries').querySelector('[aria-pressed=true]')?.focus({preventScroll:true})}
+  $('countries').append(b)
+ }
+ $('comparisonMode').textContent=(s.ranks?'Spearman':'Pearson')+' · '+(s.diff?'annual changes':'levels')+' · lag '+s.k+' · '+d.dates[s.lo]+'–'+d.dates[s.hi]
+ $('surveyTitle').textContent=name===(base.s.country||'USA')?'Compare countries':'Compare · pin '+(base.s.country||'USA')
+ $('renew').textContent='Refresh '+name+' from World Bank'
+ $('countryDate').textContent='1990–2025 · '+d.vintage+' release · checked '+d.checked.slice(0,10)
+}
+$('renew').onclick=async()=>{
+ const id=++survey,code=s.country||'USA',data=db.countries[code]
+ $('renew').disabled=true
+ $('bankStatus').textContent='Checking three indicators…'
+ try{
+  const fetches=await Promise.all(data.urls.map(async(url,j)=>{
+   const res=await fetch(url,{referrerPolicy:'no-referrer',signal:AbortSignal.timeout(9000),cache:'no-store'})
+   if(!res.ok)throw Error()
+   const [meta,source]=await res.json()
+   if(!/^\d{4}-\d{2}-\d{2}$/.test(meta.lastupdated)||meta.lastupdated<data.vintage||meta.pages!==1||!Array.isArray(source)||source.length!==data.dates.length)throw Error()
+   const vals=new Map()
+   for(const row of source){
+     if(row.countryiso3code!==code||row.indicator.id!==data.ids[j]||!(row.value===null||Number.isFinite(row.value)))throw Error()
+     vals.set(row.date,row.value)
+   }
+   if(!data.dates.every(v=>vals.has(v))||![...vals.values()].some(Number.isFinite))throw Error()
+   return {vintage:meta.lastupdated,values:data.dates.map(t=>vals.get(t))}
+  }))
+  if(id!==survey)return
+  const vintage=fetches[0].vintage
+  if(!fetches.every(x=>x.vintage===vintage))throw Error()
+  db.countries[code]={...data,vintage,series:fetches.map(x=>x.values),checked:new Date().toISOString()}
+  if(s.p!==3&&(s.country||'USA')===code)render(true)
+  $('bankStatus').textContent=code+' checked for this visit. Your pin stayed fixed.'
+ }catch{if(id===survey)$('bankStatus').textContent='Could not verify a complete release for '+code+'. Kept the previous records.'}
+ finally{if(id===survey)$('renew').disabled=false}
+}
+
 async function load(){
  $('retry').hidden=true
  try{
    const res=await fetch('data.json',{cache:'no-store',signal:AbortSignal.timeout(8000)})
    if(!res.ok)throw Error()
-   db=await res.json()
+   db=await res.json();db.countries={USA:db.annual,...db.countries};indexLocations()
    if(!db.annual?.dates?.length||!db.monthly?.dates?.length)throw Error()
-   try{saved=JSON.parse(localStorage.getItem('observatory1'))}catch{}
+   try{
+    const value=JSON.parse(notebook.getItem('observatory1')),v=value?.s,p=pairs[v?.p]
+    if(p&&Number.isInteger(v.p)&&Object.hasOwn(db.countries,v.country||'USA')&&Array.isArray(value.rows)&&value.rows.every(t=>Number.isInteger(t?.i))&&p[1]===v.a&&p[2]===v.b&&Number.isInteger(v.lo)&&Number.isInteger(v.hi)&&v.lo>=0&&v.hi>=v.lo&&v.hi<db[p[0]].dates.length&&Number.isInteger(v.k)&&Math.abs(v.k)<=(v.p===3?12:5)&&typeof value.checked==='string'&&(value.r==null||Number.isFinite(value.r)))saved=value
+   }catch{}
    $('pair').innerHTML=pairs.map(([group,a,b],i)=>{
      const v=db[group]
-     return `<option value="${i}">${v.place} · ${v.names[a]} × ${v.names[b]} / ${v.frequency}</option>`
+     return `<option value="${i}">${v.names[a]} × ${v.names[b]}</option>`
    }).join('')
    $('note').textContent=''
    document.querySelector('main').hidden=false

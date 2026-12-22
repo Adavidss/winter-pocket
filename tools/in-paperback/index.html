@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel="apple-touch-icon" sizes="180x180" href="touch.png"><title>In Paperback</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><style>:root{--ink:#852e26;--bg:#faf2de;--pop:#edd5ac}*{box-sizing:border-box;min-width:0}body{margin:auto;padding:3vw;max-width:1190px;background:var(--bg);color:var(--ink);font:1rem/1.5 system-ui;overflow-wrap:anywhere}
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel="icon" sizes="180x180" type="image/png" href="touch.png"><meta name="theme-color" content="#502938"><link rel="apple-touch-icon" sizes="180x180" href="touch.png"><title>In Paperback</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><style>:root{--ink:#852e26;--bg:#faf2de;--pop:#edd5ac}*{box-sizing:border-box;min-width:0}body{margin:auto;padding:3vw;max-width:1190px;background:var(--bg);color:var(--ink);font:1rem/1.5 system-ui;overflow-wrap:anywhere}
 header,.row{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}header{border-bottom:3px solid;padding:1rem 0 1.5rem;margin-bottom:1.4rem;gap:1.3rem}
 h1,h2,h3,p{margin:.4em 0}h1{font-size:clamp(2rem,5vw,4.6rem);letter-spacing:-.055em;line-height:1;margin:0 0 .15em}.brand{font-size:4rem;background:var(--pop);width:1.45em;text-align:center;border-radius:50%;line-height:1.45}
 main{display:grid;grid-template-columns:minmax(240px,29%) 1fr;gap:2vw;align-items:start}
@@ -13,10 +13,126 @@ img,svg,canvas{max-width:100%}canvas{image-rendering:pixelated;touch-action:none
 .a6 .row label{flex:1 1 136px}
 select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 16px) 50%,calc(100% - 10px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:1.7em;min-height:46px}
 input,button,a{min-height:44px}.a7 section label,.a2 section label{flex-basis:190px}
-</style><body class=a2><header><div class=brand aria-hidden=true>❦</div><div><h1>In Paperback</h1>One meeting. A copy for every reader.</div></header><main id=app>Opening saved workspace…</main><footer><span id=health></span> · <span id=save></span> <button id=retry>Check again</button><p id=msg role=status></p></footer><script>const $=id=>document.getElementById(id),app=$('app'),key='studio2/'+document.title
+:root {--soft:color-mix(in srgb,var(--ink) 18%,var(--bg));--fg2:var(--ink)}
+*{min-width:0}
+header{border:0;display:grid;grid-template-columns:1fr min(42%,360px);align-items:center;gap:.7rem;padding:14px 1.5%;margin:0 0 18px}
+header h1{font-size:clamp(36px,5.1vw,69px);text-wrap:balance;letter-spacing:-.044em;margin:5px 0}
+header .scene{width:100%;display:block}
+button,a,input,select,summary{touch-action:manipulation}
+small,header small,summary{letter-spacing:.055em;font-size:.76rem;line-height:1.5}
+h2{font-size:clamp(1.45rem,3vw,2rem);line-height:1.13;letter-spacing:-.025em;text-wrap:balance}
+article{padding:clamp(1rem,2.2vw,1.7rem)}
+article>small:first-child{display:block}
+button,input,select,textarea,a{line-height:1.35}
+a{border:0;background:none;padding:.6em .6em .6em 0;text-decoration-thickness:1px;text-underline-offset:.22em;font-size:.92rem}
+button,a{transition:background-color .15s,color .15s}
+details{padding:0;margin:.5rem 0 0;border:none;border-top:1px solid var(--soft);border-radius:0}
+summary{min-height:44px;padding:.8rem .1rem;cursor:pointer;font-weight:bold;font-family:ui-monospace,monospace}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+input,select,textarea{font-size:16px;min-height:46px;max-width:100%}
+label{font-size:.9rem;line-height:1.3}
+input[type=date],input[type=time]{appearance:none;min-width:0}
+button{min-height:44px}
+#status{font-size:.82rem;line-height:1.5;padding:.8em 0}
+#form{margin:0 0 1rem;gap:.6em}
+footer{font-size:.87rem;padding:1em 0;margin:1em 0}
+.mini{font-size:.88rem}
+button[disabled]{opacity:.55;cursor:default}
+meter,progress{width:100%;height:12px;accent-color:currentColor}
+.row{gap:.65rem}
+.stash{border:0;display:inline-block;min-height:auto}
+.hide{display:none}
+@media(max-width:760px){header{grid-template-columns:minmax(0,1fr) 32%;padding:9px 0}header .scene{width:100%}header h1{font-size:clamp(1.78rem,7.6vw,2.6rem)}header small{font-size:.68rem}main:not(#app){padding:4vw}article{padding:16px}header{margin-bottom:12px}body{font-size:1rem}}
+@media(max-width:430px){#form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.36em .7em}#form label{font:600 .85rem/1.22 system-ui;letter-spacing:0}#form input,#form select{margin-top:.25rem;padding:.6rem .4rem}#form label:has(input[type=date]),#form label:has(input[type=text]),#form button{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+#form select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-repeat:no-repeat;background-position:calc(100% - 14px) 50%,calc(100% - 9px) 50%;background-size:5px 5px;padding-right:1.48rem;min-height:46px}
+body button:focus-visible,body a:focus-visible{outline-offset:2px}
+@media(max-width:375px){article h2{font-size:1.4rem}.a3 article{padding:28px 17px 19px}.a3 section label{flex-basis:125px}.a5 section form{flex-wrap:wrap}#form label:nth-last-child(1):nth-child(odd){grid-column:1/-1}}
+a,summary,button,select,input{min-height:44px}
+#app :is(input,textarea,select){margin-right:0}
+#app article a{padding:.68rem .46rem .68rem 0}
+#app article a:hover{background:none;color:inherit;text-decoration-thickness:2px}
+#out article a,footer a{min-height:44px}
+html{scroll-padding-block:2rem}
+@media (forced-colors:active){:focus-visible{outline:3px solid Highlight!important}button[aria-pressed=true]{outline:2px solid Highlight}}
+@media print{header svg{max-height:64px}body,body main,section,article{color:black!important;background:white!important}article{break-inside:avoid}footer{display:none}}
+body{--bg:#fcf5e8;--ink:#50212a;--pop:#f0e0c7}
+header{border-bottom:4px double currentColor}header small,.a2 article small{color:#7c3b28}
+.a2 article{border:0;border-left:6px solid #8a3d36;border-radius:0 12px 12px 0;background:#fffaf1;box-shadow:2px 5px 12px #723b1912}
+.a2 article:nth-child(odd){border-color:#31645f}
+.a2 section{border-radius:4px}
+.a2 h2{font-size:clamp(1.65rem,3vw,2.4rem)}
+.a2 button{background:#733733;color:white}
+.a2 .results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:1rem}.a2 .results>p{grid-column:1/-1}
+@media(max-width:740px){.a2 section{display:grid;grid-template-columns:1fr 1fr;gap:0 .65rem}.a2 section label:first-child{grid-column:1/-1}.a2 section label{margin:.28rem 0}}
+.a2 .cover{display:flex;justify-content:space-between;gap:.5rem;align-items:center}.a2 meter{height:20px;flex:1}.a2 .compact{margin:4px 0}.a2 output{display:block;color:#205f4f}.a2 .readers{display:flex;gap:2px;height:37px;max-width:260px;margin:.75rem 0;align-items:end}
+  .a2 .readers i{flex:auto;border-radius:2px;max-width:16px;height:100%;border:1px solid #854637;background:linear-gradient(#ffffff00 15%,#e1be79 15% 20%,transparent 20% 75%,#e1be79 75% 80%,transparent 80%),#88403c}
+  .a2 .readers i:nth-child(even){height:85%;background-color:#31645f}
+  .a2 .readers i.await{background:none;opacity:.55;border-style:dashed}
+  .a2 .cover{margin:.4rem 0}.a2 .cover strong{font-family:Georgia}
+  .a2 details{margin-bottom:.65rem}
+  .a2 .results{grid-template-columns:repeat(2,minmax(0,1fr))}.a2 article>p{margin:.5rem 0}.a2 article h2{margin:.6rem 0 0}
+  .a2 .readers{margin:.25rem 0 .65rem}.a2 meter{height:1.15rem;accent-color:#31514b}
+  .a2 article details>p{font-size:.91rem}.a2 summary{letter-spacing:0}
+  @media(max-width:730px){.a2 .results{display:block}.a2 section{padding:10px 12px;display:grid;gap:.25rem .7rem}.a2 section label{display:grid;grid-template-rows:auto 1fr;align-items:end}.a2 section label:first-child{grid-column:auto}.a2 section label:nth-child(5){grid-column:1/-1}}
+  .a2 button:hover{background:#513c25;color:white}.a2 .readers i.await{opacity:.8}.a2 meter{color:#31645f}</style><body class=a2><header><div><small>Book club · Meeting planner</small><h1>In Paperback</h1></div><svg class="scene" aria-hidden="true" viewBox="0 0 320 128"><g transform="translate(42 93) rotate(-1)"><rect x="0" y="0" width="160" height="22" fill="#80383c" rx="6"/><rect x="11" y="0" width="2" height="22" fill="#f9c554" rx="0"/><rect x="144" y="0" width="2" height="22" fill="#f9c554" rx="0"/><rect x="65" y="6" width="40" height="1" fill="#f9c554" rx="0"/><rect x="65" y="10" width="40" height="1" fill="#f9c554" rx="0"/><rect x="65" y="14" width="40" height="1" fill="#f9c554" rx="0"/></g><g transform="translate(51 71) rotate(0)"><rect x="0" y="0" width="160" height="22" fill="#375d58" rx="6"/><rect x="11" y="0" width="2" height="22" fill="#f9c554" rx="0"/><rect x="144" y="0" width="2" height="22" fill="#f9c554" rx="0"/><rect x="65" y="6" width="40" height="1" fill="#f9c554" rx="0"/><rect x="65" y="10" width="40" height="1" fill="#f9c554" rx="0"/><rect x="65" y="14" width="40" height="1" fill="#f9c554" rx="0"/></g><g transform="translate(60 49) rotate(1)"><rect x="0" y="0" width="159" height="22" fill="#c57142" rx="6"/><rect x="12" y="3" width="145" height="16" fill="#ffedc2" rx="2"/><rect x="20" y="6" width="137" height="1" fill="#c79974" rx="0"/><rect x="20" y="10" width="137" height="1" fill="#c79974" rx="0"/><rect x="20" y="14" width="137" height="1" fill="#c79974" rx="0"/><rect x="14" y="18" width="22" height="13" fill="#bf4645" rx="0"/></g><path d="M258 64C303 48 302 92 262 87" fill="none" stroke="#a1472f" stroke-width="8"/><path d="M192 54Q197 116 233 116Q269 116 273 54Z" fill="#b45234" stroke="none" stroke-width="1"/><path d="M199 76Q233 100 266 76" fill="none" stroke="#ffedc2" stroke-width="2"/><ellipse cx="232" cy="54" rx="40" ry="11" fill="#75372a" stroke="#e9b976" stroke-width="4"/><g transform="translate(212 38) rotate(0)"><path d="M0 0Q10 -8 0 -16Q-6 -23 2 -31" fill="none" stroke="#ad6654" stroke-width="2"/></g><g transform="translate(230 38) rotate(0)"><path d="M0 0Q10 -8 0 -16Q-6 -23 2 -31" fill="none" stroke="#ad6654" stroke-width="2"/></g><g transform="translate(248 38) rotate(0)"><path d="M0 0Q10 -8 0 -16Q-6 -23 2 -31" fill="none" stroke="#ad6654" stroke-width="2"/></g><g transform="translate(104 38) rotate(-9)"><circle cx="0" cy="0" r="14" fill="none" stroke="#553634" stroke-width="3"/><path d="M14 0Q20 -6 26 0M-13 -5L-43 -12M53 -5L70 -12" fill="none" stroke="#553634" stroke-width="3"/><circle cx="40" cy="0" r="14" fill="none" stroke="#553634" stroke-width="3"/></g></svg></header><main id=app>Opening saved workspace…</main><footer><span id=health></span> · <span id=save></span> <button id=retry>Check again</button><p id=msg role=status></p></footer><script>const $=id=>document.getElementById(id),app=$('app'),key='studio2/'+document.title
 let s={}
-try{s=JSON.parse(localStorage.getItem(key)||'{}')}catch{}
-function save(){try{localStorage.setItem(key,JSON.stringify(s));$('save').textContent='Saved on this device'}catch{$('save').textContent='Storage unavailable • session only'}}
+// Keep stale tabs from replacing a newer saved version. Read the actual
+// bytes again before writing, even when storage events have been delayed.
+const deviceSave=(()=>{
+ const baseline=new Map()
+ let blocked=false
+ function read(id){
+  const raw=localStorage.getItem(id)
+  baseline.set(id,raw)
+  return raw
+ }
+ function current(){
+  if(blocked)return false
+  for(const [id,raw] of baseline){
+   if(localStorage.getItem(id)===raw)continue
+   blocked=true
+   const bar=document.createElement('section')
+   bar.id='otherDeviceSave'
+   bar.setAttribute('role','status')
+   bar.setAttribute('aria-label','Save conflict')
+   bar.style.cssText='position:sticky;top:0;z-index:50;display:flex;flex-flow:row nowrap;align-items:center;gap:10px;padding:10px;background:#fff1ce;color:#352218;border-bottom:2px solid #a26935;font:15px/1.35 system-ui;letter-spacing:normal;grid-column:1/-1'
+   const message=document.createElement('span')
+   message.textContent='Another tab saved changes. Edits here are temporary. Copy what you need before reloading.'
+   const restore=document.createElement('button')
+   restore.type='button'
+   restore.style.cssText='min-height:44px;border:none;background:#492f24;color:#fff4dc;font:600 15px/1.25 system-ui;padding:8px 12px;border-radius:5px;flex:0 0 90px'
+   restore.textContent='Load latest'
+   restore.onclick=()=>location.reload()
+   bar.append(message,restore)
+   document.body.prepend(bar)
+   const status=document.getElementById('save')
+   if(status?.tagName==='SPAN')status.textContent='This tab only'
+   const info=document.getElementById('status')
+   if(info?.textContent.includes('Saved on this device'))info.textContent=info.textContent.replace('Saved on this device','This tab only')
+   return false
+  }
+  return true
+ }
+ function write(id,value){
+  if(!baseline.has(id))throw Error('Storage unavailable')
+  if(!current())return false
+  if(value!==baseline.get(id))localStorage.setItem(id,value)
+  baseline.set(id,value)
+  return true
+ }
+ function check(event){
+  if(event.key&&!baseline.has(event.key))return
+  try{current()}catch{} // Each app already handles denied storage.
+ }
+ addEventListener('storage',check)
+ addEventListener('pageshow',check)
+ return {read,write,get blocked(){return blocked}}
+})()
+
+try{s=JSON.parse(deviceSave.read(key)||'{}')}catch{}
+if(!s||Array.isArray(s)||typeof s!=='object')s={}
+function save(){try{$('save').textContent=deviceSave.write(key,JSON.stringify(s))?'Saved on this device':'This tab only'}catch{$('save').textContent='Storage unavailable • session only'}}
 function check(){
  const h=$('health');h.textContent='Checking edition…'
  fetch('stamp.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
@@ -30,35 +146,77 @@ const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll
 const btn=(label,code,on=false)=>`<button aria-pressed="${on}" onclick="${code}">${label}</button>`
 const link=(label,url)=>`<a target="_blank" rel="noopener noreferrer" href="${esc(url)}">${esc(label)} ↗</a>`
 const pick=(k,label,items)=>`<label>${label}<select id="${k}" onchange="set('${k}',this.value)">${items.map(x=>`<option ${s[k]==x?'selected':''}>${esc(x)}</option>`).join('')}</select></label>`
-const num=(k,label,d,min=0,max=9999)=>`<label>${label}<input id="${k}" type=number min=${min} max=${max} value="${s[k]??=d}" onchange="set('${k}',Math.max(${min},Math.min(${max},Math.round(+this.value))))"></label>`
+const num=(k,label,d,min=0,max=9999)=>`<label>${label}<input id="${k}" type=number min=${min} max=${max} value="${esc(s[k]??=d)}" onchange="set('${k}',Math.max(${min},Math.min(${max},Math.round(+this.value))))"></label>`
 function set(k,v){s[k]=v;render()}
 function toggle(k,x){let a=s[k]||[];set(k,a.includes(x)?a.filter(y=>y!==x):[...a,x])}
 const empty='<article>No matches. Widen a filter or change your starting point.</article>'
 function show(controls,result){
+ let openPanels=new Set(Array.from(app.querySelectorAll('details[open]'),d=>(d.closest('article')?.querySelector('h2')?.textContent||'')+d.querySelector('summary').textContent))
  let el=document.activeElement,id=el.id,t=el.getAttribute('onclick')
  app.innerHTML='<section>'+controls+'</section><div class=results>'+ (result||empty)+'</div>'
+ for(let d of app.querySelectorAll('details'))if(openPanels.has((d.closest('article')?.querySelector('h2')?.textContent||'')+d.querySelector('summary').textContent))d.open=true
  let next=id?$(id):t&&Array.from(app.querySelectorAll('button')).find(b=>b.getAttribute('onclick')===t)
  next?.focus({preventScroll:true});save()
 }
-function draft(t){return '<label>Editable draft<textarea id=draft rows=7>'+esc(t)+'</textarea></label>'+btn('Copy draft',"navigator.clipboard.writeText($('draft').value).then(()=>$('msg').textContent='Copied').catch(()=>$('draft').select())")}
+async function copyDraft(field){
+ const el=$(field)
+ try{await navigator.clipboard.writeText(el.value);el.parentElement.querySelector('output').textContent='Copied'}
+ catch{el.focus();el.select();el.parentElement.querySelector('output').textContent='Select Copy to finish'}
+}
+function draft(t){return '<label>Editable draft<textarea id=draft rows=5>'+esc(t)+'</textarea><output aria-live=polite></output></label>'+btn('Copy draft',"copyDraft('draft')")}
 
 const books=[
  ['Frankenstein','Mary Shelley','9780553212471',256,'1984-05-01','595365/frankenstein-by-mary-shelley',84,'frankenstein-or-modern-prometheus-by-mary-w-shelley','8:16:48'],
  ['Persuasion','Jane Austen','9780141439686',288,'2003-04-29','286398/persuasion-by-jane-austen-edited-with-an-introduction-and-notes-by-gillian-beer-cover-illustrated-by-coralie-bickford-smith/9780141439686',105,'persuasion-version-5-by-jane-austen','7:15:14']
 ]
-s.meet??=new Date(Date.now()+28*864e5).toISOString().slice(0,10)
+s.meet??=new Date(Date.now()+28*864e5-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10)
 function coverage(p,e,a,c,online){return Math.min(p,c)+(online?e+a:0)}
+function schedule(days,pages,mins){
+ let pace=Math.ceil(pages/days),speed=Math.ceil(mins/days)
+ return [s.p+s.e?pace+' pages':'',s.a?speed+' min audio':''].filter(Boolean).join(' or ')
+}
+function setPace(days,pages,mins){
+ if(s.p+s.e)s.pace=Math.ceil(pages/days)
+ if(s.a)s.minutes=Math.ceil(mins/days)
+ render()
+}
+
+function readers(have,total){
+ return '<div class=readers aria-hidden=true>'+Array.from({length:Math.min(20,total)},(_,k)=>'<i class="'+(k<Math.round(Math.min(20,total)*have/total)?'here':'await')+'"></i>').join('')+'</div>'
+}
+function invite(i,lines){
+ const sample=lines.join(String.fromCharCode(10))
+ const custom=s['invite'+i]
+ return (custom==null?'':'<p class=mini>Your edited invitation is saved separately. Update it if the meeting changes.</p>'+btn('Use latest details', "set('invite"+i+"',null)"))+draft(custom??sample).replaceAll('id=draft ','id=draft'+i+' oninput="saveInvitation('+i+',this)" ').replace("copyDraft('draft')","copyDraft('draft"+i+"')")+'<span id="edit'+i+'" role=status></span>'
+}
+function saveInvitation(i,el){
+ s['invite'+i]=el.value;save()
+ $('edit'+i).textContent=$('save').textContent
+}
+
+function calendar(i){
+ const day=s.meet.replaceAll('-','')
+ const iso=d=>d.toISOString().replaceAll('-','').replaceAll(':','').split('.')[0]+'Z'
+ const end=iso(new Date(Date.parse(s.meet)+864e5)).slice(0,8)
+ const body=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//In Paperback//Book Club//EN','BEGIN:VEVENT','UID:club-'+day+'-'+i+'@in-paperback.local','DTSTAMP:'+iso(new Date()),'DTSTART;VALUE=DATE:'+day,'DTEND;VALUE=DATE:'+end,'SUMMARY:Book club - '+books[i][0],'END:VEVENT','END:VCALENDAR',''].join('\r\n')
+ const url=URL.createObjectURL(new Blob([body],{type:'text/calendar;charset=utf-8'}))
+ const a=document.createElement('a');a.download='Book-club-'+day+'.ics';a.href=url;a.click()
+ setTimeout(()=>URL.revokeObjectURL(url),30000)
+}
+
 function render(){
  let controls='<label>Meeting<input type=date id=meet value="'+esc(s.meet)+'" onchange="set(\'meet\',this.value)"></label>'+num('p','Paperback readers',3,0,200)+num('e','Ebook',2,0,200)+num('a','Audio',1,0,200)+pick('rights','Free digital access',['Check local rights','Confirmed for club'])+num('pace','Pages per day',12,1)+num('minutes','Audio minutes/day',25,1)
- let days=Math.max(0,Math.ceil((Date.parse(s.meet)-Date.now())/864e5)||0),total=s.p+s.e+s.a
+ let now=new Date(),days=Math.max(0,Math.round((Date.parse(s.meet)-Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()))/864e5)||0),total=s.p+s.e+s.a
  let results=books.map(([name,by,isbn,pages,date,path,g,l,duration],i)=>{
  let source='https://www.penguinrandomhouse.com/books/'+path+'/',text='https://www.gutenberg.org/ebooks/'+g,audio='https://librivox.org/'+l+'/'
  let copies=num('c'+i,'Distinct print copies secured by meeting',0,0,200)
  let have=coverage(s.p,s.e,s.a,s['c'+i],s.rights==='Confirmed for club'),[h,m,sec]=duration.split(':').map(Number),need=Math.ceil(Math.max(s.p+s.e?pages/s.pace:0,s.a?(60*h+m+sec/60)/s.minutes:0))
- let lines=['Join us for '+name+' by '+by+' on '+s.meet+'.',s.p&&'Print • ISBN '+isbn+' '+source,s.e&&'Ebook • Gutenberg #'+g+' '+text,s.a&&'Audio • LibriVox '+duration+' '+audio,'Use chapter numbers. Pagination and texts can differ.'].filter(Boolean)
- return [+(have===total&&days>=need)*1000+have-need/10000,'<article><small>'+have+' of '+total+' covered · '+need+' days needed / '+days+' left</small><h2>'+name+' · '+by+'</h2><p>'+pages+' pp • paperback released '+date+' • '+isbn+'<br>Audio '+duration+' • digital pace uses print page equivalents.</p>'+link('Retail edition',source)+link('Find in libraries','https://search.worldcat.org/search?q=bn%3A'+isbn)+link('Ebook #'+g,text)+link('Audio',audio)+copies+'Count each loan or owned copy once. Catalog links do not confirm stock. Digital copies count only after your rights check.<details><summary>Prepare one club invitation</summary>'+draft(lines.join('\n')).replaceAll('draft','draft'+i).replace('Editable draft'+i,'Editable draft').replace('Copy draft'+i,'Copy draft')+'</details></article>']
+ let minutes=60*h+m+sec/60
+ let rec=days?schedule(days,pages,minutes):''
+ let lines=['Join us for '+name+' by '+by+' on '+s.meet+'.','Daily target • '+rec,s.p&&'Print • ISBN '+isbn+' '+source,s.e&&'Ebook • Gutenberg #'+g+' '+text,s.a&&'Audio • LibriVox '+duration+' '+audio,'Use chapter numbers. Pagination and texts can differ.'].filter(Boolean)
+ return [+(have===total&&days>=need)*1000+have-need/10000,'<article>'+readers(have,total)+'<small>'+have+' of '+total+' covered · '+need+' days needed / '+days+' left</small><h2>'+name+'</h2><p>'+by+'</p><div class=cover><meter min=0 max="'+total+'" value="'+have+'"></meter><strong>'+(total-have?total-have+' waiting':'Covered')+'</strong></div><p>To finish by the meeting · '+rec+' a day</p>'+(days<need?btn('Use this daily pace','setPace('+days+','+pages+','+minutes+')'):'')+'<details><summary>Find this edition</summary><p>'+pages+' pp • paperback released '+date+' • '+isbn+'<br>Audio '+duration+' • digital pace uses print page equivalents.</p>'+link('Retail edition',source)+link('Find in libraries','https://search.worldcat.org/search?q=bn%3A'+isbn)+link('Ebook #'+g,text)+link('Audio',audio)+'</details>'+copies+'Count each loan or owned copy once. Catalog links do not confirm stock. Digital copies count only after your rights check.<details><summary>Prepare one club invitation</summary>'+invite(i,lines)+btn('Calendar file','calendar('+i+')')+'</details></article>']
  })
- show(controls,!total||!days?'<article>Choose at least one reader and a future meeting.</article>':'<p>Ready clubs first, then reader coverage and shorter schedules.</p>'+results.sort((a,b)=>b[0]-a[0]).map(x=>x[1]).join(''))
+ show(controls,!total||!days?'<article>Choose at least one reader and a future meeting.</article>':'<p>Choose a book · '+days+' days to read before the meeting.</p>'+results.sort((a,b)=>b[0]-a[0]).map(x=>x[1]).join(''))
 }
 
  render();check()</script></body></html>

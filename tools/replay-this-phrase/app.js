@@ -1,4 +1,37 @@
 'use strict'
+// Keep tabs and the in-world player from replacing one another's saved work.
+// Accesses only keys read by this product. Never enumerates the host's storage.
+const notebook=(()=>{
+ const seen=new Map()
+ let prompt
+ function getItem(k){
+   const raw=localStorage.getItem(k)
+   if(!seen.has(k))seen.set(k,raw)
+   return raw
+ }
+ function write(k,value){
+   const now=localStorage.getItem(k)
+   if(now!==value&&seen.has(k)&&now!==seen.get(k)){
+     if(!prompt){
+       prompt=document.createElement('dialog')
+       prompt.className='conflict'
+       prompt.setAttribute('aria-labelledby','conflictTitle')
+       prompt.innerHTML='<h2 id="conflictTitle">Another window saved changes</h2><p>This window still has your version. New edits here won’t replace the other copy. Keep this window open to copy your edits or reload to open the newer save.</p><form method="dialog"><button>Keep this view</button> <button type="button">Reload newer save</button></form>'
+       document.body.append(prompt)
+       prompt.querySelector('button[type=button]').onclick=()=>location.reload()
+       prompt.showModal()
+     }
+     throw new Error('Save changed in another window')
+   }
+   if(now!==value){
+     if(value===null)localStorage.removeItem(k)
+     else localStorage.setItem(k,value)
+   }
+   seen.set(k,value)
+ }
+ return {getItem,setItem:(k,v)=>write(k,String(v)),removeItem:k=>write(k,null)}
+})()
+
 const $=id=>document.getElementById(id)
 const key='phrase.radio.v1'
 let list=[],episode,audio,rows=[],start=0,end=0,history=[],origin=null,looping=false,seq=0,saved=null,compatible=false,cycles=0
@@ -8,7 +41,7 @@ function note(s){$('notice').textContent=s}
 function save(){
  if(!compatible)return
  saved={guid:episode.guid,source:episode.source,version:episode.version,start,end,a:rows[start][0],b:rows[end][1],origin,looping,time:audio.currentTime}
- try{localStorage.setItem(key,JSON.stringify(saved))}catch{note('Browser storage unavailable. Positions will expire.')}
+ try{notebook.setItem(key,JSON.stringify(saved))}catch{note('Browser storage unavailable. Positions will expire.')}
 }
 function stop(){
  seq++;looping=false;compatible=false
@@ -34,7 +67,7 @@ async function library(){
  list=Object.values(data).flatMap(x=>x.items)
  $('dates').textContent=Object.entries(data).map(([k,x])=>k+' · '+x.items.filter(e=>e.sub).length+'/'+x.items.length+' timed · '+(x.date?new Date(x.date*1000).toLocaleDateString():'unavailable')+(x.failed || Date.now()/1000-x.date>=86400?' (stale)':'')).join('   /   ')
  if(!list.length)throw Error()
- try{saved=JSON.parse(localStorage.getItem(key))}catch{}
+ try{saved=JSON.parse(notebook.getItem(key))}catch{}
  $('kind').disabled=false
  populate(true)
  }catch{if(id===seq)note('Library unavailable. Reconnect and reload.')}
@@ -98,7 +131,7 @@ function choose(){
  $('cover').removeAttribute('src')
  if(episode.image)$('cover').src=episode.image
  const same=saved?.guid===episode.guid && saved.source===episode.source
- if(same && saved.version!==episode.version){saved=null;try{localStorage.removeItem(key)}catch{};note('Recording changed. Saved positions cleared.')}
+ if(same && saved.version!==episode.version){saved=null;try{notebook.removeItem(key)}catch{};note('Recording changed. Saved positions cleared.')}
  else note(!episode.sub?'Audio only · No timed attachment.':same?'Check this episode to restore your phrase.':'Timing and seeking have not been checked yet.')
  $('check').textContent=episode.sub?'Check timing & audio':'Open audio'
  $('check').disabled=false
@@ -152,9 +185,9 @@ async function openEpisode(){
  note('Phrase restored · Press play or loop to resume.')
  }else note('Cues changed. Starting fresh.')
  }
- clearTimeout(timeout);compatible=true
+ clearTimeout(timeout);compatible=true;cycles=0;a.playbackRate=+$('rate').value
  a.ontimeupdate=()=>{if(seq===id){tick();save()}}
- a.onended=()=>{if(seq===id&&looping&&seek(rows[start][0]))play()}
+ a.onended=()=>{if(seq===id&&looping)repeat(true)}
  a.onplay=()=>{if(seq===id&&!looping)follow()}
  render();save()
  }catch{if(id===seq){stop();note('Timed cues or seeking unavailable. Reload or try another episode.');$('check').disabled=false}}
@@ -163,11 +196,31 @@ function follow(){
  const idx=Math.max(0,rows.findLastIndex(r=>r[0]<=audio.currentTime))
  if(idx>=0&&idx!==start){start=end=idx;render()}
 }
+$('rate').onchange=()=>{if(audio)audio.playbackRate=+$('rate').value}
+$('rounds').onchange=()=>{cycles=0}
+$('blind').onclick=()=>{
+ const muted=$('blind').getAttribute('aria-pressed')!=='true'
+ $('phrase').hidden=muted
+ $('blind').setAttribute('aria-pressed',String(muted))
+ $('blind').textContent=muted?'Show text':'Hide text'
+}
+function repeat(ended){
+ cycles++
+ if(+$('rounds').value&&cycles>=+$('rounds').value){
+    looping=false;audio.pause();seek(rows[start][0]);render();save()
+    note('Finished '+cycles+' listen'+(cycles>1?'s':'')+'. Try saying it aloud.')
+    return
+ }
+ if(seek(rows[start][0])){
+   if(ended)play()
+   note('Repeating · '+cycles+' completed')
+ }
+}
 function tick(){
  if(!compatible||audio.seeking||audio.paused)return
  if(looping){
  if(audio.currentTime>=rows[end][1]||audio.currentTime<rows[start][0]-.05){
- if(seek(rows[start][0]))note('Repeating · '+(++cycles)+' completed')
+ repeat(false)
  }
  }else follow()
 }
@@ -228,7 +281,7 @@ function render(){
  }
 }
 function select(i,j=i,remember=true){
- if(i<0||i>=rows.length||!Number.isInteger(i))return
+ if(i<0||i>=rows.length||!Number.isInteger(i)||j<i||j>=rows.length)return
  if(remember){history.push([start,end]);if(history.length>100)history.shift()}
  if(!looping)audio.pause()
  start=i;end=j;cycles=0

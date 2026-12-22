@@ -14,17 +14,48 @@ if(/^[\w.-]+\/[\w.-]+$/.test(key)){
  return {date,data:releases.filter(x=>!x.draft&&!x.prerelease&&x.published_at).slice(0,5).map(x=>[x.tag_name,x.published_at.slice(0,10)])}
 }
 if(!/^PMC\d+$/.test(key))throw Error()
-const url='https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/'+key+'/unicode'
-const p=(await read(url))[0].documents[0].passages,links=new Map()
-for(const r of p)for(const m of r.text.matchAll(/https?:\/\/github\.com\/([a-z\d-]+\/[\w.-]+)/gi)){
- const repo=m[1].replace(/\.$|\.git$/g,'')
- if(!links.has(repo))links.set(repo,{repo,passages:[]})
- links.get(repo).passages.push({section:r.infons.section_type,n:r.offset,role:'Mention',raw:m[0],text:r.text.slice(Math.max(0,m.index-138),m.index+m[0].length+65)})
+// Europe PMC publishes full text only where it can be redistributed.
+// Parse as data. No article or provider markup goes into the page.
+const url='https://www.ebi.ac.uk/europepmc/webservices/rest/'+key+'/fullTextXML'
+const response=await net(url,{signal:AbortSignal.timeout(12000),referrerPolicy:'no-referrer'})
+if(!response.ok)throw Error()
+const xml=new DOMParser().parseFromString(await response.text(),'application/xml')
+const info=xml.querySelector('article-meta')
+if(!info||xml.querySelector('parsererror')||![...info.querySelectorAll('article-id')].some(id=>['pmcid','pmc','pmcaid'].includes(id.getAttribute('pub-id-type'))&&'PMC'+id.textContent.trim().replace(/^PMC/,'')===key))throw Error()
+const clean=t=>String(t||'').replace(/\s+/g,' ').trim()
+const title=clean(info.querySelector('article-title')?.textContent)
+if(!title)throw Error()
+const links=new Map()
+const paragraphs=[...xml.querySelectorAll('abstract p,body p,back p')]
+if(!paragraphs.length)throw Error()
+for(const [i,paragraph]of paragraphs.entries()){
+ const text=clean(paragraph.textContent)
+ const section=clean(paragraph.closest('sec')?.querySelector('title')?.textContent)||'Article'
+ const sources=[text,...Array.from(paragraph.querySelectorAll('ext-link,uri'),a=>a.getAttribute('xlink:href')||a.getAttribute('href')||'')]
+ const seen=new Set()
+ for(const part of sources)for(const match of part.matchAll(/https?:\/\/(?:www\.)?github\.com\/([a-z\d-]+\/[\w.-]+)/gi)){
+   const repo=match[1].replace(/[.]+$/,'').replace(/\.git$/i,'')
+   if(!/^[a-z\d-]+\/[\w.-]+$/i.test(repo)||seen.has(repo.toLowerCase()))continue
+   seen.add(repo.toLowerCase())
+   const entry=links.get(repo.toLowerCase())||{repo,passages:[]}
+   links.set(repo.toLowerCase(),entry)
+   const at=part===text?match.index:0
+   entry.passages.push({section,n:i+1,role:'Mention',raw:match[0],text:text.slice(Math.max(0,at-138),at+match[0].length+65)})
+ }
 }
-for(const a of [...links.values()].slice(0,12)){
- try{const r=await read(api+a.repo);a.meta={date,data:{id:r.id,license:r.license?.spdx_id,archived:r.archived,fork:r.fork}}}catch{}
-}
-return {title:p[0].text,credit:p[0].infons.name_0||key,license:p[0].infons.license||'See source',source:'BioC',url,id:key,date,links:[...links.values()],capture:date}
+const queue=[...links.values()].slice(0,12)
+await Promise.all([1,2,3].map(async()=>{
+ while(queue.length){
+  const a=queue.shift()
+  try{
+   const r=await read(api+a.repo)
+   if(!Number.isInteger(r.id))continue
+   a.meta={date,data:{id:r.id,license:r.license?.spdx_id,archived:r.archived,fork:r.fork}}
+  }catch{}
+ }
+}))
+const credit=[clean(info.querySelector('contrib surname')?.textContent),clean(info.querySelector('pub-date year')?.textContent)].filter(Boolean).join(' · ')
+return {title,credit:credit||key,license:clean(info.querySelector('license')?.textContent).slice(0,150)||'See article',source:'Europe PMC',url,id:key,date,links:[...links.values()],capture:date}
 
 }
 window.fetch=async(url,opt)=>{

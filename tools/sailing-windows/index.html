@@ -1,20 +1,48 @@
 <!doctype html>
 <html lang="en"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1">
-<link rel="apple-touch-icon" sizes="180x180" href="touch.png"><title>Sailing Windows</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><script src="portable.js"></script><link rel=stylesheet href=style.css>
+<link rel="icon" sizes="180x180" type="image/png" href="touch.png"><meta name="theme-color" content="#0c304e"><link rel="apple-touch-icon" sizes="180x180" href="touch.png"><title>Sailing Windows</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><script src="portable.js"></script><link rel=stylesheet href=style.css>
 <main>
-<header><h1><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 1L2 22H16Z" fill="#17629d"/><path d="M19 6V22H30Z" fill="#db5226"/><path d="M2 24H31L26 29H7Z" fill="currentColor"/></svg> Sailing Windows</h1><button id="reload">↻ Refresh</button></header>
-<section class="row"><select id="water" aria-label="Saved waters"></select><button id="add">+ Waters</button></section>
+<link rel="stylesheet" href="edition.css">
+<header><div class="signature"><small>WIND & WAVES</small><h1>Sailing Windows</h1></div></header>
+<section class="row" id="places"><select id="water" aria-label="Saved waters"></select><button id="add" aria-label="Add waters" aria-controls="newplace" aria-expanded="false">+ Waters</button><button id="reload">↻ Refresh</button></section>
 <form hidden id="newplace"><label>Name<input id="place" required maxlength=32></label><label>Latitude<input required id="lat" type=number step=.00001 min=-90 max=90></label><label>Longitude<input required id="lon" type=number step=.00001 min=-180 max=180></label><button>Save &amp; view</button></form>
 <div id="status" role=status></div>
+<div id="persistence" role="status"></div>
+<div id="notes"><span>Model samples only · no safety assessment</span> <span id="authority"></span></div>
+<details id="sunTrack" open>
+<summary>Sun above the horizon <span id="sunHint"></span></summary>
+<div id="sunPanel">
+<div id="sunRead">
+<small id="sunLat"></small>
+<div id="sunCursor" role="status" aria-atomic="true"><strong id="sunValue"></strong><span id="sunDate"></span></div>
+<span id="sunDelta"></span>
+</div>
+<div id="sunGraph">
+<svg viewBox="0 0 344 132" id="yearArc" role="img" aria-label="Estimated hours of sun above a flat horizon throughout the year"></svg>
+<input type="range" id="sunDay" min="0" max="364" aria-label="Explore day of year">
+<div id="sunStops">
+<button id="sunJun">21 Jun</button><button id="sunNow">Today</button><button id="sunDec">21 Dec</button>
+</div>
+</div>
+<small id="sunAbout">Calculated here from latitude and date using approximate NOAA solar equations. Flat horizon, sun centre only. Clouds, terrain and refraction excluded.</small>
+</div>
+</details>
 <article>
+<details id="limits"><summary>Filters <span id="limitLabel"></span></summary>
 <section id="controls">
 <div><label for="limit">Gust limit · kn</label><div class="row"><button id="minus" aria-label="Lower gust limit">−</button><input type=number id="limit" min=0 max=150 step=.1 value=20><button id="plus" aria-label="Raise gust limit">+</button></div></div>
 <div><label for="speed">Wind max · kn</label><input type=number id="speed" min=0 max=150 step=.1 value=20></div>
 <input type=range min=0 max=150 step=.1 id="slide" aria-label="Adjust gust limit in knots">
 <div class="row"><button id="pin">Pin limits</button><button id="undo">Undo</button><button id="reset">Reset</button></div>
-</section>
+<small>Wind and gust filters only. A match says nothing about waves or conditions between samples.</small></section></details>
 <div id="view" hidden>
 <section id="overview">
+<div class="row" id="nav"><button id="prev" aria-label="Previous hour">←</button><strong id="when"></strong><button id="next" aria-label="Next hour">→</button></div>
+<div id="watch">
+<svg id="rose" viewBox="-74 -74 148 148" aria-hidden="true"></svg>
+<div id="current" aria-live="polite" aria-atomic="true"><small>Wind from</small><strong id="windBearing"></strong><div id="windValue"></div><div id="seaValue"></div></div>
+<div id="later"><small>Jump ahead · wind in kn</small><div id="increments"></div></div>
+</div>
 <div class="row"><div><strong id="overviewTitle"></strong><small id="coverage"></small></div><button id="longest">Longest stretch →</button></div>
 <div id="strip"><div id="hours" aria-hidden="true"></div><input type="range" min="0" max="47" step="1" id="jump" aria-label="Select a forecast hour across 48 hours"></div>
 <div class="row" id="bounds"><span id="begin"></span><span id="end"></span></div>
@@ -22,10 +50,9 @@
 <details id="starts"><summary>Compare starts · UTC <span id="fitCount"></span></summary>
 <label>Consecutive hourly samples <select id="need"><option>2</option><option selected>3</option><option>4</option><option>6</option><option>8</option><option>12</option></select></label>
 <div id="startNav"><button id="firstFit">First match</button><button id="nextFit">Next match</button></div>
-<div id="grid"></div><div id="read" role="status"></div><button id="returnTime">Return</button></details><div class="row key"><b>↗ Wind toward</b><b>● Gust</b><b>━ Matches</b><span>UTC →</span></div>
+<div id="grid"></div><div id="read" role="status"></div><button id="returnTime">Return</button></details><div class="row key"><b>↗ Wind from</b><b>● Gust</b><b>━ Matches</b><span>UTC →</span></div>
 <div id="chart"><div id="scroll" tabindex=0 role=group aria-label="48 hours UTC, use left and right arrows to select"><div id="plot"></div></div><span id="tag"></span></div>
 <div id="diff"></div>
-<div class="row" id="nav"><button id="prev" aria-label="Previous hour">←</button><strong id="when"></strong><button id="next" aria-label="Next hour">→</button></div>
 <section class="grid"><div>
 <div id="detail" aria-live=polite></div>
 <label class="check"><input id="shift" type=checkbox> Compare wind shifts</label>
@@ -35,5 +62,5 @@
 <details><summary>Forecast grids &amp; sources</summary><div id="source"></div></details>
 </div>
 </article>
-<footer>Hourly samples only. Conditions between points are unknown. Check official forecasts and warnings before departure. <a href="https://open-meteo.com/">Open-Meteo</a> &amp; <a href="https://www.mercator-ocean.eu/">Météo-France / Mercator Ocean</a> · adapted under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · NOAA. Saved on this browser.</footer>
+<footer>Hourly samples only. Conditions between points are unknown. Check official forecasts and warnings before departure. <a href="https://open-meteo.com/">Open-Meteo</a> &amp; <a href="https://www.mercator-ocean.eu/">Météo-France / Mercator Ocean</a> · adapted under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · NOAA. Preferences stay in this browser when storage is available.</footer>
 </main><script src=main.js></script></html>

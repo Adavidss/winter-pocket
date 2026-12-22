@@ -6,6 +6,12 @@ async function read(url){
  return r.json()
 }
 async function handle(path,q,body){
+if(path==='/match'&&(!q.id||q.id==="20261129-M-Davis_Cup_Finals-F-Lorenzo_Musetti-Rafael_Jodar")){
+ try{
+  const first=await read('opener.json?v=4d704ceefc1348940b5daaab15d8c424ee21d984')
+  if(first.id==="20261129-M-Davis_Cup_Finals-F-Lorenzo_Musetti-Rafael_Jodar"&&first.sha==='4d704ceefc1348940b5daaab15d8c424ee21d984'&&first.points?.length)return first
+ }catch{}
+}
 const [[def,meta],rows]=state.m??=await read('matches.json')
 if(path==='/find'){
  const terms=q.q.toLowerCase().split(/\s+/)

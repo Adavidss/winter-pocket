@@ -1,0 +1,30 @@
+body{background-color:#f8f1de;-webkit-text-size-adjust:100%}[hidden]{display:none!important}button,select,summary{touch-action:manipulation}:is(a,button,select,input,summary,textarea):focus-visible{outline:3px solid #137a98;outline-offset:2px;box-shadow:0 0 0 3px white}button:disabled{cursor:default}button:not(:disabled):active{filter:brightness(.92)}@media(max-width:580px){body input:not([type=range]),body textarea,body select{font-size:16px}button,select,summary{min-height:44px}}
+body header,body header.bar{background:#f8f1de;color:#482633;display:flex;flex-wrap:wrap;align-items:center;gap:7px;padding:0 14px;justify-content:flex-start}
+body header .signature{position:relative;isolation:isolate;display:flex;justify-content:center;align-items:flex-start;flex-direction:column;gap:5px;min-height:100px;flex:1 1 365px;max-width:none;padding:10px 0;margin:0}
+body header .signature:after{content:"";position:absolute;inset:0 -1px 0 auto;width:min(44%,250px);z-index:-1;background:url(illustration.svg) right center/contain no-repeat;pointer-events:none}
+body header .signature h1{display:block;max-width:none;width:58%;min-width:0;font:600 clamp(23px,2.75vw,36px)/1.04 Georgia,serif;color:#482633;letter-spacing:-.035em;text-wrap:balance;margin:0}
+body header .signature small{font:700 10px/1.3 system-ui;max-width:59%;letter-spacing:.12em;color:#86442c;text-transform:uppercase}
+@media(max-width:770px){body header,body header.bar{padding:0 10px 9px;gap:6px}body header .signature{flex-basis:100%;min-height:76px;padding:9px 0 5px}body header .signature h1{font-size:clamp(22px,6.6vw,29px)}body header .signature small{font-size:9px;letter-spacing:.085em}body header button{padding-inline:10px}}
+@media(max-width:360px){body header .signature h1{font-size:21px}body header button{font-size:14px;padding:6px}}
+@media(max-width:770px){body header>button{flex:1}body header>div:not(.signature){display:flex;width:100%;max-width:none}body header>div:not(.signature)>button{flex:1}}body header{border-block:4px double #955434;background:#f8f1de}body header h1:before{content:none}body header button{background:#fbf7e9;color:#59323a;border:1px solid #9e7c60}body #find{background:#58253c;color:#fff2d3}body #app{margin-top:12px}body #app h2{font:normal clamp(25px,4vw,39px)/1.1 Georgia,serif}body #app h3{font:600 1.25rem/1.25 Georgia,serif}body #app button{border-radius:3px}body details summary{padding:10px 0}body input,body select{accent-color:#67334e}
+#surprise{font-style:italic;background:#673047;color:#fff9df}body #app .anchor{border-bottom:4px double #ba9364}body #app .row{padding-block:12px}body #app .tabs [aria-pressed=true]{background:#512839;color:#fff0dc}body #app .eyebrow{color:#844728}
+/* bindings: bindery */
+body #app .cover{padding:0}
+body #app .cover:before{content:none}
+body #app .cover .woodcut{object-fit:fill}
+body #app .cover img:not(.woodcut):not([src]){display:none}
+body #app .cover img:not(.woodcut){background:transparent}
+body #app .miniBinding{position:relative;display:inline-block;flex:0 0 38px;width:38px;height:57px;box-shadow:1px 1px 0 #ddb778,2px 2px 3px #34211544;border-radius:2px;overflow:hidden}
+body #trail .miniBinding{float:left;margin-right:10px}
+body #app .miniBinding img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;float:none;margin:0}
+body #app .miniBinding:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#ffffff56,transparent 10%)}
+body #app .ed button{margin-block:5px;overflow-wrap:anywhere}
+/* end bindings: bindery */
+/* bindings: narrow */
+@media(max-width:430px){
+ body header{gap:5px}
+ body header button{font-size:14px;min-height:44px;padding-inline:6px}
+ body header button#surprise{flex:1.75}
+ body header button:not(#surprise){flex:1}
+}
+/* end bindings: narrow */

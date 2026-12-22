@@ -1,4 +1,4 @@
-<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel="apple-touch-icon" sizes="180x180" href="touch.png"><title>Follow the Shelf</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><script src="portable.js"></script>
+<!doctype html><html lang="en"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel="icon" sizes="180x180" type="image/png" href="touch.png"><meta name="theme-color" content="#452035"><link rel="apple-touch-icon" sizes="180x180" href="touch.png"><title>Follow the Shelf</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><script src="portable.js"></script>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#243935;background:#faf4e7;font:16px/1.46 system-ui;overflow-wrap:anywhere}button,select,input,summary{background:transparent;font:inherit;min-height:44px;color:inherit;border:1px solid #a89675;border-radius:7px;padding:7px 12px;cursor:pointer}summary{border:none;padding-inline:0}a{color:inherit;text-underline-offset:3px}button:hover,summary:hover{text-decoration:underline}button:disabled{opacity:.45;cursor:default}button[aria-pressed=true],.primary{background:#184e46;color:white;border-color:#184e46}button[aria-pressed=true]:before{content:'✓ '}:focus-visible{outline:3px solid #e88c31;outline-offset:2px}main{max-width:1320px;margin:auto;padding:0 4vw 60px}header,.line{display:flex;align-items:center;gap:7px;flex-wrap:wrap}header{padding:18px 0;border-bottom:1px solid #cabb9d}h1,h2,h3,p{margin:0}h1,h2,h3{font:normal 30px/1.1 Georgia}h1{margin-right:auto}h1:before{content:'❧ ';color:#914727}h2{font-size:clamp(25px,2.7vw,40px)}h3{font-size:23px}small,.note{font-size:14px}small{display:block}.eyebrow{font:bold 12px/1.6 system-ui;letter-spacing:.14em;text-transform:uppercase;color:#924827}.layout{display:grid;grid-template-columns:34% minmax(0,1fr);gap:4%;align-items:start;margin-top:20px}aside{position:sticky;top:10px;max-height:96vh;overflow:auto;scrollbar-width:thin}.anchor{background:radial-gradient(ellipse at top,#346657,#0f302f);border:6px double #cca970;color:#fff4d5;text-align:center;padding:20px;border-radius:12px}.anchor .eyebrow{color:#efd196}.anchor button{border-color:#cfb375}.anchor .line{justify-content:center;margin-top:12px}.anchor h2{margin:12px auto 6px}.cover{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:2/3;color:#ffe6ad;border:none;box-shadow:inset 0 0 0 5px var(--cloth),inset 0 0 0 6px #e3bb76,1px 2px 0 #fbecbd,3px 4px 0 #9c7045,5px 9px 12px #130d084a;background:linear-gradient(100deg,#fff1,transparent 65%,#0002),var(--cloth);border-radius:4px 2px 2px 4px;text-align:center;font:normal 16px/1.15 Georgia;padding:13px;overflow:hidden;margin:0 auto}.cover span{display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}.cover img,.cover:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.cover:after{content:'';background:linear-gradient(90deg,#0004,#fffa 2%,#0003 5%,transparent 9%);pointer-events:none}.anchor .cover{width:48%;max-width:170px;font-size:21px;margin:14px auto}.row{display:grid;grid-template-columns:110px minmax(0,1fr);gap:22px;background:linear-gradient(0deg,#71412621,transparent 32%);border-bottom:7px ridge #bb8556;padding:22px 12px 12px}.row .cover{width:100%;align-self:end}.row h3{margin:5px 0}.row p{font:17px/1.4 Georgia;margin:7px 0}.row button:not(.cover){font-size:14px}.row .line{margin-top:8px}.tabs{margin:10px 0}.tabs button{flex:auto}.hint{color:#665c4c;font-size:14px;margin:8px 0}mark{background:#ffdb8e}select,input{max-width:100%;min-width:0;background:#fffcf4}select{flex:1}details{margin:8px 0;border-bottom:1px solid #cabb9d}details p,details button{margin-bottom:8px}.drawer{padding:12px 0}.drawer button{text-align:left}form input{flex:1}#msg:not(:empty){position:sticky;top:0;background:#ffe7af;padding:10px;z-index:5}footer{padding:10px 0;font-size:14px}.ed{max-height:310px;overflow:auto}.ed button{width:100%;display:flex;align-items:center;text-align:left;gap:10px}.ed img{width:40px}.limit{max-height:230px;overflow:auto}aside .line select{width:100%}
 @media(max-width:740px){main{padding:0 13px 40px}header{padding:8px 0;gap:4px}h1{font-size:21px}header button{font-size:14px;padding:6px}.layout{display:block;margin-top:9px}aside{position:static;max-height:none;overflow:visible}.anchor{display:grid;grid-template-columns:26% 1fr;gap:14px;text-align:left;align-items:center;padding:11px}.anchor .cover{width:100%;margin:0;font-size:14px}.anchor h2{margin:4px 0;font-size:23px}.anchor .line{justify-content:start;margin-top:4px}.anchor button,.anchor a{font-size:14px}.anchor button{padding:5px 9px}.row{grid-template-columns:82px 1fr;gap:13px;padding:14px 3px 9px}.row .cover{align-self:start;font-size:13px}.row h3{font-size:21px}.row .line{gap:4px}.row button{padding:5px 8px}.tabs button{font-size:15px;padding-inline:5px}details{margin:0}section{margin-top:13px}section h2{font-size:24px}}
@@ -73,17 +73,186 @@ article.row:hover{background:#fcf4e7}
 @media(max-width:350px){header h1:before{content:none}header h1{font-size:19px}header button{padding-inline:5px}}
 :focus-visible{outline:3px solid #135ccc;outline-offset:2px}button:active:not(:disabled){filter:brightness(.9)}
 </style>
-<main><header><h1>Follow the Shelf</h1><button id=undo>Undo</button><button id=reset>Reset</button><button id=find>Find</button></header>
+<main><link rel="stylesheet" href="edition.css">
+<header><div class="signature"><small>READING TRAILS</small><h1>Follow the Shelf</h1></div><button id=undo>Undo</button><button id=reset>Reset</button><button id=find>Find</button><button id=surprise>Surprise me</button></header>
 <div id=msg role=status></div><div id=panel></div><div id=app>Opening shelf…</div></main>
 <script>
 const $=id=>document.getElementById(id), esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const start={alphabetical:false,trail:[],id:'OL27448W',mode:'author',lang:'All',edition:'',term:'magic',a:'OL26320A',filter:'',n:8}
-let s=JSON.parse(localStorage.view||'null')||start, saved=JSON.parse(localStorage.saved||'{}'),historyStack=[],db,B,seq=0,online=true
+// Keep older installations intact. Never adopt another tool's shared-origin data.
+const prefix='winter.v2.follow-the-shelf.'
+function storageNote(){
+ if(document.getElementById('noStore'))return
+ const note=document.createElement('p')
+ note.id='noStore';note.role='status'
+ note.textContent='Device storage unavailable. Changes may last only for this visit.'
+ note.style='background:#fff1ca;color:#42270f;padding:12px;margin:6px 0;font:15px/1.4 system-ui'
+ document.querySelector('header').after(note)
+}
+/* bindings: tab guard */
+// Keep stale tabs from replacing a newer saved version. Read the actual
+// bytes again before writing, even when storage events have been delayed.
+const deviceSave=(()=>{
+ const baseline=new Map()
+ let blocked=false
+ function read(id){
+  const raw=localStorage.getItem(id)
+  baseline.set(id,raw)
+  return raw
+ }
+ function current(){
+  if(blocked)return false
+  for(const [id,raw] of baseline){
+   if(localStorage.getItem(id)===raw)continue
+   blocked=true
+   const bar=document.createElement('section')
+   bar.id='otherDeviceSave'
+   bar.setAttribute('role','status')
+   bar.setAttribute('aria-label','Save conflict')
+   bar.style.cssText='position:sticky;top:0;z-index:50;display:flex;flex-flow:row nowrap;align-items:center;gap:10px;padding:10px;background:#fff1ce;color:#352218;border-bottom:2px solid #a26935;font:15px/1.35 system-ui;letter-spacing:normal;grid-column:1/-1'
+   const message=document.createElement('span')
+   message.textContent='Another tab saved changes. Edits here are temporary. Copy what you need before reloading.'
+   const restore=document.createElement('button')
+   restore.type='button'
+   restore.style.cssText='min-height:44px;border:none;background:#492f24;color:#fff4dc;font:600 15px/1.25 system-ui;padding:8px 12px;border-radius:5px;flex:0 0 90px'
+   restore.textContent='Load latest'
+   restore.onclick=()=>location.reload()
+   bar.append(message,restore)
+   document.body.prepend(bar)
+   const status=document.getElementById('save')
+   if(status?.tagName==='SPAN')status.textContent='This tab only'
+   const info=document.getElementById('status')
+   if(info?.textContent.includes('Saved on this device'))info.textContent=info.textContent.replace('Saved on this device','This tab only')
+   return false
+  }
+  return true
+ }
+ function write(id,value){
+  if(!baseline.has(id))throw Error('Storage unavailable')
+  if(!current())return false
+  if(value!==baseline.get(id))localStorage.setItem(id,value)
+  baseline.set(id,value)
+  return true
+ }
+ function check(event){
+  if(event.key&&!baseline.has(event.key))return
+  try{current()}catch{} // Each app already handles denied storage.
+ }
+ addEventListener('storage',check)
+ addEventListener('pageshow',check)
+ return {read,write,get blocked(){return blocked}}
+})()
+
+const trackedKeys=['view', 'saved']
+/* end bindings: tab guard */
+function restoreItem(k,d){
+ try{
+  const raw=(trackedKeys.includes(k)?deviceSave.read(prefix+k):localStorage.getItem(prefix+k))??localStorage.getItem(k)
+  if(raw===null)return d
+  const v=JSON.parse(raw)
+  if(v==null)return d
+  const valid=k==='view'?Array.isArray(v.trail)&&/^OL[0-9]+W$/.test(v.id)&&['word','author'].includes(v.mode):
+   k==='saved'?typeof v==='object'&&!Array.isArray(v)&&Object.entries(v).every(([id,list])=>/^OL[0-9]+W$/.test(id)&&Array.isArray(list)):
+   !!v.books&&!!v.pages
+  return valid?v:d
+ }catch{storageNote();return d}
+}
+function recordItem(k,v){
+ try{if(trackedKeys.includes(k))return deviceSave.write(prefix+k,JSON.stringify(v));localStorage.setItem(prefix+k,JSON.stringify(v));return true}
+ catch{storageNote();return false}
+}
+let s=restoreItem('view',start), saved=restoreItem('saved',{}),historyStack=[],db,B,seq=0,online=true
 const list=()=>Object.values(B),name=a=>db.names[a]||a,src=(w,label='Work ↗',fragment='')=>'<a target="_blank" rel="noreferrer" href="https://openlibrary.org/works/'+w.id+fragment+'">'+label+'</a>'
 const btn=(label,action,v='',pressed)=>'<button data-op="'+action+'" data-v="'+esc(v)+'" '+(pressed===undefined?'':'aria-pressed="'+pressed+'"')+'>'+esc(label)+'</button>'
+/* bindings: bindery */
+const jacketPrint=(()=>{
+ const cache=new Map(),ctx=document.createElement('canvas').getContext('2d')
+ const seq=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
+ const rect=(x,y,w,h,c,r=0)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>'
+ const disk=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'
+ const path=(d,c,s='none',w=1)=>'<path fill="'+c+'" stroke="'+s+'" stroke-width="'+w+'" d="'+d+'"/>'
+ const pen=(d,c,w=1)=>path(d,'none',c,w)
+ const at=(x,y,angle,art)=>'<g transform="translate('+x+' '+y+') rotate('+angle+')">'+art+'</g>'
+ const star=(x,y,s,c)=>at(x,y,0,path('M0-'+s+'Q0 0 '+s+' 0Q0 0 0 '+s+'Q0 0 -'+s+' 0Q0 0 0 -'+s,c))
+ const xml=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+ const font=(text,x,y,size,c,family='serif',weight='bold',spacing=0)=>'<text text-anchor="middle" x="'+x+'" y="'+y+'" font-family="'+family+'" font-weight="'+weight+'" letter-spacing="'+spacing+'" font-size="'+size+'" fill="'+c+'">'+xml(text)+'</text>'
+ function titleLines(text,x,y,width,height,max,ink,family,weight='bold'){
+   // Fit words, including unbroken titles, with the same generic face as the print.
+   const words=String(text).trim().split(/\s+/)
+   let lines=[],size=max
+   const fits=str=>ctx?ctx.measureText(str).width<=width*.96:str.length*size*.62<=width
+   for(;size>=14;size--){
+     if(ctx)ctx.font=weight+' '+size+'px '+family
+     lines=[]
+     for(const word of words){
+       const last=lines.at(-1)
+       if(last&&fits(last+' '+word))lines[lines.length-1]+=' '+word
+       else lines.push(word)
+     }
+     if(lines.every(fits)&&lines.length*size*1.05<=height)break
+   }
+   if(size<14){
+     size=14
+     const count=Math.floor(height/15)
+     if(lines.length>count)lines[count-1]+='…'
+     lines=lines.slice(0,count).map(line=>{
+       if(fits(line))return line
+       while(line.length&&!fits(line+'…'))line=line.slice(0,-1)
+       return line+'…'
+     })
+   }
+   return lines.map((line,i)=>font(line,x,+(y+(i-(lines.length-1)/2)*size*1.05+size*.33).toFixed(1),size,ink,family,weight)).join('')
+ }
+ return (r,e=r)=>{
+   const title=e.title||r.name||r.title||'—'
+   let seed=Array.from(String(r.id)+'/'+(e.id||'')).reduce((h,c)=>Math.imul(h^c.charCodeAt(0),16777619)>>>0,2166136261)
+   const key=JSON.stringify([seed,title,r.genres,e.year])
+   if(cache.has(key))return cache.get(key)
+   const n=seed, rand=k=>Math.floor(((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296)*k)
+
+   const height=315
+   const [cloth,foil,light,shadow]=[
+    '174640 e1b867 fff3cf 082e2b','552336 f3bd73 fff0d6 381526','22355a d7b063 fff3d6 131d39',
+    '414826 d7bd73 fdf4d1 2b3119','702f22 efc580 fff3dc 4c1c15','423150 e0b274 fff2df 2b1b30',
+    '153948 d9b978 fff7e1 0f2630','482c1e d3a968 fff1cb 2d180f'
+   ][(n>>>16)%8].split(' ').map(c=>'#'+c)
+   const seal=(x,y,size=1)=>at(x,y,0,'<g transform="scale('+size+')">'+seq(8,i=>at(0,0,i*45,path('M0 0Q-6-6 0-12Q6-6 0 0',foil)))+disk(0,0,4,cloth)+disk(0,0,2,light)+'</g>')
+   const corner=pen('M1 39V1H39M4 33V4H33M6 25C35 26 25 0 15 12S27 22 21 14',foil,1.5)+star(7,7,5,light)+disk(32,9,2,foil)+disk(9,32,2,foil)
+   const borders=at(20,13,0,corner)+at(198,13,90,corner)+at(198,301,180,corner)+at(20,301,270,corner)+pen('M21 14H197V300H21Z M17 10H201V304H17Z',foil,1.45)
+   const flower=seq(12,i=>at(0,0,30*i,path('M0 0Q-14-20 0-39Q14-20 0 0',cloth,foil,1.2)+path('M0-11Q-4-22 0-30Q4-22 0-11',foil)))+seal(0,0,1.3)
+   const ocean=seq(4,i=>at(0,i*5+13,0,pen('M-35 0q7 -5 14 0t14 0t14 0t14 0t14 0',foil,1.4)))+path('M-32 4H31L18 13H-21ZM-5 1H-25L-5-32ZM-2-34Q16-16 23 1H-2Z',foil)+pen('M1-24Q10-12 14-2',cloth,1.6)+star(23,-22,7,light)
+   const hills=path('M-43 17L-23-12L-12-4L4-34L18-6L25-15L44 17Z',foil)+path('M-42 17L-23-10L-25 2L-18-3L-14 2L4-30L-1-12L5-16L13 3L25-11L21 1L25-3L42 17Z',shadow)+disk(-18,-23,6,light)+pen('M-34 21H25 M-16 26H34 M-8 31H18',foil,1.5)
+   const moon=seq(13,i=>star(rand(61)-30,rand(59)-29,3+rand(4),light))+disk(-1,2,29,foil)+disk(11,-5,27,shadow)+star(16,-9,15,light)
+   const rose=seq(8,i=>at(0,0,i*45,path('M0 0L-7-8L0-'+(i%2?23:39)+'L7-8Z',foil)+path('M0 0L6-8L0-'+(i%2?19:34)+'Z',shadow)))+disk(0,0,7,foil)+disk(0,0,4,shadow)
+   const citadel=seq(3,i=>at(-21+21*i,i===1?-8:6,0,rect(-10,-15,20,43,foil)+path('M-12-15L0-37L12-15Z',light)+rect(-2,-9,4,12,shadow,2)))+path('M-39 28Q0-7 39 28L30 34H-29Z',shadow)+pen('M-39 28Q0-7 39 28',foil,1.7)
+   const oak=path('M-29 32L-5 24L-2-18H2L5 24L29 32Z',foil)+seq(8,i=>at(0,6,22*i-77,pen('M0 0Q6-10 0-31M0-26L-5-30',foil,1.8)+seal(0,-35,.55)))+pen('M-33 34H33',light,1.5)
+   const quill=path('M-27 33Q-15-34 30-34Q32 1 7 6L13-4L0 8L-16 13Z',foil)+pen('M-17 14L24-26',shadow,2)+pen('M-12 29H27M-2 23H35',foil,2)
+   const blade=at(0,0,-36,path('M-5-29L0-41L5-29V17H-5Z',light)+pen('M0-31V13',shadow,2)+rect(-20,15,40,5,foil,2)+rect(-3,16,6,20,foil)+disk(0,36,5,foil))+star(-24,-13,8,light)+star(26,12,9,light)
+   const manuscript=path('M0-18Q-13-30-36-19V22Q-12 15 0 26Q12 15 36 22V-19Q13-30 0-18Z',foil)+pen('M0-18V24',shadow,2)+seq(5,i=>at(0,-14+i*6,0,pen('M-28 0q10-3 21 2M7 2q10-5 21-2',shadow,1.8)))+star(0,-33,8,light)
+   const motif=[[/tower|torres|castle|king|rey/i,citadel],[/ship|voyage|ocean|sea|island/i,ocean],
+    [/reader|collection|anthology/i,manuscript],[/lord of the rings|anillos|anneaux|ringe/i,oak],
+    [/letter|tales|baladas/i,quill],[/forest|tree|wood/i,oak],[/beowulf|knight|war|sword|gawain/i,blade],
+    [/moon|night|sun|stars/i,moon],[/hobbit|hill|mountain/i,hills],[/lúthien|love|flower/i,flower]
+   ].find(([re])=>re.test(title))?.[1]||[flower,hills,moon,rose,citadel,ocean,quill,oak,manuscript][(n>>>7)%9]
+   const plate=at(109,84,0,disk(0,0,54,foil)+disk(0,0,52,cloth)+disk(0,0,48,foil)+disk(0,0,47,shadow)+seq(40,i=>at(0,0,i*9,disk(0,50,i%5?1:2,foil)))+motif)
+   const wreath=pen('M49 99Q27 84 38 53 M49 110Q26 123 37 138',foil,1.8)+seq(4,i=>at(37+i,66+i*7,i*9-33,path('M0 0Q6-9 11-8Q8-1 0 0Z',foil)))+seal(42,112,.72)
+   const decoration=at(0,0,0,wreath)+'<g transform="translate(218 0) scale(-1 1)">'+wreath+'</g>'
+   const linen='<pattern id="warp" width="4" height="4" patternUnits="userSpaceOnUse">'+rect(0,0,4,1,'#ffffff0d')+rect(1,0,1,4,'#00000013')+'</pattern>'
+   const year=String(e.year||'').match(/\b(?:1\d{3}|20\d\d)\b/)?.[0]
+   const stamp=e!==r&&year?font(year,109,285,16,light,'serif','bold',1):seal(109,280,.88)
+   const print=rect(0,0,210,315,cloth)+linen+rect(0,0,210,315,'url(#warp)')+rect(10,0,3,315,shadow)+borders+plate+decoration+
+    titleLines(title,109,197,160,97,32,light,'serif')+pen('M53 259H165M65 262H153',foil,1.2)+stamp+star(77,280,5,foil)+star(141,280,5,foil)
+
+   const image='<img class="woodcut" alt="" aria-hidden="true" src="data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 '+height+'" stroke-linejoin="round" stroke-linecap="round">'+print+'</svg>')+'">'
+   if(cache.size>=240)cache.delete(cache.keys().next().value)
+   cache.set(key,image)
+   return image
+ }
+})()
+/* end bindings: bindery */
 function cover(w,e=w){
  const colors=['#6a3330','#244e61','#345345','#624161','#845222']
- return '<button class="cover" style="--cloth:'+colors[parseInt(w.id.slice(2))%5]+'" data-op="'+(s.id===w.id?'jacket':'open')+'" data-v="'+w.id+'" aria-label="'+(s.id===w.id?'Compare editions of ':'Follow ')+esc(w.title)+'"><span>✧<br>'+esc(e.title)+'<br>⁕</span>'+(e.cover?'<img loading=lazy referrerpolicy=no-referrer alt="" onerror="this.remove()" src="https://covers.openlibrary.org/b/id/'+e.cover+'-M.jpg?default=false">':'')+'</button>'
+ return '<button class="cover" style="--cloth:'+colors[parseInt(w.id.slice(2))%5]+'" data-op="'+(s.id===w.id?'jacket':'open')+'" data-v="'+w.id+'" aria-label="'+(s.id===w.id?'Compare editions of ':'Follow ')+esc(w.title)+'">'+jacketPrint(w,e)+''+(e.cover?'<img loading=lazy referrerpolicy=no-referrer alt="" onerror="this.remove()" src="https://covers.openlibrary.org/b/id/'+e.cover+'-M.jpg?default=false">':'')+'</button>'
 }
 function snippet(w,t){
  let i=w.body.search(new RegExp('\\b'+t+'\\b','i')),a=Math.max(0,i-54),b=i+t.length+72
@@ -115,12 +284,12 @@ function render(){
  $('app').innerHTML=`<div class=layout><aside><div class=anchor>${cover(w,e)}<div><h2>${esc(w.title)}</h2><small>${esc(w.authors.slice(0,2).map(name).join(' · ')||'No author ID')}${w.authors.length>2?' +'+(w.authors.length-2):''}</small>${e!==w?'<small>'+esc(e.lang)+' · '+e.id+'</small>':''}<div class=line>${save(w)} ${src(w,w.id+' ↗')}</div></div></div>
  <details id=editions ${s.edOpen?'open':''}><summary>Compare editions · ${w.ed.length}</summary>
  <div class=line><label for=lang>Language</label><select id=lang>${options(langs,s.lang)}</select></div>
- <div class=ed>${btn('Original jacket','edition','',!s.edition)}${w.ed.filter(x=>s.lang==='All'||x.lang===s.lang).map(x=>'<button data-op=edition data-v="'+x.id+'" aria-pressed="'+(x.id===s.edition)+'">'+(x.cover?'<img loading=lazy alt="" referrerpolicy=no-referrer onerror="this.remove()" src="https://covers.openlibrary.org/b/id/'+x.cover+'-S.jpg?default=false">':'')+esc([x.lang,x.title,x.year,x.id].join(' · '))+'</button>').join('')}</div>
+ <div class=ed>${btn('Original jacket','edition','',!s.edition)}${w.ed.filter(x=>s.lang==='All'||x.lang===s.lang).map(x=>'<button data-op=edition data-v="'+x.id+'" aria-pressed="'+(x.id===s.edition)+'"><span class="miniBinding" aria-hidden="true">'+jacketPrint(w,x)+(x.cover?'<img loading=lazy alt="" referrerpolicy=no-referrer onerror="this.remove()" src="https://covers.openlibrary.org/b/id/'+x.cover+'-S.jpg?default=false">':'')+'</span>'+esc([x.lang,x.title,x.year,x.id].join(' · '))+'</button>').join('')}</div>
  ${e!==w?'<a target=_blank rel=noreferrer href="https://openlibrary.org/books/'+e.id+'">Edition record ↗</a>':''}
  <p class=hint>Language comes from edition records. Jackets do not establish text equivalence.</p>${btn('Look up edition page '+(ep+1),'edPage',ep)}</details>
  <div class=line>${btn('Saved ('+Object.keys(saved).length+')','saved')} ${btn('Browse '+list().length+' works','browse')}</div>
  </aside><section>
- ${s.trail?.length?'<div class=eyebrow>Retrace your shelf</div><div id=trail>'+s.trail.map((t,i)=>B[t.id]?'<button data-op=rewind data-v="'+i+'">' + (B[t.id].cover?'<img alt="" referrerpolicy=no-referrer onerror="this.remove()" src="https://covers.openlibrary.org/b/id/'+B[t.id].cover+'-S.jpg?default=false">':'')+'<b>'+esc(B[t.id].title)+'</b><small>'+esc(t.why)+' →</small></button>':'').join('')+'<strong>'+esc(w.title)+'</strong></div>':''}
+ ${s.trail?.length?'<div class=eyebrow>Retrace your shelf</div><div id=trail>'+s.trail.map((t,i)=>B[t.id]?'<button data-op=rewind data-v="'+i+'"><span class="miniBinding" aria-hidden="true">'+jacketPrint(B[t.id],B[t.id].ed.find(x=>x.id===t.edition)||B[t.id])+(B[t.id].cover?'<img alt="" referrerpolicy=no-referrer onerror="this.remove()" src="https://covers.openlibrary.org/b/id/'+B[t.id].cover+'-S.jpg?default=false">':'')+'</span><b>'+esc(B[t.id].title)+'</b><small>'+esc(t.why)+' →</small></button>':'').join('')+'<strong>'+esc(w.title)+'</strong></div>':''}
  <h2>Where next?</h2><div class="line tabs">${btn('Author credit','mode','author',by)}${btn('Description word','mode','word',!by)}</div>
  ${by?(s.a?`<div class=line><select id=a aria-label="Author credit">${options(w.authors,s.a,a=>db.names[a]?name(a)+' · '+a:a)}</select><a target=_blank rel=noreferrer href="https://openlibrary.org/authors/${s.a}">Credit ↗</a></div><p class=hint>Same author ID. Credits may include editors, translators and contributors.</p>`:'No author ID available.'):s.term?`<div class=line><label for=term>Word</label><select id=term>${options(w.terms,s.term,t=>t+' · '+related(t).length+(related(t).length===1?' other work':' other works'))}</select></div><div class=hint>${snippet(w,s.term)}</div>`:(w.body?'No tracked words in this description.':'No description available. Subjects are excluded.')}
  ${by&&w.terms.some(t=>related(t).length)?'<div class=wordLinks><small>Shared words</small>'+w.terms.filter(t=>related(t).length).slice(0,3).map(t=>btn(t+' · '+related(t).length,'wordLink',t)).join('')+'</div>':''}
@@ -129,12 +298,12 @@ function render(){
  ${results.length?'':'<p>No other indexed work matches. Try another word or credit.</p>'}
  ${results.slice(0,s.n).map(x=>`<article class=row>${cover(x)}<div><small>${collection(x)?'Collection · ':''}${x.authors.length>1?x.authors.length+' credits · ':''}${esc(name(by?s.a:x.authors[0])||'Unknown')}</small><h3>${esc(x.title)}</h3>${by?'<small>'+src(x,x.id+' ↗')+'</small>':snippet(x,s.term)}<div class=line>${btn('Follow','open',x.id)}${save(x)}</div></div></article>`).join('')}
  <div class=line>${results.length>s.n?btn('Show more','more'):''}${by&&s.a?btn('Look up credit page '+(p+1),'authorPage',p):''}</div></section></div>
- <footer>Metadata and jackets from <a href=https://openlibrary.org target=_blank rel=noreferrer>Open Library</a> · Partial local index · Starting book checked ${w.updated.slice(0,10)} ${stale?'· Stale record':''} ${btn('Refresh book','refresh')} <p>Distinct work IDs may include translations or duplicate catalog entries. Collection labels use explicit collection, anthology or compilation wording in titles or descriptions. Missing jackets use typeset titles.</p></footer>`
+ <footer>Metadata and jackets from <a href=https://openlibrary.org target=_blank rel=noreferrer>Open Library</a> · Partial local index · Starting book checked ${w.updated.slice(0,10)} ${stale?'· Stale record':''} ${btn('Refresh book','refresh')} <p>Distinct work IDs may include translations or duplicate catalog entries. Collection labels use explicit collection, anthology or compilation wording in titles or descriptions. Decorative bindings stand in for missing jackets.</p></footer>`
  $('editions').ontoggle=ev=>{if(ev.target.isConnected){s.edOpen=ev.target.open;persist()}}
  $('undo').disabled=!historyStack.length
  persist();scrollTo(0,y)
 }
-function persist(){localStorage.view=JSON.stringify(s);localStorage.saved=JSON.stringify(saved)}
+function persist(){recordItem('view',s);recordItem('saved',saved)}
 function cancel(){seq++;$('msg').innerHTML=online?'':'Offline copy · '+btn('Retry','retry');$('panel').innerHTML=''}
 function change(diff,top=false){
  s={...s,edOpen:!!$('editions')?.open}; historyStack.push({s:{...s},saved:{...saved},y:scrollY,ed:document.querySelector('.ed')?.scrollTop})
@@ -182,6 +351,11 @@ document.onclick=ev=>{
  if(op==='reset')change({...start,edOpen:false},true)
  if(op==='rewind')change({...start,...s.trail[+v],trail:s.trail.slice(0,+v),edOpen:false},true)
  if(op==='open')openBook(v)
+ if(op==='surprise'){
+  const fresh=list().filter(w=>w.id!==s.id&&!saved[w.id]&&!s.trail.some(t=>t.id===w.id))
+  const choices=fresh.length?fresh:list().filter(w=>w.id!==s.id)
+  if(choices.length)openBook(choices[Math.floor(Math.random()*choices.length)].id)
+ }
  if(op==='save'||op==='seen'){change({});if(saved[v]&&op==='save')delete saved[v];else saved[v]=B[v].ed.map(e=>e.id);render()}
  if(op==='sort'){change({alphabetical:!s.alphabetical,n:8});document.querySelector('[data-op=sort]').focus({preventScroll:true})}
  if(op==='more')change({n:s.n+8})
@@ -196,11 +370,11 @@ document.onclick=ev=>{
  if(op==='retry')init()
  if(['mode','save','more'].includes(op))Array.from(document.querySelectorAll('[data-op]')).find(x=>x.dataset.op===op&&x.dataset.v===v)?.focus({preventScroll:true})
 }
-function load(out){db=out;B=out.books;online=true;try{localStorage.cache=JSON.stringify(out)}catch{localStorage.removeItem('cache')}}
+function load(out){db=out;B=out.books;online=true;recordItem('cache',out)}
 async function init(){
  const ticket=++seq
  try{let r=await fetch('/data');if(!r.ok)throw Error();let out=await r.json();if(ticket!==seq)return;load(out);cancel()}
- catch{if(ticket!==seq)return;online=false;$('msg').innerHTML='Offline · '+btn('Retry','retry');if(!localStorage.cache){$('app').textContent='Reconnect to open your shelf.';return}db=JSON.parse(localStorage.cache);B=db.books}
+ catch{if(ticket!==seq)return;online=false;$('msg').innerHTML='Offline · '+btn('Retry','retry');const cached=restoreItem('cache',null);if(!cached){$('app').textContent='Reconnect to open your shelf.';return}db=cached;B=db.books}
  render()
 }
 window.ononline=init;init()

@@ -1,3 +1,37 @@
+'use strict'
+// Keep tabs and the in-world player from replacing one another's saved work.
+// Accesses only keys read by this product. Never enumerates the host's storage.
+const notebook=(()=>{
+ const seen=new Map()
+ let prompt
+ function getItem(k){
+   const raw=localStorage.getItem(k)
+   if(!seen.has(k))seen.set(k,raw)
+   return raw
+ }
+ function write(k,value){
+   const now=localStorage.getItem(k)
+   if(now!==value&&seen.has(k)&&now!==seen.get(k)){
+     if(!prompt){
+       prompt=document.createElement('dialog')
+       prompt.className='conflict'
+       prompt.setAttribute('aria-labelledby','conflictTitle')
+       prompt.innerHTML='<h2 id="conflictTitle">Another window saved changes</h2><p>This window still has your version. New edits here won’t replace the other copy. Keep this window open to copy your edits or reload to open the newer save.</p><form method="dialog"><button>Keep this view</button> <button type="button">Reload newer save</button></form>'
+       document.body.append(prompt)
+       prompt.querySelector('button[type=button]').onclick=()=>location.reload()
+       prompt.showModal()
+     }
+     throw new Error('Save changed in another window')
+   }
+   if(now!==value){
+     if(value===null)localStorage.removeItem(k)
+     else localStorage.setItem(k,value)
+   }
+   seen.set(k,value)
+ }
+ return {getItem,setItem:(k,v)=>write(k,String(v)),removeItem:k=>write(k,null)}
+})()
+
 const $=id=>document.getElementById(id), data=window.snapshot
 function init(){
  const {coords,shops,lines}=data
@@ -10,9 +44,36 @@ function init(){
  const scale=Math.min(340/(rightEdge-left)/.81,205/(high-low))
  const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York'}).format(new Date())
  const defaults={day:today,start:600,end:720,parking:5,dwell:25,pins:[],skip:[]}
- function read(k,d){try{return JSON.parse(localStorage.getItem('loop2'+k))||d}catch{return d}}
- function save(k,v){try{localStorage.setItem('loop2'+k,JSON.stringify(v))}catch{$('notice').textContent='Storage unavailable. Changes are temporary.'}}
- let state=read('view',defaults),journal=read('notes',{}),checks=read('verified',{}),history=[],drag
+ function read(k,d){try{return JSON.parse(notebook.getItem('loop2'+k))||d}catch{return d}}
+ function save(k,v){try{notebook.setItem(k==='view'?storageAddress:'loop2'+k,JSON.stringify(v))}catch{$('notice').textContent='Storage unavailable. Changes are temporary.'}}
+
+function openSession(){
+ const key='loop2view'
+ const fallback=defaults
+ let raw=null,alt=key+'.recovered'
+ try{
+   raw=notebook.getItem(key)
+   if(raw===null)return [key,fallback]
+   const data=JSON.parse(raw)
+   if(accept(data))return [key,data]
+ }catch{}
+ function accept(t){return t&&(typeof t.day==='string'&&['start','end','parking','dwell'].every(k=>Number.isFinite(t[k]))&&Array.isArray(t.pins)&&Array.isArray(t.skip))}
+ function notice(msg){
+   const p=document.createElement('p')
+   p.setAttribute('role','status');p.textContent=msg
+   p.style.cssText='padding:12px;margin:8px 0;background:#fff1cb;color:#442912;font:15px/1.4 system-ui'
+   document.querySelector('header').after(p)
+ }
+ if(raw===null){notice('Storage blocked. Changes last for this visit.');return [key,fallback]}
+ try{
+   const v=JSON.parse(notebook.getItem(alt))
+   if(accept(v))return [alt,v]
+ }catch{}
+ notice('An older save could not be read. It has been left untouched. New changes use a separate save.')
+ return [alt,fallback]
+}
+const [storageAddress,restored]=openSession()
+ let state=restored,journal=read('notes',{}),checks=read('verified',{}),history=[],drag
  const time=t=>[Math.floor(t/60),t%60].map(n=>String(n).padStart(2,'0')).join(':')
  function edit(change){
    history.push(state)
@@ -65,6 +126,19 @@ function init(){
    $('mins').textContent=state.dwell+' min / shop'
    const {best,extra,windows}=plan(data,state,Object.fromEntries(shops.map(s=>[s.id,journal[s.id].visited])))
    const visited=Object.fromEntries(shops.map(s=>[s.id,journal[s.id].visited]))
+   const schedule=$('schedule')||document.createElement('details')
+   schedule.id='schedule';$('details').after(schedule)
+   schedule.replaceChildren()
+   schedule.hidden=!best
+   if(best){
+    const summary=document.createElement('summary')
+    summary.textContent='Take the itinerary with you';schedule.append(summary)
+    const text=[state.day+' · Raleigh ET','Leave '+time(state.start),...best.order.map((o,n)=>time(Math.ceil(o.browse/60))+' · '+shops[o.i].name+' · '+shops[o.i].addr), 'Home '+time(best.finish)+' · '+state.dwell+' min per shop','Preview only. Confirm opening times and entrances.'].join('\n')
+    const trip=document.createElement('p');trip.textContent=text
+    const copy=document.createElement('button');copy.textContent='Copy route'
+    copy.onclick=async()=>{try{await navigator.clipboard.writeText(text);copy.textContent='Route copied'}catch{const r=document.createRange();r.selectNodeContents(trip);getSelection().removeAllRanges();getSelection().addRange(r);copy.textContent='Select Copy to keep this route'}}
+    schedule.append(trip,copy)
+   }
    const pace=$('pace'),focused=[...pace.children].indexOf(document.activeElement)
    pace.replaceChildren()
    for(const dwell of [state.dwell-5,state.dwell,state.dwell+5].filter(x=>x>=5&&x<=90)){

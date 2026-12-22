@@ -1,8 +1,9 @@
 <!doctype html>
-<html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel="apple-touch-icon" sizes="180x180" href="touch.png"><title>Time for a Detour</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><script src="portable.js"></script>
+<html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel="icon" sizes="180x180" type="image/png" href="touch.png"><meta name="theme-color" content="#123a32"><link rel="apple-touch-icon" sizes="180x180" href="touch.png"><title>Time for a Detour</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><script src="portable.js"></script>
 <link rel=stylesheet href=style.css>
 <main>
-<header><h1>Time for a Detour</h1><button id=undo>Undo</button><button id=reset>Reset</button></header>
+<link rel="stylesheet" href="edition.css">
+<header><div class="signature"><small>ROAD TRIP PLANNER</small><h1>Time for a Detour</h1></div><button id=undo>Undo</button><button id=reset>Reset</button></header>
 <section>
 <article>
 <div class=scene><img id=photo alt=""><strong id=empty aria-hidden="true">Photo unavailable</strong>
@@ -17,6 +18,7 @@
 <label for=visit>Minutes on site <output id=v></output></label><input type=range id=visit min=1 max=180>
 <label for=spare>Minutes beyond direct drive <output id=s></output></label><input type=range id=spare min=0 max=240>
 <p id=limit></p><button id=trim hidden></button><p id=access></p>
+<details id=ticket><summary>Trip card · Eastern time</summary><p id=itinerary></p><button id=exportTrip>Save text copy</button></details>
 </aside>
 <div id=choices hidden><strong>Compare visits</strong> · schedule only
 <div id=paths></div><small>Drive · stop · drive　│ Due</small></div>

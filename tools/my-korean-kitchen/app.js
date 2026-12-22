@@ -16,14 +16,37 @@ const current=()=>s.recipes.find(x=>x.id===s.id)
 const missing=r=>parse(r.parts).filter(i=>!s.pantry.includes(i.key))
 const picture=r=>'<img alt="" src="'+(r.photo||'bowl.svg')+'" onerror="this.onerror=null;this.src=\'bowl.svg\'">'
 const tell=e=>{$('error').textContent=e.message||String(e);$('error').scrollIntoView()}
+function temporary(){
+ db=null
+ const note=document.createElement('p')
+ note.setAttribute('role','status');note.id='temporary'
+ note.textContent='Recipe storage unavailable. Use Backup to keep a copy before you leave. This session is temporary.'
+ $('error').before(note)
+ $('kitchen').hidden=false
+ render();edit()
+}
+function openBox(){
+try{
 const openDB=indexedDB.open('my-korean-kitchen-v1',1)
 openDB.onupgradeneeded=()=>openDB.result.createObjectStore('local')
-openDB.onerror=()=>tell('Allow browser storage to open your recipe box.')
+openDB.onerror=temporary
 openDB.onsuccess=()=>{
  db=openDB.result
  const req=db.transaction('local').objectStore('local').get('box')
- req.onerror=()=>tell('Could not read the saved box. Reload to try again.')
- req.onsuccess=()=>{s=req.result||s;render();$('kitchen').hidden=false;if(!current())edit()}
+ req.onerror=temporary
+ req.onsuccess=()=>{
+   const box=req.result
+   try{
+    if(box){
+     if(!Array.isArray(box.recipes)||!Array.isArray(box.pantry)||!box.step)throw Error()
+     box.recipes.forEach(validate)
+     s=box
+    }
+   }catch{return temporary()}
+   render();$('kitchen').hidden=false;if(!current())edit()
+ }
+}
+}catch{temporary()}
 }
 async function change(fn,note,undoable=true,close=false){
  if(busy)return
@@ -33,7 +56,7 @@ async function change(fn,note,undoable=true,close=false){
  try{
   fn()
   s.saved=Date.now()
-  await new Promise((ok,no)=>{
+  if(db)await new Promise((ok,no)=>{
    const tx=db.transaction('local','readwrite'),store=tx.objectStore('local')
    const read=store.get('box')
    read.onsuccess=()=>{if((read.result?.saved||0)!==before.saved)tx.abort();else store.put(s,'box')}
@@ -41,7 +64,7 @@ async function change(fn,note,undoable=true,close=false){
   })
   if(undoable){historyStack.push(before);if(historyStack.length>15)historyStack.shift()}
   if(close){$('editor').hidden=true;editing=null}
-  message=note;render();if(close)$('dish').scrollIntoView({block:'nearest'})
+  message=db?note:'Updated for this visit.';render();if(close)$('dish').scrollIntoView({block:'nearest'})
  }catch(e){s=before;render();tell(e)}
  finally{busy=false}
 }
@@ -83,7 +106,7 @@ function impact(sorted){
 }
 function render(){
  const focus=document.activeElement.id,r=current(),sorted=[...s.recipes].sort((a,b)=>missing(a).length-missing(b).length)
- $('stamp').textContent=s.saved?'Saved '+new Date(s.saved).toLocaleString():'Empty box'
+ $('stamp').textContent=!db?'Temporary box':s.saved?'Saved '+new Date(s.saved).toLocaleString():'Empty box'
  $('collection').hidden=!r
  $('cards').classList.toggle('empty',!r)
  $('cards').innerHTML=sorted.map(x=>'<button class=card id="'+x.id+'" aria-pressed="'+(r===x)+'">'+picture(x)+'<span>'+esc(x.name)+'<small>'+(r===x?'✓ ':'')+missing(x).length+' missing</small></span></button>').join('')
@@ -114,6 +137,18 @@ function render(){
  (steps.length?'<h3>Step '+((s.step[r.id]||0)+1)+' of '+steps.length+'</h3><ol>'+steps.map((t,n)=>'<li><button id="step'+n+'" aria-pressed="'+((s.step[r.id]||0)===n)+'">'+esc(t)+'</button></li>').join('')+'</ol>':'')+
  '<details id=pair hidden><summary>Make two dishes</summary><div id=pairBody></div></details>'
  $('dish').classList.toggle('shopping',onlyMissing)
+ if(left){
+   const shopping=document.createElement('button')
+   shopping.id='basket'
+   shopping.textContent='Take shopping list · '+left
+   $('shop').parentElement.after(shopping)
+   shopping.onclick=()=>{
+      const lines=[r.name,...missing(r).map(q=>'□ '+[q.name,q.amount,q.translation].filter(Boolean).join(' · '))]
+      const a=document.createElement('a')
+      a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'}))
+      a.download='market-list.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
+   }
+ }
  $('shop').onclick=()=>{onlyMissing=!onlyMissing;render()}
  $('edit').onclick=()=>edit(r)
  $('undo').onclick=undo
@@ -214,3 +249,5 @@ $('restore').onchange=async e=>{
   if(confirm('Replace the current box and pantry with this backup?'))await change(()=>s={recipes:b.recipes,id:b.id,pantry:[...new Set(b.pantry)],step,revision:s.revision+1},'Backup restored.',true,true)
  }catch{tell('Choose a valid kitchen backup. Your box is unchanged.')}finally{e.target.value=''}
 }
+
+openBox()

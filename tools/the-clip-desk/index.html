@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel="apple-touch-icon" sizes="180x180" href="touch.png"><title>The Clip Desk</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><style>:root{--ink:#baf785;--bg:#131c1d;--pop:#283839}*{box-sizing:border-box;min-width:0}body{margin:auto;padding:3vw;max-width:1190px;background:var(--bg);color:var(--ink);font:1rem/1.5 system-ui;overflow-wrap:anywhere}
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel="icon" sizes="180x180" type="image/png" href="touch.png"><meta name="theme-color" content="#092b2f"><link rel="apple-touch-icon" sizes="180x180" href="touch.png"><title>The Clip Desk</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><style>:root{--ink:#baf785;--bg:#131c1d;--pop:#283839}*{box-sizing:border-box;min-width:0}body{margin:auto;padding:3vw;max-width:1190px;background:var(--bg);color:var(--ink);font:1rem/1.5 system-ui;overflow-wrap:anywhere}
 header,.row{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}header{border-bottom:3px solid;padding:1rem 0 1.5rem;margin-bottom:1.4rem;gap:1.3rem}
 h1,h2,h3,p{margin:.4em 0}h1{font-size:clamp(2rem,5vw,4.6rem);letter-spacing:-.055em;line-height:1;margin:0 0 .15em}.brand{font-size:4rem;background:var(--pop);width:1.45em;text-align:center;border-radius:50%;line-height:1.45}
 main{display:grid;grid-template-columns:minmax(240px,29%) 1fr;gap:2vw;align-items:start}
@@ -13,10 +13,118 @@ img,svg,canvas{max-width:100%}canvas{image-rendering:pixelated;touch-action:none
 .a6 .row label{flex:1 1 136px}
 select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 16px) 50%,calc(100% - 10px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:1.7em;min-height:46px}
 input,button,a{min-height:44px}.a7 section label,.a2 section label{flex-basis:190px}
-</style><body class=a5><header><div class=brand aria-hidden=true>◉</div><div><h1>The Clip Desk</h1>Find the conversation around a line.</div></header><main id=app>Opening saved workspace…</main><footer><span id=health></span> · <span id=save></span> <button id=retry>Check again</button><p id=msg role=status></p></footer><script>const $=id=>document.getElementById(id),app=$('app'),key='studio2/'+document.title
+:root {--soft:color-mix(in srgb,var(--ink) 18%,var(--bg));--fg2:var(--ink)}
+*{min-width:0}
+header{border:0;display:grid;grid-template-columns:1fr min(42%,360px);align-items:center;gap:.7rem;padding:14px 1.5%;margin:0 0 18px}
+header h1{font-size:clamp(36px,5.1vw,69px);text-wrap:balance;letter-spacing:-.044em;margin:5px 0}
+header .scene{width:100%;display:block}
+button,a,input,select,summary{touch-action:manipulation}
+small,header small,summary{letter-spacing:.055em;font-size:.76rem;line-height:1.5}
+h2{font-size:clamp(1.45rem,3vw,2rem);line-height:1.13;letter-spacing:-.025em;text-wrap:balance}
+article{padding:clamp(1rem,2.2vw,1.7rem)}
+article>small:first-child{display:block}
+button,input,select,textarea,a{line-height:1.35}
+a{border:0;background:none;padding:.6em .6em .6em 0;text-decoration-thickness:1px;text-underline-offset:.22em;font-size:.92rem}
+button,a{transition:background-color .15s,color .15s}
+details{padding:0;margin:.5rem 0 0;border:none;border-top:1px solid var(--soft);border-radius:0}
+summary{min-height:44px;padding:.8rem .1rem;cursor:pointer;font-weight:bold;font-family:ui-monospace,monospace}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+input,select,textarea{font-size:16px;min-height:46px;max-width:100%}
+label{font-size:.9rem;line-height:1.3}
+input[type=date],input[type=time]{appearance:none;min-width:0}
+button{min-height:44px}
+#status{font-size:.82rem;line-height:1.5;padding:.8em 0}
+#form{margin:0 0 1rem;gap:.6em}
+footer{font-size:.87rem;padding:1em 0;margin:1em 0}
+.mini{font-size:.88rem}
+button[disabled]{opacity:.55;cursor:default}
+meter,progress{width:100%;height:12px;accent-color:currentColor}
+.row{gap:.65rem}
+.stash{border:0;display:inline-block;min-height:auto}
+.hide{display:none}
+@media(max-width:760px){header{grid-template-columns:minmax(0,1fr) 32%;padding:9px 0}header .scene{width:100%}header h1{font-size:clamp(1.78rem,7.6vw,2.6rem)}header small{font-size:.68rem}main:not(#app){padding:4vw}article{padding:16px}header{margin-bottom:12px}body{font-size:1rem}}
+@media(max-width:430px){#form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.36em .7em}#form label{font:600 .85rem/1.22 system-ui;letter-spacing:0}#form input,#form select{margin-top:.25rem;padding:.6rem .4rem}#form label:has(input[type=date]),#form label:has(input[type=text]),#form button{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+#form select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-repeat:no-repeat;background-position:calc(100% - 14px) 50%,calc(100% - 9px) 50%;background-size:5px 5px;padding-right:1.48rem;min-height:46px}
+body button:focus-visible,body a:focus-visible{outline-offset:2px}
+@media(max-width:375px){article h2{font-size:1.4rem}.a3 article{padding:28px 17px 19px}.a3 section label{flex-basis:125px}.a5 section form{flex-wrap:wrap}#form label:nth-last-child(1):nth-child(odd){grid-column:1/-1}}
+a,summary,button,select,input{min-height:44px}
+#app :is(input,textarea,select){margin-right:0}
+#app article a{padding:.68rem .46rem .68rem 0}
+#app article a:hover{background:none;color:inherit;text-decoration-thickness:2px}
+#out article a,footer a{min-height:44px}
+html{scroll-padding-block:2rem}
+@media (forced-colors:active){:focus-visible{outline:3px solid Highlight!important}button[aria-pressed=true]{outline:2px solid Highlight}}
+@media print{header svg{max-height:64px}body,body main,section,article{color:black!important;background:white!important}article{break-inside:avoid}footer{display:none}}
+body{--bg:#101f26;--ink:#e3f4ed;--pop:#18333b}
+.a5 h1,.a5 article small{color:#85efbb}.a5 header{border-block:1px solid #4d8c7c}
+.a5 article{border-left:3px solid #56d89a;background:#142931}
+.a5 h2{font-family:Georgia;font-weight:normal;letter-spacing:0;line-height:1.24}
+.a5 button,.a5 input{border:1px solid #548576;border-radius:3px}
+.a5 form button,.a5 button[aria-pressed=true]{background:#a2f7c6;color:#142931}.a5 a{color:#9ef4cf}
+.a5 article a:first-of-type{color:#ffb487}.a5 section{border-radius:4px}
+.a5 section p{font-size:.84em}
+@media(max-width:740px){.a5 section form{display:flex;gap:8px;align-items:end}.a5 section form label{flex:1;margin:0}.a5 section{padding:12px}.a5 section button{padding:7px}}
+.queue,.timing{padding:.6rem 1rem;background:#24413a;border:0;margin:0 0 .75em}.timing input{accent-color:#a1e9b7}.a5 .trim{display:flex;align-items:center;gap:2px;height:40px}.a5 .trim span{flex:auto;background:#436260}.a5 .trim .live{background:#ffac70}.a5 .timing{margin-top:.7rem;padding:1rem}
+  .a5 .queue a{padding:.65em}.a5 .timing label{font-weight:normal}
+  .a5 article summary{letter-spacing:0}.a5 article h2{font-size:clamp(1.6rem,3vw,2.25rem)}.a5 .trim{gap:1px}.a5 section input{width:100%}.a5 #app button:hover{color:#17342a;background:#abe4c6}.a5 #app a:hover{color:#fff;background:none;text-decoration-thickness:2px}</style><body class=a5><header><div><small>Podcast transcript search</small><h1>The Clip Desk</h1></div><svg class="scene" aria-hidden="true" viewBox="0 0 320 128"><rect x="12" y="11" width="1" height="104" fill="#7afdd61c" rx="0"/><rect x="41" y="11" width="1" height="104" fill="#7afdd61c" rx="0"/><rect x="70" y="11" width="1" height="104" fill="#7afdd61c" rx="0"/><rect x="99" y="11" width="1" height="104" fill="#7afdd61c" rx="0"/><rect x="128" y="11" width="1" height="104" fill="#7afdd61c" rx="0"/><rect x="157" y="11" width="1" height="104" fill="#7afdd61c" rx="0"/><rect x="186" y="11" width="1" height="104" fill="#7afdd61c" rx="0"/><rect x="215" y="11" width="1" height="104" fill="#7afdd61c" rx="0"/><rect x="244" y="11" width="1" height="104" fill="#7afdd61c" rx="0"/><rect x="273" y="11" width="1" height="104" fill="#7afdd61c" rx="0"/><rect x="302" y="11" width="1" height="104" fill="#7afdd61c" rx="0"/><rect x="10" y="12" width="294" height="1" fill="#7afdd61c" rx="0"/><rect x="10" y="37" width="294" height="1" fill="#7afdd61c" rx="0"/><rect x="10" y="62" width="294" height="1" fill="#7afdd61c" rx="0"/><rect x="10" y="87" width="294" height="1" fill="#7afdd61c" rx="0"/><rect x="10" y="112" width="294" height="1" fill="#7afdd61c" rx="0"/><rect x="95" y="12" width="96" height="100" fill="#89f5c11f" rx="0"/><g transform="translate(2 64) rotate(0)"><rect x="0" y="-4" width="2" height="8" fill="#73eeb6" rx="1"/></g><g transform="translate(6 64) rotate(0)"><rect x="0" y="-35" width="2" height="70" fill="#73eeb6" rx="1"/></g><g transform="translate(10 64) rotate(0)"><rect x="0" y="-23" width="2" height="46" fill="#73eeb6" rx="1"/></g><g transform="translate(14 64) rotate(0)"><rect x="0" y="-20" width="2" height="40" fill="#73eeb6" rx="1"/></g><g transform="translate(18 64) rotate(0)"><rect x="0" y="-29" width="2" height="58" fill="#73eeb6" rx="1"/></g><g transform="translate(22 64) rotate(0)"><rect x="0" y="-5" width="2" height="10" fill="#73eeb6" rx="1"/></g><g transform="translate(26 64) rotate(0)"><rect x="0" y="-20" width="2" height="40" fill="#73eeb6" rx="1"/></g><g transform="translate(30 64) rotate(0)"><rect x="0" y="-13" width="2" height="26" fill="#73eeb6" rx="1"/></g><g transform="translate(34 64) rotate(0)"><rect x="0" y="-8" width="2" height="16" fill="#73eeb6" rx="1"/></g><g transform="translate(38 64) rotate(0)"><rect x="0" y="-10" width="2" height="20" fill="#73eeb6" rx="1"/></g><g transform="translate(42 64) rotate(0)"><rect x="0" y="-4" width="2" height="8" fill="#73eeb6" rx="1"/></g><g transform="translate(46 64) rotate(0)"><rect x="0" y="-5" width="2" height="10" fill="#73eeb6" rx="1"/></g><g transform="translate(50 64) rotate(0)"><rect x="0" y="-4" width="2" height="8" fill="#73eeb6" rx="1"/></g><g transform="translate(54 64) rotate(0)"><rect x="0" y="-4" width="2" height="8" fill="#73eeb6" rx="1"/></g><g transform="translate(58 64) rotate(0)"><rect x="0" y="-5" width="2" height="10" fill="#73eeb6" rx="1"/></g><g transform="translate(62 64) rotate(0)"><rect x="0" y="-4" width="2" height="8" fill="#73eeb6" rx="1"/></g><g transform="translate(66 64) rotate(0)"><rect x="0" y="-9" width="2" height="18" fill="#73eeb6" rx="1"/></g><g transform="translate(70 64) rotate(0)"><rect x="0" y="-11" width="2" height="22" fill="#73eeb6" rx="1"/></g><g transform="translate(74 64) rotate(0)"><rect x="0" y="-8" width="2" height="16" fill="#73eeb6" rx="1"/></g><g transform="translate(78 64) rotate(0)"><rect x="0" y="-21" width="2" height="42" fill="#73eeb6" rx="1"/></g><g transform="translate(82 64) rotate(0)"><rect x="0" y="-10" width="2" height="20" fill="#73eeb6" rx="1"/></g><g transform="translate(86 64) rotate(0)"><rect x="0" y="-24" width="2" height="48" fill="#73eeb6" rx="1"/></g><g transform="translate(90 64) rotate(0)"><rect x="0" y="-27" width="2" height="54" fill="#73eeb6" rx="1"/></g><g transform="translate(94 64) rotate(0)"><rect x="0" y="-12" width="2" height="24" fill="#73eeb6" rx="1"/></g><g transform="translate(98 64) rotate(0)"><rect x="0" y="-37" width="2" height="74" fill="#73eeb6" rx="1"/></g><g transform="translate(102 64) rotate(0)"><rect x="0" y="-16" width="2" height="32" fill="#73eeb6" rx="1"/></g><g transform="translate(106 64) rotate(0)"><rect x="0" y="-29" width="2" height="58" fill="#73eeb6" rx="1"/></g><g transform="translate(110 64) rotate(0)"><rect x="0" y="-31" width="2" height="62" fill="#73eeb6" rx="1"/></g><g transform="translate(114 64) rotate(0)"><rect x="0" y="-10" width="2" height="20" fill="#73eeb6" rx="1"/></g><g transform="translate(118 64) rotate(0)"><rect x="0" y="-30" width="2" height="60" fill="#73eeb6" rx="1"/></g><g transform="translate(122 64) rotate(0)"><rect x="0" y="-13" width="2" height="26" fill="#73eeb6" rx="1"/></g><g transform="translate(126 64) rotate(0)"><rect x="0" y="-17" width="2" height="34" fill="#73eeb6" rx="1"/></g><g transform="translate(130 64) rotate(0)"><rect x="0" y="-17" width="2" height="34" fill="#73eeb6" rx="1"/></g><g transform="translate(134 64) rotate(0)"><rect x="0" y="-5" width="2" height="10" fill="#73eeb6" rx="1"/></g><g transform="translate(138 64) rotate(0)"><rect x="0" y="-10" width="2" height="20" fill="#73eeb6" rx="1"/></g><g transform="translate(142 64) rotate(0)"><rect x="0" y="-5" width="2" height="10" fill="#73eeb6" rx="1"/></g><g transform="translate(146 64) rotate(0)"><rect x="0" y="-4" width="2" height="8" fill="#73eeb6" rx="1"/></g><g transform="translate(150 64) rotate(0)"><rect x="0" y="-4" width="2" height="8" fill="#73eeb6" rx="1"/></g><g transform="translate(154 64) rotate(0)"><rect x="0" y="-4" width="2" height="8" fill="#73eeb6" rx="1"/></g><g transform="translate(158 64) rotate(0)"><rect x="0" y="-4" width="2" height="8" fill="#73eeb6" rx="1"/></g><g transform="translate(162 64) rotate(0)"><rect x="0" y="-5" width="2" height="10" fill="#73eeb6" rx="1"/></g><g transform="translate(166 64) rotate(0)"><rect x="0" y="-7" width="2" height="14" fill="#73eeb6" rx="1"/></g><g transform="translate(170 64) rotate(0)"><rect x="0" y="-12" width="2" height="24" fill="#73eeb6" rx="1"/></g><g transform="translate(174 64) rotate(0)"><rect x="0" y="-4" width="2" height="8" fill="#73eeb6" rx="1"/></g><g transform="translate(178 64) rotate(0)"><rect x="0" y="-20" width="2" height="40" fill="#73eeb6" rx="1"/></g><g transform="translate(182 64) rotate(0)"><rect x="0" y="-17" width="2" height="34" fill="#73eeb6" rx="1"/></g><g transform="translate(186 64) rotate(0)"><rect x="0" y="-17" width="2" height="34" fill="#73eeb6" rx="1"/></g><g transform="translate(190 64) rotate(0)"><rect x="0" y="-31" width="2" height="62" fill="#739a95" rx="1"/></g><g transform="translate(194 64) rotate(0)"><rect x="0" y="-6" width="2" height="12" fill="#739a95" rx="1"/></g><g transform="translate(198 64) rotate(0)"><rect x="0" y="-34" width="2" height="68" fill="#739a95" rx="1"/></g><g transform="translate(202 64) rotate(0)"><rect x="0" y="-27" width="2" height="54" fill="#739a95" rx="1"/></g><g transform="translate(206 64) rotate(0)"><rect x="0" y="-19" width="2" height="38" fill="#739a95" rx="1"/></g><g transform="translate(210 64) rotate(0)"><rect x="0" y="-36" width="2" height="72" fill="#739a95" rx="1"/></g><g transform="translate(214 64) rotate(0)"><rect x="0" y="-9" width="2" height="18" fill="#739a95" rx="1"/></g><g transform="translate(218 64) rotate(0)"><rect x="0" y="-27" width="2" height="54" fill="#739a95" rx="1"/></g><g transform="translate(222 64) rotate(0)"><rect x="0" y="-21" width="2" height="42" fill="#739a95" rx="1"/></g><g transform="translate(226 64) rotate(0)"><rect x="0" y="-11" width="2" height="22" fill="#739a95" rx="1"/></g><g transform="translate(230 64) rotate(0)"><rect x="0" y="-19" width="2" height="38" fill="#739a95" rx="1"/></g><g transform="translate(234 64) rotate(0)"><rect x="0" y="-6" width="2" height="12" fill="#739a95" rx="1"/></g><g transform="translate(238 64) rotate(0)"><rect x="0" y="-10" width="2" height="20" fill="#739a95" rx="1"/></g><g transform="translate(242 64) rotate(0)"><rect x="0" y="-7" width="2" height="14" fill="#739a95" rx="1"/></g><g transform="translate(246 64) rotate(0)"><rect x="0" y="-4" width="2" height="8" fill="#739a95" rx="1"/></g><g transform="translate(250 64) rotate(0)"><rect x="0" y="-4" width="2" height="8" fill="#739a95" rx="1"/></g><g transform="translate(254 64) rotate(0)"><rect x="0" y="-4" width="2" height="8" fill="#739a95" rx="1"/></g><g transform="translate(258 64) rotate(0)"><rect x="0" y="-4" width="2" height="8" fill="#739a95" rx="1"/></g><g transform="translate(262 64) rotate(0)"><rect x="0" y="-6" width="2" height="12" fill="#739a95" rx="1"/></g><g transform="translate(266 64) rotate(0)"><rect x="0" y="-5" width="2" height="10" fill="#739a95" rx="1"/></g><g transform="translate(270 64) rotate(0)"><rect x="0" y="-12" width="2" height="24" fill="#739a95" rx="1"/></g><g transform="translate(274 64) rotate(0)"><rect x="0" y="-8" width="2" height="16" fill="#739a95" rx="1"/></g><g transform="translate(278 64) rotate(0)"><rect x="0" y="-16" width="2" height="32" fill="#739a95" rx="1"/></g><g transform="translate(282 64) rotate(0)"><rect x="0" y="-22" width="2" height="44" fill="#739a95" rx="1"/></g><g transform="translate(286 64) rotate(0)"><rect x="0" y="-8" width="2" height="16" fill="#739a95" rx="1"/></g><g transform="translate(290 64) rotate(0)"><rect x="0" y="-31" width="2" height="62" fill="#739a95" rx="1"/></g><g transform="translate(294 64) rotate(0)"><rect x="0" y="-18" width="2" height="36" fill="#739a95" rx="1"/></g><g transform="translate(298 64) rotate(0)"><rect x="0" y="-26" width="2" height="52" fill="#739a95" rx="1"/></g><g transform="translate(302 64) rotate(0)"><rect x="0" y="-34" width="2" height="68" fill="#739a95" rx="1"/></g><g transform="translate(306 64) rotate(0)"><rect x="0" y="-7" width="2" height="14" fill="#739a95" rx="1"/></g><g transform="translate(310 64) rotate(0)"><rect x="0" y="-35" width="2" height="70" fill="#739a95" rx="1"/></g><g transform="translate(314 64) rotate(0)"><rect x="0" y="-19" width="2" height="38" fill="#739a95" rx="1"/></g><rect x="189" y="11" width="2" height="104" fill="#ff9963" rx="0"/><path d="M184 10h12l-6 8Z" fill="#ff9963" stroke="none" stroke-width="1"/><text x="196" y="22" font-family="monospace" font-size="10" fill="#ff9963" font-weight="bold">CUE</text></svg></header><main id=app>Opening saved workspace…</main><footer><span id=health></span> · <span id=save></span> <button id=retry>Check again</button><p id=msg role=status></p></footer><script>const $=id=>document.getElementById(id),app=$('app'),key='studio2/'+document.title
 let s={}
-try{s=JSON.parse(localStorage.getItem(key)||'{}')}catch{}
-function save(){try{localStorage.setItem(key,JSON.stringify(s));$('save').textContent='Saved on this device'}catch{$('save').textContent='Storage unavailable • session only'}}
+// Keep stale tabs from replacing a newer saved version. Read the actual
+// bytes again before writing, even when storage events have been delayed.
+const deviceSave=(()=>{
+ const baseline=new Map()
+ let blocked=false
+ function read(id){
+  const raw=localStorage.getItem(id)
+  baseline.set(id,raw)
+  return raw
+ }
+ function current(){
+  if(blocked)return false
+  for(const [id,raw] of baseline){
+   if(localStorage.getItem(id)===raw)continue
+   blocked=true
+   const bar=document.createElement('section')
+   bar.id='otherDeviceSave'
+   bar.setAttribute('role','status')
+   bar.setAttribute('aria-label','Save conflict')
+   bar.style.cssText='position:sticky;top:0;z-index:50;display:flex;flex-flow:row nowrap;align-items:center;gap:10px;padding:10px;background:#fff1ce;color:#352218;border-bottom:2px solid #a26935;font:15px/1.35 system-ui;letter-spacing:normal;grid-column:1/-1'
+   const message=document.createElement('span')
+   message.textContent='Another tab saved changes. Edits here are temporary. Copy what you need before reloading.'
+   const restore=document.createElement('button')
+   restore.type='button'
+   restore.style.cssText='min-height:44px;border:none;background:#492f24;color:#fff4dc;font:600 15px/1.25 system-ui;padding:8px 12px;border-radius:5px;flex:0 0 90px'
+   restore.textContent='Load latest'
+   restore.onclick=()=>location.reload()
+   bar.append(message,restore)
+   document.body.prepend(bar)
+   const status=document.getElementById('save')
+   if(status?.tagName==='SPAN')status.textContent='This tab only'
+   const info=document.getElementById('status')
+   if(info?.textContent.includes('Saved on this device'))info.textContent=info.textContent.replace('Saved on this device','This tab only')
+   return false
+  }
+  return true
+ }
+ function write(id,value){
+  if(!baseline.has(id))throw Error('Storage unavailable')
+  if(!current())return false
+  if(value!==baseline.get(id))localStorage.setItem(id,value)
+  baseline.set(id,value)
+  return true
+ }
+ function check(event){
+  if(event.key&&!baseline.has(event.key))return
+  try{current()}catch{} // Each app already handles denied storage.
+ }
+ addEventListener('storage',check)
+ addEventListener('pageshow',check)
+ return {read,write,get blocked(){return blocked}}
+})()
+
+try{s=JSON.parse(deviceSave.read(key)||'{}')}catch{}
+if(!s||Array.isArray(s)||typeof s!=='object')s={}
+function save(){try{$('save').textContent=deviceSave.write(key,JSON.stringify(s))?'Saved on this device':'This tab only'}catch{$('save').textContent='Storage unavailable • session only'}}
 function check(){
  const h=$('health');h.textContent='Checking edition…'
  fetch('stamp.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
@@ -30,17 +138,24 @@ const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll
 const btn=(label,code,on=false)=>`<button aria-pressed="${on}" onclick="${code}">${label}</button>`
 const link=(label,url)=>`<a target="_blank" rel="noopener noreferrer" href="${esc(url)}">${esc(label)} ↗</a>`
 const pick=(k,label,items)=>`<label>${label}<select id="${k}" onchange="set('${k}',this.value)">${items.map(x=>`<option ${s[k]==x?'selected':''}>${esc(x)}</option>`).join('')}</select></label>`
-const num=(k,label,d,min=0,max=9999)=>`<label>${label}<input id="${k}" type=number min=${min} max=${max} value="${s[k]??=d}" onchange="set('${k}',Math.max(${min},Math.min(${max},Math.round(+this.value))))"></label>`
+const num=(k,label,d,min=0,max=9999)=>`<label>${label}<input id="${k}" type=number min=${min} max=${max} value="${esc(s[k]??=d)}" onchange="set('${k}',Math.max(${min},Math.min(${max},Math.round(+this.value))))"></label>`
 function set(k,v){s[k]=v;render()}
 function toggle(k,x){let a=s[k]||[];set(k,a.includes(x)?a.filter(y=>y!==x):[...a,x])}
 const empty='<article>No matches. Widen a filter or change your starting point.</article>'
 function show(controls,result){
+ let openPanels=new Set(Array.from(app.querySelectorAll('details[open]'),d=>(d.closest('article')?.querySelector('h2')?.textContent||'')+d.querySelector('summary').textContent))
  let el=document.activeElement,id=el.id,t=el.getAttribute('onclick')
  app.innerHTML='<section>'+controls+'</section><div class=results>'+ (result||empty)+'</div>'
+ for(let d of app.querySelectorAll('details'))if(openPanels.has((d.closest('article')?.querySelector('h2')?.textContent||'')+d.querySelector('summary').textContent))d.open=true
  let next=id?$(id):t&&Array.from(app.querySelectorAll('button')).find(b=>b.getAttribute('onclick')===t)
  next?.focus({preventScroll:true});save()
 }
-function draft(t){return '<label>Editable draft<textarea id=draft rows=7>'+esc(t)+'</textarea></label>'+btn('Copy draft',"navigator.clipboard.writeText($('draft').value).then(()=>$('msg').textContent='Copied').catch(()=>$('draft').select())")}
+async function copyDraft(field){
+ const el=$(field)
+ try{await navigator.clipboard.writeText(el.value);el.parentElement.querySelector('output').textContent='Copied'}
+ catch{el.focus();el.select();el.parentElement.querySelector('output').textContent='Select Copy to finish'}
+}
+function draft(t){return '<label>Editable draft<textarea id=draft rows=5>'+esc(t)+'</textarea><output aria-live=polite></output></label>'+btn('Copy draft',"copyDraft('draft')")}
 
 const clips=[
  ['Andrew Huberman',393,'eTBAxD6lt2g','andrew-huberman-4',2013,'the ultimate place to reach is laughter','Lex Fridman','Stepping back from conflict and finding humor.'],
@@ -55,18 +170,36 @@ const originals={393:'eTBAxD6lt2g',435:'ZIyB9e_7a4c',400:'JN3KPFbWCy8'}
 function original(n,id){return originals[n]===id}
 const stamp=t=>new Date(t*1000).toISOString().slice(11,19),url=(id,t)=>'https://www.youtube.com/watch?v='+id+'&t='+t+'s',norm=t=>t.toLowerCase().replace(/[^a-z0-9 ]/g,'').trim()
 s.q??='';s.keep??=[]
+function cuePanel(i,t,id){
+ const offset=s['lead'+i]||0
+ const bar='<div class=trim aria-hidden=true>'+Array.from({length:40},(_,k)=>'<span class="'+(k>=40-offset*2/3?'live':'')+'" style="height:'+Math.round(12+24*Math.abs(Math.sin(k+t)))+'px"></span>').join('')+'</div>'
+ let time=Math.max(t-offset,0)
+ return '<div class=timing><small>Start at '+stamp(time)+'</small>'+bar+'<label>Lead-in · '+offset+' seconds<input type=range min=0 max=60 step=5 value="'+offset+'" id="seek'+i+'" onchange="offsetBy('+i+',this.value)"></label>'+link('Play from here',url(id,time))+'</div>'
+}
+function offsetBy(i,x){
+ const earlier=Number(x)
+ s['lead'+i]=earlier
+ render()
+ const el=$('seek'+i)
+ if(el)el.focus({preventScroll:true})
+}
+function linksToShare(){return s.keep.map(i=>{
+ let [guest,n,id,path,t,line]=clips[i]
+ return '“'+line+'” · '+guest+' #'+n+' '+url(id,Math.max(0,t-(s['lead'+i]||0)))
+}).join(String.fromCharCode(10,10))}
+
 function render(){
  let q=norm(s.q),rows=clips.map(([guest,n,id,path,t,line,who,topic],i)=>{
- let other=clips.find(c=>c[0]===guest&&c[1]!==n),exact=norm(line).includes(q),score=exact*4+Number(s.keep.includes(i)),u=url(id,t)
- if(!original(n,id)||!norm([guest,topic,line,who,n].join(' ')).includes(q)||s.only&&!s.keep.includes(i))return
- return [score,'<article><small>Original • Lex Fridman #'+n+' / '+stamp(t)+'</small><h2>“'+line+'”</h2>'+who+' · guest '+guest+'<p>'+topic+'</p>'+link('Cue speaker turn',u)+link('20s before',url(id,t-20))+btn('Save',"toggle('keep',"+i+")",s.keep.includes(i))+'<details><summary>Context & share</summary>'+link('Publisher transcript','https://lexfridman.com/'+path+'-transcript/')+(other?link('Same guest • #'+other[1],url(other[2],0)):'')+draft(u).replaceAll('draft','url'+i).replace('Editable url'+i,'Timestamped link').replace('Copy url'+i,'Copy link')+'</details></article>']
+ let other=clips.find(c=>c[0]===guest&&c[1]!==n),exact=norm(line).includes(q),score=exact*4+Number(s.keep.includes(i)),u=url(id,Math.max(0,t-(s['lead'+i]||0)))
+ if(!original(n,id)||!q.split(/\s+/).every(term=>norm([guest,topic,line,who,n].join(' ')).includes(term))||s.only&&!s.keep.includes(i))return
+ return [score,'<article><small>Original • Lex Fridman #'+n+' / '+stamp(t)+'</small><h2>“'+line+'”</h2>'+who+' · guest '+guest+'<p>'+topic+'</p>'+link('Cue speaker turn',u)+link('20s before',url(id,t-20))+btn(s.keep.includes(i)?'Saved ✓':'Save',"toggle('keep',"+i+")",s.keep.includes(i))+'<details><summary>Trim lead-in & share</summary>'+cuePanel(i,t,id)+link('Publisher transcript','https://lexfridman.com/'+path+'-transcript/')+(other?link('Same guest • #'+other[1],url(other[2],0)):'')+draft(u).replaceAll('draft','url'+i).replace('Editable url'+i,'Timestamped link').replace('Copy url'+i,'Copy link')+'</details></article>']
  }).filter(Boolean).sort((a,b)=>b[0]-a[0])
  let chapters=chapterRows.map(([idx,t,title])=>{
  let [guest,n,id,path]=clips[idx]
- if(s.only||!original(n,id)||!norm([guest,n,title].join(' ')).includes(q))return ''
+ if(s.only||!original(n,id)||!q.split(/\s+/).every(term=>norm([guest,n,title].join(' ')).includes(term)))return ''
  return '<article><small>Chapter • #'+n+' / '+guest+'</small><h2>'+title+'</h2>'+link(stamp(t),url(id,t))+link('Episode outline','https://lexfridman.com/'+path+'/')+'</article>'
  }).join('')
- show('<form onsubmit="event.preventDefault();set(\'q\',$(\'phrase\').value)"><label>Phrase, guest or subject<input id=phrase value="'+esc(s.q)+'" placeholder="fate loves irony"></label><button>Locate</button></form>'+['coffee','laughter','irony',''].map(v=>btn(v||'All',"set('q','"+v+"')")).join('')+btn('Saved only',"set('only',!s.only)",s.only)+'<p>Six excerpts and nine chapters. Publisher-linked originals only. Phrase +4 · saved +1. Times mark the start of a speaker turn.</p>',rows.map(x=>x[1]).join('')+chapters)
+ show('<form onsubmit="event.preventDefault();set(\'q\',$(\'phrase\').value)"><label>Phrase, guest or subject<input id=phrase value="'+esc(s.q)+'" placeholder="fate loves irony"></label><button>Locate</button></form>'+['coffee','laughter','irony',''].map(v=>btn(v||'All',"set('q','"+v+"')")).join('')+btn('Saved only',"set('only',!s.only)",s.only)+'<p>'+rows.length+' of '+clips.length+' quotes · '+(chapters.match(/<article>/g)||[]).length+' chapters</p>',(s.keep.length?'<details class=queue><summary>Saved playlist · '+s.keep.length+'</summary>'+s.keep.map(i=>link('#'+clips[i][1]+' · '+clips[i][5],url(clips[i][2],Math.max(0,clips[i][4]-(s['lead'+i]||0))))).join('<br>')+draft(linksToShare())+'</details>':'')+rows.map(x=>x[1]).join('')+chapters+(!rows.length&&!chapters?'<article>Nothing matched this search. '+btn('Clear search',"s.only=false;set('q','')")+'</article>':''))
 }
 
  render();check()</script></body></html>

@@ -1,3 +1,37 @@
+'use strict'
+// Keep tabs and the in-world player from replacing one another's saved work.
+// Accesses only keys read by this product. Never enumerates the host's storage.
+const notebook=(()=>{
+ const seen=new Map()
+ let prompt
+ function getItem(k){
+   const raw=localStorage.getItem(k)
+   if(!seen.has(k))seen.set(k,raw)
+   return raw
+ }
+ function write(k,value){
+   const now=localStorage.getItem(k)
+   if(now!==value&&seen.has(k)&&now!==seen.get(k)){
+     if(!prompt){
+       prompt=document.createElement('dialog')
+       prompt.className='conflict'
+       prompt.setAttribute('aria-labelledby','conflictTitle')
+       prompt.innerHTML='<h2 id="conflictTitle">Another window saved changes</h2><p>This window still has your version. New edits here won’t replace the other copy. Keep this window open to copy your edits or reload to open the newer save.</p><form method="dialog"><button>Keep this view</button> <button type="button">Reload newer save</button></form>'
+       document.body.append(prompt)
+       prompt.querySelector('button[type=button]').onclick=()=>location.reload()
+       prompt.showModal()
+     }
+     throw new Error('Save changed in another window')
+   }
+   if(now!==value){
+     if(value===null)localStorage.removeItem(k)
+     else localStorage.setItem(k,value)
+   }
+   seen.set(k,value)
+ }
+ return {getItem,setItem:(k,v)=>write(k,String(v)),removeItem:k=>write(k,null)}
+})()
+
 const $=id=>document.getElementById(id),dialog=document.querySelector('dialog')
 const systems=[
  ['All'],['Air bags',184,49,/AIR BAG/],['Steering',139,64,/STEERING/],
@@ -6,7 +40,33 @@ const systems=[
  ['Other',267,47,/.*/]]
 const group=s=>systems.findIndex(t=>t[3]?.test(s))
 const initial={make:'Acura',model:'RDX',a:'2012',b:'2013',part:1}
-const get=k=>JSON.parse(localStorage.getItem(k)),save=(k,v)=>localStorage.setItem(k,JSON.stringify(v))
+function isPair(v){return typeof v?.make==='string'&&typeof v.model==='string'&&v.a&&v.b&&systems[v.part]}
+// Keep older installations intact. Never adopt another tool's shared-origin data.
+const prefix='winter.v2.used-car-detective.'
+function storageNote(){
+ if(document.getElementById('noStore'))return
+ const note=document.createElement('p')
+ note.id='noStore';note.role='status'
+ note.textContent='Device storage unavailable. Changes may last only for this visit.'
+ note.style='background:#fff1ca;color:#42270f;padding:12px;margin:6px 0;font:15px/1.4 system-ui'
+ document.querySelector('header').after(note)
+}
+function restoreItem(k,d){
+ try{
+  const raw=notebook.getItem(prefix+k)??notebook.getItem(k)
+  if(raw===null)return d
+  const v=JSON.parse(raw)
+  if(v==null)return d
+  const valid=k==='state'?isPair(v):k==='watch'?isPair(v.state)&&Array.isArray(v.ids):
+  Array.isArray(v)&&v.every(p=>typeof p?.text==='string'&&typeof p.key==='string'&&systems[p.part])
+  return valid?v:d
+ }catch{storageNote();return d}
+}
+function recordItem(k,v){
+ try{notebook.setItem(prefix+k,JSON.stringify(v));return true}
+ catch{storageNote();return false}
+}
+const get=restoreItem,save=recordItem
 let compareIds=false,reportsFirst=false
 let watched=get('watch'),state=watched?.state||get('state')||initial,pins=get('pins')||[],historyList=[],epoch=0,data=[],pending=false
 const key=s=>JSON.stringify([s.make.toUpperCase(),s.model.toUpperCase(),s.a,s.b])
@@ -28,16 +88,30 @@ function question(){
  field.value='Can you show repair records for '+(state.part?systems[state.part][0].toLowerCase():'all systems')+' on this car?'
  btn($('body'),'Pin to comparison',()=>{
  if(!field.value.trim())return
- pins.push({key:key(state),text:field.value.trim(),part:state.part});save('pins',pins);showPins();dialog.close()
+ if(!pins.some(q=>q.key===key(state)&&q.text===field.value.trim()&&q.part===state.part))pins.push({key:key(state),text:field.value.trim(),part:state.part});save('pins',pins);showPins();dialog.close()
  },'primary')
  field.focus()
 }
 $('pin').onclick=question
 function showPins(){
  const p=$('pinArea');p.replaceChildren()
+ const mine=pins.filter(q=>q.key===key(state))
+ if(!mine.length)return
+ const status=el(p,'h3','')
+ function count(){status.textContent=mine.filter(q=>q.done).length+' of '+mine.length+' questions answered'}
+ count()
+ btn(p,'Save inspection list',()=>{
+   const lines=[state.make+' '+state.model+' · '+state.a+' / '+state.b,...mine.map(q=>(q.done?'[x] ':'[ ] ')+systems[q.part][0]+' · '+q.text)]
+   const a=document.createElement('a')
+   a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'}));a.download='inspection.txt';a.click()
+   setTimeout(()=>URL.revokeObjectURL(a.href),10000)
+ })
  pins.forEach((item,i)=>{
  if(item.key!==key(state))return
- el(p,'p',systems[item.part][0]+' · '+item.text)
+ const label=el(p,'label','','question'),box=el(label,'input','')
+ box.type='checkbox';box.checked=!!item.done
+ box.onchange=()=>{item.done=box.checked;save('pins',pins);count()}
+ el(label,'span',systems[item.part][0]+' · '+item.text)
  btn(p,'Remove question',()=>{pins.splice(i,1);save('pins',pins);showPins()})
  })
 }
@@ -135,7 +209,8 @@ function render(){
  el(p,'h3',i?state.b:state.a)
  if(d.error)el(p,'p',(d.time?'Stale · ':'')+d.error,'error')
  if(!d.time)return
- el(p,'small','Cached '+date(d.time)+' UTC')
+ el(p,'small','Checked '+date(d.time)+' UTC')
+ if(d.direct)el(p,'small','Matched by year, make and model in NHTSA records. Model list unavailable.')
  el(p,'small','All · '+d.recalls.length+' campaigns · '+d.complaints.length+' reports')
  const filtered=k=>d[k].filter(r=>!state.part||r.parts.some(s=>group(s)===state.part))
  if(state.part){

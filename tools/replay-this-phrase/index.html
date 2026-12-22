@@ -1,8 +1,9 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="apple-touch-icon" sizes="180x180" href="touch.png"><title>Phrase radio</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><script src="portable.js"></script><link rel="stylesheet" href="style.css">
+<link rel="icon" sizes="180x180" type="image/png" href="touch.png"><meta name="theme-color" content="#13253e"><link rel="apple-touch-icon" sizes="180x180" href="touch.png"><title>Phrase radio</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><script src="portable.js"></script><link rel="stylesheet" href="style.css">
 <main>
-<header><b><span>◖)))</span> Phrase radio</b><small>日本語　/　Listening</small></header>
+<link rel="stylesheet" href="edition.css">
+<header><div class="signature"><small>日本語   •   LISTENING</small><h1>Phrase radio</h1></div></header>
 <div class="layout">
 <aside>
 <div class="row"><strong>Episodes</strong><button id="retry">Reload</button></div>
@@ -25,7 +26,10 @@
 <button id="check" class="primary" disabled>Check timing &amp; audio</button>
 <div id="practice" hidden>
 <div class="row"><strong id="number"></strong><small id="times"></small></div>
-<div lang="ja" id="phrase"></div>
+<div id=listen>
+<label>Speed<select id=rate><option value="0.65">0.65×</option><option value="0.8">0.8×</option><option selected value="1">1×</option><option value="1.2">1.2×</option></select></label>
+<label>Repeat<select id=rounds><option value="0">∞</option><option value="1">Once</option><option value="3">3×</option><option value="5">5×</option></select></label>
+<button id=blind aria-pressed=false>Hide text</button></div><div lang="ja" id="phrase"></div>
 <div class="row"><button id="back">‹ Previous</button><button id="forward">Next ›</button><button id="extend">+ Extend</button></div>
 <div id="blocks" aria-label="Nearby cues"></div>
 </div>

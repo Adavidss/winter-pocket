@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang=en>
 <meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
-<link rel="apple-touch-icon" sizes="180x180" href="touch.png"><title>Tide difference · Newport</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><script src="portable.js"></script>
+<link rel="icon" sizes="180x180" type="image/png" href="touch.png"><meta name="theme-color" content="#0e293d"><link rel="apple-touch-icon" sizes="180x180" href="touch.png"><title>Tide difference · Newport</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><script src="portable.js"></script>
 <style>
 *{box-sizing:border-box}body{background:#071e2c;color:#ecf5ef;font:16px/1.45 system-ui;margin:auto;max-width:1100px;padding:4vh 4%;font-variant-numeric:tabular-nums}
 header,.row,.grid{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -73,23 +73,34 @@ button:disabled{cursor:default}button:enabled:active{filter:brightness(.9)}
 button,select,summary{touch-action:manipulation}
 @media(pointer:coarse),(max-width:600px){button,select{min-height:44px}select,input{font-size:16px}}
 </style>
-<header><div><b>NEWPORT · RHODE ISLAND</b><h1>Tide difference</h1></div>
+<link rel="stylesheet" href="edition.css">
+<header><div class="signature"><small>NEWPORT  /  RHODE ISLAND</small><h1>Tide difference</h1></div>
 <div class=row><button id=back aria-label="Previous day">←</button><input aria-label="UTC day" id=date type=date><button id=forward aria-label="Next day">→</button><button id=today>Today</button></div></header>
 <div class=row><small>Station 8452660 · UTC · metres above MLLW</small><small id=count></small></div>
-<div id=warning role=status></div>
+<div id=warning role=status></div><button id="recover" hidden>Return to last chart</button><div id="storage" role="status"></div><div id="samples"><span>Stored tides</span><button data-sample="01">Nov 1, 2026</button><button data-sample="02">Nov 2, 2026</button></div>
 <section id=panel hidden>
 <div class=grid aria-live=polite><div><small id=time></small><strong id=gap></strong></div><div><small>Observed</small><b id=obs></b></div><div><small>Predicted</small><em id=pre></em></div></div>
 <p id=quality></p>
+<div id="ink"><span>Observed</span><span>Predicted</span><span>UTC · m</span></div>
 <svg id=chart tabindex=0 role=slider aria-label="UTC reading, arrows step and Enter pins" aria-valuemin=0 aria-valuemax=239></svg>
 <svg id="residual" role="slider" tabindex="0" aria-label="Signed gap. Arrows step without repinning." aria-valuemin="0" aria-valuemax="239" style="display:block;width:100%;height:90px;cursor:crosshair"></svg>
 <div class="row" id="probe"><small id="gapScale"></small><button id="returnPin">Return to pin</button><button id="swing">Farthest from pin</button></div>
-<small id=legend hidden>Solid observed · dashed predicted</small><div class=row id=actions><button id=prev>−6 min</button><button id=next>+6 min</button><button id=pin>Pin</button><button id=reset>Reset</button></div>
+<small id=legend hidden>Solid observed · dashed predicted</small><div class=row id=actions><button id=prev>−6 min</button><button id=next>+6 min</button><button id=pin>Pin</button><button id=reset aria-label="Reset both markers to midnight">Reset</button></div>
 <p id=guide></p>
-<div id=movement aria-live=polite></div><div class=row id=limits><button id=peak></button><button id=low></button><button id=undo>Undo</button></div>
+<div id=movement aria-live=polite></div>
+<div id="measure">
+<div class="row"><span id="period"></span><button id="spanDay">Whole day</button></div>
+<div id="analysis">
+<div><small>Pairs</small><strong id="sampleSize"></strong></div>
+<div><small>Mean gap</small><strong id="mean"></strong></div>
+<div><small>RMS gap</small><strong id="rms"></strong></div>
+</div>
+<details><summary>How the gaps add up</summary><p id="explain"></p>
+<p>Each gap is observed height minus predicted height in metres. Mean gap keeps its sign. RMS is the square root of the mean of the squared gaps. A large difference in either direction counts more. Only paired samples between the pin and the cursor are included, with both endpoints. Flags describe individual readings.</p></details></div><div class=row id=limits><button id=peak></button><button id=low></button><button id=undo>Undo</button></div>
 <p id=extreme></p>
 <div class=row><select id=compare aria-label="Compare with official tide"></select><button id=save>Save window</button></div>
 </section>
-<div id=saved></div>
+<div id=saved aria-label="Saved windows" role="group"></div>
 <details id=lab><summary>Build a wave · harmonic illustration</summary>
 <p>Combine Newport constituents from a shared crest. Only amplitudes and speeds come from NOAA. This simplified wave omits real phases and offsets and cannot predict tide heights.</p>
 <div id=checks></div><svg id=wave viewBox="0 0 600 112" width="100%" aria-label="Illustrative wave over 24 hours"></svg><p id=extent></p>
@@ -99,36 +110,90 @@ button,select,summary{touch-action:manipulation}
 <p>Observed minus predicted at identical UTC times. Mint shading means above prediction, coral below. Missing values break the trace and never count toward the largest positive difference. MLLW means mean lower low water. Preliminary or flagged readings can change. For exploration only. Do not use for navigation.</p><div id=links></div></details>
 <script>
 const $=s=>document.getElementById(s),fmt=v=>v==null?'—':(v/1000).toFixed(3),sign=v=>(v>0?'+':'')+fmt(v)
-let data,seq=0,state={day:'2026-11-01',i:32,p:0,h:''},historyList=[],windows=[],moving,offline=false
-try{windows=JSON.parse(localStorage.getItem('newport1')||'[]');if(windows.length)state=windows[0]}catch{}
+let data,lastValid,previousChart,canStore=true,seq=0,state={day:'2026-11-01',i:32,p:0,h:''},historyList=[],windows=[],moving,offline=false
+const validWindow=w=>w&&typeof w.day==='string'&&/^\d{4}-\d\d-\d\d$/.test(w.day)&&
+ Number.isFinite(Date.parse(w.day))&&new Date(w.day).toISOString().slice(0,10)===w.day&&
+ [w.i,w.p].every(n=>Number.isInteger(n)&&n>=0&&n<240)
+try{
+ const saved=JSON.parse(localStorage.getItem('newport1')||'[]')
+ if(!Array.isArray(saved)||!saved.every(validWindow))throw Error()
+ windows=saved
+ if(windows.length)state=windows[0]
+}catch{
+ canStore=false
+ $('storage').textContent='Could not read saved windows. Changes stay in this tab and existing data is untouched.'
+}
 function remember(){historyList.push(state);if(historyList.length>50)historyList.shift()}
 function change(delta,record=true){
+ if(record&&Object.keys(delta).every(k=>state[k]===delta[k])){draw();return}
  if(record)remember()
  let old=state.day;state={...state,...delta}
  if(old!==state.day)load();else draw()
 }
-function day(d){if(d&&d!==state.day)change({day:d,i:0,p:0,h:''})}
+function day(d){
+ if(d&&d!==state.day&&validWindow({day:d,i:0,p:0}))change({day:d,i:0,p:0,h:''})
+ else $('date').value=state.day
+}
+$('recover').onclick=()=>{
+ if(!lastValid||!previousChart)return
+ ++seq
+ state=lastValid
+ data=previousChart
+ offline=true
+ $('date').value=state.day
+ $('recover').hidden=true
+ for(const sample of document.querySelectorAll('[data-sample]'))sample.setAttribute('aria-pressed',state.day==='2026-11-'+sample.dataset.sample)
+ if(historyList.at(-1)===state)historyList.pop()
+ render()
+ $('date').focus({preventScroll:true})
+}
+$('spanDay').onclick=()=>change({p:0,i:239})
 for(let [id,n] of [['back',-1],['forward',1]])$(id).onclick=()=>day(new Date(Date.parse(state.day)+n*86400000).toISOString().slice(0,10))
 $('date').onchange=e=>day(e.target.value)
 $('today').onclick=()=>day(new Date().toISOString().slice(0,10))
 $('undo').onclick=()=>{if(historyList.length)change(historyList.pop(),false)}
-$('reset').onclick=()=>change({i:state.p})
+$('reset').onclick=()=>change({i:0,p:0,h:''})
 $('pin').onclick=()=>change({p:state.i})
 function step(n){change({i:Math.max(0,Math.min(239,state.i+n))})}
 $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1)
 $('compare').onchange=e=>change({h:e.target.value})
 function saves(){
  $('saved').replaceChildren()
- windows.forEach(w=>{let b=document.createElement('button');b.textContent='↗ '+w.day+' · '+String(Math.floor(w.i/10)).padStart(2,'0')+':'+String(w.i%10*6).padStart(2,'0');b.onclick=()=>change(w);$('saved').append(b)})
+ const clock=i=>String(Math.floor(i/10)).padStart(2,'0')+':'+String(i%10*6).padStart(2,'0')
+ windows.forEach(w=>{
+   const b=document.createElement('button')
+   b.textContent=w.day+' · '+clock(w.p)+(w.i===w.p?'':' → '+clock(w.i))
+   b.onclick=()=>data?change(w):(state=w,load())
+   $('saved').append(b)
+ })
 }
 $('save').onclick=()=>{
- windows=[state,...windows.filter(w=>w.day!==state.day||w.i!==state.i)].slice(0,12)
- try{localStorage.setItem('newport1',JSON.stringify(windows));saves();$('save').textContent='Saved ✓'}catch{$('warning').textContent='Storage unavailable. Window remains in this tab.';saves()}
+ if(canStore){
+   try{
+    const latest=JSON.parse(localStorage.getItem('newport1')||'[]')
+    if(!Array.isArray(latest)||!latest.every(validWindow))throw Error()
+    windows=latest
+   }catch{
+    canStore=false
+    $('storage').textContent='Other saved windows could not be read. This window stays in the tab.'
+   }
+ }
+ windows=[state,...windows.filter(w=>w.day!==state.day||w.i!==state.i||w.p!==state.p)].slice(0,12)
+ saves()
+ if(!canStore){$('save').textContent='In this tab';return}
+ try{localStorage.setItem('newport1',JSON.stringify(windows));$('save').textContent='Saved ✓'}
+ catch{canStore=false;$('storage').textContent='Storage unavailable. Window remains in this tab.';$('save').textContent='In this tab'}
 }
-async function load(){
+for(const sample of document.querySelectorAll('[data-sample]'))sample.onclick=()=>day('2026-11-'+sample.dataset.sample)
+async function load(force=false){
+ for(const sample of document.querySelectorAll('[data-sample]'))sample.setAttribute('aria-pressed',state.day==='2026-11-'+sample.dataset.sample)
  let ticket=++seq,d=state.day
+ moving=null
+ $('recover').hidden=true
  $('date').value=d
- if(data?.day!==d){data=null;$('panel').hidden=$('lab').hidden=true;for(let id of ['count','fresh','links'])$(id).replaceChildren()}
+ if(data?.day!==d){if(data)previousChart=data;data=null;$('panel').hidden=$('lab').hidden=true;for(let id of ['count','fresh','links'])$(id).replaceChildren()}
+ const stored=['2026-11-01','2026-11-02'].includes(d)
+ if(data&&stored&&force!==true)return
  $('warning').textContent='Checking NOAA records…'
  async function get(s){
  let r=await fetch('/day?date='+d+s,{signal:AbortSignal.timeout(44000)})
@@ -136,18 +201,31 @@ async function load(){
  if(ticket!==seq)return
  let obj=await r.json()
  if(ticket!==seq)return
+ if(obj.day!==d||obj.rows?.length!==240)throw Error()
  data=obj;offline=false;render()
  }
- try{if(!data)await get('&cache=1');if(ticket===seq)await get('')}
- catch{if(ticket===seq){offline=true;if(data)render();else $('warning').textContent='Offline · retry or choose a cached day.'}}
+ try{
+ if(!data&&stored)await get('&cache=1')
+ if(ticket===seq&&(!data||force===true||!stored))await get('&refresh=1')
+ }
+ catch{if(ticket===seq){offline=true;if(data)render();else {
+   $('warning').textContent='No record for this day. Try Refresh or choose a stored tide.'
+   $('recover').hidden=!lastValid
+ }}}
 }
 function render(){
  let {rows,sources:s,events,components}=data
  let n=rows.filter(r=>r[3]!=null).length
  $('panel').hidden=false;$('lab').hidden=!components.M2
  $('count').textContent=n+' / 240 matched'
- $('warning').textContent=(offline?'Offline · ': '')+(!n?'No matches. Try another day. ':n<240?'Partial day · gaps are left open. ':'')+(['o','p'].some(k=>s[k].stale)?'Stale or unavailable data · last available records shown.':'')
- $('fresh').textContent='Observations · '+(s.o.stamp?.slice(0,16).replace('T',' ')+' UTC').replace('undefined UTC','unavailable')
+ const missing=['o','p','h'].filter(k=>!s[k].stamp).map(k=>({o:'observations',p:'predictions',h:'highs and lows'})[k])
+ $('warning').textContent=[
+  offline?'Previous readings · refresh to check for updates.':'',
+  s.o.stale&&s.o.stamp?'Stored chart · historical readings.':'',
+  missing.length?'Unavailable · '+missing.join(', ')+'.':'',
+  !n?'No pairs to compare.':n<240?'Partial day · gaps left open.':''
+ ].filter(Boolean).join(' ')
+ $('fresh').textContent=s.o.stamp?'Observations retrieved · '+s.o.stamp.slice(0,16).replace('T',' ')+' UTC':'No observations retrieved'
  $('links').replaceChildren()
  for(let [k,name] of Object.entries({o:'Observation',p:'Prediction',h:'High & low',c:'Harmonics'})){
  let a=document.createElement('a');a.href=s[k].url;a.textContent=name;a.target='_blank'
@@ -155,24 +233,43 @@ function render(){
  $('compare').replaceChildren(new Option(events.length?'Compare high / low':'High / low unavailable',''),...events.map(([m,t,v,label])=>new Option(label+' · '+t+' UTC',t)))
  $('compare').disabled=!events.length
  if(components.M2&&!$('checks').children.length)for(let name of Object.keys(components)){
- let label=document.createElement('label'),box=document.createElement('input');box.type='checkbox';box.checked=true;box.value=name;box.onchange=illustrate;label.append(box,name);$('checks').append(label)}
+ let label=document.createElement('label'),box=document.createElement('input');box.type='checkbox';box.checked=true;box.value=name;box.onchange=illustrate;const [amp,speed]=components[name]
+ const value=document.createElement('span')
+ value.textContent=name+' · '+amp.toFixed(3)+' m · '+(360/speed).toFixed(2)+' h'
+ label.append(box,value);$('checks').append(label)}
  illustrate();draw()
 }
 function illustrate(){
  let c=data.components;if(!c.M2)return
- let pts=Array.from({length:241},(_,i)=>[...document.querySelectorAll('#checks input:checked')].reduce((sum,b)=>sum+c[b.value][0]*Math.cos(c[b.value][1]*i*Math.PI/1800),0))
+ const picked=[...document.querySelectorAll('#checks input:checked')]
+ let pts=Array.from({length:241},(_,i)=>picked.reduce((sum,b)=>sum+c[b.value][0]*Math.cos(c[b.value][1]*i*Math.PI/1800),0))
  $('wave').innerHTML='<path stroke="#708d99" d="M0 56H600"/><polyline stroke="#73efce" stroke-width="3" fill="none" points="'+pts.map((v,i)=>i*2.5+','+(56-v*65)).join(' ')+'"/>'
- $('extent').textContent='24 hours · crest '+Math.max(...pts).toFixed(3)+' m above centre'
+ $('extent').textContent=picked.length?'24 hours · crest '+Math.max(...pts).toFixed(3)+' m above centre · trough '+Math.min(...pts).toFixed(3)+' m':'Choose a constituent to build the wave.'
+}
+function measure(rows,p,i){
+ const lo=Math.min(p,i),hi=Math.max(p,i)
+ const gaps=rows.slice(lo,hi+1).map(r=>r[3]).filter(Number.isFinite)
+ const n=gaps.length,count=hi-lo+1
+ const avg=n?gaps.reduce((a,b)=>a+b,0)/n:null
+ const rms=n?Math.sqrt(gaps.reduce((a,b)=>a+b*b,0)/n):null
+ $('period').textContent=rows[lo][0]+' – '+rows[hi][0]+' UTC'
+ $('spanDay').disabled=p===0&&i===239
+ $('sampleSize').textContent=n+' / '+count
+ $('mean').textContent=n?sign(avg)+' m':'—'
+ $('rms').textContent=n?fmt(rms)+' m':'—'
+ $('explain').textContent=gaps.filter(v=>v>0).length+' above · '+gaps.filter(v=>v<0).length+' below · '+gaps.filter(v=>v===0).length+' equal · '+(count-n)+' missing.'
 }
 let svg=$('chart'),indexAt
 function draw(){
  if(!data)return
  let {rows,events}=data,{i,p,h}=state,[t,o,a,g,q,f]=rows[i]
+ lastValid=state
+ measure(rows,p,i)
  $('time').textContent=t+' UTC · '+(g==null?'gap':g>0?'above':g<0?'below':'equal')
  $('gap').textContent=g==null?'—':sign(g)+' m';$('gap').style.color=g<0?'#ffb488':''
  $('obs').textContent=fmt(o);$('pre').textContent=fmt(a)
- $('quality').textContent=[o==null?'Observation missing':q==='v'?'Verified':'Preliminary',a==null?'Prediction missing':'',f?'Flags '+f:''].filter(Boolean).join(' · ')
- $('guide').textContent='Tap the tide curve to pin · Use the gap bars to compare'
+ $('quality').textContent=[o==null?'Observation missing':q==='v'?'Verified':q==='p'?'Preliminary':'Quality unknown',a==null?'Prediction missing':'',f&&!/^0(,0)*$/.test(f)?'Flags '+f:''].filter(Boolean).join(' · ')
+ $('guide').textContent='Tap the tide curve to pin. Drag the bars to measure from the pin.'
  $('returnPin').textContent=(i===p?'Pinned · ':'Return to ')+rows[p][0]+' UTC'
  $('returnPin').setAttribute('aria-label','Return to pin at '+rows[p][0]+' UTC')
  $('returnPin').disabled=i===p
@@ -208,7 +305,7 @@ function draw(){
  s+='<path d="'+d+'" stroke="'+c+'" fill="none" stroke-width="2.4" stroke-dasharray="'+(k===1?'none':'6 4')+'"/>'
  if(last>=0)ends.push([y(rows[last][k]),k===1?'Observed':'Predicted',c])
  }
- $('legend').hidden=W>=380;if(W<380){ends=[]}
+ $('legend').hidden=true;if(W<380){ends=[]}
  ends.sort((a,b)=>a[0]-b[0]);ends.forEach(([z,name,c],j)=>{let offset=ends.length===2&&ends[1][0]-ends[0][0]<20?(j?12:-12):0;line(R,z,R+6,z+offset,c);text(R+8,z+offset+4,name,c,'start')})
  line(x(p),17,x(p),H-31,grey,'3 3');line(x(i),15,x(i),H-31,white)
  text(x(i),12,t,white)
@@ -224,25 +321,36 @@ function draw(){
    const gap=row[3]
    if(gap!=null)line(x(j),45,x(j),45-39*gap/max,gap<0?peach:mint,'')
  }
+ if(i!==p)s='<rect x="'+Math.min(x(i),x(p))+'" y="1" width="'+Math.abs(x(i)-x(p))+'" height="87" fill="#96d4ee" opacity=".14"/>'+s
  line(x(p),2,x(p),88,white,'3 3')
  line(x(i),2,x(i),88,white)
  text(L-4,11,'+',mint,'end')
  text(L-4,84,'−',peach,'end')
  text(R+6,49,'0',grey,'start')
  strip.innerHTML=s.replaceAll('<path ', '<path stroke-width="'+Math.max(1,(R-L)/250)+'" ')
- strip.onclick=ev=>change({i:indexAt(ev)})
- strip.onkeydown=ev=>{if(['ArrowLeft','ArrowRight'].includes(ev.key)){ev.preventDefault();step(ev.key==='ArrowLeft'?-1:1)}}
- $('gapScale').textContent='Gap · ±'+fmt(max)+' m'
+ strip.onkeydown=ev=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(ev.key)){ev.preventDefault();step(({ArrowLeft:-1,ArrowRight:1,Home:-240,End:240})[ev.key])}}
+ $('gapScale').textContent=rows.some(r=>r[3]!=null)?'Gap · ±'+fmt(max)+' m':'No paired samples'
  const far=rows.reduce((a,r,j)=>r[3]!=null&&Math.abs(r[3]-pinned)>Math.abs(rows[a][3]-pinned)?j:a,p)
  $('swing').disabled=pinned==null||far===p
  $('swing').onclick=()=>change({i:far})
 }
 svg.onkeydown=e=>{if(['ArrowRight','ArrowLeft','Enter','Home','End'].includes(e.key)){e.preventDefault();if(e.key==='Enter')$('pin').click();else step(({ArrowLeft:-1,ArrowRight:1,Home:-240,End:240})[e.key])}}
-svg.onpointerdown=e=>{moving=state;svg.setPointerCapture(e.pointerId)}
-svg.onpointermove=e=>{if(moving)change({i:indexAt(e)},false)}
-svg.onpointercancel=()=>{if(moving)change(moving,false);moving=null}
-svg.onpointerup=e=>{if(moving){let i=indexAt(e);state=moving;moving=null;change({i,p:i})}}
-new ResizeObserver(draw).observe(svg);window.onresize=draw;window.ononline=load;$('retry').onclick=load
+for(const plot of [svg,$('residual')]){
+ plot.onpointerdown=e=>{
+   if(!e.isPrimary||e.button!==0)return
+   moving=state;plot.setPointerCapture(e.pointerId)
+ }
+ plot.onpointermove=e=>{if(e.isPrimary&&moving)change({i:indexAt(e)},false)}
+ plot.onpointercancel=e=>{if(e.isPrimary&&moving){change(moving,false);moving=null}}
+ plot.onpointerup=e=>{
+   if(e.isPrimary&&moving){
+     const i=indexAt(e)
+     state=moving;moving=null
+     change(plot===svg?{i,p:i}:{i})
+   }
+ }
+}
+new ResizeObserver(draw).observe(svg);window.onresize=draw;window.ononline=()=>load(offline);$('retry').onclick=()=>load(true)
 setInterval(()=>{if(!document.hidden)load()},900000)
 document.onvisibilitychange=()=>{if(!document.hidden)load()}
 saves();load()

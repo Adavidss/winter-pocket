@@ -1,15 +1,126 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><link rel="apple-touch-icon" sizes="180x180" href="touch.png"><title>Crag to Café</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><link rel="icon" sizes="180x180" type="image/png" href="touch.png"><meta name="theme-color" content="#17372f"><link rel="apple-touch-icon" sizes="180x180" href="touch.png"><title>Crag to Café</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <style>:root{--bg:#f1f1df;--fg:#203e34;--a:#edae45}
 *{box-sizing:border-box}body{background:var(--bg);color:var(--fg);margin:0;font:1.04rem/1.48 system-ui;overflow-wrap:anywhere}main{max-width:1080px;margin:auto;padding:4vw}header{border-top:5px solid;padding-top:1em}small,summary,label{font:bold .83rem/1.5 ui-monospace,monospace;letter-spacing:.04em}small{text-transform:uppercase}h1,h2,h3,p{margin:.45em 0}h1{font: bold clamp(2.6rem,7vw,5.6rem)/1 Georgia;letter-spacing:-.055em;margin:.22em 0}h2{font-size:1.65rem;line-height:1.16}.Moto h1,.Trade h1,.Crag h1{font-family:system-ui;font-weight:900}.Moto h1{font-style:italic;text-transform:uppercase}.Moto header{border-color:var(--a)}#status,footer{font-size:.88em;padding:.6em 0}#form,.grid,.row{display:flex;gap:1rem;align-items:end;flex-wrap:wrap}#form{padding:1.25rem 0;border-block:1px solid;margin:1rem 0 1.5rem}.grid{align-items:stretch}.grid>*,label{flex:1 1 10rem;min-width:0}.grid>*{flex-basis:17rem}input,select,textarea,button{font:inherit;color:inherit;background:transparent;padding:.7em;border:1px solid;border-radius:.4em;width:100%;display:block;margin:.35em 0;min-height:44px;font-size:1rem}button,mark{background:var(--a);color:#191922;font-weight:750;border:0}button{cursor:pointer;width:auto;max-width:100%}mark{padding:.25em .6em;display:inline-block}button:hover{filter:brightness(1.12)}a{color:inherit;text-underline-offset:.22em;display:inline-block;padding:.42em .45em .42em 0}article{border:1px solid;padding:clamp(.9rem,3vw,2rem);margin:.6em 0;background:color-mix(in srgb,var(--bg),white 6%)}.Odd article{border:2px dashed;border-radius:1.4rem}.Odd h2,.Press h2{font-family:Georgia}.Crag article{border-radius:1rem;border-top:7px solid}.Moto article{border:0;border-top:5px solid var(--a)}.Trade article{background:#fff;border:0;box-shadow:0 3px 0 #b3c6dc}.edge{border-left:4px solid #328576;padding:.5em 0 .5em 1.4em;margin-left:.5em;position:relative}.edge:before{content:'';position:absolute;left:-9px;top:.8em;background:#328576;width:14px;height:14px;border-radius:100%}strong.big{font-size:clamp(1.8rem,6vw,4rem);letter-spacing:-.04em;display:block}footer{margin-top:2em;border-top:1px solid}summary{cursor:pointer;padding:1em 0}canvas{width:100%;display:block}figure{position:relative;margin:1em 0;box-shadow:0 4px 16px #0002}figure:after{content:'';position:absolute;inset:6.25% 4.1667%;border:1px dashed #c34742;pointer-events:none}.zoom{overflow:auto}.zoom figure{width:1800px}textarea{min-height:6rem}option{color:black;background:white}:focus-visible{outline:4px solid #287bfd;outline-offset:3px}
 @font-face{font-family:Limelight;src:url(limelight.woff2)}@font-face{font-family:Abril;src:url(abril-fatface.woff2)}.Press h1{font-family:Limelight;font-weight:400}
 @media(min-width:820px){.Press main{display:grid;grid-template-columns:19rem 1fr;gap:0 2rem}.Press header,.Press #status,.Press footer{grid-column:1/-1}.Press #form{align-self:start;gap:.2em}.Press #out{min-width:0;margin-top:1em}.Odd #out{display:grid;grid-template-columns:1fr 1fr;column-gap:1rem}.Odd #out>:not(article){grid-column:1/-1}.Trade #out{max-width:50rem;margin:auto}.Trade article{border-left:6px solid #328576}.Crag #form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.Moto article{background:repeating-linear-gradient(135deg,#242730 0 14px,#262932 14px 28px)}}
-</style><body class=Crag><main><header><small>Sheffield / The Foundry</small><h1>Crag to Café</h1></header>
+:root {--soft:color-mix(in srgb,var(--ink) 18%,var(--bg));--fg2:var(--ink)}
+*{min-width:0}
+header{border:0;display:grid;grid-template-columns:1fr min(42%,360px);align-items:center;gap:.7rem;padding:14px 1.5%;margin:0 0 18px}
+header h1{font-size:clamp(36px,5.1vw,69px);text-wrap:balance;letter-spacing:-.044em;margin:5px 0}
+header .scene{width:100%;display:block}
+button,a,input,select,summary{touch-action:manipulation}
+small,header small,summary{letter-spacing:.055em;font-size:.76rem;line-height:1.5}
+h2{font-size:clamp(1.45rem,3vw,2rem);line-height:1.13;letter-spacing:-.025em;text-wrap:balance}
+article{padding:clamp(1rem,2.2vw,1.7rem)}
+article>small:first-child{display:block}
+button,input,select,textarea,a{line-height:1.35}
+a{border:0;background:none;padding:.6em .6em .6em 0;text-decoration-thickness:1px;text-underline-offset:.22em;font-size:.92rem}
+button,a{transition:background-color .15s,color .15s}
+details{padding:0;margin:.5rem 0 0;border:none;border-top:1px solid var(--soft);border-radius:0}
+summary{min-height:44px;padding:.8rem .1rem;cursor:pointer;font-weight:bold;font-family:ui-monospace,monospace}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+input,select,textarea{font-size:16px;min-height:46px;max-width:100%}
+label{font-size:.9rem;line-height:1.3}
+input[type=date],input[type=time]{appearance:none;min-width:0}
+button{min-height:44px}
+#status{font-size:.82rem;line-height:1.5;padding:.8em 0}
+#form{margin:0 0 1rem;gap:.6em}
+footer{font-size:.87rem;padding:1em 0;margin:1em 0}
+.mini{font-size:.88rem}
+button[disabled]{opacity:.55;cursor:default}
+meter,progress{width:100%;height:12px;accent-color:currentColor}
+.row{gap:.65rem}
+.stash{border:0;display:inline-block;min-height:auto}
+.hide{display:none}
+@media(max-width:760px){header{grid-template-columns:minmax(0,1fr) 32%;padding:9px 0}header .scene{width:100%}header h1{font-size:clamp(1.78rem,7.6vw,2.6rem)}header small{font-size:.68rem}main:not(#app){padding:4vw}article{padding:16px}header{margin-bottom:12px}body{font-size:1rem}}
+@media(max-width:430px){#form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.36em .7em}#form label{font:600 .85rem/1.22 system-ui;letter-spacing:0}#form input,#form select{margin-top:.25rem;padding:.6rem .4rem}#form label:has(input[type=date]),#form label:has(input[type=text]),#form button{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+#form select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-repeat:no-repeat;background-position:calc(100% - 14px) 50%,calc(100% - 9px) 50%;background-size:5px 5px;padding-right:1.48rem;min-height:46px}
+body button:focus-visible,body a:focus-visible{outline-offset:2px}
+@media(max-width:375px){article h2{font-size:1.4rem}.a3 article{padding:28px 17px 19px}.a3 section label{flex-basis:125px}.a5 section form{flex-wrap:wrap}#form label:nth-last-child(1):nth-child(odd){grid-column:1/-1}}
+a,summary,button,select,input{min-height:44px}
+#app :is(input,textarea,select){margin-right:0}
+#app article a{padding:.68rem .46rem .68rem 0}
+#app article a:hover{background:none;color:inherit;text-decoration-thickness:2px}
+#out article a,footer a{min-height:44px}
+html{scroll-padding-block:2rem}
+@media (forced-colors:active){:focus-visible{outline:3px solid Highlight!important}button[aria-pressed=true]{outline:2px solid Highlight}}
+@media print{header svg{max-height:64px}body,body main,section,article{color:black!important;background:white!important}article{break-inside:avoid}footer{display:none}}
+header{border-bottom:2px solid #385244}.Crag h2{font-weight:850}.Crag #form{border:0;background:#e3e9ce;padding:.9rem;border-radius:.7rem}
+.Crag article{background:#fffcf0;border:1px solid #bbcab4;border-top:6px solid #43634f}.Crag mark{background:#ffbf7f;border-radius:10px}
+.Crag label{font-family:system-ui;letter-spacing:0}.Crag button{background:#305440;color:white}.Crag select,.Crag input{background:#f9f8e9;border:1px solid #637860}
+.Crag .rail{background:#244936;color:white;border-radius:12px;padding:1rem}.Crag .rail button{background:#f7ba7a;color:#213528}
+.Crag .approach{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.7rem;margin-top:.8rem;padding:0}
+ .Crag .approach strong{display:block;font-weight:950;color:#ffd08a;font-size:clamp(1rem,4vw,1.6rem)}
+ .Crag .approach div{border-top:3px dotted #7aa991;padding-top:.45rem}
+ .Crag .approach div:before{content:'';display:block;height:11px;width:15px;border-radius:40% 45% 20% 45%;background:#ffb25e;transform:rotate(-22deg);margin-top:-14px;margin-bottom:6px}
+ .Crag article mark{font-weight:700}.Crag article h2{margin-bottom:.4rem}
+ .Crag .rail button{margin-top:.7rem}.Crag .rail{margin-bottom:1rem}
+ .Crag article .saved{background:#efb172;color:#132b22}
+ .Crag #form label{display:grid;grid-template-rows:auto 1fr;align-items:end}.Crag #form label select{margin-bottom:0}.Crag .approach{margin:.72rem 0}.Crag .rail{padding:1rem 1rem .42rem}
+  .Crag article label{display:block}.Crag article label select{margin-bottom:0}
+  @media(max-width:470px){.Crag #form{gap:.65rem}.Crag #form input{margin-bottom:0}.Crag article h2{font-size:1.7rem}.Crag .grid{gap:.4rem}.Crag #out>h2{margin-top:.2rem}}#form select,#form input{min-height:46px}#form label{line-height:1.3}#out a{min-height:44px}#out article small{line-height:1.46}#out button[aria-pressed=true]{outline-offset:2px}</style><body class=Crag><main><header><div><small>Sheffield / The Foundry</small><h1>Crag to Café</h1></div><svg class="scene" aria-hidden="true" viewBox="0 0 320 128"><path d="M4 125L49 14L121 2L198 36L135 112Z" fill="#688068" stroke="none" stroke-width="1"/><path d="M49 14L121 2L91 72L5 126Z" fill="#324f49" stroke="none" stroke-width="1"/><path d="M91 72L198 36L126 126Z" fill="#95a88c" stroke="none" stroke-width="1"/><g transform="translate(47 105) rotate(0)"><path d="M-8 0L-3 -6L7 -4L12 1L1 6Z" fill="#fc9653" stroke="none" stroke-width="1"/><circle cx="0" cy="0" r="1.6" fill="#152634"/></g><g transform="translate(105 88) rotate(25)"><path d="M-8 0L-3 -6L7 -4L12 1L1 6Z" fill="#fc9653" stroke="none" stroke-width="1"/><circle cx="0" cy="0" r="1.6" fill="#152634"/></g><g transform="translate(87 61) rotate(50)"><path d="M-8 0L-3 -6L7 -4L12 1L1 6Z" fill="#fc9653" stroke="none" stroke-width="1"/><circle cx="0" cy="0" r="1.6" fill="#152634"/></g><g transform="translate(141 48) rotate(75)"><path d="M-8 0L-3 -6L7 -4L12 1L1 6Z" fill="#fc9653" stroke="none" stroke-width="1"/><circle cx="0" cy="0" r="1.6" fill="#152634"/></g><g transform="translate(101 24) rotate(100)"><path d="M-8 0L-3 -6L7 -4L12 1L1 6Z" fill="#fc9653" stroke="none" stroke-width="1"/><circle cx="0" cy="0" r="1.6" fill="#152634"/></g><g transform="translate(151 98) rotate(125)"><path d="M-8 0L-3 -6L7 -4L12 1L1 6Z" fill="#e6d1aa" stroke="none" stroke-width="1"/><circle cx="0" cy="0" r="1.6" fill="#152634"/></g><g transform="translate(63 34) rotate(150)"><path d="M-8 0L-3 -6L7 -4L12 1L1 6Z" fill="#e6d1aa" stroke="none" stroke-width="1"/><circle cx="0" cy="0" r="1.6" fill="#152634"/></g><g transform="translate(197 55) rotate(0)"><path d="M66 12Q121 8 80 42H65" fill="none" stroke="#ed6b45" stroke-width="7"/><rect x="0" y="0" width="76" height="61" fill="#ee764d" rx="13"/><rect x="-2" y="-2" width="80" height="8" fill="#2f4d48" rx="3"/><path d="M8 44L25 20L33 31L41 17L68 44Z" fill="#ffedc2" stroke="none" stroke-width="1"/><path d="M37 -14Q24 -21 39 -32T38 -52M54 -15Q44 -21 52 -32" fill="none" stroke="#365747" stroke-width="3"/></g></svg></header>
 <div id="status" role=status>Reading the collection…</div><section id="form"></section><section id="out" aria-live="polite"></section><footer></footer></main>
 <script>const app="Crag";
 const fallback={"date": "2026-12-21", "links": [["Setting calendar", "https://www.foundryclimbing.com/setting-dates"], ["Grades", "https://www.foundryclimbing.com/the-climbing"], ["Opening times", "https://www.foundryclimbing.com/location-opening-times-accessibility"], ["Kitchen hours", "https://www.riversidesheffield.co.uk/food"], ["Reset archive", "https://foundryclimbing.blogspot.com/2011/09/"], ["Walk to Riverside", "https://www.google.com/maps/dir/?api=1&origin=45+Mowbray+Street+Sheffield&destination=Riverside+Kelham+Sheffield&travelmode=walking"], ["Wave report", "https://foundryclimbing.blogspot.com/2009/02/complete-reset-of-wave-bleaustone.html"], ["Slab report", "https://foundryclimbing.blogspot.com/2009/02/slab-reset.html"], ["Food service", "https://cutleryworks.co.uk/plan-a-visit/"], ["Walk to Cutlery Works", "https://www.google.com/maps/dir/?api=1&origin=45+Mowbray+Street+Sheffield&destination=Cutlery+Works+Sheffield&travelmode=walking"]], "rows": [["Main wall", "Lead", "2026-12-21", "2026-12-22", "f4–8b"], ["Upstairs", "Bouldering", "2027-01-07", "2027-01-08", "F5–7C+"], ["Wave", "Bouldering", "2027-01-21", "2027-01-22", "F5–7C+"]]};const $=q=>document.querySelector(q),form=$('#form'),out=$('#out'),statusBox=$('#status'),key='local-'+app
 let s={},rows,links,stamp,backup=false
-try{s=JSON.parse(localStorage.getItem(key))||{}}catch{}
-function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{statusBox.textContent='Storage unavailable • session only'}}
+// Keep stale tabs from replacing a newer saved version. Read the actual
+// bytes again before writing, even when storage events have been delayed.
+const deviceSave=(()=>{
+ const baseline=new Map()
+ let blocked=false
+ function read(id){
+  const raw=localStorage.getItem(id)
+  baseline.set(id,raw)
+  return raw
+ }
+ function current(){
+  if(blocked)return false
+  for(const [id,raw] of baseline){
+   if(localStorage.getItem(id)===raw)continue
+   blocked=true
+   const bar=document.createElement('section')
+   bar.id='otherDeviceSave'
+   bar.setAttribute('role','status')
+   bar.setAttribute('aria-label','Save conflict')
+   bar.style.cssText='position:sticky;top:0;z-index:50;display:flex;flex-flow:row nowrap;align-items:center;gap:10px;padding:10px;background:#fff1ce;color:#352218;border-bottom:2px solid #a26935;font:15px/1.35 system-ui;letter-spacing:normal;grid-column:1/-1'
+   const message=document.createElement('span')
+   message.textContent='Another tab saved changes. Edits here are temporary. Copy what you need before reloading.'
+   const restore=document.createElement('button')
+   restore.type='button'
+   restore.style.cssText='min-height:44px;border:none;background:#492f24;color:#fff4dc;font:600 15px/1.25 system-ui;padding:8px 12px;border-radius:5px;flex:0 0 90px'
+   restore.textContent='Load latest'
+   restore.onclick=()=>location.reload()
+   bar.append(message,restore)
+   document.body.prepend(bar)
+   const status=document.getElementById('save')
+   if(status?.tagName==='SPAN')status.textContent='This tab only'
+   const info=document.getElementById('status')
+   if(info?.textContent.includes('Saved on this device'))info.textContent=info.textContent.replace('Saved on this device','This tab only')
+   return false
+  }
+  return true
+ }
+ function write(id,value){
+  if(!baseline.has(id))throw Error('Storage unavailable')
+  if(!current())return false
+  if(value!==baseline.get(id))localStorage.setItem(id,value)
+  baseline.set(id,value)
+  return true
+ }
+ function check(event){
+  if(event.key&&!baseline.has(event.key))return
+  try{current()}catch{} // Each app already handles denied storage.
+ }
+ addEventListener('storage',check)
+ addEventListener('pageshow',check)
+ return {read,write,get blocked(){return blocked}}
+})()
+
+try{s=JSON.parse(deviceSave.read(key))||{}}catch{}
+if(!s||Array.isArray(s)||typeof s!=='object')s={}
+let storageOK=false
+function save(){try{storageOK=deviceSave.write(key,JSON.stringify(s))}catch{storageOK=false}banner()}
 const esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
 const link=i=>`<a href="${links[i][1]}" target="_blank" rel="noopener noreferrer">${links[i][0]} ↗</a>`
 function field(k,title,v,opts,attrs=''){
@@ -20,12 +131,12 @@ const btn=(id,t)=>`<button id="${id}">${t}</button>`,clock=n=>String(Math.floor(
 function share(t){out.insertAdjacentHTML('beforeend',btn('copy','Copy plan')+'<div id="note" role=status></div>');$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(t);$('#note').textContent='Plan copied'}catch{$('#note').innerHTML='<textarea aria-label="Plan">'+esc(t)+'</textarea>'}}}
 function refresh(){save();draw()}
 form.onchange=e=>{s[e.target.name]=e.target.value;refresh()}
-function banner(){statusBox.textContent=(backup?'Source unavailable • bundled copy • ':navigator.onLine?'':'Offline • ')+stamp+' UTC extract'+(Date.now()-Date.parse(stamp)>86400000*14?' • Older than two weeks. Recheck sources.':'')+' · Saved on this device'}
+function banner(){statusBox.textContent=(backup?'Source unavailable • bundled copy • ':navigator.onLine?'':'Offline • ')+stamp+' · edition'+(Date.now()-Date.parse(stamp)>86400000*14?' • Older than two weeks. Recheck sources.':'')+(storageOK&&!deviceSave.blocked?' · Saved on this device':' · Session only')}
 async function start(){
- if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{})
- try{let r=await fetch('records.json',{cache:'no-store'});if(!r.ok)throw Error();let d=await r.json();if(!d.rows?.length||!d.links?.length)throw Error();({rows,links,date:stamp}=d)}
+ if('serviceWorker'in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('./sw.js').catch(()=>{})
+ try{let abort=new AbortController(),limit=setTimeout(()=>abort.abort(),4000);let r=await fetch('records.json',{cache:'no-store',signal:abort.signal});if(!r.ok)throw Error();let d=await r.json();clearTimeout(limit);if(!Array.isArray(d.rows)||!d.rows.length||!d.rows.every(r=>Array.isArray(r)&&fallback.rows.some(ex=>ex.length===r.length&&r.every((v,j)=>typeof v===typeof ex[j]&&Array.isArray(v)===Array.isArray(ex[j]))))||!Array.isArray(d.links)||d.links.length<fallback.links.length||!d.links.every(l=>Array.isArray(l)&&typeof l[0]==='string'&&typeof l[1]==='string'&&/^https?:/.test(l[1])&&!/[<>"\x00-\x1f]/.test(l[1])))throw Error();({rows,links,date:stamp}=d)}
  catch{backup=true;({rows,links,date:stamp}=fallback)}
- banner();window.onoffline=banner;window.ononline=()=>location.reload()
+ banner();window.onoffline=banner;window.ononline=banner
  $('footer').innerHTML='<details><summary>Sources & recovery</summary>'+links.map((_,i)=>link(i)).join(' · ')+'<p>Dated selection. Check original listings for changes. Reconnect and reload to retry.</p></details>'
  init();refresh()
 }
@@ -33,9 +144,27 @@ function init(){
  form.innerHTML=field('day','Session date','2027-01-09','date')+field('start','Start','15:30','time')+field('len','Climb minutes',120,[60,90,120,150,180])+field('walk','Walk minutes',20,[15,20,25,30,40])+field('stop','Dinner','Best fit',['Best fit','Riverside Kelham','Cutlery Works'])+field('style','Discipline','Either',['Either','Lead','Bouldering'])+field('grade','Target band','Any',['Any','f4–5','f6–7','f8','F5–6','F7','F8'])
 }
 function fresh(date,day,done){let age=(Date.parse(day)-Date.parse(date))/86400000;return done&&age>=0&&age<=14}
+function shiftStart(time){
+ s.start=time;form.querySelector('[name=start]').value=time;refresh()
+}
+function guide(choices,begin,open,gym,food,arrival,end){
+ if(!s.day||!s.start)return '<p class=rail>Enter both a session date and a start time.</p>'
+ if(['12-25','12-26','01-01'].includes(s.day.slice(5)))return '<p class=rail>Holiday exception · check the venue before choosing a time.</p>'
+ if(gym&&food)return '<div class=rail><div class=approach><div><strong>'+s.start+'</strong>Climb</div><div><strong>'+clock(end)+'</strong>Walk</div><div><strong>'+clock(arrival)+'</strong>Dinner</div></div></div>'
+ const slots=[]
+ for(let at=600;at+Number(s.len)<=open;at+=15){
+  const eat=at+Number(s.len)+Number(s.walk)
+  if(choices.some(o=>eat>=o[1]&&eat+15<=o[2]))slots.push(at)
+ }
+ if(!slots.length)return '<p class=rail>No start fits these hours. Try another venue or shorten the climb.</p>'
+ const best=slots.sort((a,b)=>Math.abs(a-begin)-Math.abs(b-begin))[0]
+ return '<div class=rail>Nearest start that fits both stops <button id=shift onclick="shiftStart(this.dataset.time)" data-time="'+clock(best)+'">Use '+clock(best)+'</button></div>'
+}
+
 function draw(){
+ if(!s.day||!s.start){out.textContent='Choose both a session date and a start time.';return}
  let d=new Date(s.day+'T12:00Z').getUTCDay(),begin=mins(s.start),end=begin+Number(s.len),arrival=end+Number(s.walk),open=d===0||d===6?1080:1320
- let gym=begin>=600&&end<=open&&!['12-25','12-26','01-01'].includes(s.day.slice(5))
+ let gym=!!s.day&&begin>=600&&end<=open&&!['12-25','12-26','01-01'].includes(s.day.slice(5))
  let options=[['Riverside Kelham',d===0?690:960,d===0?1200:1260,3,5],['Cutlery Works',600,d===5||d===6?1320:1260,8,9]]
  let fits=([name,start,close])=>arrival>=start&&arrival+15<=close
  let choices=options.filter(o=>s.stop==='Best fit'||o[0]===s.stop).sort((a,b)=>Number(fits(b))-Number(fits(a))||b[2]-a[2])
@@ -43,13 +172,14 @@ function draw(){
  let meals=choices.map(o=>'<p><b>'+o[0]+'</b> · '+(fits(o)?'order by '+clock(o[2])+' ('+(o[2]-arrival)+' min spare)':o[2]?'outside '+clock(o[1])+'–'+clock(o[2])+' with buffer':'closed')+'<br>'+link(o[3])+' '+link(o[4])+'</p>').join('')
  const confirmed=wall=>fresh(s['done'+wall],s.day,true)&&(!s['band'+wall]||s['band'+wall]==='Unknown'||s.grade==='Any'||s['band'+wall]===s.grade)
  let set=rows.filter(([wall,type])=>(s.style==='Either'||type===s.style)&&(!fresh(s['done'+wall],s.day,true)||confirmed(wall))&&(s.grade==='Any'||s.grade!=='F8'&&s.grade[0]===(type==='Lead'?'f':'F'))).sort((a,b)=>Number(confirmed(b[0]))-Number(confirmed(a[0]))||Number(!!s[b[0]])-Number(!!s[a[0]])||Math.abs(Date.parse(a[3])-Date.parse(s.day))-Math.abs(Date.parse(b[3])-Date.parse(s.day)))
- out.innerHTML=`<small>The Foundry · 45 Mowbray St</small><h2>${!gym?'Outside gym hours':!food?'Kitchen misses this slot':'Dinner fits · '+clock(arrival)}</h2><p>Finish ${clock(end)} · ${s.walk} min estimated walk per option · allow 15 min to order. Dinner service only. Most spare time first. Check holiday hours. ${link(2)}</p>${meals}<p>Fresh first, then followed walls, then closest setting date. Lowercase f for routes, uppercase F for boulders. Centre ranges only. Confirm wall grades and completion with staff.</p><div class="grid">`+set.map(([wall,type,a,b,g],i)=>{
+ out.innerHTML=`<small>The Foundry · 45 Mowbray St</small><h2>${!gym?'Outside gym hours':!food?'Kitchen misses this slot':'Dinner fits · '+clock(arrival)}</h2>${guide(choices,begin,open,gym,food,arrival,end)}<p>${Number.isFinite(end)?'Finish '+clock(end):'Select a start time'} · ${s.walk} min estimated walk per option · allow 15 min to order. Dinner service only. Later closing times first when both fit. Check holiday hours. ${link(2)}</p>${meals}<p>Fresh first, then followed walls, then closest setting date. Lowercase f for routes, uppercase F for boulders. Centre ranges only. Confirm wall grades and completion with staff.</p><div class="grid">`+set.map(([wall,type,a,b,g],i)=>{
  let ok=confirmed(wall),bands=type==='Lead'?['Unknown','f4–5','f6–7','f8']:['Unknown','F5–6','F7']
- return `<article><mark>${ok?'Fresh · your confirmation':'Planned only'}</mark><h2>${wall}</h2>${type} · ${g}<p>${a} → ${b}</p>${link(0)} ${link(1)}${btn('w'+i,s[wall]?'Following ✓':'Follow wall')}<label>Staff-confirmed reset date<input type=date max="${new Date().toISOString().slice(0,10)}" id="d${i}" value="${s['done'+wall]||''}"></label><label>Band confirmed on this set<select id="b${i}">${bands.map(b=>'<option '+(s['band'+wall]===b?'selected':'')+'>'+b+'</option>').join('')}</select></label></article>`
+ return `<article><mark>${ok?'Fresh · your confirmation':'Planned only'}</mark><h2>${wall}</h2>${type} · ${g}<p>${a} → ${b}</p>${link(0)} ${link(1)}${btn('w'+i,s[wall]?'Following ✓':'Follow wall')}<label>Staff-confirmed reset date<input type=date max="${new Date().toISOString().slice(0,10)}" id="d${i}" value="${esc(s['done'+wall]||'')}"></label><label>Band confirmed on this set<select id="b${i}">${bands.map(b=>'<option '+(s['band'+wall]===b?'selected':'')+'>'+b+'</option>').join('')}</select></label></article>`
  }).join('')+'</div>'+(set.length?'':'No grade match.')+'<details><summary>Completed resets · expired</summary><p>3 Feb 2009 • Wave and Bleaustone, over 60 problems across both walls, Font 3–7C+. '+link(6)+'</p><p>19 Feb 2009 • slab beside Crag X, 5–6b. '+link(7)+'</p></details><p>Fresh for 14 days. Excluded • Wave circuits reported reset by 1 Sep 2011. The 7 Oct notice was prospective. '+link(4)+'</p>'
  set.forEach(([wall],i)=>{
- $('#w'+i).onclick=()=>{s[wall]=!s[wall];refresh();$('#w0').focus()}
- $('#b'+i).onchange=e=>{s['band'+wall]=e.target.value;refresh();$('#b'+i)?.focus()}
+ $('#w'+i).classList.toggle('saved',!!s[wall])
+ $('#w'+i).onclick=()=>{s[wall]=!s[wall];refresh();Array.from(out.querySelectorAll('article')).find(el=>el.querySelector('h2').textContent===wall)?.querySelector('button')?.focus({preventScroll:true})}
+ $('#b'+i).onchange=e=>{s['band'+wall]=e.target.value;refresh();Array.from(out.querySelectorAll('article')).find(el=>el.querySelector('h2').textContent===wall)?.querySelector('select')?.focus({preventScroll:true})}
  $('#d'+i).onchange=e=>{if(e.target.reportValidity()){s['done'+wall]=e.target.value;s['band'+wall]='Unknown';refresh()}}
  })
  if(gym&&food&&set.length)share('The Foundry '+s.day+' '+s.start+'–'+clock(end)+' • '+set[0][0]+' (check reset and grades) → '+choices[0][0]+' '+clock(arrival)+' '+links[choices[0][4]][1])

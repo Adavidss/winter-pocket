@@ -2,23 +2,27 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="apple-touch-icon" sizes="180x180" href="touch.png"><title>Birds in the Light</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><script src="portable.js"></script>
+<link rel="icon" sizes="180x180" type="image/png" href="touch.png"><meta name="theme-color" content="#173d30"><link rel="apple-touch-icon" sizes="180x180" href="touch.png"><title>Birds in the Light</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><script src="portable.js"></script>
 <link rel="stylesheet" href="style.css">
 <main>
-<header><h1>Birds in the Light</h1>
+<link rel="stylesheet" href="edition.css">
+<header><div class="signature"><small>NORTH CAROLINA</small><h1>Birds in the Light</h1></div>
 <div class="row"><label>NC region <select id="place"><option>Chapel Hill</option><option>Asheville</option><option>Wilmington</option></select></label><button id="undo" disabled>Undo</button></div></header>
-<p id="error" role="alert"></p>
+<p id="error" role="alert"></p><p id="storage" role="status"></p>
 <div id="view" hidden>
 <div class="row"><span class="tag">Choose a bird <span id="position"></span></span><div id="nav"><button id="prev" aria-label="Previous bird">←</button><button id="next" aria-label="Next bird">→</button></div></div>
 <div id="birds" role="group" aria-label="Birds"></div>
 <div class="columns">
 <section>
 
-<h2 id="title"></h2>
-<div id="scientific"></div>
+<div id="species"><div><h2 id="title"></h2><div id="scientific"></div></div>
+<button id="expand" aria-haspopup="dialog" aria-label="See full portrait"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M16 16L23 23M6 10H14M10 6V14"/></svg>View</button></div>
 <div id="duet"><button id="peakMonth" hidden></button><button id="hold"></button><span id="reference"></span><button id="restoreBird">Return</button></div><div class="period">Regional reports · 2020–25</div><div id="chart"></div>
-<div class="row monthRow"><span id="monthReport" aria-live="polite">Tap a month to compare all six portraits</span><button id="clearMonth" hidden>Clear month</button></div>
+<div class="row monthRow"><span id="monthReport" aria-live="polite">Tap a month to compare all six portraits</span><button id="thisMonth">This month</button><button id="clearMonth" hidden>Clear month</button></div>
 <div id="summary" role="status"></div>
+<div id="atlas" hidden>
+<div id="atlasMonth"></div><div id="regionCounts" role="group" aria-labelledby="atlasMonth"></div>
+</div>
 <p>Within 20 km, pooled by month. Effort varies. Reports don’t predict sightings.</p>
 <small id="records"></small>
 </section>
@@ -30,6 +34,9 @@
 <input type="range" min="0" max="23" id="hour" aria-label="Local hour">
 <div class="row" id="ticks"></div>
 <div id="edges"></div>
+<div id="sessions" aria-label="Daylight hours" role="group">
+<button id="morning"></button><button id="evening"></button>
+</div>
 <p id="forecast"></p>
 <div class="row"><button id="retry">Check updates</button><button id="reset">Reset all</button></div>
 </section>
@@ -38,6 +45,12 @@
 <p><a href="https://www.inaturalist.org/pages/developers">iNaturalist</a> observation histograms by calendar month, Jan 2020 through Dec 2025. Saved December 2026. Photo frames crop to fit. For personal, noncommercial use.</p>
 <p>Cloud cover and sunrise / sunset from <a href="https://open-meteo.com/">Open-Meteo</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, requested when opened. Local solar elevation uses approximate NOAA equations for the city center, ignoring terrain and obstructions. Times are Eastern, first occurrence for repeated hours.</p></details>
 </div>
-</main>
+<dialog id="plate" aria-labelledby="plateName">
+<div class="row"><small id="plateIndex"></small><button id="closePlate" autofocus>Close</button></div>
+<div id="photoMount"><img id="fullPhoto" alt=""><span id="photoError" hidden>Photo unavailable</span></div>
+<h2 id="plateName"></h2><div id="plateLatin"></div>
+<div id="creditLine"></div>
+<div id="plateNav"><button id="prevPlate">← Previous</button><button id="nextPlate">Next →</button></div>
+</dialog></main>
 <script src="main.js"></script>
 </html>

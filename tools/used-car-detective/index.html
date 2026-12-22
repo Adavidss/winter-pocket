@@ -1,5 +1,6 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel="apple-touch-icon" sizes="180x180" href="touch.png"><title>Used Car Detective</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><script src="portable.js"></script><link rel=stylesheet href=style.css>
-<main><header><h1>Used Car Detective</h1><button id=undo>Undo</button><button id=reset>Reset</button></header>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel="icon" sizes="180x180" type="image/png" href="touch.png"><meta name="theme-color" content="#122d41"><link rel="apple-touch-icon" sizes="180x180" href="touch.png"><title>Used Car Detective</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><script src="portable.js"></script><link rel=stylesheet href=style.css>
+<main><link rel="stylesheet" href="edition.css">
+<header><div class="signature"><small>RECALL FILES</small><h1>Used Car Detective</h1></div><button id=undo>Undo</button><button id=reset>Reset</button></header>
 <form id=query><label>Make<input id=make required maxlength=65></label><label>Model<input id=model required maxlength=90 list=models></label><datalist id=models></datalist><label>Year A<input id=a required pattern="[0-9]{4}" inputmode=numeric></label><label>Year B<input id=b required pattern="[0-9]{4}" inputmode=numeric></label><button class=primary>Compare</button></form>
 <div class=tools><button id=choose>Find models</button><button id=watch></button><button id=refresh>Refresh</button></div><div id=options role=status></div>
 <div id=layout><aside><section id=diagram>

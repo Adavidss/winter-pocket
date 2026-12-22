@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel="apple-touch-icon" sizes="180x180" href="touch.png"><title>Meet in the Middle</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><style>:root{--ink:#50206c;--bg:#fff0ee;--pop:#f9b1a5}*{box-sizing:border-box;min-width:0}body{margin:auto;padding:3vw;max-width:1190px;background:var(--bg);color:var(--ink);font:1rem/1.5 system-ui;overflow-wrap:anywhere}
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel="icon" sizes="180x180" type="image/png" href="touch.png"><meta name="theme-color" content="#481937"><link rel="apple-touch-icon" sizes="180x180" href="touch.png"><title>Meet in the Middle</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><style>:root{--ink:#50206c;--bg:#fff0ee;--pop:#f9b1a5}*{box-sizing:border-box;min-width:0}body{margin:auto;padding:3vw;max-width:1190px;background:var(--bg);color:var(--ink);font:1rem/1.5 system-ui;overflow-wrap:anywhere}
 header,.row{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}header{border-bottom:3px solid;padding:1rem 0 1.5rem;margin-bottom:1.4rem;gap:1.3rem}
 h1,h2,h3,p{margin:.4em 0}h1{font-size:clamp(2rem,5vw,4.6rem);letter-spacing:-.055em;line-height:1;margin:0 0 .15em}.brand{font-size:4rem;background:var(--pop);width:1.45em;text-align:center;border-radius:50%;line-height:1.45}
 main{display:grid;grid-template-columns:minmax(240px,29%) 1fr;gap:2vw;align-items:start}
@@ -13,10 +13,118 @@ img,svg,canvas{max-width:100%}canvas{image-rendering:pixelated;touch-action:none
 .a6 .row label{flex:1 1 136px}
 select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 16px) 50%,calc(100% - 10px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:1.7em;min-height:46px}
 input,button,a{min-height:44px}.a7 section label,.a2 section label{flex-basis:190px}
-</style><body class=a7><header><div class=brand aria-hidden=true>◐</div><div><h1>Meet in the Middle</h1>Two favorites, one double vote.</div></header><main id=app>Opening saved workspace…</main><footer><span id=health></span> · <span id=save></span> <button id=retry>Check again</button><p id=msg role=status></p></footer><script>const $=id=>document.getElementById(id),app=$('app'),key='studio2/'+document.title
+:root {--soft:color-mix(in srgb,var(--ink) 18%,var(--bg));--fg2:var(--ink)}
+*{min-width:0}
+header{border:0;display:grid;grid-template-columns:1fr min(42%,360px);align-items:center;gap:.7rem;padding:14px 1.5%;margin:0 0 18px}
+header h1{font-size:clamp(36px,5.1vw,69px);text-wrap:balance;letter-spacing:-.044em;margin:5px 0}
+header .scene{width:100%;display:block}
+button,a,input,select,summary{touch-action:manipulation}
+small,header small,summary{letter-spacing:.055em;font-size:.76rem;line-height:1.5}
+h2{font-size:clamp(1.45rem,3vw,2rem);line-height:1.13;letter-spacing:-.025em;text-wrap:balance}
+article{padding:clamp(1rem,2.2vw,1.7rem)}
+article>small:first-child{display:block}
+button,input,select,textarea,a{line-height:1.35}
+a{border:0;background:none;padding:.6em .6em .6em 0;text-decoration-thickness:1px;text-underline-offset:.22em;font-size:.92rem}
+button,a{transition:background-color .15s,color .15s}
+details{padding:0;margin:.5rem 0 0;border:none;border-top:1px solid var(--soft);border-radius:0}
+summary{min-height:44px;padding:.8rem .1rem;cursor:pointer;font-weight:bold;font-family:ui-monospace,monospace}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+input,select,textarea{font-size:16px;min-height:46px;max-width:100%}
+label{font-size:.9rem;line-height:1.3}
+input[type=date],input[type=time]{appearance:none;min-width:0}
+button{min-height:44px}
+#status{font-size:.82rem;line-height:1.5;padding:.8em 0}
+#form{margin:0 0 1rem;gap:.6em}
+footer{font-size:.87rem;padding:1em 0;margin:1em 0}
+.mini{font-size:.88rem}
+button[disabled]{opacity:.55;cursor:default}
+meter,progress{width:100%;height:12px;accent-color:currentColor}
+.row{gap:.65rem}
+.stash{border:0;display:inline-block;min-height:auto}
+.hide{display:none}
+@media(max-width:760px){header{grid-template-columns:minmax(0,1fr) 32%;padding:9px 0}header .scene{width:100%}header h1{font-size:clamp(1.78rem,7.6vw,2.6rem)}header small{font-size:.68rem}main:not(#app){padding:4vw}article{padding:16px}header{margin-bottom:12px}body{font-size:1rem}}
+@media(max-width:430px){#form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.36em .7em}#form label{font:600 .85rem/1.22 system-ui;letter-spacing:0}#form input,#form select{margin-top:.25rem;padding:.6rem .4rem}#form label:has(input[type=date]),#form label:has(input[type=text]),#form button{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+#form select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-repeat:no-repeat;background-position:calc(100% - 14px) 50%,calc(100% - 9px) 50%;background-size:5px 5px;padding-right:1.48rem;min-height:46px}
+body button:focus-visible,body a:focus-visible{outline-offset:2px}
+@media(max-width:375px){article h2{font-size:1.4rem}.a3 article{padding:28px 17px 19px}.a3 section label{flex-basis:125px}.a5 section form{flex-wrap:wrap}#form label:nth-last-child(1):nth-child(odd){grid-column:1/-1}}
+a,summary,button,select,input{min-height:44px}
+#app :is(input,textarea,select){margin-right:0}
+#app article a{padding:.68rem .46rem .68rem 0}
+#app article a:hover{background:none;color:inherit;text-decoration-thickness:2px}
+#out article a,footer a{min-height:44px}
+html{scroll-padding-block:2rem}
+@media (forced-colors:active){:focus-visible{outline:3px solid Highlight!important}button[aria-pressed=true]{outline:2px solid Highlight}}
+@media print{header svg{max-height:64px}body,body main,section,article{color:black!important;background:white!important}article{break-inside:avoid}footer{display:none}}
+body{--ink:#421d39;--bg:#fff4e6;--pop:#f7d5c3}
+.a7 h2,.a7 h1{font-family:Georgia;font-weight:normal}
+.a7 section{border-radius:1.6rem 1.6rem 0 0;border-bottom:4px double currentColor}
+.a7 article{background:radial-gradient(circle at 100% 30px,var(--bg) 8px,transparent 9px),radial-gradient(circle at 0% 30px,var(--bg) 8px,transparent 9px),#f6e5cf;border:0;border-radius:8px}
+.a7 article>small{border-bottom:1px dashed;padding-bottom:10px;text-align:center;font-family:ui-monospace,monospace}.a7 button{border-radius:2rem;background:#512040;color:#fff9df}
+.a7 button[aria-pressed=true]{background:#fff9df;color:#421d39}
+@media(max-width:740px){.a7 section{display:grid;grid-template-columns:1fr 1fr;gap:0 .7rem}.a7 section label{margin:.25rem 0}.a7 section label:last-of-type{grid-column:1/-1}}
+.a7 .matinee{border-block:1px dashed;padding:.6rem .4rem;display:flex;gap:.45rem;align-items:center;flex-wrap:wrap}.a7 .matinee b{font:normal 1.5rem Georgia;flex-basis:100%}.a7 .matinee button{padding:.6rem;font-size:.85rem}
+ .a7 article[data-picked=true]{background:#f9cb95;box-shadow:inset 0 0 0 2px #b26737}
+ .a7 .route{display:flex;align-items:center;justify-content:center;gap:9px;margin:1rem auto;font-size:.78rem}.a7 .route b{flex:auto;display:grid;align-items:center;justify-items:center;text-align:center;padding:.4rem .6rem;border:1px solid #9b654f;border-radius:.7rem;background:#fff0db;min-height:3.3rem}.a7 .route i{display:block;font-style:normal;font-size:1.45rem}
+ .a7 .wide p{font-size:.91rem}.a7 article a{font-size:.85rem}
+ .a7 .matinee:empty{display:none}.a7 .route{margin:.65rem 0}.a7 #app .results{gap:.45rem .8rem}.a7 .results .wide{margin-bottom:.7rem}.a7 #app button:hover{background:#381630;color:white}.a7 .route b{font-size:.85rem}.a7 .route{gap:5px}</style><body class=a7><header><div><small>Movie night · Double vote</small><h1>Meet in the Middle</h1></div><svg class="scene" aria-hidden="true" viewBox="0 0 320 128"><g transform="translate(163 65) rotate(-8)"><rect x="-134" y="-41" width="268" height="82" fill="#451c3d" rx="9"/><rect x="-128" y="-36" width="9" height="6" fill="#ffedc2" rx="1"/><rect x="-128" y="30" width="9" height="6" fill="#ffedc2" rx="1"/><rect x="-113" y="-36" width="9" height="6" fill="#ffedc2" rx="1"/><rect x="-113" y="30" width="9" height="6" fill="#ffedc2" rx="1"/><rect x="-98" y="-36" width="9" height="6" fill="#ffedc2" rx="1"/><rect x="-98" y="30" width="9" height="6" fill="#ffedc2" rx="1"/><rect x="-83" y="-36" width="9" height="6" fill="#ffedc2" rx="1"/><rect x="-83" y="30" width="9" height="6" fill="#ffedc2" rx="1"/><rect x="-68" y="-36" width="9" height="6" fill="#ffedc2" rx="1"/><rect x="-68" y="30" width="9" height="6" fill="#ffedc2" rx="1"/><rect x="-53" y="-36" width="9" height="6" fill="#ffedc2" rx="1"/><rect x="-53" y="30" width="9" height="6" fill="#ffedc2" rx="1"/><rect x="-38" y="-36" width="9" height="6" fill="#ffedc2" rx="1"/><rect x="-38" y="30" width="9" height="6" fill="#ffedc2" rx="1"/><rect x="-23" y="-36" width="9" height="6" fill="#ffedc2" rx="1"/><rect x="-23" y="30" width="9" height="6" fill="#ffedc2" rx="1"/><rect x="-8" y="-36" width="9" height="6" fill="#ffedc2" rx="1"/><rect x="-8" y="30" width="9" height="6" fill="#ffedc2" rx="1"/><rect x="7" y="-36" width="9" height="6" fill="#ffedc2" rx="1"/><rect x="7" y="30" width="9" height="6" fill="#ffedc2" rx="1"/><rect x="22" y="-36" width="9" height="6" fill="#ffedc2" rx="1"/><rect x="22" y="30" width="9" height="6" fill="#ffedc2" rx="1"/><rect x="37" y="-36" width="9" height="6" fill="#ffedc2" rx="1"/><rect x="37" y="30" width="9" height="6" fill="#ffedc2" rx="1"/><rect x="52" y="-36" width="9" height="6" fill="#ffedc2" rx="1"/><rect x="52" y="30" width="9" height="6" fill="#ffedc2" rx="1"/><rect x="67" y="-36" width="9" height="6" fill="#ffedc2" rx="1"/><rect x="67" y="30" width="9" height="6" fill="#ffedc2" rx="1"/><rect x="82" y="-36" width="9" height="6" fill="#ffedc2" rx="1"/><rect x="82" y="30" width="9" height="6" fill="#ffedc2" rx="1"/><rect x="97" y="-36" width="9" height="6" fill="#ffedc2" rx="1"/><rect x="97" y="30" width="9" height="6" fill="#ffedc2" rx="1"/><rect x="112" y="-36" width="9" height="6" fill="#ffedc2" rx="1"/><rect x="112" y="30" width="9" height="6" fill="#ffedc2" rx="1"/><circle cx="-33" cy="0" r="29" fill="#f37a59"/><circle cx="8" cy="0" r="29" fill="#e9b151"/><path d="M-12 -20Q6 0 -12 20Q-30 0 -12 -20Z" fill="#ffedc2" stroke="none" stroke-width="1"/><text x="62" y="5" font-family="monospace" font-size="14" fill="#ffedc2" font-weight="bold">2 / 2</text><rect x="-117" y="-20" width="1" height="40" fill="#efb6ae" rx="0"/><rect x="-114" y="-20" width="2" height="40" fill="#efb6ae" rx="0"/><rect x="-111" y="-20" width="1" height="40" fill="#efb6ae" rx="0"/><rect x="-108" y="-20" width="2" height="40" fill="#efb6ae" rx="0"/><rect x="-105" y="-20" width="1" height="40" fill="#efb6ae" rx="0"/><rect x="-102" y="-20" width="2" height="40" fill="#efb6ae" rx="0"/><rect x="-99" y="-20" width="1" height="40" fill="#efb6ae" rx="0"/><rect x="-96" y="-20" width="2" height="40" fill="#efb6ae" rx="0"/><rect x="-93" y="-20" width="1" height="40" fill="#efb6ae" rx="0"/><rect x="-90" y="-20" width="2" height="40" fill="#efb6ae" rx="0"/><rect x="-87" y="-20" width="1" height="40" fill="#efb6ae" rx="0"/><rect x="-84" y="-20" width="2" height="40" fill="#efb6ae" rx="0"/><rect x="-81" y="-20" width="1" height="40" fill="#efb6ae" rx="0"/><rect x="-78" y="-20" width="2" height="40" fill="#efb6ae" rx="0"/><rect x="-75" y="-20" width="1" height="40" fill="#efb6ae" rx="0"/><rect x="-72" y="-20" width="2" height="40" fill="#efb6ae" rx="0"/><rect x="-69" y="-20" width="1" height="40" fill="#efb6ae" rx="0"/><rect x="-66" y="-20" width="2" height="40" fill="#efb6ae" rx="0"/></g></svg></header><main id=app>Opening saved workspace…</main><footer><span id=health></span> · <span id=save></span> <button id=retry>Check again</button><p id=msg role=status></p></footer><script>const $=id=>document.getElementById(id),app=$('app'),key='studio2/'+document.title
 let s={}
-try{s=JSON.parse(localStorage.getItem(key)||'{}')}catch{}
-function save(){try{localStorage.setItem(key,JSON.stringify(s));$('save').textContent='Saved on this device'}catch{$('save').textContent='Storage unavailable • session only'}}
+// Keep stale tabs from replacing a newer saved version. Read the actual
+// bytes again before writing, even when storage events have been delayed.
+const deviceSave=(()=>{
+ const baseline=new Map()
+ let blocked=false
+ function read(id){
+  const raw=localStorage.getItem(id)
+  baseline.set(id,raw)
+  return raw
+ }
+ function current(){
+  if(blocked)return false
+  for(const [id,raw] of baseline){
+   if(localStorage.getItem(id)===raw)continue
+   blocked=true
+   const bar=document.createElement('section')
+   bar.id='otherDeviceSave'
+   bar.setAttribute('role','status')
+   bar.setAttribute('aria-label','Save conflict')
+   bar.style.cssText='position:sticky;top:0;z-index:50;display:flex;flex-flow:row nowrap;align-items:center;gap:10px;padding:10px;background:#fff1ce;color:#352218;border-bottom:2px solid #a26935;font:15px/1.35 system-ui;letter-spacing:normal;grid-column:1/-1'
+   const message=document.createElement('span')
+   message.textContent='Another tab saved changes. Edits here are temporary. Copy what you need before reloading.'
+   const restore=document.createElement('button')
+   restore.type='button'
+   restore.style.cssText='min-height:44px;border:none;background:#492f24;color:#fff4dc;font:600 15px/1.25 system-ui;padding:8px 12px;border-radius:5px;flex:0 0 90px'
+   restore.textContent='Load latest'
+   restore.onclick=()=>location.reload()
+   bar.append(message,restore)
+   document.body.prepend(bar)
+   const status=document.getElementById('save')
+   if(status?.tagName==='SPAN')status.textContent='This tab only'
+   const info=document.getElementById('status')
+   if(info?.textContent.includes('Saved on this device'))info.textContent=info.textContent.replace('Saved on this device','This tab only')
+   return false
+  }
+  return true
+ }
+ function write(id,value){
+  if(!baseline.has(id))throw Error('Storage unavailable')
+  if(!current())return false
+  if(value!==baseline.get(id))localStorage.setItem(id,value)
+  baseline.set(id,value)
+  return true
+ }
+ function check(event){
+  if(event.key&&!baseline.has(event.key))return
+  try{current()}catch{} // Each app already handles denied storage.
+ }
+ addEventListener('storage',check)
+ addEventListener('pageshow',check)
+ return {read,write,get blocked(){return blocked}}
+})()
+
+try{s=JSON.parse(deviceSave.read(key)||'{}')}catch{}
+if(!s||Array.isArray(s)||typeof s!=='object')s={}
+function save(){try{$('save').textContent=deviceSave.write(key,JSON.stringify(s))?'Saved on this device':'This tab only'}catch{$('save').textContent='Storage unavailable • session only'}}
 function check(){
  const h=$('health');h.textContent='Checking edition…'
  fetch('stamp.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
@@ -30,17 +138,24 @@ const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll
 const btn=(label,code,on=false)=>`<button aria-pressed="${on}" onclick="${code}">${label}</button>`
 const link=(label,url)=>`<a target="_blank" rel="noopener noreferrer" href="${esc(url)}">${esc(label)} ↗</a>`
 const pick=(k,label,items)=>`<label>${label}<select id="${k}" onchange="set('${k}',this.value)">${items.map(x=>`<option ${s[k]==x?'selected':''}>${esc(x)}</option>`).join('')}</select></label>`
-const num=(k,label,d,min=0,max=9999)=>`<label>${label}<input id="${k}" type=number min=${min} max=${max} value="${s[k]??=d}" onchange="set('${k}',Math.max(${min},Math.min(${max},Math.round(+this.value))))"></label>`
+const num=(k,label,d,min=0,max=9999)=>`<label>${label}<input id="${k}" type=number min=${min} max=${max} value="${esc(s[k]??=d)}" onchange="set('${k}',Math.max(${min},Math.min(${max},Math.round(+this.value))))"></label>`
 function set(k,v){s[k]=v;render()}
-function toggle(k,x){let a=s[k]||[];set(k,a.includes(x)?a.filter(y=>y!==x):[...a,x])}
+function toggle(k,x){if(k==='list'){if(s.list.length===3&&!s.list.includes(x)){const first=films[s.list[0]][0];if(!window.confirm('Replace '+first+' in the shortlist?'))return}s.tonight=null}let a=s[k]||[];set(k,a.includes(x)?a.filter(y=>y!==x):[...a,x])}
 const empty='<article>No matches. Widen a filter or change your starting point.</article>'
 function show(controls,result){
+ let openPanels=new Set(Array.from(app.querySelectorAll('details[open]'),d=>(d.closest('article')?.querySelector('h2')?.textContent||'')+d.querySelector('summary').textContent))
  let el=document.activeElement,id=el.id,t=el.getAttribute('onclick')
  app.innerHTML='<section>'+controls+'</section><div class=results>'+ (result||empty)+'</div>'
+ for(let d of app.querySelectorAll('details'))if(openPanels.has((d.closest('article')?.querySelector('h2')?.textContent||'')+d.querySelector('summary').textContent))d.open=true
  let next=id?$(id):t&&Array.from(app.querySelectorAll('button')).find(b=>b.getAttribute('onclick')===t)
  next?.focus({preventScroll:true});save()
 }
-function draft(t){return '<label>Editable draft<textarea id=draft rows=7>'+esc(t)+'</textarea></label>'+btn('Copy draft',"navigator.clipboard.writeText($('draft').value).then(()=>$('msg').textContent='Copied').catch(()=>$('draft').select())")}
+async function copyDraft(field){
+ const el=$(field)
+ try{await navigator.clipboard.writeText(el.value);el.parentElement.querySelector('output').textContent='Copied'}
+ catch{el.focus();el.select();el.parentElement.querySelector('output').textContent='Select Copy to finish'}
+}
+function draft(t){return '<label>Editable draft<textarea id=draft rows=5>'+esc(t)+'</textarea><output aria-live=polite></output></label>'+btn('Copy draft',"copyDraft('draft')")}
 
 const favorites={
  'Apollo 13':['Tom Hanks','rescue','teamwork','space'],
@@ -61,11 +176,23 @@ const films=[
 ]
 s.a??='Apollo 13';s.b??='Finding Nemo';s.list??=[];s.region??='Choose region';s.service??='Any offer'
 function bridge(a,b,tags){
- if(a===b)return
+ if(a===b||!Array.isArray(favorites[a])||!Array.isArray(favorites[b]))return
  let connections=x=>favorites[x].filter(t=>tags.includes(t)),l=connections(a),r=connections(b)
  let pair=l.flatMap(x=>r.filter(y=>y!==x).map(y=>[x,y])).sort((p,q)=>p.filter(t=>['animation','Pixar'].includes(t)).length-q.filter(t=>['animation','Pixar'].includes(t)).length)[0]
  if(pair)return {pair,score:l.length+r.length+2*Math.min(l.length,r.length),counts:[l.length,r.length]}
 }
+function pickTonight(){
+ const choices=s.list.filter(i=>document.querySelector('[data-film="'+i+'"]'))
+ if(!choices.length)return
+ const available=choices.filter(i=>i!==s.tonight);s.tonight=available[Math.floor(Math.random()*available.length)]??choices[0]
+ render()
+}
+function decision(viz){
+ const ids=viz.map(x=>x.i).filter(i=>s.list.includes(i))
+ const saved=s.list.filter(i=>!ids.includes(i))
+ return '<div class=matinee>'+(saved.length?'<span>'+saved.length+' outside these filters · saved</span>':'')+(ids.length>1?btn('Draw a ticket','pickTonight()'):'')+(ids.includes(s.tonight)?'<b>Tonight · '+films[s.tonight][0]+'</b> '+(s.cap-films[s.tonight][1])+' min left':'')+'</div>'
+}
+
 function render(){
  s.list=s.list.slice(-3)
  let controls=pick('a','First favorite',Object.keys(favorites))+pick('b','Second favorite',Object.keys(favorites))+num('cap','Minutes together',120,1,500)+pick('region','Watching in',['Choose region','US','UK'])+pick('service','Watch via',['Any offer','Disney+','Hulu','Apple TV rental'])
@@ -74,10 +201,10 @@ function render(){
  if(!fit||time>s.cap||s.service!=='Any offer'&&(!region||!offers.includes(s.service)))return
  let url='https://www.justwatch.com/'+s.region.toLowerCase()+'/movie/'+(us&&i===2?'toy-story-3-3d':us&&i===4?'monsters-incorporated':slug)
  let reasons=s.a+' → '+fit.pair[0]+' • '+s.b+' → '+fit.pair[1],selected=s.list.includes(i)
- return {i,score:fit.score,line:name+' ('+time+' min) • '+reasons+' • '+s.region+' '+(s.service==='Any offer'?offers.join(' or '):s.service)+' '+url,html:'<article><small>'+time+' min · '+fit.score+' points</small><h2>'+name+'</h2><p>'+reasons+'</p><p>'+fit.counts.join(' + ')+' shared credits or themes, plus twice the smaller count.</p>'+ (region?'<p>'+provider+' subscription · Apple TV rental</p>'+link('Watch options • '+s.region,url):'Choose a region for offers. ')+(us&&i===1?link('Hulu listing','https://www.hulu.com/movie/toy-story-2-55bb8618-baac-449e-9f63-f402f41371a2'):'')+link('Pixar','https://www.pixar.com/'+slug)+'<br>'+btn(selected?'Remove':'Shortlist',"toggle('list',"+i+")",selected)+'</article>'}
+ return {i,score:fit.score,line:name+' ('+time+' min) • '+reasons+' • '+s.region+' '+(s.service==='Any offer'?offers.join(' or '):s.service)+' '+url,html:'<article data-film='+i+' data-picked="'+(selected&&s.tonight===i)+'"><small>'+time+' min · '+fit.score+' points</small><h2>'+name+'</h2><div class=route><b>'+esc(s.a)+'<br>'+esc(fit.pair[0])+'</b><i aria-hidden=true>+</i><b>'+esc(s.b)+'<br>'+esc(fit.pair[1])+'</b></div><p>'+fit.counts.join(' + ')+' shared credits or themes, plus twice the smaller count.</p>'+ (region?'<p>'+provider+' subscription · Apple TV rental</p>'+link('Watch options • '+s.region,url):'Choose a region for offers. ')+(us&&i===1?link('Hulu listing','https://www.hulu.com/movie/toy-story-2-55bb8618-baac-449e-9f63-f402f41371a2'):'')+link('Pixar','https://www.pixar.com/'+slug)+'<br>'+btn(selected?'Remove':'Shortlist',"toggle('list',"+i+")",selected)+'</article>'}
  }).filter(Boolean).sort((a,b)=>b.score-a.score)
- s.list=s.list.filter(i=>rows.some(r=>r.i===i)).slice(-3)
- show(controls,(rows.length?'<div class=wide><small>Pixar collection · '+s.list.length+' / 3 selected</small><p>JustWatch snapshot • confirm offers before watching. Toy Story 4 uses a conservative 100 minutes.</p>'+btn('Pick top three',"set('list',["+rows.slice(0,3).map(r=>r.i)+"])")+(regionReady()?draft(rows.filter(r=>s.list.includes(r.i)).map(r=>r.line).join('\n\n')):'Choose a region and three films to share.')+'</div>':'')+rows.map(r=>r.html).join(''))
+ const visible=s.list.filter(i=>rows.some(r=>r.i===i))
+ show(controls,(rows.length?'<div class=wide><small>Pixar collection · '+visible.length+' / 3 selected</small><p>JustWatch snapshot • confirm offers before watching. Toy Story 4 uses a conservative 100 minutes.</p>'+btn(s.list.length?'Replace with top three':'Pick top three',"set('list',["+rows.slice(0,3).map(r=>r.i)+"])") +decision(rows)+(regionReady()&&visible.length===3?draft(rows.filter(r=>s.list.includes(r.i)).map(r=>r.line).join('\n\n')):'Choose a region and three films to share.')+'</div>':'')+rows.map(r=>r.html).join('')+(!rows.length?'<article>'+(s.a===s.b?'Choose a different second favorite.':s.service!=='Any offer'&&s.region==='Choose region'?'Choose a region for this provider.':'Try allowing more time or another provider.')+'</article>':''))
 }
 function regionReady(){return s.list.length===3&&s.region!=='Choose region'}
 

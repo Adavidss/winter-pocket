@@ -55,6 +55,8 @@ function cue(sym){
 function render(){
   const {a,i,b,trail}=state,p=words.get(a),q=words.get(b)
   $('word').value=base(a)
+  $('practiceHint').textContent=''
+  for(const item of $('studies').children)item.setAttribute('aria-pressed',item.dataset.pair===a+' '+b)
   $('undo').disabled=!historyStack.length
   $('pron').textContent=variants.get(base(a)).length>1?'Choose a pronunciation of “'+base(a)+'”':'Pronunciation'
   $('variants').replaceChildren()
@@ -153,18 +155,35 @@ async function load(){
   $('word').disabled=document.querySelector('form button').disabled=true
   $('status').textContent='Opening dictionary…'
   try{
-    const r=await fetch('dictionary.txt',{cache:'no-store',signal:AbortSignal.timeout(15000)})
-    if(!r.ok)throw Error()
-    const lines=(await r.text()).trim().split('\n')
+    const lines=(await loadArchive()).trim().split('\n')
     const [date,hash,count]=lines.shift().split(' ')
     if(lines.length!==Number(count)||lines.length<135000)throw Error()
+    let block=performance.now()
     for(const line of lines){
+      if(words.size%1024===0&&performance.now()-block>20){
+        $('status').textContent='Opening dictionary… '+Math.floor(words.size*100/lines.length)+'%'
+        await new Promise(resolve=>setTimeout(resolve,0))
+        block=performance.now()
+      }
       const [id,...p]=line.split(' ')
       words.set(id,p);add(variants,base(id),id)
     }
     if(words.size!==lines.length)throw Error()
     $('revision').textContent=(Date.now()-Date.parse(date)>31*86400000?'Refresh due · ':'')+'Checked '+date.slice(0,10)+' UTC · '+count+' entries · '+hash.slice(0,8)+' · '
     initial=selection('read',1,'red')
+    const studies=[['ship','sheep','Vowel length and quality'],['thin','sin','Tongue placement'],['fan','van','Voicing'],['rice','lice','R and L'],['bat','bad','Final consonant'],['write','right','Same sounds, different spelling']]
+    $('studies').replaceChildren()
+    for(const [a,b,note] of studies){
+     const p=words.get(a),q=words.get(b)
+     if(!p||!q||p.length!==q.length)continue
+     const i=Math.max(0,p.findIndex((s,j)=>s!==q[j]))
+     if(!candidates(a,i).includes(b))continue
+     const chip=btn($('studies'),a+' / '+b,false,()=>{
+       change(selection(a,i,b))
+       $('practiceHint').textContent=note+' · '+(p[i]===q[i]?'Both use the same pronunciation.':cue(p[i])+' → '+cue(q[i]))
+     })
+     chip.dataset.pair=a+' '+b
+    }
     $('lab').hidden=false
     change(initial)
     $('word').disabled=document.querySelector('form button').disabled=false
@@ -175,3 +194,19 @@ async function load(){
   }
 }
 $('retry').onclick=load
+
+async function loadArchive(){
+ async function payload(name){
+  const res=await fetch(name+'?v=aa7f9ea1fb41',{signal:AbortSignal.timeout(15000)})
+  if(!res.ok)throw Error('Missing data')
+  return res
+ }
+ if(typeof DecompressionStream==='function'){
+  try{
+   const res=await payload('fast.bin')
+   const bytes=await new Response(res.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
+   if(bytes.byteLength===3618290)return new TextDecoder('utf-8',{fatal:true}).decode(bytes)
+  }catch{}
+ }
+ return (await payload('dictionary.txt')).text()
+}

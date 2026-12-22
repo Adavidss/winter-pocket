@@ -1,3 +1,37 @@
+'use strict'
+// Keep tabs and the in-world player from replacing one another's saved work.
+// Accesses only keys read by this product. Never enumerates the host's storage.
+const notebook=(()=>{
+ const seen=new Map()
+ let prompt
+ function getItem(k){
+   const raw=localStorage.getItem(k)
+   if(!seen.has(k))seen.set(k,raw)
+   return raw
+ }
+ function write(k,value){
+   const now=localStorage.getItem(k)
+   if(now!==value&&seen.has(k)&&now!==seen.get(k)){
+     if(!prompt){
+       prompt=document.createElement('dialog')
+       prompt.className='conflict'
+       prompt.setAttribute('aria-labelledby','conflictTitle')
+       prompt.innerHTML='<h2 id="conflictTitle">Another window saved changes</h2><p>This window still has your version. New edits here won’t replace the other copy. Keep this window open to copy your edits or reload to open the newer save.</p><form method="dialog"><button>Keep this view</button> <button type="button">Reload newer save</button></form>'
+       document.body.append(prompt)
+       prompt.querySelector('button[type=button]').onclick=()=>location.reload()
+       prompt.showModal()
+     }
+     throw new Error('Save changed in another window')
+   }
+   if(now!==value){
+     if(value===null)localStorage.removeItem(k)
+     else localStorage.setItem(k,value)
+   }
+   seen.set(k,value)
+ }
+ return {getItem,setItem:(k,v)=>write(k,String(v)),removeItem:k=>write(k,null)}
+})()
+
 const $=id=>document.getElementById(id), put=(id,t)=>$(id).textContent=t
 const rows=window.catalog?.rows||[], stores=window.shops?.rows||[]
 const money=n=>'$'+(n/100).toFixed(2)
@@ -8,9 +42,37 @@ const exact=r=>r[2]+' · '+r[3]+' · '+r[4]+' proof'+(r[5]?' · '+r[5]:'')+(r[8]
 const fallback={gid:'manual',city:'Atlanta',state:'GA'}
 const initial=()=>({row:rows.find(r=>r[1]==='0139B')||rows.find(r=>!r[8]),stop:stores[0]||fallback,trail:[],quote:'',fuel:false,values:['8','12','3.5'],log:[]})
 let state=initial(),undo=[],current,stop,total
-try{state=JSON.parse(localStorage.roadbook||'null')||state}catch{put('warning','Local history unavailable.')}
+
+function openSession(){
+ const key='roadbook'
+ const fallback=initial()
+ let raw=null,alt=key+'.recovered'
+ try{
+   raw=notebook.getItem(key)
+   if(raw===null)return [key,fallback]
+   const data=JSON.parse(raw)
+   if(accept(data))return [key,data]
+ }catch{}
+ function accept(t){return t&&(Array.isArray(t.trail)&&Array.isArray(t.values)&&typeof t.stop?.city==='string'&&
+     (!t.row||Array.isArray(t.row))&&Array.isArray(t.log)&&t.log.every(q=>typeof q?.date==='string'&&typeof q.key==='string'&&Number.isFinite(q.cents)))}
+ function notice(msg){
+   const p=document.createElement('p')
+   p.setAttribute('role','status');p.textContent=msg
+   p.style.cssText='padding:12px;margin:8px 0;background:#fff1cb;color:#442912;font:15px/1.4 system-ui'
+   document.querySelector('header').after(p)
+ }
+ if(raw===null){notice('Storage blocked. Changes last for this visit.');return [key,fallback]}
+ try{
+   const v=JSON.parse(notebook.getItem(alt))
+   if(accept(v))return [alt,v]
+ }catch{}
+ notice('An older save could not be read. It has been left untouched. New changes use a separate save.')
+ return [alt,fallback]
+}
+const [storageAddress,restored]=openSession()
+state=restored
 function persist(){
- try{localStorage.roadbook=JSON.stringify(state)}catch{put('warning','Unable to save on this device.')}
+ try{notebook.setItem(storageAddress,JSON.stringify(state))}catch{put('warning','Unable to save on this device.')}
 }
 function change(fn){
  undo.push(JSON.stringify(state)); if(undo.length>50)undo.shift()
@@ -28,6 +90,9 @@ function calculate(){
  put('ceiling',enabled&&current&&Number.isFinite(fuel)?(fuel>=current[6]?'Fuel alone reaches the Oregon price.':'Shelf price to match Oregon after fuel · '+money(current[6]-fuel)):'')
  $('price').setAttribute('aria-invalid',String(!valid&&!!($('price').validity.badInput||state.quote)))
  $('save').disabled=!valid||!Number.isFinite(total)||!state.row
+ const duplicate=state.log.some(e=>state.row&&e.key===identity(state.row)&&e.date===today()&&e.city===stop.city+', '+stop.state&&(!e.merchant||e.merchant===stop.name)&&e.cents===cents&&e.total===total)
+ $('save').disabled=$('save').disabled||duplicate
+ put('save',duplicate?'Quote recorded today':'Save quote')
  const box=$('meter')
  box.replaceChildren()
  if(current&&valid&&Number.isFinite(total)){
@@ -85,15 +150,25 @@ function render(){
  $('historyList').replaceChildren()
  const entries=state.log.filter(e=>r&&e.key===identity(r))
  if(!entries.length) put('historyList','No saved quotes for this bottle yet.')
+ if(entries.length){
+  const low=entries.reduce((best,e)=>e.cents<best.cents?e:best)
+  const summary=document.createElement('div');summary.className='lowest'
+  summary.textContent='Lowest shelf price · '+money(low.cents)+' in '+low.city+' · '+date(low.date)
+  $('historyList').append(summary)
+ }
  for(const e of entries){
   const p=document.createElement('p')
-  p.textContent=date(e.date)+' · '+e.city+' · '+money(e.cents)+(e.total!==e.cents?' ('+money(e.total)+' with fuel)':'')+(e.list?' · OR '+money(e.list)+' on '+date(e.edition):'')
+  p.textContent=date(e.date)+' · '+(e.merchant?e.merchant+' · ':'')+e.city+' · '+money(e.cents)+(e.total!==e.cents?' ('+money(e.total)+' with fuel)':'')+(e.list?' · OR '+money(e.list)+' on '+date(e.edition):'')
   const reuse=document.createElement('button')
   reuse.textContent='Use '+money(e.cents)
   reuse.onclick=()=>{
    change(()=>state.quote=(e.cents/100).toFixed(2))
    $('price').focus()
   }
+  const remove=document.createElement('button')
+  remove.textContent='Remove';remove.setAttribute('aria-label','Remove '+money(e.cents)+' quote in '+e.city+' on '+date(e.date))
+  remove.onclick=()=>change(()=>{state.log=state.log.filter(item=>item!==e)})
+  p.append(remove)
   p.prepend(reuse)
   $('historyList').append(p)
  }
@@ -123,9 +198,9 @@ inputs.forEach(i=>i.oninput=()=>{state.values=inputs.map(j=>j.value);calculate()
 $('undo').onclick=()=>{state=JSON.parse(undo.pop());render()}
 $('reset').onclick=()=>change(()=>state={...initial(),log:state.log})
 $('save').onclick=()=>change(()=>{
- state.log.unshift({date:today(),key:identity(state.row),city:stop.city+', '+stop.state,cents:Math.round(Number(state.quote)*100),total,list:current?.[6],edition:current?.[7]})
+ state.log.unshift({date:today(),key:identity(state.row),merchant:stop.name||'',city:stop.city+', '+stop.state,cents:Math.round(Number(state.quote)*100),total,list:current?.[6],edition:current?.[7]})
 })
-$('back').onclick=()=>change(()=>{state.stop=state.trail.pop();state.fuel=false})
+$('back').onclick=()=>change(()=>{state.stop=state.trail.pop();state.fuel=false;state.quote=''})
 $('copy').onclick=async()=>{
  const name=exact(state.row)
  try{await navigator.clipboard.writeText(name);if(name===exact(state.row))put('notice','Copied '+name)}
@@ -148,7 +223,7 @@ function results(){
  })
 }
 function select(s){
- if(s.gid!==state.stop.gid){state.trail.push(state.stop);state.stop=s;state.fuel=false}
+ if(s.gid!==state.stop.gid){state.trail.push(state.stop);state.stop=s;state.fuel=false;state.quote=''}
 }
 function openDrawer(bottle){
  $('results').replaceChildren()

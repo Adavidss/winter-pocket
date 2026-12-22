@@ -1,148 +1,229 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name=viewport content="width=device-width,initial-scale=1"><link rel="apple-touch-icon" sizes="180x180" href="touch.png"><title>Open House Circuit</title><style>*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--paper);color:var(--ink);font: 1.08rem/1.55 system-ui;overflow-wrap:anywhere}main{max-width:1100px;margin:auto;padding:clamp(16px,4vw,58px)}header{border-top:7px solid;padding:1.6rem 0}small,b{font: bold .84em/1.55 ui-monospace,monospace;letter-spacing:.065em;text-transform:uppercase;color:var(--accent)}h1,h2{font-family:var(--font);line-height:1.06;letter-spacing:-.035em;margin:.3em 0}h1{font-size:clamp(2.5rem,8vw,6rem)}h2{font-size:1.65em}p{margin:.6em 0;max-width:65ch}section,nav,#notice{display:flex;gap:.7rem;flex-wrap:wrap;align-items:end}section{padding:1rem;background:var(--ink);color:var(--paper);border-radius:var(--radius)}label{flex:1 1 160px;display:block;font-weight:600}input,select,textarea,audio{display:block;width:100%;margin-top:.3em}button,input,select,textarea,a,summary{font:inherit;padding:.62em;min-height:46px;border:1px solid;border-radius:var(--radius);max-width:100%}button,summary,a{cursor:pointer;background:transparent;color:inherit}button:hover,a:hover{background:var(--ink);color:var(--paper)}a{display:inline-block;color:var(--accent);margin:3px}#notice{align-items:center;font-size:.92em;padding:1rem 0}#out{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,365px),1fr));gap:1rem}article{padding:clamp(15px,3vw,32px);background:color-mix(in srgb,var(--paper),var(--ink) 5%);border-radius:var(--radius);border-top:3px solid var(--accent)}nav,footer{margin-top:1.5em}*:focus-visible{outline:4px solid #e66500;outline-offset:3px}meter{width:100%;height:1.8em}.wide{grid-column:1/-1}textarea{height:9em}
+<!doctype html><html lang=en><meta charset=utf-8><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name=viewport content="width=device-width,initial-scale=1"><link rel="icon" sizes="180x180" type="image/png" href="touch.png"><meta name="theme-color" content="#123350"><link rel="apple-touch-icon" sizes="180x180" href="touch.png"><title>Open House Circuit</title><style>*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--paper);color:var(--ink);font: 1.08rem/1.55 system-ui;overflow-wrap:anywhere}main{max-width:1100px;margin:auto;padding:clamp(16px,4vw,58px)}header{border-top:7px solid;padding:1.6rem 0}small,b{font: bold .84em/1.55 ui-monospace,monospace;letter-spacing:.065em;text-transform:uppercase;color:var(--accent)}h1,h2{font-family:var(--font);line-height:1.06;letter-spacing:-.035em;margin:.3em 0}h1{font-size:clamp(2.5rem,8vw,6rem)}h2{font-size:1.65em}p{margin:.6em 0;max-width:65ch}section,nav,#notice{display:flex;gap:.7rem;flex-wrap:wrap;align-items:end}section{padding:1rem;background:var(--ink);color:var(--paper);border-radius:var(--radius)}label{flex:1 1 160px;display:block;font-weight:600}input,select,textarea,audio{display:block;width:100%;margin-top:.3em}button,input,select,textarea,a,summary{font:inherit;padding:.62em;min-height:46px;border:1px solid;border-radius:var(--radius);max-width:100%}button,summary,a{cursor:pointer;background:transparent;color:inherit}button:hover,a:hover{background:var(--ink);color:var(--paper)}a{display:inline-block;color:var(--accent);margin:3px}#notice{align-items:center;font-size:.92em;padding:1rem 0}#out{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,365px),1fr));gap:1rem}article{padding:clamp(15px,3vw,32px);background:color-mix(in srgb,var(--paper),var(--ink) 5%);border-radius:var(--radius);border-top:3px solid var(--accent)}nav,footer{margin-top:1.5em}*:focus-visible{outline:4px solid #e66500;outline-offset:3px}meter{width:100%;height:1.8em}.wide{grid-column:1/-1}textarea{height:9em}
 
-@media(max-width:520px){header{padding:1.1em 0}h1{font-size:2.18em}label{flex-basis:100%}section{padding:.85em}.a19 section label{flex-basis:45%}.a19 section label:first-child{flex-basis:100%}#notice{gap:.35em}nav{margin-top:.6em}}
-@media(min-width:900px){.a1 main,.a5 main,.a8 main,.a10 main,.a11 main,.a16 main,.a20 main{display:grid;grid-template-columns:32% 1fr;column-gap:2em;align-items:start}.a1 header,.a5 header,.a8 header,.a10 header,.a11 header,.a16 header,.a20 header,footer{grid-column:1/-1}section{grid-row:2/4;align-content:start}section label{flex-grow:1}#out{grid-column:2}#notice{grid-column:2}}
-.a13 #out{display:block}.a13 #out>button{width:100%;background:#002e94;color:white}.a13 nav{display:block}.a13 a,.a13 button{width:100%}.a0 .bar{display:flex;width:min(90%,330px);gap:4px;margin:1em 0}
-.bar span{flex:1;aspect-ratio:.75;background:#4d2418;border:3px outset #794335}
-.family{text-align:center;margin-bottom:1.3em}
-.family>div{border-top:2px solid;margin-top:12px;display:flex;justify-content:center;gap:.5em;flex-wrap:wrap}
-.family button{margin-top:12px}
-.a7 article b:nth-of-type(2){display:inline-block;background:var(--ink);color:var(--paper);font-size:1.7em;padding:.18em .55em}
-.a7 article meter{margin-top:1em}
-.credit{padding:.8em 0;border-block:1px solid;margin:1.4em 0;color:var(--accent)}
 .window{height:18px;background:#d6c7d6;position:relative}
 .window strong{position:absolute;background:#8d2856;top:0;bottom:0}
-.courts{display:flex;gap:.5em;margin:1em 0;flex-wrap:wrap}
-.courts b{border:4px double;padding:1em}
-.courts.admit b{background:#1b3025;color:#ebf7cb}
-.courts.uncertain b{border-style:dashed}
-.a18 article h2{font-size:2em;font-style:italic}
-.a6 article h2{font-family:system-ui}
-.a6 article b{font-family:ui-monospace,monospace}
-.a12 article h3{font-variant-numeric:tabular-nums;color:#c2cddd}
-.a14 article h2{font-family:serif}
-@media(min-width:900px){.a2 article{display:grid;grid-template-columns:32% 1fr;column-gap:4%}.a2 article p,.a2 article nav{grid-column:2}.a2 article nav{margin-top:.6em}.a14 article{display:grid;grid-template-columns:36% 1fr;gap:1em}.a14 article h2,.a14 article b{grid-column:1}.a14 article p,.a14 article nav,.a14 article a{grid-column:2}.a14 article p{grid-row:1}.a14 article p+p{grid-row:2}.a14 article nav{margin:0}}
-.a20 section details{flex-basis:100%;width:100%}.a20 section details label{margin-top:.6em}.a20 #out .wide button{margin:.25em}
-.a13 #k,.a13 #lead{display:none}.a13 main{display:flex;flex-direction:column}.a13 #notice{order:3}.a13 footer{order:4}.a13 header{padding:.3rem 0}.a13 #out{margin-top:1em}.a13 article{padding:.8em}.a13 article b{text-transform:none;letter-spacing:0;font-family:inherit}
-@media(max-width:520px){.a13 h1{font-size:1.4em}.a13 #controls{padding:.55em;gap:.55em}.a13 label{font-size:.9em}.a13 input,.a13 select{padding:.35em;min-height:50px}.a13 article h2{font-size:1.3em}.a13 #out{margin-top:.6em}.a13 article{padding:.6em}.a13 article b{font-size:.91em}}
-#changes:empty{display:none}#changes{grid-column:1/-1;margin-bottom:1em}.change{display:block;margin:.5rem 0}.change b,.change a{color:inherit}.changes summary{font-weight:700}.a13 #changes{order:2}button[hidden]{display:none!important}
-.a15 .wind{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,7em),1fr));gap:.4em;margin-top:1em}.wind [aria-pressed=true]{background:var(--ink);color:var(--paper);font-weight:700}.a15 article{grid-column:1/-1}.a16 #out aside{padding:1em;border-block:2px solid}.a16 meter{display:block;width:100%;height:1.5em}.a16 #controls details{flex-basis:100%}.a14 .wide button{margin:.2em}
-select{-webkit-appearance:none;appearance:none;background:linear-gradient(45deg,transparent 50%,#242424 50%) right calc(.7em + 7px) center/7px 7px no-repeat,linear-gradient(135deg,#242424 50%,transparent 50%) right .7em center/7px 7px no-repeat #fff;color:#161616;padding-right:1.6em}select:focus-visible{outline-offset:3px}.a13 select{min-height:58px;padding-right:1.5em}@media(forced-colors:active){select{appearance:auto}}
- :root{--paper:#f2edef;--ink:#281f3b;--accent:#8d2856;--font:system-ui;--radius:18px}section label:first-child{flex-basis:100%}#out{grid-template-columns:1fr}article{border-left:8px solid} #tip{color:inherit;text-transform:none;letter-spacing:0;font:inherit;font-size:.9em}#out aside button{margin:4px}.a11 .window{margin-top:.8em}</style><body class="a11"><main><header><small id=k></small><h1>Open House Circuit</h1><p id=lead></p></header><section id=controls></section><div id=notice role=status>Loading local edition…</div><div id=changes></div><div id=out></div><footer><details><summary>Sources &amp; local data</summary><p id=cache></p><button id=refresh>Check local edition</button><p>Compare the latest records in this app folder. This replaces imported records if the edition differs.</p><p id=source></p><p>Local edition · 20 Dec 2026. Check originals for changes. Imports replace this browser’s edition after validation. Use only records you have permission to use.</p><button id=download>Export records</button><label>Import JSON<input type=file accept=".json" id=upload></label><button id=undo hidden>Undo last update</button><button id=restore>Restore edition</button></details></footer></main><script>const cfg={"k": "Saturday / viewing calendar", "lead": "Edit the time windows or paste your Saturday list. The starting Chicago schedule is archived from 19 December 2026.", "source": "Compass archive, Census geocoder, OSRM and \u00a9 OpenStreetMap contributors. Drive times between the three original stops are rounded up. Pasted locations use the manual allowance. Rank by visits, then earliest finish, then least driving. Maximum nine addresses.", "rows": [["2460 W 46th St, Chicago IL", "10:00 | 12:00", "https://www.compass.com/homedetails/2460-W-46th-St-Chicago-IL-60632/1WW7R8_pid/"], ["1738 N Artesian Ave, Chicago IL", "11:00 | 13:00", "https://www.compass.com/homedetails/1738-N-Artesian-Ave-Chicago-IL-60647/1X9PSZ_pid/"], ["4421 W Adams St, Chicago IL", "12:00 | 14:00", "https://www.compass.com/homedetails/4421-W-Adams-St-Chicago-IL-60624/27EPJF_pid/"]], "road": {"addresses": ["2460 W 46th St, Chicago IL", "1738 N Artesian Ave, Chicago IL", "4421 W Adams St, Chicago IL"], "seconds": [[0, 1002.6, 877.6], [1132.9, 0, 643.6], [937.5, 621.1, 0]], "meters": [[0, 12855.7, 12080], [14246, 0, 8149.7], [12006.5, 8087.2, 0]]}, "id": 11, "observed": "2026-12-20"};const $=id=>document.getElementById(id),esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),key='edition/'+document.title;
+select{-webkit-appearance:none;appearance:none;background:linear-gradient(45deg,transparent 50%,#242424 50%) right calc(.7em + 7px) center/7px 7px no-repeat,linear-gradient(135deg,#242424 50%,transparent 50%) right .7em center/7px 7px no-repeat #fff;color:#161616;padding-right:1.6em}#changes:empty{display:none}#changes{grid-column:1/-1;margin-bottom:1em}.change{display:block;margin:.5rem 0}.change b,.change a{color:inherit}.changes summary{font-weight:700}:root{--paper:#f2edef;--ink:#281f3b;--accent:#8d2856;--font:system-ui;--radius:18px}:root{--line:color-mix(in srgb,var(--ink) 20%,transparent);--wash:color-mix(in srgb,var(--ink) 6%,var(--paper));--card:white;--font:Georgia,serif;--radius:8px}
+html{color-scheme:light;scroll-padding-block:18px}
+body{font-size:1rem;line-height:1.52}
+main{padding:clamp(14px,3vw,38px);max-width:1160px;margin:auto}
+header{padding:0 0 18px;border:none;display:grid;gap:7px;align-content:center;text-align:left}
+header small#k{display:block;font:700 .76rem/1.45 ui-monospace,monospace;letter-spacing:.08em}
+header h1{font-size:clamp(2.14rem,6vw,4.2rem);margin:0;text-wrap:balance}
+header p#lead{display:block;font:1rem/1.45 system-ui;margin:0;max-width:53ch}
+.plate{display:block;width:100%;margin:0 0 6px;border-radius:var(--radius)}
+main #controls{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:11px;background:var(--wash);border:1px solid var(--line);color:var(--ink);padding:14px}
+#controls label{font:600 .87rem/1.35 system-ui}
+#controls small,#controls label:first-child,#controls .whole,#controls details,#controls .quick,#controls .wide{grid-column:1/-1}
+#controls input,#controls select,#controls textarea{font:1rem/1.3 system-ui;color:#121c25;background-color:#fff;border:1px solid color-mix(in srgb,var(--ink) 42%,#fff);padding:.55em}
+#controls select{padding-right:32px}
+#controls input[type=time],#controls input[type=date]{padding-inline:.3em}
+#controls textarea{height:7.8em}
+.quick{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+button,a,summary{touch-action:manipulation}
+.quick button,#notice button{font-size:.89rem}
+button,a,summary{border-color:var(--line);padding:.56em .72em;transition:background .16s,color .16s}
+a{font-weight:560;margin:3px 3px 3px 0;text-decoration-thickness:1px;text-underline-offset:3px}
+button:hover,button[aria-pressed=true],a:hover,button:active{background:var(--ink);color:var(--paper)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#notice{padding:12px 0;line-height:1.4;font-size:.84rem;gap:7px}
+#notice>div{display:flex;flex-wrap:wrap;gap:4px}
+#out{align-items:start;gap:14px;counter-reset:ticket}
+article{background:var(--card);border:1px solid var(--line);padding:clamp(15px,2vw,26px);margin:0}
+article h2{margin:.36em 0;font-size:1.66em}
+article h3{font-size:1.15em}
+article>b{font-size:.79em}
+article nav{display:flex;align-items:center;margin-top:12px;gap:6px;border-top:1px solid var(--line);padding-top:10px}
+nav a,nav button{margin:0;font-size:.94em}
+#out aside{padding:.25em 0 .8em}
+#out aside button,.family button{margin:3px 3px 3px 0}
+#out details summary,footer summary{font-weight:650}
+footer{margin-top:2rem;border-top:1px solid var(--line);padding-top:15px}
+footer details{max-width:68ch}
+footer p{font-size:.96rem}
+#controls .quick output{font-size:.9em;flex-basis:100%}
+article .route{padding:.6em 0 .6em 1.6em;border-left:2px dotted var(--accent)}
+article .route li{margin:.45em 0}
+@media(min-width:900px){
+ main:not(.skip){display:grid;grid-template-columns:clamp(275px,29vw,334px) 1fr;gap:18px 32px;align-items:start}
+ main>header{grid-column:1/-1;grid-template-columns:1fr 42%;grid-template-rows:auto auto auto;column-gap:28px;padding-bottom:8px}
+ .plate{grid-column:2;grid-row:1/4;margin:0;align-self:center}
+ #controls{grid-column:1;grid-row:2/6}
+ main>#out,main>#notice,main>#changes{grid-column:2}main>#notice{padding:0}
+ footer{grid-column:1/-1}
+ .a2 article{display:block}
+ .a0 #controls,.a12 #controls,.a9 #controls{grid-column:1/-1;grid-row:auto;grid-template-columns:repeat(4,1fr)}
+ .a0 main>#out,.a0 main>#notice,.a0 main>#changes,.a12 main>#out,.a12 main>#notice,.a12 main>#changes,.a9 main>#out,.a9 main>#notice,.a9 main>#changes{grid-column:1/-1}
+ .a0 #controls label:first-child{grid-column:auto}
+ .a12 #controls label:first-child,.a9 #controls label:first-child{grid-column:span 2}
+ .a9 #controls label:nth-child(2){grid-column:span 2}
+}
+@media(max-width:899px){
+ #controls{margin-bottom:4px}
+ main{max-width:640px}
+ #out{grid-template-columns:1fr}
+}
+@media(max-width:370px){
+ main #controls{padding:10px;gap:8px}
+ #controls label:has([type=date]),#controls label:has([type=date])+label{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{body,main,#out,article,#controls{display:block!important;color:black!important;background:white!important}article{break-inside:avoid}header .plate,footer,button,#notice{display:none!important}}
+body{--paper:#eff4f6;--ink:#123451;--accent:#23587b;--radius:4px;--font:system-ui}
+.plate{border-radius:0}
+#controls label:first-child{grid-column:1/-1}#controls label:last-of-type{grid-column:1/-1}
+article{border-left:4px solid var(--accent)}
+article>b{font:700 1.1rem ui-monospace,monospace}
+.window{background:#e1edf2}.window strong{background:#306a87}
+article h2{font-size:1.36rem}#controls textarea{font:1rem/1.4 ui-monospace,monospace}
+#out aside{border-bottom:2px solid}
+#tip{font: .87rem/1.45 system-ui}
+ body{--line:color-mix(in srgb,var(--ink) 26%,transparent);--wash:color-mix(in srgb,var(--ink) 6%,var(--paper))}
+ #controls [hidden]{display:none}
+ main #controls input::placeholder{color:#51595f}
+ .a2 #controls label,.a0 #controls label:last-of-type,.a5 #controls label:last-of-type,.a11 #controls label:last-of-type{grid-column:1/-1}
+ .a11 #controls label:nth-child(6){grid-column:auto}
+ #controls details{border:0}#controls details summary{font-weight:650}
+ #controls details label{margin:.6em 0}
+ #controls textarea{height:7.9rem}
+ #controls .quick button{min-height:44px}
+ .a13 #notice{order:initial}
+ .a13 #out button{min-height:52px}
+ .a12 #controls .quick{margin-bottom:2px}
+ .a9 #out aside{display:flex;flex-wrap:wrap}
+ @media(min-width:900px){
+ .a12 main #controls label:first-child{grid-column:1/3}
+ .a12 main #controls label:nth-child(2){grid-column:3}
+ .a12 main #controls label:nth-child(3){grid-column:4}
+ .a9 main #controls label:first-child{grid-column:1/3}
+ .a9 main #controls label:nth-child(2){grid-column:3/5}
+ .a0 main #controls label:last-of-type{grid-column:auto}}
+ @media(max-width:899px){
+ .a13 #notice{order:3}
+ .a12 main #controls label:not(:first-child){grid-column:auto}
+ .a12 main #controls{grid-template-columns:2fr 3fr}
+ .a5 main #controls label:last-of-type{grid-column:auto}
+ }
+ .scenarios{display:flex;gap:8px;margin-bottom:1rem}.scenarios span{flex:1;border-left:4px solid var(--accent);padding-left:.5em;background:var(--wash)}.a11 #tip{text-transform:none;letter-spacing:0;font-weight:400;font-family:inherit}
+ #jumpResults{display:none}
+ #out:focus{outline:none}
+ @media(max-width:899px){
+ .a11 #jumpResults,.a3 #jumpResults{display:block;width:100%;background:var(--ink);color:var(--paper);font-weight:700;margin:9px 0}
+ }
+ .quick button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ca6727;outline-offset:3px}
+ .a5 button:focus-visible,.a9 button:focus-visible,.a8 button:focus-visible,.a12 button:focus-visible{outline:3px solid #ffea88}
+
+.scenarios button{flex:1;font-size:.9rem}.scenarios strong{display:block;font-size:1.06rem}
+
+ .jump{border:0;border-radius:0;background:transparent;color:var(--accent);font:600 .92rem system-ui;padding:8px 0}
+ #controls summary{min-height:44px;border-color:transparent;padding:.6em .2em}
+ #controls details{margin:0}
+ #controls details[open]>summary{border-bottom-color:var(--line);margin-bottom:8px}
+ #controls .quick button[aria-pressed=true]{font-weight:650}
+ [hidden]{display:none!important}
+ body #notice {font-variant-numeric:tabular-nums}
+ body #notice div button {font-size:.89rem;min-height:43px}
+ #notice>button[data-action=copy]{min-height:44px;padding:.3em .8em}
+ #notice>div {flex-basis:100%}
+ #out article>nav button[data-action^=save]{flex:1;max-width:100%}
+ #out article>nav button.selected{background:var(--ink);color:var(--paper)}
+ #out article>nav button:focus-visible{outline-offset:1px}
+ #out button:disabled{opacity:.65}
+ @media(max-width:450px){
+ #controls textarea{height:6.7em}
+ #controls input,#controls select{font-size:16px}
+ #controls .quick{column-gap:6px}
+ #controls .quick button{font-size:.9rem;padding:.5em .6em}
+ }
+ @media(min-width:900px){#controls>details{grid-column:1/-1}}
+
+#updateResult:not(:empty){display:block;font-weight:650;margin-bottom:10px}
+
+  .a11 header .plate{box-shadow:4px 4px 0 #9db9cc}
+  .a11 .window{height:18px;margin-top:10px}
+  .a11 #out article{border-left:5px solid var(--accent)}
+  .a11 #out article h2{font-size:1.24rem}
+  .a11 #out article>b{display:inline-block;font-variant-numeric:tabular-nums}
+  .a11 #controls label:has(#delay){grid-column:1/-1}
+  .a11 #controls details{margin:0}
+  .a11 #controls details summary{font-size:.95em}
+  @media(max-width:899px){
+   .a11 header .plate{margin:0 0 8px}
+   .a11 header h1{letter-spacing:-.055em;font-size:clamp(1.82rem,8.5vw,2.7rem)}
+  }
+
+
+ #editView{display:none}
+ #out h2,#notice,#editView,.costline{overflow-wrap:anywhere}
+ #out .costline{font-weight:650;font-size:1.08rem;line-height:1.35}
+ #out .costline strong{font-size:1.35em;font-variant-numeric:tabular-nums}
+ #out .costline small{display:block;color:inherit;letter-spacing:0;font-family:system-ui;font-size:.87rem;line-height:1.45;text-transform:none;font-weight:500}
+ #controls button[aria-expanded=true]{outline-offset:1px}
+ @media(max-width:899px){
+ body main header{gap:5px;padding:0 0 11px}
+ body main header .plate{margin:0 auto 5px;width:min(100%,420px)}
+ body main header h1{font-size:clamp(1.85rem,8vw,3rem)}
+ body main header #lead{font-size:.965rem;line-height:1.4}
+ body main #controls{padding:8px;gap:7px}
+ main #controls:not(.expanded)>.secondary,#controls:not(.expanded)+#jumpResults{display:none}
+ main #controls.expanded+#jumpResults{display:block}
+ main #controls:not(.expanded)>label{grid-column:auto}
+
+ .a0 main #controls:not(.expanded) label,.a10 main #controls:not(.expanded) label{grid-column:1/-1}
+ body main #editView{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;gap:1px 7px;align-items:center;min-width:0;width:100%;text-align:left;padding:8px 10px;min-height:44px;font-weight:650}
+ #editView::after{content:'+';grid-column:2;grid-row:1/3;font-size:1.25rem}
+ #editView[aria-expanded=true]::after{content:'−'}
+ #editView span{font:500 .86rem/1.44 system-ui}
+ #editView span:empty{display:none}
+ body main #notice{padding:7px 0;gap:4px}
+ #notice button{padding-inline:8px}
+ .a4 #controls:not(.expanded) label:has(#arrival),.a4 #controls:not(.expanded) label:has(#visitMinutes){grid-column:auto}
+ #out article{padding:14px}
+ }
+ @media(max-width:360px){body main #controls{padding-inline:7px}}
+
+.a11 .sequence{margin:.45em 0;padding:0;list-style:none}
+.a11 .sequence li{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:10px;border-top:1px solid var(--line)}
+.a11 .sequence li time{font:700 1rem ui-monospace,monospace;color:var(--ink)}
+.a11 .sequence a{padding:.45em 0;border:none;background:none;color:inherit;margin:0;text-align:left}
+.a11 .sequence a:hover{text-decoration:underline;text-decoration-thickness:2px}
+.a11 #privacy{font-size:.9rem}
+.a11 #privacy p{margin:0}.a11 #privacy button{font-size:.9rem}
+.a11 #out article:target{outline:2px solid var(--accent)}
+
+ body main #controls>label:has(#q){grid-column:1/-1}
+ @media(min-width:900px){
+ .a0 main #controls{grid-template-columns:1fr 1fr 2fr}
+ .a0 main #controls>label:has(#q){grid-column:1}
+ .a0 main #controls #quick{grid-column:3;grid-row:1}
+ .a0 main #controls details[open]{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+ .a0 main #controls details[open] summary{grid-column:1/-1}
+ .a9 main #controls>label:has(#q),.a12 main #controls>label:has(#q){grid-column:1/3}
+ .a9 main #controls>label:has(#kind){grid-column:3/5}
+ .a12 main #controls>label:has(#path){grid-column:3}
+ .a12 main #controls>label:has(#zone){grid-column:4}
+ }
+ @media(max-width:899px){
+ body main #controls.expanded+#jumpResults{color:var(--paper);background:var(--ink);font-size:1rem;width:100%}
+ body main #controls.expanded>label:has(#q){grid-column:1/-1}
+ .a0 main #controls.expanded>label:has(#notes){grid-column:1/-1}
+ }
+
+
+ #otherSave{
+  position:fixed;z-index:1000;inset:auto 0 0;margin:0 auto;max-width:690px;
+  background:var(--paper);color:var(--ink);border:2px solid currentColor;
+  padding:10px 14px calc(10px + env(safe-area-inset-bottom));font:500 1rem/1.35 system-ui;
+  overflow:auto;max-height:38vh;max-height:38dvh;overscroll-behavior:contain;
+  display:flex;flex-wrap:wrap;align-items:center;gap:9px
+ }
+ #otherSave span{flex:1 1 220px;overflow-wrap:anywhere}
+ #otherSave button{font-weight:700;color:var(--paper);background:var(--ink);min-height:44px}
+ body:has(#otherSave){padding-bottom:40vh}
+ html:has(#otherSave){scroll-padding-bottom:40vh}
+ @media print{#otherSave{display:none}}
+</style><body class="a11"><main><header><svg class="plate" aria-hidden="true" viewBox="0 0 400 135" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="400" height="135" rx="0" fill="#183c5e"/><rect x="0" y="0" width="1" height="135" rx="0" fill="#315474"/><rect x="20" y="0" width="1" height="135" rx="0" fill="#315474"/><rect x="40" y="0" width="1" height="135" rx="0" fill="#315474"/><rect x="60" y="0" width="1" height="135" rx="0" fill="#315474"/><rect x="80" y="0" width="1" height="135" rx="0" fill="#315474"/><rect x="100" y="0" width="1" height="135" rx="0" fill="#315474"/><rect x="120" y="0" width="1" height="135" rx="0" fill="#315474"/><rect x="140" y="0" width="1" height="135" rx="0" fill="#315474"/><rect x="160" y="0" width="1" height="135" rx="0" fill="#315474"/><rect x="180" y="0" width="1" height="135" rx="0" fill="#315474"/><rect x="200" y="0" width="1" height="135" rx="0" fill="#315474"/><rect x="220" y="0" width="1" height="135" rx="0" fill="#315474"/><rect x="240" y="0" width="1" height="135" rx="0" fill="#315474"/><rect x="260" y="0" width="1" height="135" rx="0" fill="#315474"/><rect x="280" y="0" width="1" height="135" rx="0" fill="#315474"/><rect x="300" y="0" width="1" height="135" rx="0" fill="#315474"/><rect x="320" y="0" width="1" height="135" rx="0" fill="#315474"/><rect x="340" y="0" width="1" height="135" rx="0" fill="#315474"/><rect x="360" y="0" width="1" height="135" rx="0" fill="#315474"/><rect x="380" y="0" width="1" height="135" rx="0" fill="#315474"/><rect x="400" y="0" width="1" height="135" rx="0" fill="#315474"/><rect x="0" y="0" width="400" height="1" rx="0" fill="#315474"/><rect x="0" y="20" width="400" height="1" rx="0" fill="#315474"/><rect x="0" y="40" width="400" height="1" rx="0" fill="#315474"/><rect x="0" y="60" width="400" height="1" rx="0" fill="#315474"/><rect x="0" y="80" width="400" height="1" rx="0" fill="#315474"/><rect x="0" y="100" width="400" height="1" rx="0" fill="#315474"/><rect x="0" y="120" width="400" height="1" rx="0" fill="#315474"/><g transform="translate(40 38) rotate(0) scale(1)"><path d="M0 68V21L43 -4L84 21V68ZM42 -4V68M0 36H84M58 68V50H72V68M5 8V-4H14V12" stroke="#fff1c8" fill="none" stroke-linecap="round" stroke-width="2"/><path d="M13 21h7v10h-7z" stroke="#fff1c8" fill="none" stroke-linecap="round" stroke-width="1.5"/><path d="M24 21h7v10h-7z" stroke="#fff1c8" fill="none" stroke-linecap="round" stroke-width="1.5"/><path d="M52 21h7v10h-7z" stroke="#fff1c8" fill="none" stroke-linecap="round" stroke-width="1.5"/><path d="M63 21h7v10h-7z" stroke="#fff1c8" fill="none" stroke-linecap="round" stroke-width="1.5"/><rect x="12" y="46" width="18" height="14" rx="0" fill="#fff1c8"/></g><g transform="translate(151 18) rotate(0) scale(1)"><path d="M0 68V21L43 -4L84 21V68ZM42 -4V68M0 36H84M58 68V50H72V68M5 8V-4H14V12" stroke="#a2d9dc" fill="none" stroke-linecap="round" stroke-width="2"/><path d="M13 21h7v10h-7z" stroke="#a2d9dc" fill="none" stroke-linecap="round" stroke-width="1.5"/><path d="M24 21h7v10h-7z" stroke="#a2d9dc" fill="none" stroke-linecap="round" stroke-width="1.5"/><path d="M52 21h7v10h-7z" stroke="#a2d9dc" fill="none" stroke-linecap="round" stroke-width="1.5"/><path d="M63 21h7v10h-7z" stroke="#a2d9dc" fill="none" stroke-linecap="round" stroke-width="1.5"/><rect x="12" y="46" width="18" height="14" rx="0" fill="#a2d9dc"/></g><g transform="translate(262 49) rotate(0) scale(1)"><path d="M0 68V21L43 -4L84 21V68ZM42 -4V68M0 36H84M58 68V50H72V68M5 8V-4H14V12" stroke="#f4b989" fill="none" stroke-linecap="round" stroke-width="2"/><path d="M13 21h7v10h-7z" stroke="#f4b989" fill="none" stroke-linecap="round" stroke-width="1.5"/><path d="M24 21h7v10h-7z" stroke="#f4b989" fill="none" stroke-linecap="round" stroke-width="1.5"/><path d="M52 21h7v10h-7z" stroke="#f4b989" fill="none" stroke-linecap="round" stroke-width="1.5"/><path d="M63 21h7v10h-7z" stroke="#f4b989" fill="none" stroke-linecap="round" stroke-width="1.5"/><rect x="12" y="46" width="18" height="14" rx="0" fill="#f4b989"/></g><path d="M83 109L193 89L304 119" fill="none" stroke="#ffc45b" stroke-width="3" stroke-dasharray="6 5"/><circle cx="83" cy="109" r="13" fill="#ffce65"/><text x="83" y="114" text-anchor="middle" font-size="15" fill="#173452">1</text><circle cx="193" cy="89" r="13" fill="#ffce65"/><text x="193" y="94" text-anchor="middle" font-size="15" fill="#173452">2</text><circle cx="304" cy="119" r="13" fill="#ffce65"/><text x="304" y="124" text-anchor="middle" font-size="15" fill="#173452">3</text></svg><small id=k></small><h1>Open House Circuit</h1><p id=lead></p></header><section id=controls></section><button id=jumpResults>Show results ↓</button><div id=notice role=status>Loading local edition…</div><div id=changes></div><div id=out tabindex="-1"></div><footer><details><summary>Sources &amp; local data</summary><p id=cache></p><output id=updateResult role=status></output><button id=refresh>Check for an update</button><p>Compare the published snapshot with this browser’s copy. An update replaces imported records if they differ.</p><p id=source></p><p>Local edition · 20 Dec 2026. Check originals for changes. Imports replace this browser’s edition after validation. Use only records you have permission to use.</p><button id=download>Export records</button><label>Import JSON<input type=file accept=".json" id=upload></label><button id=undo hidden>Undo last update</button><button id=restore>Restore original records</button></details></footer></main><script>const cfg={"k": "Saturday / viewing calendar", "lead": "Edit the time windows or paste your Saturday list. The starting Chicago schedule is archived from 19 December 2026.", "source": "Compass archive, Census geocoder, OSRM and \u00a9 OpenStreetMap contributors. Drive times between the three original stops are rounded up. Pasted locations use the manual allowance. Rank by visits, then earliest finish, then least driving. Maximum nine addresses.", "rows": [["2460 W 46th St, Chicago IL", "10:00 | 12:00", "https://www.compass.com/homedetails/2460-W-46th-St-Chicago-IL-60632/1WW7R8_pid/"], ["1738 N Artesian Ave, Chicago IL", "11:00 | 13:00", "https://www.compass.com/homedetails/1738-N-Artesian-Ave-Chicago-IL-60647/1X9PSZ_pid/"], ["4421 W Adams St, Chicago IL", "12:00 | 14:00", "https://www.compass.com/homedetails/4421-W-Adams-St-Chicago-IL-60624/27EPJF_pid/"]], "road": {"addresses": ["2460 W 46th St, Chicago IL", "1738 N Artesian Ave, Chicago IL", "4421 W Adams St, Chicago IL"], "seconds": [[0, 1002.6, 877.6], [1132.9, 0, 643.6], [937.5, 621.1, 0]], "meters": [[0, 12855.7, 12080], [14246, 0, 8149.7], [12006.5, 8087.2, 0]]}, "id": 11, "observed": "2026-12-20"};const $=id=>document.getElementById(id),esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),key='edition/'+document.title;
 const listingID=r=>Array.from(new TextEncoder().encode(r[2]),b=>b.toString(16).padStart(2,'0')).join('')
 let storageWarning='',state={},rows,view,summary='',error=''
-try{state=JSON.parse(localStorage.getItem(key))||{}}catch{}
-if(state.records&&state.date&&!/^\d{4}-\d{2}-\d{2}$/.test(state.date)){state.importDate=state.date;delete state.date}
-rows=state.records||cfg.rows
-state.saved ||= [];state.queries ||= {}
-function persist(){try{localStorage.setItem(key,JSON.stringify(state))}catch{storageWarning='Storage unavailable. Changes last this visit.'}}
-const input=(name,title,value='',type='text',extra='')=>'<label>'+esc(title)+'<input id="'+name+'" type="'+type+'" value="'+esc(state[name]??value)+'" '+extra+'></label>',
-select=(name,title,options)=>'<label>'+esc(title)+'<select id="'+name+'">'+options.map(x=>'<option '+(state[name]===x?'selected':'')+'>'+esc(x)+'</option>').join('')+'</select></label>',
-val=id=>$(id).value.trim(),num=id=>Number(val(id)),norm=x=>String(x).normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,''),
-match=(x,q)=>norm(x).includes(norm(q)),link=(url,label)=>/^https:\/\/[^\s]+$/.test(url)?'<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(label)+' ↗</a>':'',
-map=(place)=>link('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(place),'Map'),
-btn=(name,label)=>'<button data-action="'+esc(name)+'">'+esc(label)+'</button>',
-tag=x=>'<b>'+esc(x)+'</b>',p=x=>'<p>'+esc(x)+'</p>',
-card=(r,metric,body='',follow=r[0])=>'<article>'+tag(metric)+'<h2>'+esc(r[0])+'</h2>'+p(r[1])+body+'<nav>'+link(r[2],'Original')+btn('save:'+follow,(state.saved.includes(follow)?'★ Following ':'☆ Follow ')+follow)+'</nav></article>',
-list=(a,fn)=>a.map(fn).join(''),mins=t=>Number(t.slice(0,2))*60+Number(t.slice(3,5)),time=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
-let action=()=>{},after=()=>{}
-function setup(fields,render){$('controls').innerHTML=fields;view=render}
-$('k').textContent=cfg.k;$('lead').textContent=cfg.lead;$('source').textContent=cfg.source
-const normalizeAddress=x=>norm(x.replace(/\bStreet\b/ig,'St').replace(/\bRoad\b/ig,'Rd').replace(/\bAvenue\b/ig,'Ave').replace(/\bNorth\b/ig,'N').replace(/\bWest\b/ig,'W').replace(/\bSouth\b/ig,'S').replace(/\bEast\b/ig,'E').replace(/\bIllinois\b/ig,'IL').replace(/Chicago,? IL \d{5}$/i,'Chicago IL'))
-const validClock=t=>/^([01]\d|2[0-3]):[0-5]\d$/.test(t)
-function parseWindow(line){
- const simple=line.match(/^(.+?)\s*\|\s*(\d\d:\d\d)\s*\|\s*(\d\d:\d\d)$/)
- const pasted=line.match(/^(.+?)\s*[,| ]\s*(\d{1,2})(?::(\d\d))?\s*([ap])\.?m\.?\s*(?:-|–|—|to)\s*(\d{1,2})(?::(\d\d))?\s*([ap])\.?m\.?$/i)
- const convert=(h,m,ampm)=>+h>0&&+h<13?String(+h%12+(ampm.toLowerCase()==='p'?12:0)).padStart(2,'0')+':'+(m||'00'):''
- const [name,a,b]=simple?simple.slice(1):pasted?[pasted[1],convert(...pasted.slice(2,5)),convert(...pasted.slice(5))]:[]
- if(!name||!normalizeAddress(name)||!validClock(a)||!validClock(b)||a>=b)return null
- const key=normalizeAddress(name)
- return {name:name.trim(),key,open:mins(a),close:mins(b),index:cfg.road.addresses.findIndex(x=>normalizeAddress(x)===key)}
-}
-function optimize(stops,start,stay,park,fallback,delay){
- let best=[],finish=Infinity,driveTotal=Infinity
- const seen=new Map()
- function walk(mask,now,path,total){
-  const prior=path.at(-1)?.stop,key=mask+'|'+(prior?.key||'')
-  const previous=seen.get(key)||[]
-  if(previous.some(([t,d])=>t<=now&&d<=total))return
-  seen.set(key,[...previous.filter(([t,d])=>t<now||d<total),[now,total]])
-  if(path.length>best.length||path.length===best.length&&(now<finish||now===finish&&total<driveTotal)){
-   best=path;finish=now;driveTotal=total
-  }
-  stops.forEach((stop,i)=>{
-   if(mask&(1<<i))return
-   const known=prior&&prior.index>=0&&stop.index>=0
-   const drive=!prior?0:(known?Math.ceil(cfg.road.seconds[prior.index][stop.index]/60):fallback)+delay
-   const km=known?(cfg.road.meters[prior.index][stop.index]/1000).toFixed(1):null
-   const arrival=now+drive+park,begin=Math.max(arrival,stop.open),end=begin+stay
-   if(end<=stop.close)walk(mask|1<<i,end,path.concat([{stop,begin,end,drive,km,wait:begin-arrival}]),total+drive)
-  })
- }
- walk(0,start,[],0)
- return {best,finish,driveTotal}
-}
-const plan=rows.map(r=>r[0]+' | '+r[1]).join('\n')
-let active=[]
-
-setup('<label class=wide>Saturday windows<textarea id=agenda aria-describedby=tip>'+esc(state.agenda??plan)+'</textarea></label><small id=tip>One per line · Address | 10:00 | 12:00 or Address 10 am – 12 pm. Last duplicate wins.</small>'+input('start','At first stop','09:50','time')+input('stay','Inside · min',25,'number')+input('park','Park · min',10,'number')+input('drive','Unmapped drive · min',15,'number')+input('delay','Traffic per leg · min',0,'number')+input('q','Address filter'),()=>{
- const stops=new Map()
- for(const [n,line] of val('agenda').split('\n').entries()){
-  if(!line.trim())continue
-  const stop=parseWindow(line.trim())
-  if(!stop)return p('Check line '+(n+1)+'. Include an address and a start before closing on the same day.')
-  stops.set(stop.key,stop)
- }
- active=[...stops.values()].filter(s=>match(s.name,val('q')))
- if(!active.length)return !val('agenda')&&state.beforeCancel?p('No stops remaining.')+btn('undoCancel','Undo cancellation'):''
- if(active.length>9||!validClock(val('start'))||num('stay')<1||['stay','park','drive','delay'].some(k=>!val(k)||!Number.isInteger(num(k))||num(k)<0))return p('Use up to nine stops, a valid start, whole minutes and a positive visit length.')
- const {best,finish,driveTotal}=optimize(active,mins(val('start')),num('stay'),num('park'),num('drive'),num('delay'))
- const addresses=best.map(x=>encodeURIComponent(x.stop.name))
- const route=addresses.length>1?link('https://www.google.com/maps/dir/?api=1&travelmode=driving&origin='+addresses[0]+'&destination='+addresses.at(-1)+(addresses.length>2?'&waypoints='+addresses.slice(1,-1).join('%7C'):''),'Review drives in order'):''
- const heading=best.length?tag(best.length+' of '+active.length+' stops · finish '+time(finish))+p(driveTotal+' min travel · '+num('park')*best.length+' min parking · '+best.reduce((s,x)=>s+x.wait,0)+' min waiting')+route:tag('No full visits fit')
- const tools=(state.beforeCancel?btn('undoCancel','Undo cancellation'):'')+(val('agenda')!==plan?btn('sample','Load edition windows'):'')
- return '<aside>'+heading+tools+'</aside>'+list(best,({stop:s,begin,end,drive,km,wait},i)=>{
-  const record=rows.find(x=>normalizeAddress(x[0])===s.key)
-  const metric=i?drive+' min drive · '+(km?km+' km · road estimate':'manual estimate'):'Starting point'
-  return card([s.name,'Inside until '+time(end),'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s.name)],(i+1)+' · '+time(begin),p(metric+' · '+num('park')+' min parking'+(wait?' · wait '+wait+' min':''))+'<div class=window><strong style="left:'+100*(begin-s.open)/(s.close-s.open)+'%;width:'+100*(end-begin)/(s.close-s.open)+'%"></strong></div>'+p('Open '+time(s.open)+' to '+time(s.close)+' · '+(s.close-end)+' min spare')+btn('drop'+active.indexOf(s),'Cancel stop')+(record?link(record[2],'Archived listing'):''))
- })+list(active.filter(s=>!best.some(x=>x.stop===s)),s=>p('Outside route · '+s.name))+'<aside>'+link('https://www.openstreetmap.org/copyright','© OpenStreetMap contributors')+p('OSRM estimates for the three sample addresses only. Verify traffic and parking. Map links send addresses when opened.')+'</aside>'
-})
-$('agenda').addEventListener('input',()=>{delete state.beforeCancel})
-action=a=>{
- if(a==='undoCancel'){state.agenda=$('agenda').value=state.beforeCancel;delete state.beforeCancel;return}
- if(a==='sample'){state.beforeCancel=val('agenda');state.agenda=$('agenda').value=plan;return}
- if(!a.startsWith('drop'))return
- const target=active[Number(a.slice(4))]
- state.beforeCancel=val('agenda')
- state.agenda=$('agenda').value=state.beforeCancel.split('\n').filter(l=>parseWindow(l.trim())?.key!==target.key).join('\n')
-}
-
-function draw(){
- let html=view();$('undo').hidden=!state.rollback
- $('changes').innerHTML=state.unread?reviewChanges():''
-if(document.title==='A Seat at the Table')$('out').setAttribute('aria-live','polite')
- $('out').innerHTML=html||'<article>No results. Try a broader search or restore the local edition.</article>'
- summary=[...document.querySelectorAll('section input,section select')].filter(x=>x.value).map(x=>x.labels[0].firstChild.textContent+' · '+x.value).join('\n')+'\n'+$('out').innerText.replace(/(?:☆ Follow |★ Following |Cancel stop|Mark phrase).*$/gm,'')+'\n'+[...$('out').querySelectorAll('a')].map(a=>a.href).join('\n')
- $('notice').innerHTML=(navigator.onLine?'':'Offline · originals require a connection. ')+esc(storageWarning+' '+error)+' '+(Date.now()-(Math.min(state.importTime||Infinity,Date.parse(state.observed||cfg.observed)))>604800000?'Older than a week · check originals. ':'')+(state.records?'Imported '+esc(state.importDate||new Date(state.importTime).toLocaleDateString())+(state.observed?' · source '+esc(state.observed):' · source date unverified'):esc(cfg.observed)+' · snapshot')+' · '+state.saved.length+' followed '+btn('copy','Copy results')+(state.saved.length?'<div>'+state.saved.map(x=>btn('jump:'+x,'Recall '+x)+btn('remove:'+x,'Forget '+x)).join('')+'</div>':'')
- after()
-}
-$('controls').oninput=e=>{state.position=0;state[e.target.id]=e.target.value;persist();draw()}
-document.addEventListener('click',async e=>{
- let a=e.target.dataset.action;if(!a)return
- let x=a.slice(5)
- if(a==='read'){delete state.previous;state.unread=false;state.lastBuilt=rows;persist();draw();return}
- if(a==='copy'){try{await navigator.clipboard.writeText(summary);e.target.textContent='Copied'}catch{prompt('Copy results',summary)}return}
- if(a.startsWith('save:')){
-state.queries['@'+x]=Object.fromEntries([...document.querySelectorAll('#controls input,#controls select,#controls textarea')].map(el=>[el.id,el.value]))
-if(document.title==='A Seat at the Table')state.queries['@'+x].position=state.position||0;state.saved=state.saved.includes(x)?state.saved.filter(y=>y!==x):[...state.saved,x]
- }else if(a.startsWith('jump:')){
-for(let [id,value] of Object.entries(state.queries['@'+x]||{q:x})){if(id==="position")state.position=value;else if($(id))$(id).value=state[id]=value}
-}else if(a.startsWith('remove:'))state.saved=state.saved.filter(y=>y!==a.slice(7))
- else action(a)
- persist();draw();[...document.querySelectorAll('button')].find(b=>b.dataset.action===a)?.focus({preventScroll:true})
-})
-$('download').onclick=()=>{let a=document.createElement('a');a.download=document.title+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(rows,null,2)]));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
-const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b)
 const safeURL=u=>{try{let a=new URL(u);return a.protocol==='https:'&&!a.username&&!a.password&&!!a.hostname}catch{return false}}
 function validate(data){
  const template=cfg.rows[0],clock=t=>/^([01]\d|2[0-3]):[0-5]\d$/.test(t)
@@ -181,6 +262,270 @@ function validate(data){
  if([19,20].includes(cfg.id)&&new Set(result.map(r=>r[2])).size!==result.length)throw Error('Conflicting listings')
  return result
 }
+
+let blocked=false,lastSave=null,stale=false,temporary=false
+try{
+ const raw=lastSave=localStorage.getItem(key)
+ if(raw!=null){
+  const saved=JSON.parse(raw)
+  if(!saved||typeof saved!=='object'||Array.isArray(saved))throw Error('Saved state')
+  for(const data of [saved.records,saved.previous,saved.lastBuilt,saved.rollback?.records]){
+   if(data!==undefined)validate(data)
+  }
+  if(saved.history&&!Array.isArray(saved.history))throw Error('History')
+  if(saved.flight&&!Array.isArray(saved.flight))throw Error('Tasting')
+  if(saved.position!=null&&(!Number.isSafeInteger(saved.position)||saved.position<0))throw Error('Position')
+  state=saved
+ }
+}catch{
+ blocked=true
+ storageWarning='Could not read saved data. Using the built-in records for this visit. Earlier data is untouched.'
+}
+if(state.records&&state.date&&!/^\d{4}-\d{2}-\d{2}$/.test(state.date)){state.importDate=state.date;delete state.date}
+rows=state.records||cfg.rows
+if(!Array.isArray(state.saved))state.saved=[]
+if(!state.queries||typeof state.queries!=='object'||Array.isArray(state.queries))state.queries={}
+for(const id of Object.keys(state.queries))if(id.startsWith('@')&&!state.saved.includes(id.slice(1)))delete state.queries[id]
+if(!Array.isArray(state.checked))state.checked=[]
+if(!Array.isArray(state.journal))state.journal=[]
+
+function reviewOtherSave(){
+ if((temporary||privateDraft())&&!confirm('Reload the saved version? Temporary edits in this view will be lost.'))return
+ location.reload()
+}
+function pauseSaving(edited=false){
+ stale=true
+ temporary=temporary||edited
+ storageWarning='Another view changed this app. Saving paused here.'
+ let panel=$('otherSave')
+ if(!panel){
+  panel=document.createElement('div')
+  panel.id='otherSave'
+  const message=document.createElement('span')
+  message.setAttribute('role','alert')
+  const refresh=document.createElement('button')
+  refresh.textContent='Reload saved version'
+  refresh.onclick=reviewOtherSave
+  panel.append(message,refresh)
+  document.body.append(panel)
+ }
+ const message=panel.firstElementChild
+ const text=storageWarning+((temporary||privateDraft())?' Edits here are temporary.':'')
+ if(message.textContent!==text)message.textContent=text
+}
+function changedElsewhere(){
+ if(blocked||stale)return stale
+ if(localStorage.getItem(key)===lastSave)return false
+ pauseSaving()
+ return true
+}
+function checkOtherSave(){
+ try{changedElsewhere()}catch{/* Original read and write paths report unavailable storage. */}
+}
+window.addEventListener('storage',event=>{if(event.key===key||event.key===null)checkOtherSave()})
+window.addEventListener('pageshow',checkOtherSave)
+window.addEventListener('focus',checkOtherSave)
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkOtherSave()})
+function writeCurrent(){
+ const next=JSON.stringify(storedState())
+ // A storage event can arrive late in a suspended iframe. Read again before every write.
+ if(blocked||changedElsewhere()){
+  if(stale)pauseSaving(true)
+  throw Error('Save changed')
+ }
+ if(next!==lastSave)localStorage.setItem(key,next)
+ lastSave=next
+}
+function persist(){if(blocked)return;try{writeCurrent();storageWarning=''}catch{if(!stale)storageWarning='Storage unavailable. Changes last this visit.'}}
+const input=(name,title,value='',type='text',extra='')=>'<label>'+esc(title)+'<input id="'+name+'" type="'+type+'" value="'+esc(state[name]??value)+'" '+extra+'></label>',
+select=(name,title,options)=>'<label>'+esc(title)+'<select id="'+name+'">'+options.map(x=>'<option '+(state[name]===x?'selected':'')+'>'+esc(x)+'</option>').join('')+'</select></label>',
+val=id=>$(id).value.trim(),num=id=>Number(val(id)),norm=x=>String(x).normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,''),
+match=(x,q)=>norm(x).includes(norm(q)),link=(url,label)=>/^https:\/\/[^\s]+$/.test(url)?'<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(label)+' ↗</a>':'',
+map=(place)=>link('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(place),'Map'),
+btn=(name,label)=>'<button data-action="'+esc(name)+'">'+esc(label)+'</button>',
+tag=x=>'<b>'+esc(x)+'</b>',p=x=>'<p>'+esc(x)+'</p>',
+card=(r,metric,body='',follow=r[0])=>'<article>'+tag(metric)+'<h2>'+esc(r[0])+'</h2>'+p(r[1])+body+'<nav>'+link(r[2],'Open map')+((state.rememberRoute||cfg.rows.some(row=>row[0]===follow)||state.saved.includes(follow))?btn('save:'+follow,(state.saved.includes(follow)?'★ Following ':'☆ Follow ')+follow):'')+'</nav></article>',
+list=(a,fn)=>a.map(fn).join(''),mins=t=>Number(t.slice(0,2))*60+Number(t.slice(3,5)),time=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+let action=()=>{},after=()=>{}
+function setup(fields,render){
+ $('controls').innerHTML=fields+'<div class="quick" id="quick"><button id="clearQuery" type="button">Clear search</button></div>'
+ view=render
+ $('q').placeholder='Street name'; $('q').type='search'
+ const fold=document.createElement('details')
+   fold.innerHTML='<summary>Parking, travel & address filter</summary>'
+   $('stay').closest('label').after(fold)
+   for(const name of ['park','drive','delay','q'])fold.append($(name).closest('label'))
+   fold.open=!!val('q')||num('delay')!==0||val('park')!=='10'||val('drive')!=='15'
+   $('delay').closest('label').className='whole'
+ const choices=[]
+ const set=(id,v)=>{$(id).value=v;state[id]=$(id).value}
+ function change(id,v){
+   if(v==='sat'||v==='sun'){
+    const d=new Date(val('date')?val('date')+'T12:00:00':Date.now())
+    d.setDate(d.getDate()+((v==='sat'?6:7)-d.getDay()+7)%7)
+    v=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')
+   }
+   if(document.title==='Elephant Lines'&&id!=='clear'){set('type','All');set('q','')}
+   if(id==='clear'){set('q','');$('q').focus()}
+   else set(id,v)
+   state.position=0;persist();draw()
+ }
+ $('clearQuery').onclick=()=>change('clear','')
+ for(let [text,id,value] of choices){
+   let b=document.createElement('button')
+   b.type='button';b.textContent=text
+   b.onclick=()=>change(id,value)
+   if(!['sat','sun',''].includes(value)){b.dataset.field=id;b.dataset.choice=value}
+   $('quick').insertBefore(b,$('clearQuery'))
+ }
+ if(document.title==='Regional Voices'){
+   $('controls').addEventListener('input',e=>{
+    if(e.target.id!=='rate')return
+    e.stopImmediatePropagation();state.rate=val('rate');persist()
+    document.querySelectorAll('audio').forEach(a=>a.playbackRate=num('rate'))
+   },true)
+ }
+}
+$('k').textContent=cfg.k;$('lead').textContent="Fit visits between showings. Map links share addresses when opened.";$('source').textContent=cfg.source
+const normalizeAddress=x=>norm(x.replace(/\bStreet\b/ig,'St').replace(/\bRoad\b/ig,'Rd').replace(/\bAvenue\b/ig,'Ave').replace(/\bNorth\b/ig,'N').replace(/\bWest\b/ig,'W').replace(/\bSouth\b/ig,'S').replace(/\bEast\b/ig,'E').replace(/\bIllinois\b/ig,'IL').replace(/Chicago,? IL \d{5}$/i,'Chicago IL'))
+const validClock=t=>/^([01]\d|2[0-3]):[0-5]\d$/.test(t)
+function parseWindow(line){
+ const simple=line.match(/^(.+?)\s*\|\s*(\d\d:\d\d)\s*\|\s*(\d\d:\d\d)$/)
+ const pasted=line.match(/^(.+?)\s*[,| ]\s*(\d{1,2})(?::(\d\d))?\s*([ap])\.?m\.?\s*(?:-|–|—|to)\s*(\d{1,2})(?::(\d\d))?\s*([ap])\.?m\.?$/i)
+ const convert=(h,m,ampm)=>+h>0&&+h<13?String(+h%12+(ampm.toLowerCase()==='p'?12:0)).padStart(2,'0')+':'+(m||'00'):''
+ const [name,a,b]=simple?simple.slice(1):pasted?[pasted[1],convert(...pasted.slice(2,5)),convert(...pasted.slice(5))]:[]
+ if(!name||!normalizeAddress(name)||!validClock(a)||!validClock(b)||a>=b)return null
+ const key=normalizeAddress(name)
+ return {name:name.trim(),key,open:mins(a),close:mins(b),index:cfg.road.addresses.findIndex(x=>normalizeAddress(x)===key)}
+}
+function optimize(stops,start,stay,park,fallback,delay){
+ let best=[],finish=Infinity,driveTotal=Infinity
+ const seen=new Map()
+ function walk(mask,now,path,total){
+  const prior=path.at(-1)?.stop,key=mask+'|'+(prior?.key||'')
+  const previous=seen.get(key)||[]
+  if(previous.some(([t,d])=>t<=now&&d<=total))return
+  seen.set(key,[...previous.filter(([t,d])=>t<now||d<total),[now,total]])
+  if(path.length>best.length||path.length===best.length&&(now<finish||now===finish&&total<driveTotal)){
+   best=path;finish=now;driveTotal=total
+  }
+  stops.forEach((stop,i)=>{
+   if(mask&(1<<i))return
+   const known=prior&&prior.index>=0&&stop.index>=0
+   const drive=!prior?0:(known?Math.ceil(cfg.road.seconds[prior.index][stop.index]/60):fallback)+delay
+   const km=known?(cfg.road.meters[prior.index][stop.index]/1000).toFixed(1):null
+   const arrival=now+drive+park,begin=Math.max(arrival,stop.open),end=begin+stay
+   if(end<=stop.close)walk(mask|1<<i,end,path.concat([{stop,begin,end,drive,km,wait:begin-arrival}]),total+drive)
+  })
+ }
+ walk(0,start,[],0)
+ return {best,finish,driveTotal}
+}
+let historic={agenda:state.agenda,beforeCancel:state.beforeCancel,q:state.q}
+function storedState(){
+ if(state.rememberRoute===true)return state
+ return {...state,agenda:historic.agenda,beforeCancel:historic.beforeCancel,q:historic.q}
+}
+function privateDraft(){return !state.rememberRoute&&(val('agenda')!==(historic.agenda??plan)||val('q')!==(historic.q??''))}
+function routePrivacy(){
+ const saved=state.rememberRoute===true
+ const earlier=historic.agenda!==undefined||historic.beforeCancel!==undefined||historic.q!==undefined
+ $('privacy').innerHTML=p(storageWarning|| (saved?'Auto-save on this browser is on. Anyone with access can see saved stops.':earlier?'Earlier route kept. Edits last this visit only.':'Stops and address searches last this visit only.'))+
+ (blocked?'':(saved?'':btn('rememberRoute','Save route & edits here'))+((saved||earlier)?btn('forgetRoute','Forget stored route'):''))
+}
+const plan=rows.map(r=>r[0]+' | '+r[1]).join('\n')
+let active=[]
+
+setup('<label class=wide>Open house windows<textarea autocomplete=off id=agenda aria-describedby=tip>'+esc(state.agenda??plan)+'</textarea></label><div class=wide id=privacy></div><small id=tip>One per line · Address | 10:00 | 12:00 or Address 10 am – 12 pm. Last duplicate wins.</small>'+input('start','At first stop','09:50','time')+input('stay','Inside · min',25,'number')+input('park','Park · min',10,'number')+input('drive','Unmapped drive · min',15,'number')+input('delay','Delay per leg · min',0,'number')+input('q','Address filter'),()=>{
+ const stops=new Map()
+ for(const [n,line] of val('agenda').split('\n').entries()){
+  if(!line.trim())continue
+  const stop=parseWindow(line.trim())
+  if(!stop)return p('Check line '+(n+1)+'. Include an address and a start before closing on the same day.')
+  stops.set(stop.key,stop)
+ }
+ active=[...stops.values()].filter(s=>match(s.name,val('q')))
+ if(!active.length)return !val('agenda')?p('Add a time window to begin.')+(state.beforeCancel?btn('undoCancel','Undo cancellation'):'')+btn('sample','Load edition windows'):''
+ if(active.length>9||!validClock(val('start'))||num('stay')<1||['stay','park','drive','delay'].some(k=>!val(k)||!Number.isInteger(num(k))||num(k)<0))return p('Use up to nine stops, a valid start, whole minutes and a positive visit length.')
+ const {best,finish,driveTotal}=optimize(active,mins(val('start')),num('stay'),num('park'),num('drive'),num('delay'))
+ const addresses=best.map(x=>encodeURIComponent(x.stop.name))
+ const route=addresses.length>1?link('https://www.google.com/maps/dir/?api=1&travelmode=driving&origin='+addresses[0]+'&destination='+addresses.at(-1)+(addresses.length>2?'&waypoints='+addresses.slice(1,-1).join('%7C'):''),'Review drives in order'):''
+ const heading=best.length?'<div class=costline><strong>'+best.length+' of '+active.length+' stops</strong> · finish '+time(finish)+'</div>'+p(driveTotal+' min travel · '+num('park')*best.length+' min parking · '+best.reduce((s,x)=>s+x.wait,0)+' min waiting')+'<ol class=sequence>'+best.map(({stop,begin},i)=>'<li><time>'+time(begin)+'</time><a href="#stop-'+i+'">'+esc(stop.name)+'</a></li>').join('')+'</ol>'+route:tag('No full visits fit')+p('Try arriving earlier or spending less time inside.')
+ const tools=(state.beforeCancel?btn('undoCancel','Undo cancellation'):'')+(val('agenda')!==plan?btn('sample','Load edition windows'):'')
+ const scenarios=[0,5,15].map(delay=>{
+ const result=optimize(active,mins(val('start')),num('stay'),num('park'),num('drive'),delay)
+ return '<button data-action="pace:'+delay+'" aria-pressed="'+(delay===num('delay'))+'">+'+delay+' min<strong>'+result.best.length+' stops</strong></button>'
+ }).join('')
+ return '<aside>'+heading+'<p>If each drive takes longer</p><div class=scenarios>'+scenarios+'</div>'+tools+'</aside>'+list(best,({stop:s,begin,end,drive,km,wait},i)=>{
+  const record=rows.find(x=>normalizeAddress(x[0])===s.key)
+  const metric=i?drive+' min drive · '+(km?km+' km · road estimate':'manual estimate'):'Starting point'
+  return card([s.name,'Inside until '+time(end),'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s.name)],(i+1)+' · '+time(begin),p(metric+' · '+num('park')+' min parking'+(wait?' · wait '+wait+' min':''))+'<div class=window><strong style="left:'+100*(begin-s.open)/(s.close-s.open)+'%;width:'+100*(end-begin)/(s.close-s.open)+'%"></strong></div>'+p('Open '+time(s.open)+' to '+time(s.close)+' · '+(s.close-end)+' min spare')+btn('drop'+active.indexOf(s),'Cancel stop')+(record?link(record[2],'Archived listing'):'')).replace('<article>','<article id="stop-'+i+'">')
+ })+list(active.filter(s=>!best.some(x=>x.stop===s)),s=>p('Outside route · '+s.name))+'<aside>'+link('https://www.openstreetmap.org/copyright','© OpenStreetMap contributors')+p('OSRM estimates for the three sample addresses only. Verify traffic and parking.')+'</aside>'
+})
+$('agenda').addEventListener('input',()=>{delete state.beforeCancel})
+action=a=>{
+ if(a==='rememberRoute'){
+   state.rememberRoute=true;state.agenda=val('agenda');state.q=val('q');return
+ }
+ if(a==='forgetRoute'){
+   state.rememberRoute=false;historic={}
+   for(const x of state.saved){
+    if(!cfg.rows.some(r=>r[0]===x)){delete state.queries['@'+x];continue}
+    const old=state.queries['@'+x]
+    if(old){delete old.q;delete old.agenda}
+   }
+   state.saved=state.saved.filter(x=>cfg.rows.some(r=>r[0]===x))
+   return
+ }
+ if(a.startsWith('pace:')){state.delay=$('delay').value=a.slice(5);return}
+ if(a==='undoCancel'){state.agenda=$('agenda').value=state.beforeCancel;delete state.beforeCancel;return}
+ if(a==='sample'){state.beforeCancel=val('agenda');state.agenda=$('agenda').value=plan;return}
+ if(!a.startsWith('drop'))return
+ const target=active[Number(a.slice(4))]
+ state.beforeCancel=val('agenda')
+ state.agenda=$('agenda').value=state.beforeCancel.split('\n').filter(l=>parseWindow(l.trim())?.key!==target.key).join('\n')
+}
+
+
+function draw(){
+ $('clearQuery').hidden=!val('q')
+ $('quick').hidden=!choicesVisible()
+ for(const b of $('quick').querySelectorAll('[data-field]'))b.setAttribute('aria-pressed',String(val(b.dataset.field)===b.dataset.choice))
+ function choicesVisible(){return !!$('quick').querySelector('button:not([hidden])')}
+
+  changer.querySelector('span').textContent=[val('q')&&'“'+val('q')+'”',(val('agenda')===plan?'Chicago sample · Dec 2026':'Your route')+' · '+val('start')+' · '+val('stay')+' min per stop'].filter(Boolean).join(' · ')
+routePrivacy()
+let html=view();$('undo').hidden=!state.rollback
+ $('changes').innerHTML=state.unread?reviewChanges():''
+if(document.title==='A Seat at the Table')$('out').setAttribute('aria-live','polite')
+ $('out').innerHTML=html||'<article>No matches. Clear the search or broaden the filters.</article>'
+ summary=[...document.querySelectorAll('section input,section select')].filter(x=>x.value&&x.labels?.length).map(x=>x.labels[0].firstChild.textContent+' · '+x.value).join('\n')+'\n'+$('out').innerText.replace(/(?:☆ Follow |★ Following |Cancel stop|Mark phrase).*$/gm,'')+'\n'+[...$('out').querySelectorAll('a')].filter(a=>!a.download&&!a.getAttribute('href').startsWith('#')&&a.getClientRects().length).map(a=>a.href).join('\n')
+ $('notice').innerHTML=(navigator.onLine?'':'Offline · originals require a connection. ')+esc(storageWarning+' '+error)+' '+(Date.now()-(Math.min(state.importTime||Infinity,Date.parse(state.observed||cfg.observed)))>604800000?'Verify · ':'')+(state.records?'Imported '+esc(state.importDate||new Date(state.importTime).toLocaleDateString())+(state.observed?' · source '+esc(state.observed):' · source date unverified'):esc(cfg.observed)+' · snapshot')+(state.saved.length?' · '+state.saved.length+' followed ':' ')+btn('copy','Copy results')+(state.saved.length?'<div>'+state.saved.map(x=>btn('jump:'+x,'Recall '+x)+btn('remove:'+x,'Forget '+x)).join('')+'</div>':'')
+ after()
+ for(const b of document.querySelectorAll('button[data-action^="save:"]')){
+ const yes=state.saved.includes(b.dataset.action.slice(5));b.classList.toggle('selected',yes)
+ b.setAttribute('aria-pressed',String(yes))
+}
+}
+$('controls').oninput=e=>{state.position=0;state[e.target.id]=e.target.value;persist();draw()}
+document.addEventListener('click',async e=>{
+ let a=e.target.closest('button[data-action]')?.dataset.action;if(!a)return
+ let x=a.slice(5)
+ if(a==='read'){delete state.previous;state.unread=false;state.lastBuilt=rows;persist();draw();return}
+ if(a==='copy'){try{await navigator.clipboard.writeText(summary);e.target.textContent='Copied'}catch{prompt('Copy results',summary)}return}
+ if(a.startsWith('save:')){
+state.queries['@'+x]=Object.fromEntries([...document.querySelectorAll('#controls input,#controls select,#controls textarea')].map(el=>[el.id,el.value]))
+if(!state.rememberRoute){delete state.queries['@'+x].agenda;delete state.queries['@'+x].q}
+if(document.title==='A Seat at the Table')state.queries['@'+x].position=state.position||0;state.saved=state.saved.includes(x)?state.saved.filter(y=>y!==x):[...state.saved,x];if(!state.saved.includes(x))delete state.queries['@'+x]
+ }else if(a.startsWith('jump:')){
+toggleForm(true)
+for(let [id,value] of Object.entries(state.queries['@'+x]||{q:x})){if(id==="position")state.position=value;else if($(id)&&$('controls').contains($(id))&&$(id).matches('input,select,textarea'))$(id).value=state[id]=value}
+}else if(a.startsWith('remove:')){state.saved=state.saved.filter(y=>y!==a.slice(7));delete state.queries['@'+a.slice(7)]}
+ else action(a)
+ persist();draw();[...document.querySelectorAll('button')].find(b=>b.dataset.action===a)?.focus({preventScroll:true})
+})
+$('download').onclick=()=>{let a=document.createElement('a');a.download=document.title+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(rows,null,2)]));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b)
 const recordKey=r=>JSON.stringify([norm(r[0]),cfg.id===7?r[5]:'',...[0,2,3,6,7,17,19,20].includes(cfg.id)?[r[2],cfg.id===6?r[3]:cfg.id===17?r[5]:'']:[]])
 function watched(subject,r){
  if(match(r[0],subject))return true
@@ -205,7 +550,10 @@ function reviewChanges(){
  }).join('')+btn('read','Mark changes read')+'</details>'
 }
 function applyRecords(data,sourceTime){
+ if(changedElsewhere()){error=storageWarning;return}
+ if(blocked)throw Error('Storage')
  const next=validate(data),old=rows
+ if(!same(old,next)&&privateDraft()){error='Route edited. Save your route before changing the edition.';return}
  if(same(old,next)&&sourceTime){error='Local edition is unchanged.';return}
  const prior=JSON.stringify(state)
  rows=next
@@ -217,7 +565,7 @@ function applyRecords(data,sourceTime){
   }
   state.importTime=Date.now();state.observed=sourceTime||null;state.records=rows
   state.importDate=new Date().toLocaleDateString()
-  localStorage.setItem(key,JSON.stringify(state))
+  writeCurrent()
  }catch(e){rows=old;state=JSON.parse(prior);throw e}
  error=''
  if([11,19,20].includes(cfg.id)&&!same(old,next))location.reload()
@@ -228,22 +576,27 @@ $('upload').onchange=async e=>{
   const file=e.target.files[0];if(!file||file.size>1500000)throw Error()
   applyRecords(JSON.parse(await file.text()))
  }catch{error='Import failed. Kept previous records.'}
- e.target.value='';draw()
+ e.target.value='';if(stale)$('updateResult').textContent=storageWarning;draw()
 }
 $('undo').onclick=()=>{
+ checkOtherSave();if(blocked||stale){$('updateResult').textContent=storageWarning;return}
+ if(privateDraft()){error=$('updateResult').textContent='Route edited. Save your route before changing the edition.';draw();return}
  const prior=JSON.stringify(state)
  try{
   Object.assign(state,state.rollback)
   for(const k of ['previous','rollback','unread'])delete state[k]
-  localStorage.setItem(key,JSON.stringify(state));location.reload()
+  writeCurrent();location.reload()
  }catch{state=JSON.parse(prior);error='Restore failed. Kept previous records.';draw()}
 }
 $('restore').onclick=()=>{
+ checkOtherSave();if(blocked||stale){$('updateResult').textContent=storageWarning;return}
+ if(privateDraft()){error=$('updateResult').textContent='Route edited. Save your route before changing the edition.';draw();return}
+ if(blocked)return
  for(let k of ['rollback','records','previous','lastBuilt','observed','importTime','importDate','unread'])delete state[k]
- persist();location.reload()
+ persist();if(!storageWarning)location.reload();else draw()
 }
 $('refresh').onclick=async()=>{
- const control=$('refresh');control.disabled=true
+ const control=$('refresh');control.disabled=true;$('updateResult').textContent='Checking…'
  $('notice').textContent='Checking local edition…'
  const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),9000)
  try{
@@ -254,16 +607,46 @@ $('refresh').onclick=async()=>{
   if(Date.parse(data.observed)<Date.parse(state.observed||cfg.observed))throw Error()
   applyRecords(data.rows,data.observed)
  }catch{error='Update unavailable. Kept previous records. Retry when connected.'}
- finally{clearTimeout(timer);control.disabled=false;draw()}
+ finally{clearTimeout(timer);control.disabled=false;draw();$('updateResult').textContent=error||'Records updated in this browser.'}
 }
 $('refresh').hidden=!/^https?:$/.test(location.protocol)
 if(!$('refresh').hidden&&'serviceWorker' in navigator){
+ if(navigator.serviceWorker.controller){
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{
+   const update=document.createElement('button')
+   update.textContent='New version ready · reload'
+   update.onclick=reviewOtherSave
+   $('controls').after(update)
+  },{once:true})
+ }
  navigator.serviceWorker.register('./worker.js').then(()=>navigator.serviceWorker.ready).then(()=>$('cache').textContent='Offline copy ready.').catch(()=>$('cache').textContent='Offline copy unavailable. Keep the local folder.')
 }
 if(!state.records){
  if(state.lastBuilt&&!same(state.lastBuilt,rows)){state.previous=state.lastBuilt;state.unread=true}
  state.lastBuilt=rows;persist()
 }
+
+$('jumpResults').onclick=()=>{$('out').focus({preventScroll:true});$('out').scrollIntoView({block:'start'})}
+if(blocked){
+ for(const id of ['upload','restore','refresh','undo'])$(id).disabled=true
+ $('updateResult').textContent=storageWarning
+}
+
+const changer=document.createElement('button')
+changer.id='editView';changer.type='button';changer.setAttribute('aria-expanded','false')
+changer.innerHTML="Edit stops & travel time<span></span>"
+for(const el of $('controls').children){
+ if(![].some(id=>el.contains($(id)))&&!(document.title==='A Seat at the Table'&&el.tagName==='BUTTON'))el.classList.add('secondary')
+}
+$('controls').prepend(changer)
+function toggleForm(open){
+ $('controls').classList.toggle('expanded',open)
+ changer.setAttribute('aria-expanded',String(open))
+}
+changer.onclick=()=>toggleForm(!expandState())
+function expandState(){return $('controls').classList.contains('expanded')}
+$('jumpResults').addEventListener('click',()=>{toggleForm(false);changer.scrollIntoView({block:'start'})})
+if(val('q'))toggleForm(true)
 
 window.onoffline=window.ononline=draw;draw()
 </script></body></html>

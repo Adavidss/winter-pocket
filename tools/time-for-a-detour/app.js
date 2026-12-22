@@ -1,8 +1,71 @@
+'use strict'
+// Keep tabs and the in-world player from replacing one another's saved work.
+// Accesses only keys read by this product. Never enumerates the host's storage.
+const notebook=(()=>{
+ const seen=new Map()
+ let prompt
+ function getItem(k){
+   const raw=localStorage.getItem(k)
+   if(!seen.has(k))seen.set(k,raw)
+   return raw
+ }
+ function write(k,value){
+   const now=localStorage.getItem(k)
+   if(now!==value&&seen.has(k)&&now!==seen.get(k)){
+     if(!prompt){
+       prompt=document.createElement('dialog')
+       prompt.className='conflict'
+       prompt.setAttribute('aria-labelledby','conflictTitle')
+       prompt.innerHTML='<h2 id="conflictTitle">Another window saved changes</h2><p>This window still has your version. New edits here won’t replace the other copy. Keep this window open to copy your edits or reload to open the newer save.</p><form method="dialog"><button>Keep this view</button> <button type="button">Reload newer save</button></form>'
+       document.body.append(prompt)
+       prompt.querySelector('button[type=button]').onclick=()=>location.reload()
+       prompt.showModal()
+     }
+     throw new Error('Save changed in another window')
+   }
+   if(now!==value){
+     if(value===null)localStorage.removeItem(k)
+     else localStorage.setItem(k,value)
+   }
+   seen.set(k,value)
+ }
+ return {getItem,setItem:(k,v)=>write(k,String(v)),removeItem:k=>write(k,null)}
+})()
+
 const $=id=>document.getElementById(id), put=(id,value)=>$(id).textContent=value
 const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York'}).format(new Date())
 const init={code:'gett',pin:true,visit:35,spare:46,day:today(),depart:'09:00',from:'Chambersburg',to:'York',direct:5774.4/60,first:3004.3/60,last:3440/60,a:'-77.72,39.93',b:'-76.73,39.96',c:'-77.231,39.812',mode:'example'}
 let x={...init},previous,catalog,revision=0,stamp=0
-try{x={...init,...JSON.parse(localStorage.detour15||'{}')}}catch{}
+
+function openSession(){
+ const key='detour15'
+ const fallback={...init}
+ let raw=null,alt=key+'.recovered'
+ try{
+   raw=notebook.getItem(key)
+   if(raw===null)return [key,fallback]
+   const data=JSON.parse(raw)
+   if(accept(data))return [key,data]
+ }catch{}
+ function accept(t){return t&&(
+ ['gett','mono','anti'].includes(t.code)&&['depart','from','to','day'].every(k=>typeof t[k]==='string')&&
+ t.visit>=1&&t.visit<=180&&t.spare>=0&&t.spare<=240)}
+ function notice(msg){
+   const p=document.createElement('p')
+   p.setAttribute('role','status');p.textContent=msg
+   p.style.cssText='padding:12px;margin:8px 0;background:#fff1cb;color:#442912;font:15px/1.4 system-ui'
+   document.querySelector('header').after(p)
+ }
+ if(raw===null){notice('Storage blocked. Changes last for this visit.');return [key,fallback]}
+ try{
+   const v=JSON.parse(notebook.getItem(alt))
+   if(accept(v))return [alt,v]
+ }catch{}
+ notice('An older save could not be read. It has been left untouched. New changes use a separate save.')
+ return [alt,fallback]
+}
+const [storageAddress,restored]=openSession()
+x={...init,...restored}
 const names={gett:'Gettysburg',anti:'Antietam',mono:'Monocacy'}
 const fields=Object.keys(init).filter(k=>!['pin','mode'].includes(k))
 const seconds=v=>v?Math.round(v*600):0
@@ -16,7 +79,7 @@ function span(v){
  return [(t>=60?Math.floor(t/60)+'m':''),(t%60?t%60+'s':'')].join(' ').trim()||'0s'
 }
 function render(){
- try{localStorage.detour15=JSON.stringify(x)}catch{}
+ try{notebook.setItem(storageAddress,JSON.stringify(x))}catch{put('news','Device storage blocked. Save a trip card before leaving.')}
  const p=catalog?.parks?.[x.code], d=seconds(x.direct),l=seconds(x.first),r=seconds(x.last),v=x.visit*600,
  t=time(x.depart),start=t+l,finish=start+v,cost=l+r-d,left=x.spare*600-cost-v,
  valid=d>0&&Number.isFinite(t)&&x.day&&x.from.trim()&&x.to.trim()&&['direct','first','last'].every(k=>$(k).validity.valid),
@@ -70,17 +133,27 @@ function render(){
  $('trim').onclick=()=>{save();x.visit=budget;$('visit').value=budget;render();$('visit').focus({preventScroll:true})}
  let msg='Access unconfirmed · Check entrance, alerts, hours and daylight below.'
  const [open,close,rise,set]=['opens','closes','rise','set'].map(k=>time($(k).value))
- let latest=set-v-9000
+ let cutoff=set-($('margin').checked?9000:0),latest=cutoff-v
  put('latest',!$('margin').checked?'':!via||!isFinite(set)?'Enter sunset and drive times to compare.':latest<0?'No daylight window':'Latest arrival '+clock(latest)+' · '+(start>latest?'Too late':'Within sunset buffer')+' (comparison only)')
  if(!x.pin)msg='Stop removed. Your drive times are saved.'
  else if(!via)msg='Add the two legs of your drive below.'
  else if(start<open||finish>close)msg='Outside opening hours'
  else if(start<rise||finish>set)msg='Outside daylight'
+ else if(finish>cutoff)msg='Ends inside your 15-minute sunset buffer.'
  else if(x.mode==='example')msg='Access unconfirmed · Replace all three example times with entrance estimates below.'
  else if(x.day<today())msg='Past date · Update your drive.'
  else if($('entrance').checked&&$('clearance').checked&&[open,close,rise,set].every(Number.isFinite)&&Date.now()-stamp<900000){
-  let max=Math.floor((Math.min(close,set,t+d+x.spare*600-r)-start)/600)
+  let max=Math.floor((Math.min(close,cutoff,t+d+x.spare*600-r)-start)/600)
   msg=left>=0?'Fits your checks · Stay up to '+max+' min. Recheck before leaving.':'Too long for your schedule.'
+ }
+ $('ticket').hidden=!via
+ if(via){
+   const lines=[x.from+' → '+names[x.code]+' → '+x.to,x.day+' · Eastern time',clock(t)+'  Leave '+x.from,clock(start)+'  Arrive at stop',clock(finish)+'  Depart after '+x.visit+' min',clock(finish+r)+'  Reach '+x.to,span(left)+(left<0?' over budget':' spare'),$('source').textContent,msg,'Recheck access, entrance and hours before traveling.','https://www.nps.gov/'+x.code+'/index.htm']
+   put('itinerary',lines.join('\n'))
+   $('exportTrip').onclick=()=>{
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'}));a.download='trip-'+x.day+'.txt';a.click()
+    setTimeout(()=>URL.revokeObjectURL(a.href),10000)
+   }
  }
  put('access',msg);put('decision',msg)
  $('rv').hidden=x.code!=='gett'

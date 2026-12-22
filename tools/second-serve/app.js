@@ -1,8 +1,69 @@
+'use strict'
+// Keep tabs and the in-world player from replacing one another's saved work.
+// Accesses only keys read by this product. Never enumerates the host's storage.
+const notebook=(()=>{
+ const seen=new Map()
+ let prompt
+ function getItem(k){
+   const raw=localStorage.getItem(k)
+   if(!seen.has(k))seen.set(k,raw)
+   return raw
+ }
+ function write(k,value){
+   const now=localStorage.getItem(k)
+   if(now!==value&&seen.has(k)&&now!==seen.get(k)){
+     if(!prompt){
+       prompt=document.createElement('dialog')
+       prompt.className='conflict'
+       prompt.setAttribute('aria-labelledby','conflictTitle')
+       prompt.innerHTML='<h2 id="conflictTitle">Another window saved changes</h2><p>This window still has your version. New edits here won’t replace the other copy. Keep this window open to copy your edits or reload to open the newer save.</p><form method="dialog"><button>Keep this view</button> <button type="button">Reload newer save</button></form>'
+       document.body.append(prompt)
+       prompt.querySelector('button[type=button]').onclick=()=>location.reload()
+       prompt.showModal()
+     }
+     throw new Error('Save changed in another window')
+   }
+   if(now!==value){
+     if(value===null)localStorage.removeItem(k)
+     else localStorage.setItem(k,value)
+   }
+   seen.set(k,value)
+ }
+ return {getItem,setItem:(k,v)=>write(k,String(v)),removeItem:k=>write(k,null)}
+})()
+
 const $=s=>document.querySelector(s), samples=[...document.querySelectorAll('#samples button')]
 const initial={server:1,set:0,second:1,point:null}
 let state={...initial},prev,data,token=0,searchId=0,pending
-try{state=JSON.parse(localStorage.getItem('secondServe'))||state}catch{}
-const save=()=>{try{localStorage.setItem('secondServe',JSON.stringify(state))}catch{}}
+
+function openSession(){
+ const key='secondServe'
+ const fallback={...initial}
+ let raw=null,alt=key+'.recovered'
+ try{
+   raw=notebook.getItem(key)
+   if(raw===null)return [key,fallback]
+   const data=JSON.parse(raw)
+   if(accept(data))return [key,data]
+ }catch{}
+ function accept(t){return t&&([1,2].includes(t.server)&&[0,1].includes(t.second)&&Number.isInteger(t.set)&&t.set>=0)}
+ function notice(msg){
+   const p=document.createElement('p')
+   p.setAttribute('role','status');p.textContent=msg
+   p.style.cssText='padding:12px;margin:8px 0;background:#fff1cb;color:#442912;font:15px/1.4 system-ui'
+   document.querySelector('header').after(p)
+ }
+ if(raw===null){notice('Storage blocked. Changes last for this visit.');return [key,fallback]}
+ try{
+   const v=JSON.parse(notebook.getItem(alt))
+   if(accept(v))return [alt,v]
+ }catch{}
+ notice('An older save could not be read. It has been left untouched. New changes use a separate save.')
+ return [alt,fallback]
+}
+const [storageAddress,restored]=openSession()
+state=restored
+const save=()=>{try{notebook.setItem(storageAddress,JSON.stringify(state))}catch{$('#notice').textContent='Device storage unavailable. Match selection is temporary.'}}
 function button(text,fn,pressed){
  const b=document.createElement('button')
  b.textContent=text;b.onclick=fn
@@ -63,6 +124,30 @@ function render(){
    chart.children[focused]?.focus({preventScroll:true})
  }
  const list=cohorts[state.second]
+ const streaks=$('#streaks')||document.createElement('div')
+ streaks.id='streaks';$('#court').after(streaks)
+ streaks.replaceChildren()
+ for(const win of [true,false]){
+   let run=0,record=0,end=0
+   list.forEach((point,i)=>{
+    if(i&&point[3]!==list[i-1][3])run=0
+    run=(point[1]===point[2])===win?run+1:0
+    if(run>record){record=run;end=i}
+   })
+   const start=end-record+1
+   const jump=button((win?'Won':'Lost')+' in a row · '+record,()=>{
+     const el=$('#points').children[start]
+     if(!el)return
+     el.click();el.focus({preventScroll:true});el.scrollIntoView({block:'center'})
+   })
+   jump.disabled=!record
+   jump.title='Jump to the beginning of the longest run within a set'
+   streaks.append(jump)
+ }
+ const note=document.createElement('small')
+ note.textContent='Longest runs within a set · only the selected service points count. Tap to inspect.'
+ streaks.append(note)
+
  $('#take').textContent=(state.second?'On second serve':'On all service points')+' · '+wins(list)+' won / '+(list.length-wins(list))+' lost'
  const split=document.createElement('div')
  split.className='split'

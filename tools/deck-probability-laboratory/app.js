@@ -1,4 +1,37 @@
 'use strict'
+// Keep tabs and the in-world player from replacing one another's saved work.
+// Accesses only keys read by this product. Never enumerates the host's storage.
+const notebook=(()=>{
+ const seen=new Map()
+ let prompt
+ function getItem(k){
+   const raw=localStorage.getItem(k)
+   if(!seen.has(k))seen.set(k,raw)
+   return raw
+ }
+ function write(k,value){
+   const now=localStorage.getItem(k)
+   if(now!==value&&seen.has(k)&&now!==seen.get(k)){
+     if(!prompt){
+       prompt=document.createElement('dialog')
+       prompt.className='conflict'
+       prompt.setAttribute('aria-labelledby','conflictTitle')
+       prompt.innerHTML='<h2 id="conflictTitle">Another window saved changes</h2><p>This window still has your version. New edits here won’t replace the other copy. Keep this window open to copy your edits or reload to open the newer save.</p><form method="dialog"><button>Keep this view</button> <button type="button">Reload newer save</button></form>'
+       document.body.append(prompt)
+       prompt.querySelector('button[type=button]').onclick=()=>location.reload()
+       prompt.showModal()
+     }
+     throw new Error('Save changed in another window')
+   }
+   if(now!==value){
+     if(value===null)localStorage.removeItem(k)
+     else localStorage.setItem(k,value)
+   }
+   seen.set(k,value)
+ }
+ return {getItem,setItem:(k,v)=>write(k,String(v)),removeItem:k=>write(k,null)}
+})()
+
 const $=id=>document.getElementById(id),copy=x=>JSON.parse(JSON.stringify(x)),role=['Other','A','B','A+B']
 const sample=[20932152,9742784,63977008,77202120,52840598,25652655,56286179,19642774,40348946,56897896,48421595,96182448,97682931,71971554]
 function demo(){
@@ -6,12 +39,45 @@ function demo(){
  return {deck,original:copy(deck),k:5,rule:'a',index:2,example:true}
 }
 let vault={view:demo(),saved:[]}
-try{vault=JSON.parse(localStorage.getItem('firstDraw1'))||vault}catch{}
+
+function validVariant(v){
+ const deck=d=>Array.isArray(d?.main)&&d.main.length&&Array.isArray(d.side)&&Array.isArray(d.extra)&&d.roles&&Object.values(d.roles).every(r=>[0,1,2,3].includes(r))
+ return deck(v?.deck)&&deck(v.original)&&Number.isInteger(v.index)&&v.index>=0&&v.index<v.deck.main.length&&
+  ['a','aa','ab'].includes(v.rule)&&Number.isInteger(v.k)&&v.k>0&&v.k<=Math.min(10,v.deck.main.length)
+}
+
+function openSession(){
+ const key='firstDraw1'
+ const fallback=vault
+ let raw=null,alt=key+'.recovered'
+ try{
+   raw=notebook.getItem(key)
+   if(raw===null)return [key,fallback]
+   const data=JSON.parse(raw)
+   if(accept(data))return [key,data]
+ }catch{}
+ function accept(t){return t&&(validVariant(t.view)&&Array.isArray(t.saved)&&t.saved.every(o=>typeof o?.name==='string'&&validVariant(o.view)))}
+ function notice(msg){
+   const p=document.createElement('p')
+   p.setAttribute('role','status');p.textContent=msg
+   p.style.cssText='padding:12px;margin:8px 0;background:#fff1cb;color:#442912;font:15px/1.4 system-ui'
+   document.querySelector('header').after(p)
+ }
+ if(raw===null){notice('Storage blocked. Changes last for this visit.');return [key,fallback]}
+ try{
+   const v=JSON.parse(notebook.getItem(alt))
+   if(accept(v))return [alt,v]
+ }catch{}
+ notice('An older save could not be read. It has been left untouched. New changes use a separate save.')
+ return [alt,fallback]
+}
+const [storageAddress,restored]=openSession()
+vault=restored
 let view=vault.view,cards={},historyStack=[],hand=[],revision=0,ticket=0
 const worker=new Worker('odds.js')
 function persist(){
  vault.view=view
- try{localStorage.setItem('firstDraw1',JSON.stringify(vault));$('alert').textContent='';return true}
+ try{notebook.setItem(storageAddress,JSON.stringify(vault));$('alert').textContent='';return true}
  catch{$('alert').textContent='Browser storage unavailable. Changes are temporary.';return false}
 }
 function btn(parent,label,action,pressed,cls=''){
@@ -22,29 +88,93 @@ function btn(parent,label,action,pressed,cls=''){
 }
 function name(id){return cards[id]?.[0]||'#'+id}
 function mask(id,d=view.deck){return d.roles[id]||0}
+function sampleKey(v){
+ return JSON.stringify([v.deck.main,v.deck.main.map(id=>mask(id,v.deck)),v.rule,v.k])
+}
 function change(fn){
+ const previous=view,key=sampleKey(view)
  historyStack.push(copy(view));if(historyStack.length>100)historyStack.shift()
- fn();persist();render()
+ fn()
+ if(previous===view&&sampleKey(view)!==key){
+   // Reuse the positions for a controlled comparison, never count a
+   // deliberately edited hand as another random trial.
+   view.table=view.k===hand.length?{positions:hand.slice(),hits:[],held:true}:null
+ }
+ render();persist()
 }
 function swap(id){change(()=>{view.deck.main[view.index]=id})}
-function deal(){
+let series=[]
+function emblem(id){
+ const seed=Number(id)%999983
+ const ink=['#ffcd87','#71edd1','#ff9da3','#b9b6ff','#ffe881','#a4d4ff'][seed%6]
+ const marks=['M30 4L42 25L30 42L18 25Z','M12 29L22 10L30 31L38 10L48 29L30 40Z','M30 5L36 20L50 24L36 28L30 43L24 28L10 24L24 20Z','M14 12L30 24L46 12L30 41Z','M31 5Q4 12 21 36Q31 47 46 30Q22 31 31 5Z','M10 23Q30 1 50 23Q30 45 10 23Z']
+ const rays=5+Math.floor(seed/7)%9
+ return '<svg aria-hidden="true" viewBox="0 0 60 50"><g stroke="'+ink+'" fill="none"><circle cx="30" cy="24" r="20"/>'+Array.from({length:rays},(_,i)=>'<path transform="rotate('+360*i/rays+' 30 24)" d="M28 6L30 1L32 6L30 11Z" fill="'+ink+'"/>').join('')+'<circle cx="30" cy="24" r="15" fill="#2c1e40"/><path d="'+marks[Math.floor(seed/53)%6]+'" fill="'+ink+'"/><circle cx="30" cy="24" r="4" fill="#33233f"/></g></svg>'
+}
+function tally(win){
+ if(win!==undefined){
+ series.unshift(!!win);series.length=Math.min(series.length,20)
+ }
+ const n=series.filter(Boolean).length
+ $('record').textContent=!series.length?'Edited hand · deal to start a new set':n+' / '+series.length+' hit · '+(100*n/series.length).toFixed(1)+'% observed'
+ $('recent').replaceChildren(...series.map(hit=>{
+   const tag=document.createElement('span')
+   tag.textContent=hit?'✓':'×';tag.className=hit?'hit':'miss';tag.title=hit?'Hit':'Miss'
+   return tag
+ }))
+}
+$('redeal').onclick=()=>{series=[];deal()}
+function resumeTable(){
+ const table=view.table
+ if(!table||!Array.isArray(table.positions)||table.positions.length!==view.k||
+    new Set(table.positions).size!==view.k||
+    !table.positions.every(x=>Number.isInteger(x)&&x>=0&&x<view.deck.main.length)||
+    !Array.isArray(table.hits)||table.hits.length>20||
+    !table.hits.every(x=>typeof x==='boolean')||
+    (table.held===true)!==(table.hits.length===0)){
+   series=[];deal(false)
+   return
+ }
+ hand=table.positions.slice();series=table.hits.slice()
+ fan();tally()
+}
+function deal(save=true){
  const pool=view.deck.main.map((_,i)=>i)
  hand=Array.from({length:view.k},()=>pool.splice(Math.floor(Math.random()*pool.length),1)[0])
- fan()
+ view.table={positions:hand.slice(),hits:series,held:false}
+ fan(true)
+ view.table.hits=series.slice()
+ if(save)persist()
 }
-function fan(){
+function fan(record=false){
  const ids=hand.map(i=>view.deck.main[i]),m=ids.map(id=>mask(id))
  const a=m.filter(x=>x&1).length,b=m.filter(x=>x&2).length
  const win=view.rule==='a'?a:view.rule==='aa'?a>=2:a&&b&&m.filter(Boolean).length>=2
- $('outcome').textContent=(win?'Hit':'Miss')+' · '+a+' A / '+b+' B'
+ if(record)tally(win)
+ $('outcome').textContent=(view.table?.held?'Same slots · ':'')+(win?'Hit':'Miss')+' · '+a+' A / '+b+' B'
  $('fan').replaceChildren();$('readout').textContent=''
  ids.forEach((id,i)=>{
   const el=document.createElement('div'),r=m[i],t=(i-(ids.length-1)/2)/Math.max(2,(ids.length-1)/2)
   el.className='card m'+r
   el.style.transform='translateY('+t*t*9+'px) rotate('+t*8+'deg)'
-  el.tabIndex=0;el.setAttribute('role','button');el.setAttribute('aria-label','Show '+name(id)+' · '+role[r]);el.onclick=()=>{$('readout').textContent=name(id)+' · '+role[r]+' · #'+id};el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click()}}
-  el.innerHTML='<em>'+role[r]+'</em><svg aria-hidden="true" viewBox="0 0 60 50"><g stroke="#ffc977" fill="none"><circle cx="30" cy="22" r="17"/><circle cx="30" cy="22" r="14"/><path d="M2 44L22 20L38 44Z M20 44L41 15L58 44Z" fill="#785988"/><path d="M2 44H58M30 3L33 12L40 14L33 16L30 25L27 16L20 14L27 12Z" fill="#ffcf81"/></g></svg>'
-  const title=document.createElement('span');title.textContent=cards[id]?name(id):String(id);if(!cards[id])title.style.fontSize="9px";el.append(title)
+  el.tabIndex=0;el.setAttribute('role','button');el.setAttribute('aria-label','Show '+name(id)+' · '+role[r]);el.setAttribute('aria-pressed','false')
+  el.onclick=()=>{
+    const open=el.getAttribute('aria-pressed')==='true'
+    for(const card of $('fan').children)card.setAttribute('aria-pressed',String(!open&&card===el))
+    $('readout').replaceChildren()
+    if(open)return
+    const label=document.createElement('span')
+    label.textContent=name(id)+' · '+['Other','Starter','Extender','Starter and extender'][r]+' · #'+id
+    $('readout').append(label)
+    btn('readout','Edit slot '+(hand[i]+1),()=>{
+      view.index=hand[i];persist();editor()
+      $('roles').children[r].focus({preventScroll:true})
+      $('editor').scrollIntoView({block:'center'})
+    })
+  }
+  el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click()}}
+  el.innerHTML='<em>'+role[r]+'</em>'+emblem(id)
+  const title=document.createElement('span');title.textContent=cards[id]?name(id).split(' ').slice(0,2).map(x=>x.length>7?x.slice(0,5)+'…':x).join(' '):'#'+id;el.append(title)
   el.title=name(id);$('fan').append(el)
  })
 }
@@ -149,7 +279,7 @@ function render(){
  $('size').value=k;$('undo').disabled=!historyStack.length
  $('total').textContent=deck.main.length+' cards · '+deck.main.filter(id=>mask(id)&1).length+' starters'
  $('caption').textContent=(view.example?'Example · ':'')+'Extra '+deck.extra.length+' / Side '+deck.side.length+' excluded. Pick a slot to tag or swap.'
- editor();deal()
+ editor();resumeTable()
  $('liveOdds').textContent='Calculating revised odds…'
  for(const id of ['base','now','delta','counts'])$(id).textContent='…'
  for(const id of ['first','second'])$(id).hidden=true
@@ -172,14 +302,29 @@ worker.onmessage=({data:{rev,results,error}})=>{
  if(window.breakdown)window.breakdown($('counts'),results)
 }
 worker.onerror=()=>{$('liveOdds').textContent='';$('alert').textContent='Calculation unavailable. Reload to retry.'}
-$('deal').onclick=deal
+$('toHand').onclick=()=>{
+ const i=hand.indexOf(view.index)
+ const target=i<0?$('deal'):$('fan').children[i]
+ target.focus({preventScroll:true});$('fan').scrollIntoView({block:'center'})
+}
+$('deal').onclick=()=>deal()
 $('size').onchange=e=>change(()=>view.k=+e.target.value)
 $('rule').onchange=e=>change(()=>view.rule=e.target.value)
-$('undo').onclick=()=>{if(historyStack.length){view=historyStack.pop();persist();render()}}
+$('undo').onclick=()=>{if(historyStack.length){view=historyStack.pop();render();persist()}}
 $('pin').onclick=()=>change(()=>view.original=copy(view.deck))
 $('reset').onclick=()=>change(()=>view.deck=copy(view.original))
 $('load').onclick=()=>$('importBox').showModal()
-$('file').onchange=async e=>{if(e.target.files[0])$('ydk').value=await e.target.files[0].text()}
+$('file').onchange=async e=>{
+ const input=e.target,file=input.files[0]
+ if(!file)return
+ try{
+   if(file.size>65536)throw Error()
+   const text=await file.text()
+   if(input.files[0]!==file)return
+   parse(text)
+   $('ydk').value=text;$('bad').textContent=''
+ }catch{$('bad').textContent='Choose a YDK text file under 64 KB with a #main section. The current deck is unchanged.'}
+}
 function parse(text){
  const deck={main:[],extra:[],side:[],roles:{}}
  let section
@@ -201,18 +346,66 @@ $('apply').onclick=()=>{
   $('bad').textContent='';$('importBox').close()
  }catch(e){$('bad').textContent=e.message}
 }
-$('save').onclick=()=>{
- $('list').replaceChildren();$('warning').textContent=''
- vault.saved.forEach(s=>btn('list','Open · '+s.name,()=>{change(()=>view=copy(s.view));$('variants').close()}))
- $('variants').showModal()
+// Every comparison holds draw count and target fixed. Role tags belong to each list.
+const shelves=new Worker('odds.js')
+let shelfEpoch=0
+function downloadDeck(){
+ const {main,extra,side}=view.deck
+ const contents=['#created by First Draw','#main',...main,'#extra',...extra,'!side',...side,''].join('\r\n')
+ const a=document.createElement('a')
+ a.download='first-draw.ydk';a.href=URL.createObjectURL(new Blob([contents],{type:'text/plain;charset=utf-8'}))
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
 }
+function differences(deck,selected,diff){
+ const counts=d=>d.main.reduce((n,x)=>(n[x]=(n[x]||0)+1,n),{})
+ const a=counts(deck),b=counts(selected)
+ for(const id of new Set([...deck.main,...selected.main])){
+   const count=(b[id]||0)-(a[id]||0),tags=mask(id,deck)!==mask(id,selected)&&a[id]&&b[id]
+   if(!count&&!tags)continue
+   const p=document.createElement('div')
+   p.textContent=(count?(count>0?'+':'')+count+'  ':'')+name(id)+(tags?' · '+role[mask(id,deck)]+' → '+role[mask(id,selected)]:'')
+   diff.append(p)
+ }
+ if(diff.children.length===1)diff.append('Same main deck and tags.')
+}
+function compareShelf(){
+ const {deck,k,rule}=view,rev=++shelfEpoch
+ $('list').replaceChildren();$('warning').textContent=''
+ $('policy').textContent='Draw '+k+' · '+$('rule').selectedOptions[0].textContent+' · using each deck’s own tags'
+ const compare=[deck],rows=[]
+ for(const entry of vault.saved){
+  const d=entry.view.deck
+  const row=document.createElement('section'),open=document.createElement('button'),caption=document.createElement('p')
+  open.textContent='Open · '+entry.name
+  open.onclick=()=>{change(()=>view=copy(entry.view));$('variants').close()}
+  const diff=document.createElement('details'),title=document.createElement('summary')
+  title.textContent='Main deck changes from current'
+  diff.append(title);differences(deck,d,diff)
+  row.append(open,caption,diff)
+  $('list').append(row)
+  if(d.main.length<k){caption.textContent='Only '+d.main.length+' cards. Reduce the draw to compare.';continue}
+  caption.textContent='Calculating…'
+  compare.push(d);rows.push(caption)
+ }
+ shelves.onmessage=({data})=>{
+  if(data.rev!==shelfEpoch||data.error)return
+  $('reference').textContent='Current · '+pct(data.results[0].p)
+  rows.forEach((label,i)=>{
+   const p=data.results[i+1].p,delta=p-data.results[0].p
+   label.textContent=pct(p)+' · '+(delta===0?'same odds':(delta>0?'+':'')+delta.toFixed(4)+' pp')
+  })
+ }
+ shelves.postMessage({rev,k,rule,sets:compare.map(d=>d.main.map(id=>mask(id,d)))})
+}
+$('downloadDeck').onclick=downloadDeck
+$('save').onclick=()=>{compareShelf();$('variants').showModal()}
 $('demo').onclick=()=>{change(()=>view=demo());$('variants').close()}
 $('store').onclick=()=>{
  const n=$('title').value.trim()
  if(!n||vault.saved.some(s=>s.name===n)){$('warning').textContent='Choose a unique name.';return}
  vault.saved.push({name:n,view:copy(view)})
  if(!persist()){vault.saved.pop();$('warning').textContent='Save failed.';return}
- $('title').value='';$('variants').close()
+ $('title').value='';compareShelf();$('warning').textContent='Saved '+n+'. Compare under the current target below.'
 }
 async function data(){
  const key=++ticket

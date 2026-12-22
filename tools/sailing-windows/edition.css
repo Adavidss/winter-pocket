@@ -1,0 +1,118 @@
+body{background-color:#e8f1f3;-webkit-text-size-adjust:100%}[hidden]{display:none!important}button,select,summary{touch-action:manipulation}:is(a,button,select,input,summary,textarea):focus-visible{outline:3px solid #137a98;outline-offset:2px;box-shadow:0 0 0 3px white}button:disabled{cursor:default}button:not(:disabled):active{filter:brightness(.92)}@media(max-width:580px){body input:not([type=range]),body textarea,body select{font-size:16px}button,select,summary{min-height:44px}}
+body header,body header.bar{background:#123556;color:#fff4da;display:flex;flex-wrap:wrap;align-items:center;gap:7px;padding:0 14px;justify-content:flex-start}
+body header .signature{position:relative;isolation:isolate;display:flex;justify-content:center;align-items:flex-start;flex-direction:column;gap:5px;min-height:100px;flex:1 1 365px;max-width:none;padding:10px 0;margin:0}
+body header .signature:after{content:"";position:absolute;inset:0 -1px 0 auto;width:min(44%,250px);z-index:-1;background:url(illustration.svg) right center/contain no-repeat;pointer-events:none}
+body header .signature h1{display:block;max-width:none;width:58%;min-width:0;font:780 clamp(23px,2.75vw,36px)/1.04 system-ui,sans-serif;color:#fff4da;letter-spacing:-.035em;text-wrap:balance;margin:0}
+body header .signature small{font:700 10px/1.3 system-ui;max-width:59%;letter-spacing:.12em;color:#a5e0f3;text-transform:uppercase}
+@media(max-width:770px){body header,body header.bar{padding:0 10px 9px;gap:6px}body header .signature{flex-basis:100%;min-height:76px;padding:9px 0 5px}body header .signature h1{font-size:clamp(22px,6.6vw,29px)}body header .signature small{font-size:9px;letter-spacing:.085em}body header button{padding-inline:10px}}
+@media(max-width:360px){body header .signature h1{font-size:21px}body header button{font-size:14px;padding:6px}}
+body header>button:last-child{margin-left:auto}body header{border-bottom:3px solid #579aab}body #water,body #add{border-radius:3px}body #reload{background:#f0fafc;color:#123556;border:0}body #status.warn{color:#7a3725;background:#fff6df;border-left:4px solid #ce7444;padding:12px}body #controls{border:1px solid #afd1db;background:#f6fcfe;border-radius:0}body #controls input{accent-color:#195b87}body #view{font-variant-numeric:tabular-nums}body #view h2{font-family:Georgia,serif}
+/* The ochre needle and turquoise arc point to the origins, like the hourly arrows. */
+body header{margin-bottom:8px}
+#places{flex-wrap:nowrap}
+#places button{flex:none;font-size:14px;padding-inline:10px}
+body #places #reload{margin:0;background:#123556;color:#fff8dc}
+#status{padding-block:4px}
+#persistence:not(:empty){background:#fff5dd;color:#914210;padding:8px}
+#notes{display:flex;gap:2px 12px;justify-content:space-between;flex-wrap:wrap;margin-bottom:8px;font-size:13px}
+#notes a{text-decoration-thickness:1px;text-underline-offset:2px;font-weight:650}
+#limits{padding:0;background:#f6fcfe}
+#limits summary{padding:9px 12px;font-size:15px}
+#limitLabel{color:#285b73;font-weight:500;padding-left:6px;font-variant-numeric:tabular-nums}
+#limits #controls{margin:0;border:0;border-top:1px solid #aecad4}
+#controls div{margin-top:0}
+#controls small{font-size:14px;color:#344e62}
+#controls button:not(:disabled){min-width:44px}
+#view{grid-column:2}
+#overview{background:linear-gradient(115deg,#0a304a,#104c60);padding-top:8px}
+#overview #nav{background:none;padding:0 0 6px;border-bottom:1px solid #5e879a;text-align:center}
+#nav button{min-width:44px;font-size:23px;padding-block:0}
+#overview button{background:#154c65;border-color:#6f97ac;color:white}
+#overview button:enabled:hover{background:#226585}
+#overview #when{width:auto;order:initial;display:flex;flex-direction:column;align-items:center;line-height:1.22}
+#overview #when::after{margin:0;background:transparent;color:#ffcb91;font-size:13px}
+#overview [data-match=yes] #when::after{color:#85ebdf}
+#overview [data-match=gap] #when::after{color:#e3eff5}
+#watch{display:grid;grid-template-columns:clamp(92px,30%,138px) minmax(0,1fr);gap:8px;align-items:center;padding:4px 0 10px;margin-bottom:8px;border-bottom:1px solid #5e879a}
+#rose{width:100%;max-width:138px;display:block}
+#watch small{display:block;letter-spacing:.08em;text-transform:uppercase;color:#d5edf4;font-size:11px;font-weight:600}
+#windBearing{display:block;color:#ffd08b;font-size:clamp(20px,4vw,27px);line-height:1.2}
+#windValue{font-size:18px;font-weight:650}
+#seaValue{color:#81e7dc;font-size:15px}
+#later{grid-column:1/-1}
+#increments{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:4px}
+#increments button{font-size:14px;padding:4px;min-height:44px;font-weight:600;line-height:1.35}
+@media(min-width:740px){
+ #watch{grid-template-columns:134px minmax(215px,1fr) minmax(260px,1.15fr);gap:12px}
+ #later{grid-column:auto}
+ #limitLabel{padding:0;display:block}
+}
+@media(max-width:600px){
+ #overview{padding-inline:10px}
+ #increments button{font-size:13px}
+ #windValue{font-size:16px}
+ #seaValue{font-size:14px}
+ #overview #longest{font-size:13px;padding-inline:7px}
+ #overview #overviewTitle{font-size:15px}
+ #controls small{font-size:13px}
+}
+@media(max-width:390px){
+ #places{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+ #water{grid-column:span 2;width:100%}
+ #watch{gap:6px}
+ #increments button{font-size:12px}
+ #limitLabel{font-size:13px;padding:0}
+ #controls button{padding-inline:5px}
+}
+@media(min-width:980px){
+ article{grid-template-columns:238px minmax(0,1fr)}
+ #limits #controls{padding-inline:12px}
+ #limits #controls .row{gap:6px}
+ #limits #controls input[type=number]{width:82px;min-width:0}
+ article:has(#view[hidden]){display:block}
+ article:has(#view[hidden]) #controls{flex-direction:row;align-items:center;justify-content:space-between}
+ article:has(#view[hidden]) #controls .row button{width:auto}
+ article:has(#view[hidden]) #controls #slide{width:min(180px,20vw)}
+}
+
+/* Local sun almanac. The forecast remains separate from the geometric calculation. */
+#sunTrack{padding:0;margin:0 0 6px;border:1px solid #a9c7d2;background:#f5fcfe}
+#sunTrack summary{padding:9px 11px;color:#153f59;font-size:15px}
+#sunHint{display:inline-block;font-weight:500;color:#285e76;padding-left:7px}
+#sunTrack[open] #sunHint{display:none}
+#sunPanel{display:grid;grid-template-columns:minmax(200px,1fr) minmax(0,2fr);align-items:center;gap:0 20px;margin:0;background:linear-gradient(118deg,#0a304a,#104c60);color:#f1f7f5;padding:14px 22px}
+#sunPanel div{margin:0}
+#sunRead{display:grid;align-content:center;gap:4px;font-variant-numeric:tabular-nums}
+#sunLat{color:#b2dcf0;font-size:13px;letter-spacing:.12em;font-weight:650}
+#sunValue{display:block;font:500 clamp(26px,3vw,34px)/1.2 Georgia,serif;color:#ffd393}
+#sunDate{font-weight:600;font-size:16px}
+#sunDelta{font-size:14px;color:#9ee9db}
+#yearArc{width:100%;max-height:198px;cursor:crosshair;display:block;overflow:visible}
+#sunDay{display:block;width:93%;margin:-5px auto 0;padding:0;accent-color:#ffbc68;background:transparent;cursor:pointer}
+#sunStops{display:flex;gap:7px}
+#sunStops button{flex:1;background:#154c65;color:#fff;border-color:#6898af;font-size:15px}
+#sunStops button[aria-pressed=true]{background:#ffe1ad;color:#103753;border-color:#ffe1ad}
+#sunAbout{grid-column:1/-1;font-size:13px;color:#c0dae3;margin-top:9px}
+@media(max-width:700px){
+ #sunPanel{grid-template-columns:minmax(0,1fr);gap:8px;padding:12px}
+ #sunCursor{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px}
+ #sunDate{font-size:15px}
+ #sunValue{font-size:24px}
+ #sunAbout{margin-top:0}
+ #sunHint{font-size:14px}
+}
+@media(max-width:400px){
+ #sunHint{padding:0}
+ #sunTrack:not([open]) #sunHint{display:block;margin-left:17px}
+}
+#sunGraph{width:min(100%,516px);justify-self:center}
+#sunDay{width:calc(92% + 12px)}
+#sunStops button{padding-inline:4px}
+
+/* Native WebKit menus otherwise render at 23 px despite min-height. */
+body #water,body #need{
+ -webkit-appearance:none;appearance:none;min-height:44px;height:44px;padding-right:30px;
+ background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);
+ background-position:right 15px center,right 10px center;background-size:5px 5px;background-repeat:no-repeat;
+}
+body #slide{height:44px;min-height:44px}

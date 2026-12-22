@@ -1,0 +1,55 @@
+body{background-color:#eff1e3;-webkit-text-size-adjust:100%}[hidden]{display:none!important}button,select,summary{touch-action:manipulation}:is(a,button,select,input,summary,textarea):focus-visible{outline:3px solid #137a98;outline-offset:2px;box-shadow:0 0 0 3px white}button:disabled{cursor:default}button:not(:disabled):active{filter:brightness(.92)}@media(max-width:580px){body input:not([type=range]),body textarea,body select{font-size:16px}button,select,summary{min-height:44px}}
+body header,body header.bar{background:#143d34;color:#fff4da;display:flex;flex-wrap:wrap;align-items:center;gap:7px;padding:0 14px;justify-content:flex-start}
+body header .signature{position:relative;isolation:isolate;display:flex;justify-content:center;align-items:flex-start;flex-direction:column;gap:5px;min-height:100px;flex:1 1 365px;max-width:none;padding:10px 0;margin:0}
+body header .signature:after{content:"";position:absolute;inset:0 -1px 0 auto;width:min(44%,250px);z-index:-1;background:url(illustration.svg) right center/contain no-repeat;pointer-events:none}
+body header .signature h1{display:block;max-width:none;width:58%;min-width:0;font:400 clamp(23px,2.75vw,36px)/1.04 Georgia,serif;color:#fff4da;letter-spacing:-.035em;text-wrap:balance;margin:0}
+body header .signature small{font:700 10px/1.3 system-ui;max-width:59%;letter-spacing:.12em;color:#f9d888;text-transform:uppercase}
+@media(max-width:770px){body header,body header.bar{padding:0 10px 9px;gap:6px}body header .signature{flex-basis:100%;min-height:76px;padding:9px 0 5px}body header .signature h1{font-size:clamp(22px,6.6vw,29px)}body header .signature small{font-size:9px;letter-spacing:.085em}body header button{padding-inline:10px}}
+@media(max-width:360px){body header .signature h1{font-size:21px}body header button{font-size:14px;padding:6px}}
+body header{border-bottom:3px solid #dfac59}body #view{padding-block:8px}body #view .tag{letter-spacing:.06em}body #view h2{font-weight:400;font-family:Georgia,serif}body #view article{background:#fffdf1}body #nav button{border-radius:50%;min-width:44px}body input[type=range]{accent-color:#356548}body header #place{background:#fffef0;color:#123d32}body header label{font-weight:600}
+/* A naturalist's plate and a separate, dated sky study. */
+#storage:empty{display:none}
+#storage{background:#fff4d8;padding:8px 12px;color:#7e401d}
+#species{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px;align-items:center}
+#title{font-size:clamp(25px,3vw,34px);line-height:1.08}
+#species #expand{display:flex;align-items:center;gap:4px;padding:4px 9px;border-color:#91b3a0}
+#expand svg{width:22px}
+#view section:not(#sky){background:#fffcf2;border-top:3px solid #376a52}
+#atlas{margin-top:12px;border-block:1px solid #c5d3ba;padding:9px 0}
+#atlasMonth{font-size:14px;font-weight:600}
+#regionCounts,#sessions,#plateNav{display:flex;gap:6px;margin:7px 0}
+#regionCounts button,#sessions button,#plateNav button{flex:1 1 0;padding:4px 2px}
+#regionCounts button{font:600 13px system-ui}
+#regionCounts strong{display:block;font:24px/1.2 Georgia}
+#regionCounts button[aria-pressed=true],#sessions button[aria-pressed=true]{background:#143d34;color:#fff9ed}
+#sessions button{background:#fffdfaab;font-size:14px;color:#193e37}
+#edges{font-size:15px}
+#ticks button{min-height:44px}
+#plate{width:min(94vw,690px);max-width:94vw;max-height:94dvh;background:#fffcf2;color:#143d34;border:0;border-top:4px solid #d8a84e;box-sizing:border-box;padding:14px 18px;overscroll-behavior:contain}
+#plate::backdrop{background:#061c17d0}
+body:has(#plate[open]){overflow:hidden}
+#plateIndex{letter-spacing:.15em;text-transform:uppercase;font:bold 13px system-ui}
+#photoMount{position:relative;display:grid;place-items:center;margin:10px auto;background:#11342c;height:min(51dvh,520px);color:#fcf7ed}
+#fullPhoto{object-fit:contain}
+#plateName{font-size:clamp(25px,4vw,32px)}
+#plateLatin{font-style:italic;font-family:Georgia,serif}
+#creditLine p{font-size:14px}
+#plateNav button{background:#143d34;color:#fffcf2;font-size:16px}
+@media(max-width:420px){
+ #plate{padding:9px 12px}
+ #photoMount{height:43dvh}
+ #species #expand{flex-direction:column;font-size:12px;padding:5px}
+ #regionCounts button{font-size:12px}
+ #regionCounts,#sessions{gap:4px}
+}
+@media(max-width:360px){
+ #thisMonth,#clearMonth{flex:1}
+ #duet button{flex:1 1 45%}
+}
+
+/* Native WebKit menus otherwise render at 23 px despite min-height. */
+body header #place,body #day{
+ -webkit-appearance:none;appearance:none;min-height:44px;height:44px;padding-right:30px;
+ background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);
+ background-position:right 15px center,right 10px center;background-size:5px 5px;background-repeat:no-repeat;
+}

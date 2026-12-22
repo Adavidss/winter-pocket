@@ -9,10 +9,17 @@ async function handle(path,q,body){
 const {make,model,year}=q,time=now(),v='https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMakeYear/make/'+enc(make)+'/modelyear/'+enc(year)+'?format=json'
 const cache=state.cache??=await read('examples.json'),key=[make,model,year].filter(Boolean).join('|').toUpperCase()
 try{
- const models=[...new Set((await read(v)).Results.filter(r=>r.Make_Name.toUpperCase()===make.toUpperCase()).map(r=>r.Model_Name))].sort()
- if(!model)return {models,time,v}
- const match=models.find(x=>x.toUpperCase()===model.toUpperCase())
- if(!match)return {models,error:'No exact vPIC match for this year.'}
+ let match,verified=false
+ try{
+   const models=[...new Set((await read(v)).Results.filter(r=>r.Make_Name.toUpperCase()===make.toUpperCase()).map(r=>r.Model_Name))].sort()
+   if(!model)return {models,time,v}
+   match=models.find(x=>x.toUpperCase()===model.toUpperCase())
+   if(!match)return {models,error:'No exact vPIC match for this year.'}
+   verified=true
+ }catch{
+   if(!model)throw Error()
+   match=model.toUpperCase()
+ }
  const result={make:make.toUpperCase(),model:match,year,time,v}
  for(const kind of ['recalls','complaints']){
   const url='https://api.nhtsa.gov/'+kind+'/'+kind+'ByVehicle?'+new URLSearchParams({make,model:match,modelYear:year})
@@ -28,6 +35,11 @@ try{
    map.set(id,{id,component,parts,summary,date:x.ReportReceivedDate||x.dateComplaintFiled,remedy:x.Remedy,risk:x.Consequence,notes:x.Notes,first:cache[key]?.[kind]?.find(a=>a.id===id)?.first||time})
   }
   result[kind]=[...map.values()]
+ }
+ if(!verified){
+   // Both datasets must be complete. Returned records above must exactly identify this vehicle.
+   if(!result.recalls.length&&!result.complaints.length)throw Error()
+   result.direct=true
  }
  return cache[key]=result
 }catch{return {...cache[key],error:'Live source unavailable. Check NHTSA directly.'}}

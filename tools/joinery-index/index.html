@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel="apple-touch-icon" sizes="180x180" href="touch.png"><title>Joinery Index</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><style>:root{--ink:#553420;--bg:#f4eade;--pop:#edbd87}*{box-sizing:border-box;min-width:0}body{margin:auto;padding:3vw;max-width:1190px;background:var(--bg);color:var(--ink);font:1rem/1.5 system-ui;overflow-wrap:anywhere}
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel="icon" sizes="180x180" type="image/png" href="touch.png"><meta name="theme-color" content="#46281a"><link rel="apple-touch-icon" sizes="180x180" href="touch.png"><title>Joinery Index</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><style>:root{--ink:#553420;--bg:#f4eade;--pop:#edbd87}*{box-sizing:border-box;min-width:0}body{margin:auto;padding:3vw;max-width:1190px;background:var(--bg);color:var(--ink);font:1rem/1.5 system-ui;overflow-wrap:anywhere}
 header,.row{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}header{border-bottom:3px solid;padding:1rem 0 1.5rem;margin-bottom:1.4rem;gap:1.3rem}
 h1,h2,h3,p{margin:.4em 0}h1{font-size:clamp(2rem,5vw,4.6rem);letter-spacing:-.055em;line-height:1;margin:0 0 .15em}.brand{font-size:4rem;background:var(--pop);width:1.45em;text-align:center;border-radius:50%;line-height:1.45}
 main{display:grid;grid-template-columns:minmax(240px,29%) 1fr;gap:2vw;align-items:start}
@@ -13,10 +13,120 @@ img,svg,canvas{max-width:100%}canvas{image-rendering:pixelated;touch-action:none
 .a6 .row label{flex:1 1 136px}
 select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 16px) 50%,calc(100% - 10px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:1.7em;min-height:46px}
 input,button,a{min-height:44px}.a7 section label,.a2 section label{flex-basis:190px}
-</style><body class=a6><header><div class=brand aria-hidden=true>◩</div><div><h1>Joinery Index</h1>From the first shoulder line to the last cut.</div></header><main id=app>Opening saved workspace…</main><footer><span id=health></span> · <span id=save></span> <button id=retry>Check again</button><p id=msg role=status></p></footer><script>const $=id=>document.getElementById(id),app=$('app'),key='studio2/'+document.title
+:root {--soft:color-mix(in srgb,var(--ink) 18%,var(--bg));--fg2:var(--ink)}
+*{min-width:0}
+header{border:0;display:grid;grid-template-columns:1fr min(42%,360px);align-items:center;gap:.7rem;padding:14px 1.5%;margin:0 0 18px}
+header h1{font-size:clamp(36px,5.1vw,69px);text-wrap:balance;letter-spacing:-.044em;margin:5px 0}
+header .scene{width:100%;display:block}
+button,a,input,select,summary{touch-action:manipulation}
+small,header small,summary{letter-spacing:.055em;font-size:.76rem;line-height:1.5}
+h2{font-size:clamp(1.45rem,3vw,2rem);line-height:1.13;letter-spacing:-.025em;text-wrap:balance}
+article{padding:clamp(1rem,2.2vw,1.7rem)}
+article>small:first-child{display:block}
+button,input,select,textarea,a{line-height:1.35}
+a{border:0;background:none;padding:.6em .6em .6em 0;text-decoration-thickness:1px;text-underline-offset:.22em;font-size:.92rem}
+button,a{transition:background-color .15s,color .15s}
+details{padding:0;margin:.5rem 0 0;border:none;border-top:1px solid var(--soft);border-radius:0}
+summary{min-height:44px;padding:.8rem .1rem;cursor:pointer;font-weight:bold;font-family:ui-monospace,monospace}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+input,select,textarea{font-size:16px;min-height:46px;max-width:100%}
+label{font-size:.9rem;line-height:1.3}
+input[type=date],input[type=time]{appearance:none;min-width:0}
+button{min-height:44px}
+#status{font-size:.82rem;line-height:1.5;padding:.8em 0}
+#form{margin:0 0 1rem;gap:.6em}
+footer{font-size:.87rem;padding:1em 0;margin:1em 0}
+.mini{font-size:.88rem}
+button[disabled]{opacity:.55;cursor:default}
+meter,progress{width:100%;height:12px;accent-color:currentColor}
+.row{gap:.65rem}
+.stash{border:0;display:inline-block;min-height:auto}
+.hide{display:none}
+@media(max-width:760px){header{grid-template-columns:minmax(0,1fr) 32%;padding:9px 0}header .scene{width:100%}header h1{font-size:clamp(1.78rem,7.6vw,2.6rem)}header small{font-size:.68rem}main:not(#app){padding:4vw}article{padding:16px}header{margin-bottom:12px}body{font-size:1rem}}
+@media(max-width:430px){#form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.36em .7em}#form label{font:600 .85rem/1.22 system-ui;letter-spacing:0}#form input,#form select{margin-top:.25rem;padding:.6rem .4rem}#form label:has(input[type=date]),#form label:has(input[type=text]),#form button{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+#form select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-repeat:no-repeat;background-position:calc(100% - 14px) 50%,calc(100% - 9px) 50%;background-size:5px 5px;padding-right:1.48rem;min-height:46px}
+body button:focus-visible,body a:focus-visible{outline-offset:2px}
+@media(max-width:375px){article h2{font-size:1.4rem}.a3 article{padding:28px 17px 19px}.a3 section label{flex-basis:125px}.a5 section form{flex-wrap:wrap}#form label:nth-last-child(1):nth-child(odd){grid-column:1/-1}}
+a,summary,button,select,input{min-height:44px}
+#app :is(input,textarea,select){margin-right:0}
+#app article a{padding:.68rem .46rem .68rem 0}
+#app article a:hover{background:none;color:inherit;text-decoration-thickness:2px}
+#out article a,footer a{min-height:44px}
+html{scroll-padding-block:2rem}
+@media (forced-colors:active){:focus-visible{outline:3px solid Highlight!important}button[aria-pressed=true]{outline:2px solid Highlight}}
+@media print{header svg{max-height:64px}body,body main,section,article{color:black!important;background:white!important}article{break-inside:avoid}footer{display:none}}
+body{--bg:#fbf4e4;--ink:#4b3022;--pop:#e9d1ab}
+.a6 header{border-bottom:3px double currentColor}
+.a6 h1,.a6 h2{font-family:Georgia}
+.a6 article{border:1px solid #b48556;background-color:#fffaf0}
+.a6 button,.a6 input,.a6 select,.a6 section{border-radius:2px}
+.a6 article svg{margin:1rem auto;display:block;max-width:460px;width:100%}
+.a6 h3,.a6 small{font-family:ui-monospace,monospace}
+.a6 .cut{display:flex;background:#ede1cd;border:1px solid #835635;margin:8px 0;height:30px}
+.a6 .cut span{background:#b37a47;border-right:2px solid #fff4e1}
+.a6 .cut span:nth-child(2n){background:#774a28}
+@media(max-width:740px){.a6 section{padding:12px}.a6 section p{font-size:.85rem}}
+.a6 .bench{text-align:center;display:flex;gap:5px;align-items:center;margin:1rem 0}.a6 .bench i{background:#d8c1a1;height:6px;flex:auto}.a6 .bench i.done{background:#865323}.a6 .edge{fill:#a85022}
+  .a6 .row input{background:#fffaf0}.a6 .cut{height:34px}.a6 .cut span{overflow:hidden;color:white;display:grid;place-content:center;font:600 .74rem ui-monospace,monospace}.a6 .cut span:nth-child(odd){background:#8e5529}
+  .a6 article .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(136px,100%),1fr));gap:.4rem 1rem}.a6 article label{margin:.15rem 0}.a6 .row input{display:block}.a6 article small{letter-spacing:.02em}.a6 summary{font-family:system-ui;letter-spacing:0}</style><body class=a6><header><div><small>Workshop · Cut planner</small><h1>Joinery Index</h1></div><svg class="scene" aria-hidden="true" viewBox="0 0 320 128"><rect x="0" y="110" width="1" height="20" fill="#9d7653" rx="0"/><rect x="8" y="110" width="1" height="12" fill="#9d7653" rx="0"/><rect x="16" y="110" width="1" height="12" fill="#9d7653" rx="0"/><rect x="24" y="110" width="1" height="12" fill="#9d7653" rx="0"/><rect x="32" y="110" width="1" height="12" fill="#9d7653" rx="0"/><rect x="40" y="110" width="1" height="20" fill="#9d7653" rx="0"/><rect x="48" y="110" width="1" height="12" fill="#9d7653" rx="0"/><rect x="56" y="110" width="1" height="12" fill="#9d7653" rx="0"/><rect x="64" y="110" width="1" height="12" fill="#9d7653" rx="0"/><rect x="72" y="110" width="1" height="12" fill="#9d7653" rx="0"/><rect x="80" y="110" width="1" height="20" fill="#9d7653" rx="0"/><rect x="88" y="110" width="1" height="12" fill="#9d7653" rx="0"/><rect x="96" y="110" width="1" height="12" fill="#9d7653" rx="0"/><rect x="104" y="110" width="1" height="12" fill="#9d7653" rx="0"/><rect x="112" y="110" width="1" height="12" fill="#9d7653" rx="0"/><rect x="120" y="110" width="1" height="20" fill="#9d7653" rx="0"/><rect x="128" y="110" width="1" height="12" fill="#9d7653" rx="0"/><rect x="136" y="110" width="1" height="12" fill="#9d7653" rx="0"/><rect x="144" y="110" width="1" height="12" fill="#9d7653" rx="0"/><rect x="152" y="110" width="1" height="12" fill="#9d7653" rx="0"/><rect x="160" y="110" width="1" height="20" fill="#9d7653" rx="0"/><rect x="168" y="110" width="1" height="12" fill="#9d7653" rx="0"/><rect x="176" y="110" width="1" height="12" fill="#9d7653" rx="0"/><rect x="184" y="110" width="1" height="12" fill="#9d7653" rx="0"/><rect x="192" y="110" width="1" height="12" fill="#9d7653" rx="0"/><rect x="200" y="110" width="1" height="20" fill="#9d7653" rx="0"/><rect x="208" y="110" width="1" height="12" fill="#9d7653" rx="0"/><rect x="216" y="110" width="1" height="12" fill="#9d7653" rx="0"/><rect x="224" y="110" width="1" height="12" fill="#9d7653" rx="0"/><rect x="232" y="110" width="1" height="12" fill="#9d7653" rx="0"/><rect x="240" y="110" width="1" height="20" fill="#9d7653" rx="0"/><rect x="248" y="110" width="1" height="12" fill="#9d7653" rx="0"/><rect x="256" y="110" width="1" height="12" fill="#9d7653" rx="0"/><rect x="264" y="110" width="1" height="12" fill="#9d7653" rx="0"/><rect x="272" y="110" width="1" height="12" fill="#9d7653" rx="0"/><rect x="280" y="110" width="1" height="20" fill="#9d7653" rx="0"/><rect x="288" y="110" width="1" height="12" fill="#9d7653" rx="0"/><rect x="296" y="110" width="1" height="12" fill="#9d7653" rx="0"/><rect x="304" y="110" width="1" height="12" fill="#9d7653" rx="0"/><rect x="312" y="110" width="1" height="12" fill="#9d7653" rx="0"/><g transform="translate(37 26) rotate(0)"><path d="M0 0h99v16H75v16h24v16H75V64H0Z" fill="#bc763d" stroke="#573720" stroke-width="2"/><path d="M0 0l18 -10h99L99 0Z" fill="#edbb73" stroke="#573720" stroke-width="2"/><path d="M99 0l18 -10V6L99 16ZM75 32l18 -10h24L99 32ZM99 32l18 -10v16L99 48Z" fill="#91552f" stroke="#573720" stroke-width="2"/><path d="M2 6q26 -6 47 0t20 1" fill="none" stroke="#65372c77" stroke-width="1"/><path d="M2 15q26 -6 47 0t20 1" fill="none" stroke="#65372c77" stroke-width="1"/><path d="M2 24q26 -6 47 0t20 1" fill="none" stroke="#65372c77" stroke-width="1"/><path d="M2 33q26 -6 47 0t20 1" fill="none" stroke="#65372c77" stroke-width="1"/><path d="M2 42q26 -6 47 0t20 1" fill="none" stroke="#65372c77" stroke-width="1"/><path d="M2 51q26 -6 47 0t20 1" fill="none" stroke="#65372c77" stroke-width="1"/></g><g transform="translate(167 36) rotate(0)"><path d="M0 0h99v16H75v16h24v16H75V64H0Z" fill="#d59a59" stroke="#573720" stroke-width="2"/><path d="M0 0l18 -10h99L99 0Z" fill="#edbb73" stroke="#573720" stroke-width="2"/><path d="M99 0l18 -10V6L99 16ZM75 32l18 -10h24L99 32ZM99 32l18 -10v16L99 48Z" fill="#91552f" stroke="#573720" stroke-width="2"/><path d="M2 6q26 -6 47 0t20 1" fill="none" stroke="#65372c77" stroke-width="1"/><path d="M2 15q26 -6 47 0t20 1" fill="none" stroke="#65372c77" stroke-width="1"/><path d="M2 24q26 -6 47 0t20 1" fill="none" stroke="#65372c77" stroke-width="1"/><path d="M2 33q26 -6 47 0t20 1" fill="none" stroke="#65372c77" stroke-width="1"/><path d="M2 42q26 -6 47 0t20 1" fill="none" stroke="#65372c77" stroke-width="1"/><path d="M2 51q26 -6 47 0t20 1" fill="none" stroke="#65372c77" stroke-width="1"/></g><path d="M142 73h18m-7 -6l7 6l-7 6" fill="none" stroke="#753824" stroke-width="2"/></svg></header><main id=app>Opening saved workspace…</main><footer><span id=health></span> · <span id=save></span> <button id=retry>Check again</button><p id=msg role=status></p></footer><script>const $=id=>document.getElementById(id),app=$('app'),key='studio2/'+document.title
 let s={}
-try{s=JSON.parse(localStorage.getItem(key)||'{}')}catch{}
-function save(){try{localStorage.setItem(key,JSON.stringify(s));$('save').textContent='Saved on this device'}catch{$('save').textContent='Storage unavailable • session only'}}
+// Keep stale tabs from replacing a newer saved version. Read the actual
+// bytes again before writing, even when storage events have been delayed.
+const deviceSave=(()=>{
+ const baseline=new Map()
+ let blocked=false
+ function read(id){
+  const raw=localStorage.getItem(id)
+  baseline.set(id,raw)
+  return raw
+ }
+ function current(){
+  if(blocked)return false
+  for(const [id,raw] of baseline){
+   if(localStorage.getItem(id)===raw)continue
+   blocked=true
+   const bar=document.createElement('section')
+   bar.id='otherDeviceSave'
+   bar.setAttribute('role','status')
+   bar.setAttribute('aria-label','Save conflict')
+   bar.style.cssText='position:sticky;top:0;z-index:50;display:flex;flex-flow:row nowrap;align-items:center;gap:10px;padding:10px;background:#fff1ce;color:#352218;border-bottom:2px solid #a26935;font:15px/1.35 system-ui;letter-spacing:normal;grid-column:1/-1'
+   const message=document.createElement('span')
+   message.textContent='Another tab saved changes. Edits here are temporary. Copy what you need before reloading.'
+   const restore=document.createElement('button')
+   restore.type='button'
+   restore.style.cssText='min-height:44px;border:none;background:#492f24;color:#fff4dc;font:600 15px/1.25 system-ui;padding:8px 12px;border-radius:5px;flex:0 0 90px'
+   restore.textContent='Load latest'
+   restore.onclick=()=>location.reload()
+   bar.append(message,restore)
+   document.body.prepend(bar)
+   const status=document.getElementById('save')
+   if(status?.tagName==='SPAN')status.textContent='This tab only'
+   const info=document.getElementById('status')
+   if(info?.textContent.includes('Saved on this device'))info.textContent=info.textContent.replace('Saved on this device','This tab only')
+   return false
+  }
+  return true
+ }
+ function write(id,value){
+  if(!baseline.has(id))throw Error('Storage unavailable')
+  if(!current())return false
+  if(value!==baseline.get(id))localStorage.setItem(id,value)
+  baseline.set(id,value)
+  return true
+ }
+ function check(event){
+  if(event.key&&!baseline.has(event.key))return
+  try{current()}catch{} // Each app already handles denied storage.
+ }
+ addEventListener('storage',check)
+ addEventListener('pageshow',check)
+ return {read,write,get blocked(){return blocked}}
+})()
+
+try{s=JSON.parse(deviceSave.read(key)||'{}')}catch{}
+if(!s||Array.isArray(s)||typeof s!=='object')s={}
+function save(){try{$('save').textContent=deviceSave.write(key,JSON.stringify(s))?'Saved on this device':'This tab only'}catch{$('save').textContent='Storage unavailable • session only'}}
 function check(){
  const h=$('health');h.textContent='Checking edition…'
  fetch('stamp.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
@@ -30,17 +140,24 @@ const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll
 const btn=(label,code,on=false)=>`<button aria-pressed="${on}" onclick="${code}">${label}</button>`
 const link=(label,url)=>`<a target="_blank" rel="noopener noreferrer" href="${esc(url)}">${esc(label)} ↗</a>`
 const pick=(k,label,items)=>`<label>${label}<select id="${k}" onchange="set('${k}',this.value)">${items.map(x=>`<option ${s[k]==x?'selected':''}>${esc(x)}</option>`).join('')}</select></label>`
-const num=(k,label,d,min=0,max=9999)=>`<label>${label}<input id="${k}" type=number min=${min} max=${max} value="${s[k]??=d}" onchange="set('${k}',Math.max(${min},Math.min(${max},Math.round(+this.value))))"></label>`
+const num=(k,label,d,min=0,max=9999)=>`<label>${label}<input id="${k}" type=number min=${min} max=${max} value="${esc(s[k]??=d)}" onchange="set('${k}',Math.max(${min},Math.min(${max},Math.round(+this.value))))"></label>`
 function set(k,v){s[k]=v;render()}
 function toggle(k,x){let a=s[k]||[];set(k,a.includes(x)?a.filter(y=>y!==x):[...a,x])}
 const empty='<article>No matches. Widen a filter or change your starting point.</article>'
 function show(controls,result){
+ let openPanels=new Set(Array.from(app.querySelectorAll('details[open]'),d=>(d.closest('article')?.querySelector('h2')?.textContent||'')+d.querySelector('summary').textContent))
  let el=document.activeElement,id=el.id,t=el.getAttribute('onclick')
  app.innerHTML='<section>'+controls+'</section><div class=results>'+ (result||empty)+'</div>'
+ for(let d of app.querySelectorAll('details'))if(openPanels.has((d.closest('article')?.querySelector('h2')?.textContent||'')+d.querySelector('summary').textContent))d.open=true
  let next=id?$(id):t&&Array.from(app.querySelectorAll('button')).find(b=>b.getAttribute('onclick')===t)
  next?.focus({preventScroll:true});save()
 }
-function draft(t){return '<label>Editable draft<textarea id=draft rows=7>'+esc(t)+'</textarea></label>'+btn('Copy draft',"navigator.clipboard.writeText($('draft').value).then(()=>$('msg').textContent='Copied').catch(()=>$('draft').select())")}
+async function copyDraft(field){
+ const el=$(field)
+ try{await navigator.clipboard.writeText(el.value);el.parentElement.querySelector('output').textContent='Copied'}
+ catch{el.focus();el.select();el.parentElement.querySelector('output').textContent='Select Copy to finish'}
+}
+function draft(t){return '<label>Editable draft<textarea id=draft rows=5>'+esc(t)+'</textarea><output aria-live=polite></output></label>'+btn('Copy draft',"copyDraft('draft')")}
 
 const methods=[
  ['Half lap','Frame','Woodwork Library','WfKaYBz6FxE',['Saw','Chisel','Marking kit'],[[70,'Mark'],[386,'Saw'],[895,'Chop'],[1062,'Pare']],'M10 18H100V36H190V54H10Z M100 16H280V52H192V34H100Z'],
@@ -69,14 +186,22 @@ function project(i){
  let {w,h,t,face,kerf,stock,count,scrap}=s,rail=i===1?w+6:w,list=[rail,rail,h,h].sort((a,b)=>b-a)
  let plan=(i===2?w>t*2&&h>t*2:w>face*2&&h>face*2)&&pack(list,[...(scrap?[scrap]:[]),...Array(count).fill(stock)],kerf)
  let hardware=num('spacing','Hole centers',128)+num('hole','Bore',5)+num('panel','Solid front thickness',t,1)+num('panelW','Solid front width',w,1)
- return '<article><h2>Stock • mm</h2>'+(i===0?'Four full lengths. Lap depth '+t/2+' over '+face+' at each end.':i===1?'Full-height stiles. Rail shoulder span '+(w-2*face)+' plus two '+(face+3)+' through tenons. Allow separate wedge stock.':'Four full sides, flush fingers. Base excluded. Check bit depth against '+t+'.')+'<div class=row>'+fields+'</div><h3>'+list.join(' + ')+'</h3>'+(plan?plan.map((b,j)=>b.pieces.length?'<p>'+(scrap&&j===0?'Offcut':'Board '+(j+1-Number(!!scrap)))+' • '+b.pieces.join(' / ')+' → '+b.left+' left</p>':'').join(''):'No feasible layout. Check dimensions and available lengths.')+'Square ends assumed. One kerf per separation.<h3>Optional solid front • BAGGANÄS</h3><div class=row>'+hardware+'</div><strong>'+(handle(s.spacing,s.hole,s.panel,s.panelW)?'Nominal match':'Incompatible')+'</strong> • 128 centers / Ø5 / 16–21 thick / 143 wide. Allow 31 mm projection. Check clearance and screws separately. '+link('IKEA dimensions','https://www.ikea.com/gb/en/p/bagganaes-handle-black-80338413/')+link('Manufacturer drawing','https://www.ikea.com/gb/en/images/products/bagganaes-handle-black__1311383_pe940019_s5.jpg?f=s')+'</article>'
+ return '<article><h2>Stock • mm</h2>'+(i===0?'Four full lengths. Lap depth '+t/2+' over '+face+' at each end.':i===1?'Full-height stiles. Rail shoulder span '+(w-2*face)+' plus two '+(face+3)+' through tenons. Allow separate wedge stock.':'Four full sides, flush fingers. Base excluded. Check bit depth against '+t+'.')+'<div class=row>'+fields+'</div><h3>'+list.join(' + ')+'</h3>'+(plan?plan.map((b,j)=>b.pieces.length?strip(b,scrap&&j===0?scrap:stock)+'<p>'+(scrap&&j===0?'Offcut':'Board '+(j+1-Number(!!scrap)))+' • '+b.pieces.join(' / ')+' → '+b.left+' left</p>':'').join('')+cuts(plan,i):'No feasible layout. Check dimensions and available lengths.')+'<p>Square ends assumed. One kerf per separation.</p><h3>Optional solid front • BAGGANÄS</h3><div class=row>'+hardware+'</div><strong>'+(handle(s.spacing,s.hole,s.panel,s.panelW)?'Nominal match':'Incompatible')+'</strong> • 128 centers / Ø5 / 16–21 thick / 143 wide. Allow 31 mm projection. Check clearance and screws separately. '+link('IKEA dimensions','https://www.ikea.com/gb/en/p/bagganaes-handle-black-80338413/')+link('Manufacturer drawing','https://www.ikea.com/gb/en/images/products/bagganaes-handle-black__1311383_pe940019_s5.jpg?f=s')+'</article>'
 }
+function strip(board,len){
+ return '<div class=cut aria-hidden=true>'+board.pieces.map(q=>'<span style="width:'+q/len*100+'%">'+(q/len>.16?q:'')+'</span>').join('')+'</div>'
+}
+function cuts(plan,i){
+ const text=methods[i][0]+' · mm · kerf '+s.kerf+' mm'+String.fromCharCode(10)+plan.map((b,j)=>b.pieces.length?((s.scrap&&j===0?'Offcut':'Board '+(j+1-Number(!!s.scrap)))+' · '+b.pieces.join(' + ')+' · '+b.left+' left'):'').filter(Boolean).join(String.fromCharCode(10))
+ return '<details><summary>Take the cut list to the bench</summary>'+draft(text)+'</details>'
+}
+
 function render(){
  let choices=methods.map((m,i)=>fits(m[4],s.tools)&&(s.task===m[1]||!s.task||s.task==='Either')?i:-1).filter(i=>i>=0)
  if(!choices.includes(s.active)){s.active=choices[0]??0;s.step=0}
  let [name,purpose,who,id,tools,steps,path]=methods[s.active]
- let controls=pick('task','Purpose',['Either','Frame','Drawer'])+'<h3>Shop tools</h3>'+[...new Set(methods.flatMap(m=>m[4]))].map(t=>btn(t,"toggle('tools','"+t+"')",s.tools.includes(t))).join('')+'<p>Mortise kit includes a gauge, holdfast, mallet, flush saw and plane. Router method requires an indexing jig.</p><h3>Matching joints</h3>'+choices.map(i=>btn(methods[i][0],"s.step=0;set('active',"+i+")",i===s.active)).join('')
- show(controls,choices.length?'<article><small>'+purpose+' / '+who+'</small><h2>'+name+'</h2><svg viewBox="0 0 300 74" role=img aria-label="'+name+' section"><path d="'+path+'" fill="#d19054" stroke="currentColor"/></svg>'+tools.join(' · ')+'<p>Concept section • adjustable project dimensions below, not instructor limits.</p>'+steps.map(([t,label],j)=>btn(label,"set('step',"+j+")",s.step===j)).join('')+'<p>'+link('Open '+steps[s.step][1]+' at '+Math.floor(steps[s.step][0]/60)+':'+String(steps[s.step][0]%60).padStart(2,'0'),'https://www.youtube.com/watch?v='+id+'&t='+steps[s.step][0]+'s')+(s.step+1<steps.length?btn('Next step',"set('step',s.step+1)"):'')+'</p></article>'+project(s.active):'')
+ let controls=pick('task','Purpose',['Either','Frame','Drawer'])+'<h3>Shop tools</h3>'+[...new Set(methods.flatMap(m=>m[4]))].map(t=>btn(t,"toggle('tools','"+t+"')",s.tools.includes(t))).join('')+'<details><summary>Tool sets</summary><p>Mortise kit includes a gauge, holdfast, mallet, flush saw and plane. Router method requires an indexing jig.</p></details><h3>Matching joints</h3>'+choices.map(i=>btn(methods[i][0],"s.step=0;set('active',"+i+")",i===s.active)).join('')
+ show(controls,choices.length?'<article><small>'+purpose+' / '+who+'</small><h2>'+name+'</h2><svg viewBox="0 0 300 74" role=img aria-label="'+name+' section"><path d="'+path+'" fill="#d19054" stroke="currentColor"/></svg>'+tools.join(' · ')+'<p>Concept section • adjustable project dimensions below, not instructor limits.</p>'+'<div class=bench><small>Step '+(s.step+1)+' / '+steps.length+'</small>'+steps.map((_,j)=>'<i class="'+(j<=s.step?'done':'')+'"></i>').join('')+'</div>'+steps.map(([t,label],j)=>btn(label,"set('step',"+j+")",s.step===j)).join('')+'<p>'+link('Open '+steps[s.step][1]+' at '+Math.floor(steps[s.step][0]/60)+':'+String(steps[s.step][0]%60).padStart(2,'0'),'https://www.youtube.com/watch?v='+id+'&t='+steps[s.step][0]+'s')+(s.step+1<steps.length?btn('Next step',"set('step',s.step+1)"):'')+'</p></article>'+project(s.active):'<article>Check the tool set for this joint.'+methods.filter(m=>s.task==='Either'||m[1]===s.task).map(m=>'<p><b>'+m[0]+'</b> · add '+m[4].filter(v=>!s.tools.includes(v)).join(', ')+'</p>').join('')+'</article>')
 }
 
  render();check()</script></body></html>

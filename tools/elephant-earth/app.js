@@ -1,3 +1,37 @@
+'use strict'
+// Keep tabs and the in-world player from replacing one another's saved work.
+// Accesses only keys read by this product. Never enumerates the host's storage.
+const notebook=(()=>{
+ const seen=new Map()
+ let prompt
+ function getItem(k){
+   const raw=localStorage.getItem(k)
+   if(!seen.has(k))seen.set(k,raw)
+   return raw
+ }
+ function write(k,value){
+   const now=localStorage.getItem(k)
+   if(now!==value&&seen.has(k)&&now!==seen.get(k)){
+     if(!prompt){
+       prompt=document.createElement('dialog')
+       prompt.className='conflict'
+       prompt.setAttribute('aria-labelledby','conflictTitle')
+       prompt.innerHTML='<h2 id="conflictTitle">Another window saved changes</h2><p>This window still has your version. New edits here won’t replace the other copy. Keep this window open to copy your edits or reload to open the newer save.</p><form method="dialog"><button>Keep this view</button> <button type="button">Reload newer save</button></form>'
+       document.body.append(prompt)
+       prompt.querySelector('button[type=button]').onclick=()=>location.reload()
+       prompt.showModal()
+     }
+     throw new Error('Save changed in another window')
+   }
+   if(now!==value){
+     if(value===null)localStorage.removeItem(k)
+     else localStorage.setItem(k,value)
+   }
+   seen.set(k,value)
+ }
+ return {getItem,setItem:(k,v)=>write(k,String(v)),removeItem:k=>write(k,null)}
+})()
+
 const $=s=>document.getElementById(s)
 const fmt=n=>n.toLocaleString('en-US')
 const defaults={s:'2435350',y:'2010',c:'ZA',off:null}
@@ -13,8 +47,9 @@ function link(parent,url,text){
 function start([data,map]){
  if(!data?.counts?.['2435350']||!map.ZA)throw Error()
  let saved=null
- try{saved=JSON.parse(localStorage.getItem(key));if(!map[saved.c]||!data.counts[saved.s]||!['1990','2000','2010'].includes(saved.y))saved=null}catch{saved=null}
+ try{saved=JSON.parse(notebook.getItem(key));if(!map[saved.c]||!data.counts[saved.s]||!['1990','2000','2010'].includes(saved.y))saved=null}catch{saved=null}
  if(saved?.ref&&!map[saved.ref])saved.ref=null
+ if(saved?.off&&!data.licenses[saved.off])saved.off=null
  let view={...defaults,...saved},previous=null
  const change=patch=>{previous=view;view={...view,off:null,...patch};render()}
  const age=(Date.now()-Date.parse(data.date))/86400000
@@ -30,12 +65,16 @@ function start([data,map]){
     link(p,'https://creativecommons.org/share-your-work/cclicenses/',' · CC licenses')
    }
    make(make(b,'span',names[s]),'i',data.names[s])
-   b.dataset.s=s;b.onclick=()=>change({s})
+   b.dataset.s=s;b.onclick=()=>{
+     const group=data.counts[s][view.y]||{}
+     const c=group[view.c]?view.c:Object.keys(group).filter(k=>map[k]).sort((a,b)=>Object.values(group[b]).reduce((n,x)=>n+x,0)-Object.values(group[a]).reduce((n,x)=>n+x,0))[0]||view.c
+     change({s,c,ref:null})
+   }
  })
  ;['1990','2000','2010'].forEach(y=>{
    const b=make($('years'),'button',y+'–'+(+y+9));b.dataset.y=y;b.onclick=()=>change({y})
  })
- const next=make($('country').parentElement,'button','Next country with records →')
+ const next=make($('country').parentElement,'button','Next →');next.setAttribute('aria-label','Next country with records')
  next.id='next'
  $('country').after(next)
  const paths={}
@@ -87,11 +126,20 @@ function start([data,map]){
    }
    $('periodLabel').textContent=map[c][0]+' · records before filtering'
    $('land').append(paths[c])
+   const photo=data.photos[s]
+   $('plateName').textContent=data.names[s]+' · Portrait'
+   $('plateName').onclick=()=>{
+     $('portraitPhoto').src=photo[0];$('portraitPhoto').alt=names[s]+' elephant'
+     $('portraitTitle').textContent=data.names[s]
+     $('photoNotes').replaceChildren()
+     link($('photoNotes'),'https://www.inaturalist.org/photos/'+photo[0].split('.')[0],photo[1])
+     $('portrait').showModal()
+   }
    const ref=view.ref,box=$('compare')
    box.replaceChildren()
    $('years').style.display=ref?'none':''
    $('periodLabel').hidden=!!ref
-   make(box,'button',ref?'Release '+map[ref][0]:'Compare '+map[c][0]+' across countries').onclick=()=>{
+   make(box,'button',ref?'Release '+map[ref][0]:'Pin '+map[c][0]+' to compare').onclick=()=>{
       const other=available.filter(id=>id!==c).sort((a,b)=>sum(countries[b])-sum(countries[a]))[0]
       change({ref:ref?null:c,c:ref?ref:other||c})
    }
@@ -119,10 +167,36 @@ function start([data,map]){
 
    const active=Object.values(countries).flatMap(ds=>Object.keys(ds).filter(d=>d!==off))
    const unique=new Set(active).size
+   const trek=$('trek')||make($('coverage').parentElement,'details')
+   trek.id='trek';$('coverage').after(trek)
+   const expanded=trek.open
+   trek.replaceChildren()
+   make(trek,'summary','Explore '+names[s].toLowerCase()+' records by country')
+   make(trek,'p','Record totals reflect reporting effort, not herd size. Select a row to visit it on the map.')
+   const scores=available.map(id=>[id,Object.entries(countries[id]).reduce((v,[src,n])=>src===off?v:v+n,0)]).sort((a,b)=>b[1]-a[1])
+   for(const [id,v] of scores){
+    const b=make(trek,'button',map[id][0]);make(b,'strong',fmt(v))
+    b.style.setProperty('--share',100*v/Math.max(1,scores[0][1])+'%')
+    b.setAttribute('aria-pressed',id===c)
+    b.onclick=()=>{change({c:id,off});$('country').focus({preventScroll:true});$('country').scrollIntoView({block:'center'})}
+   }
+   const comparison=Object.entries(countries).filter(([id])=>paths[id]).map(([id,ds])=>[id,sum(ds)]).sort((a,b)=>b[1]-a[1])
+   const rank=(counts,count)=>counts.filter(([,n])=>n>count).length+1
+   const field=$('finding')
+   field.replaceChildren()
+   if(top){
+     const loss=countries[c]?.[off||top]||0,share=Math.round(1000*loss/total)/10
+     const place=rank(comparison,total),now=rank(scores,shown)
+     make(field,'b',map[c][0]+' · '+y+'s')
+     make(field,'p',off?(loss?fmt(shown)+' of '+fmt(total)+' records remain.':'None of these records came from the hidden dataset.')+' '+(shown?'Rank by records '+place+' → '+now+'.':'No records left to rank.'):share+'% of '+fmt(total)+' records came from one dataset. What changes if you hide it?')
+     make(field,'button',off?'Bring it back':'Try hiding it').onclick=()=>{change({off:off?null:top});field.querySelector('button')?.focus({preventScroll:true})}
+   }
+   field.hidden=!top
+   trek.open=expanded
    $('coverage').textContent=unique+' distinct datasets on this map · '+Object.values(countries).filter(ds=>Object.keys(ds).some(d=>d!==off)).length+' countries with records'
    $('stat').replaceChildren()
    make($('stat'),'strong',total?fmt(shown):'No data')
-   if(total)$('stat').append(' records · '+(entries.length-Number(!!off))+(entries.length-Number(!!off)===1?' dataset':' datasets'))
+   if(total)$('stat').append(' records · '+(entries.length-Number(!!countries[c]?.[off]))+(entries.length-Number(!!countries[c]?.[off])===1?' dataset':' datasets'))
    $('stack').replaceChildren();$('rows').replaceChildren()
    for(const [d,v] of entries){
       if(d!==off){
@@ -137,21 +211,21 @@ function start([data,map]){
       link(make(box,'small'),l,l.includes('zero')?'CC0':l.includes('by-nc')?'CC BY-NC':'CC BY')
       make(r,'b',d===off?'Hidden':fmt(v))
    }
-   $('impact').textContent=off?fmt(n)+' records hidden here. '+label(off)+' is excluded map-wide.':top?label(top)+' contributed '+fmt(n)+' of '+fmt(total)+' records ('+(100*n/total).toFixed(1)+'%).':'No records here for this period. Choose another country or decade.'
-   $('toggle').hidden=!top
+   $('impact').textContent=off?fmt(countries[c]?.[off]||0)+' records hidden here. '+label(off)+' is excluded map-wide.':top?label(top)+' contributed '+fmt(n)+' of '+fmt(total)+' records ('+(100*n/total).toFixed(1)+'%).':'No records here for this period. Choose another country or decade.'
+   $('toggle').hidden=!top&&!off
    $('toggle').textContent=off?'Restore dataset':'Hide largest dataset'
    $('toggle').className=off?'active':''
    $('toggle').onclick=()=>change({off:off?null:top})
    $('save').onclick=()=>{
-      const next={s,c,y,ref:ref||null,total,date:data.date}
-      try{localStorage.setItem(key,JSON.stringify(next));saved=next;render()}catch{$('saved').textContent='Storage unavailable. View not saved.'}
+      const next={s,c,y,ref:ref||null,off:off||null,total,date:data.date}
+      try{notebook.setItem(key,JSON.stringify(next));saved=next;render()}catch{$('saved').textContent='Storage unavailable. View not saved.'}
    }
    $('saved').replaceChildren()
    if(saved){
       const now=Object.values(data.counts[saved.s][saved.y]?.[saved.c]||{}).reduce((a,b)=>a+b,0)
       $('saved').textContent='Saved · '+names[saved.s]+' / '+map[saved.c][0]+' / '+saved.y+'s · '+fmt(saved.total)+' unfiltered'+(now!==saved.total?' → '+fmt(now)+' after revision':'')
-      if(ref!==saved.ref||s!==saved.s||y!==saved.y||c!==saved.c||off)make($('saved'),'button','Recall').onclick=()=>change({ref:null,...saved})
-      make($('saved'),'button','Forget').onclick=()=>{localStorage.removeItem(key);saved=null;render()}
+      if(ref!==saved.ref||s!==saved.s||y!==saved.y||c!==saved.c||off!==(saved.off||null))make($('saved'),'button','Recall').onclick=()=>change({ref:null,...saved})
+      make($('saved'),'button','Forget').onclick=()=>{try{notebook.removeItem(key);saved=null;render()}catch{$('saved').textContent='This device blocked removal.'}}
    }
    $('paper').replaceChildren()
    link($('paper'),'https://www.gbif.org/species/'+s,data.names[s]+' on GBIF')

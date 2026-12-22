@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel="apple-touch-icon" sizes="180x180" href="touch.png"><title>Worlds in Order</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><style>:root{--ink:#ebcf99;--bg:#142b38;--pop:#254856}*{box-sizing:border-box;min-width:0}body{margin:auto;padding:3vw;max-width:1190px;background:var(--bg);color:var(--ink);font:1rem/1.5 system-ui;overflow-wrap:anywhere}
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel="icon" sizes="180x180" type="image/png" href="touch.png"><meta name="theme-color" content="#112a36"><link rel="apple-touch-icon" sizes="180x180" href="touch.png"><title>Worlds in Order</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><style>:root{--ink:#ebcf99;--bg:#142b38;--pop:#254856}*{box-sizing:border-box;min-width:0}body{margin:auto;padding:3vw;max-width:1190px;background:var(--bg);color:var(--ink);font:1rem/1.5 system-ui;overflow-wrap:anywhere}
 header,.row{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}header{border-bottom:3px solid;padding:1rem 0 1.5rem;margin-bottom:1.4rem;gap:1.3rem}
 h1,h2,h3,p{margin:.4em 0}h1{font-size:clamp(2rem,5vw,4.6rem);letter-spacing:-.055em;line-height:1;margin:0 0 .15em}.brand{font-size:4rem;background:var(--pop);width:1.45em;text-align:center;border-radius:50%;line-height:1.45}
 main{display:grid;grid-template-columns:minmax(240px,29%) 1fr;gap:2vw;align-items:start}
@@ -13,10 +13,122 @@ img,svg,canvas{max-width:100%}canvas{image-rendering:pixelated;touch-action:none
 .a6 .row label{flex:1 1 136px}
 select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 16px) 50%,calc(100% - 10px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:1.7em;min-height:46px}
 input,button,a{min-height:44px}.a7 section label,.a2 section label{flex-basis:190px}
-</style><body class=a3><header><div class=brand aria-hidden=true>✧</div><div><h1>Worlds in Order</h1>Start a journey with an ending in sight.</div></header><main id=app>Opening saved workspace…</main><footer><span id=health></span> · <span id=save></span> <button id=retry>Check again</button><p id=msg role=status></p></footer><script>const $=id=>document.getElementById(id),app=$('app'),key='studio2/'+document.title
+:root {--soft:color-mix(in srgb,var(--ink) 18%,var(--bg));--fg2:var(--ink)}
+*{min-width:0}
+header{border:0;display:grid;grid-template-columns:1fr min(42%,360px);align-items:center;gap:.7rem;padding:14px 1.5%;margin:0 0 18px}
+header h1{font-size:clamp(36px,5.1vw,69px);text-wrap:balance;letter-spacing:-.044em;margin:5px 0}
+header .scene{width:100%;display:block}
+button,a,input,select,summary{touch-action:manipulation}
+small,header small,summary{letter-spacing:.055em;font-size:.76rem;line-height:1.5}
+h2{font-size:clamp(1.45rem,3vw,2rem);line-height:1.13;letter-spacing:-.025em;text-wrap:balance}
+article{padding:clamp(1rem,2.2vw,1.7rem)}
+article>small:first-child{display:block}
+button,input,select,textarea,a{line-height:1.35}
+a{border:0;background:none;padding:.6em .6em .6em 0;text-decoration-thickness:1px;text-underline-offset:.22em;font-size:.92rem}
+button,a{transition:background-color .15s,color .15s}
+details{padding:0;margin:.5rem 0 0;border:none;border-top:1px solid var(--soft);border-radius:0}
+summary{min-height:44px;padding:.8rem .1rem;cursor:pointer;font-weight:bold;font-family:ui-monospace,monospace}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+input,select,textarea{font-size:16px;min-height:46px;max-width:100%}
+label{font-size:.9rem;line-height:1.3}
+input[type=date],input[type=time]{appearance:none;min-width:0}
+button{min-height:44px}
+#status{font-size:.82rem;line-height:1.5;padding:.8em 0}
+#form{margin:0 0 1rem;gap:.6em}
+footer{font-size:.87rem;padding:1em 0;margin:1em 0}
+.mini{font-size:.88rem}
+button[disabled]{opacity:.55;cursor:default}
+meter,progress{width:100%;height:12px;accent-color:currentColor}
+.row{gap:.65rem}
+.stash{border:0;display:inline-block;min-height:auto}
+.hide{display:none}
+@media(max-width:760px){header{grid-template-columns:minmax(0,1fr) 32%;padding:9px 0}header .scene{width:100%}header h1{font-size:clamp(1.78rem,7.6vw,2.6rem)}header small{font-size:.68rem}main:not(#app){padding:4vw}article{padding:16px}header{margin-bottom:12px}body{font-size:1rem}}
+@media(max-width:430px){#form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.36em .7em}#form label{font:600 .85rem/1.22 system-ui;letter-spacing:0}#form input,#form select{margin-top:.25rem;padding:.6rem .4rem}#form label:has(input[type=date]),#form label:has(input[type=text]),#form button{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+#form select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-repeat:no-repeat;background-position:calc(100% - 14px) 50%,calc(100% - 9px) 50%;background-size:5px 5px;padding-right:1.48rem;min-height:46px}
+body button:focus-visible,body a:focus-visible{outline-offset:2px}
+@media(max-width:375px){article h2{font-size:1.4rem}.a3 article{padding:28px 17px 19px}.a3 section label{flex-basis:125px}.a5 section form{flex-wrap:wrap}#form label:nth-last-child(1):nth-child(odd){grid-column:1/-1}}
+a,summary,button,select,input{min-height:44px}
+#app :is(input,textarea,select){margin-right:0}
+#app article a{padding:.68rem .46rem .68rem 0}
+#app article a:hover{background:none;color:inherit;text-decoration-thickness:2px}
+#out article a,footer a{min-height:44px}
+html{scroll-padding-block:2rem}
+@media (forced-colors:active){:focus-visible{outline:3px solid Highlight!important}button[aria-pressed=true]{outline:2px solid Highlight}}
+@media print{header svg{max-height:64px}body,body main,section,article{color:black!important;background:white!important}article{break-inside:avoid}footer{display:none}}
+body{--bg:#122737;--ink:#fff0ca;--pop:#183b48;background:radial-gradient(ellipse at 14% 10%,#274f59,#122737 48%);min-height:100vh}
+.a3 article{background:#122a39;border-radius:62px 62px 8px 8px;border:1px solid #bf9956;box-shadow:inset 0 0 0 6px #122a39,inset 0 0 0 7px #ebb87144;padding:35px 24px 22px}
+.a3 article>small:first-child{text-align:center;color:#efc26e}
+.a3 h2{text-align:center;font-size:2rem}.a3 h3{font:normal 1.23rem Georgia;color:#f1c372}
+.a3 section{border-radius:0;border-block:1px solid #c6a677}.a3 section p{font-size:.82rem}
+.a3 select,.a3 button{border:1px solid #947c55}
+.a3 article button{background:#294653}.a3 button[aria-pressed=true]{background:#f8da92;color:#172330}
+@media(max-width:740px){.a3 section{display:flex;gap:.45em;flex-wrap:wrap;padding:.6rem}.a3 section label{flex:1 1 132px}.a3 section p{margin:0}}
+.log{padding:.75rem;background:#203d4b;border-radius:6px}.log small{color:#f1c372}.log progress{accent-color:#eabb69}.a3 .trail{display:flex;justify-content:space-between;align-items:center;margin:.7rem 0;position:relative}
+  .a3 .trail span{position:relative;display:grid;place-content:center;width:32px;height:32px;border:1px solid #e0b56c;border-radius:50%;background:#1a3140;font:14px Georgia}
+  .a3 .trail:before{content:'';position:absolute;inset:50% 4px 0;border-top:1px dashed #dfc392}
+  .a3 .trail span.read{background:#f4cc83;color:#122737}
+  .a3 article h3{font-size:1rem}.a3 .log p{font:1.24rem/1.35 Georgia}
+  .a3 .log{margin:1rem 0}.a3 .log button{font-size:.9rem}
+  .a3 h2{font-size:clamp(1.65rem,4vw,2rem)}.a3 .results{align-items:start}.a3 article>small{line-height:1.45;text-wrap:balance}
+  @media(max-width:525px){.a3 section label{flex-basis:100%}.a3 section label select{margin-bottom:0}.a3 section{gap:.22rem .55rem}.a3 section label{margin:3px 0}}.a3 #app article button:hover{background:#f1c371;color:#142d39}.a3 #app section button:hover{color:#15283a}</style><body class=a3><header><div><small>Fantasy · Reading log</small><h1>Worlds in Order</h1></div><svg class="scene" aria-hidden="true" viewBox="0 0 320 128"><g transform="translate(84 94) rotate(0)"><path d="M0 -4L1 -1L4 0L1 1L0 4L-1 1L-4 0L-1 -1Z" fill="#fff2b4" stroke="none" stroke-width="1"/></g><g transform="translate(205 14) rotate(0)"><circle cx="0" cy="0" r="0.8" fill="#ffeeaf"/></g><g transform="translate(85 51) rotate(0)"><circle cx="0" cy="0" r="0.8" fill="#ffeeaf"/></g><g transform="translate(128 34) rotate(0)"><circle cx="0" cy="0" r="0.8" fill="#ffeeaf"/></g><g transform="translate(243 97) rotate(0)"><circle cx="0" cy="0" r="0.8" fill="#ffeeaf"/></g><g transform="translate(235 25) rotate(0)"><path d="M0 -4L1 -1L4 0L1 1L0 4L-1 1L-4 0L-1 -1Z" fill="#fff2b4" stroke="none" stroke-width="1"/></g><g transform="translate(162 98) rotate(0)"><circle cx="0" cy="0" r="0.8" fill="#ffeeaf"/></g><g transform="translate(180 29) rotate(0)"><circle cx="0" cy="0" r="0.8" fill="#ffeeaf"/></g><g transform="translate(12 50) rotate(0)"><circle cx="0" cy="0" r="0.8" fill="#ffeeaf"/></g><g transform="translate(148 110) rotate(0)"><circle cx="0" cy="0" r="0.8" fill="#ffeeaf"/></g><g transform="translate(93 102) rotate(0)"><path d="M0 -4L1 -1L4 0L1 1L0 4L-1 1L-4 0L-1 -1Z" fill="#fff2b4" stroke="none" stroke-width="1"/></g><g transform="translate(87 42) rotate(0)"><circle cx="0" cy="0" r="0.8" fill="#ffeeaf"/></g><g transform="translate(34 112) rotate(0)"><circle cx="0" cy="0" r="0.8" fill="#ffeeaf"/></g><g transform="translate(175 45) rotate(0)"><circle cx="0" cy="0" r="0.8" fill="#ffeeaf"/></g><g transform="translate(172 36) rotate(0)"><circle cx="0" cy="0" r="0.8" fill="#ffeeaf"/></g><g transform="translate(65 33) rotate(0)"><path d="M0 -4L1 -1L4 0L1 1L0 4L-1 1L-4 0L-1 -1Z" fill="#fff2b4" stroke="none" stroke-width="1"/></g><g transform="translate(208 37) rotate(0)"><circle cx="0" cy="0" r="0.8" fill="#ffeeaf"/></g><g transform="translate(131 13) rotate(0)"><circle cx="0" cy="0" r="0.8" fill="#ffeeaf"/></g><g transform="translate(73 68) rotate(0)"><circle cx="0" cy="0" r="0.8" fill="#ffeeaf"/></g><g transform="translate(80 79) rotate(0)"><circle cx="0" cy="0" r="0.8" fill="#ffeeaf"/></g><g transform="translate(168 33) rotate(0)"><path d="M0 -4L1 -1L4 0L1 1L0 4L-1 1L-4 0L-1 -1Z" fill="#fff2b4" stroke="none" stroke-width="1"/></g><g transform="translate(237 51) rotate(0)"><circle cx="0" cy="0" r="0.8" fill="#ffeeaf"/></g><g transform="translate(107 91) rotate(0)"><circle cx="0" cy="0" r="0.8" fill="#ffeeaf"/></g><g transform="translate(108 85) rotate(0)"><circle cx="0" cy="0" r="0.8" fill="#ffeeaf"/></g><g transform="translate(22 31) rotate(0)"><circle cx="0" cy="0" r="0.8" fill="#ffeeaf"/></g><g transform="translate(49 92) rotate(0)"><path d="M0 -4L1 -1L4 0L1 1L0 4L-1 1L-4 0L-1 -1Z" fill="#fff2b4" stroke="none" stroke-width="1"/></g><g transform="translate(98 34) rotate(0)"><circle cx="0" cy="0" r="0.8" fill="#ffeeaf"/></g><g transform="translate(243 32) rotate(0)"><circle cx="0" cy="0" r="0.8" fill="#ffeeaf"/></g><g transform="translate(111 41) rotate(0)"><circle cx="0" cy="0" r="0.8" fill="#ffeeaf"/></g><g transform="translate(122 99) rotate(0)"><circle cx="0" cy="0" r="0.8" fill="#ffeeaf"/></g><g transform="translate(258 96) rotate(0)"><path d="M0 -4L1 -1L4 0L1 1L0 4L-1 1L-4 0L-1 -1Z" fill="#fff2b4" stroke="none" stroke-width="1"/></g><g transform="translate(60 110) rotate(0)"><circle cx="0" cy="0" r="0.8" fill="#ffeeaf"/></g><g transform="translate(120 76) rotate(0)"><circle cx="0" cy="0" r="0.8" fill="#ffeeaf"/></g><g transform="translate(166 109) rotate(0)"><circle cx="0" cy="0" r="0.8" fill="#ffeeaf"/></g><g transform="translate(65 108) rotate(0)"><circle cx="0" cy="0" r="0.8" fill="#ffeeaf"/></g><g transform="translate(269 89) rotate(0)"><path d="M0 -4L1 -1L4 0L1 1L0 4L-1 1L-4 0L-1 -1Z" fill="#fff2b4" stroke="none" stroke-width="1"/></g><g transform="translate(295 55) rotate(0)"><circle cx="0" cy="0" r="0.8" fill="#ffeeaf"/></g><g transform="translate(224 63) rotate(0)"><circle cx="0" cy="0" r="0.8" fill="#ffeeaf"/></g><g transform="translate(10 56) rotate(0)"><circle cx="0" cy="0" r="0.8" fill="#ffeeaf"/></g><g transform="translate(71 19) rotate(0)"><circle cx="0" cy="0" r="0.8" fill="#ffeeaf"/></g><g transform="translate(63 48) rotate(0)"><path d="M0 -4L1 -1L4 0L1 1L0 4L-1 1L-4 0L-1 -1Z" fill="#fff2b4" stroke="none" stroke-width="1"/></g><g transform="translate(30 52) rotate(0)"><circle cx="0" cy="0" r="0.8" fill="#ffeeaf"/></g><g transform="translate(131 39) rotate(0)"><circle cx="0" cy="0" r="0.8" fill="#ffeeaf"/></g><g transform="translate(259 46) rotate(0)"><circle cx="0" cy="0" r="0.8" fill="#ffeeaf"/></g><g transform="translate(104 100) rotate(0)"><circle cx="0" cy="0" r="0.8" fill="#ffeeaf"/></g><g transform="translate(131 21) rotate(0)"><path d="M0 -4L1 -1L4 0L1 1L0 4L-1 1L-4 0L-1 -1Z" fill="#fff2b4" stroke="none" stroke-width="1"/></g><g transform="translate(106 50) rotate(0)"><circle cx="0" cy="0" r="0.8" fill="#ffeeaf"/></g><g transform="translate(110 35) rotate(0)"><circle cx="0" cy="0" r="0.8" fill="#ffeeaf"/></g><g transform="translate(108 82) rotate(0)"><circle cx="0" cy="0" r="0.8" fill="#ffeeaf"/></g><g transform="translate(90 24) rotate(0)"><circle cx="0" cy="0" r="0.8" fill="#ffeeaf"/></g><g transform="translate(224 108) rotate(0)"><path d="M0 -4L1 -1L4 0L1 1L0 4L-1 1L-4 0L-1 -1Z" fill="#fff2b4" stroke="none" stroke-width="1"/></g><g transform="translate(250 27) rotate(0)"><circle cx="0" cy="0" r="0.8" fill="#ffeeaf"/></g><g transform="translate(245 83) rotate(0)"><circle cx="0" cy="0" r="0.8" fill="#ffeeaf"/></g><g transform="translate(235 74) rotate(0)"><circle cx="0" cy="0" r="0.8" fill="#ffeeaf"/></g><g transform="translate(31 34) rotate(0)"><circle cx="0" cy="0" r="0.8" fill="#ffeeaf"/></g><circle cx="191" cy="46" r="34" fill="#fcd68a"/><circle cx="180" cy="40" r="31" fill="#122737"/><g transform="translate(-8 53) rotate(0)"><path d="M0 38L55 2L70 19L115 -9L159 21L206 4L225 20L281 -16L339 28V84H0Z" fill="#425964" stroke="none" stroke-width="1"/></g><g transform="translate(-8 70) rotate(0)"><path d="M0 38L55 2L70 19L115 -9L159 21L206 4L225 20L281 -16L339 28V84H0Z" fill="#326062" stroke="none" stroke-width="1"/></g><g transform="translate(-8 87) rotate(0)"><path d="M0 38L55 2L70 19L115 -9L159 21L206 4L225 20L281 -16L339 28V84H0Z" fill="#183d46" stroke="none" stroke-width="1"/></g><rect x="132" y="35" width="18" height="70" fill="#122638" rx="0"/><path d="M128 35l13 -23l13 23Z" fill="#c06447" stroke="none" stroke-width="1"/><rect x="139" y="40" width="3" height="10" fill="#f9c554" rx="0"/><rect x="139" y="57" width="3" height="8" fill="#f9c554" rx="0"/><rect x="174" y="25" width="18" height="70" fill="#122638" rx="0"/><path d="M170 25l13 -23l13 23Z" fill="#c06447" stroke="none" stroke-width="1"/><rect x="181" y="30" width="3" height="10" fill="#f9c554" rx="0"/><rect x="181" y="47" width="3" height="8" fill="#f9c554" rx="0"/><rect x="201" y="53" width="18" height="70" fill="#122638" rx="0"/><path d="M197 53l13 -23l13 23Z" fill="#c06447" stroke="none" stroke-width="1"/><rect x="208" y="58" width="3" height="10" fill="#f9c554" rx="0"/><rect x="208" y="75" width="3" height="8" fill="#f9c554" rx="0"/><rect x="150" y="50" width="18" height="70" fill="#122638" rx="0"/><path d="M146 50l13 -23l13 23Z" fill="#c06447" stroke="none" stroke-width="1"/><rect x="157" y="55" width="3" height="10" fill="#f9c554" rx="0"/><rect x="157" y="72" width="3" height="8" fill="#f9c554" rx="0"/><path d="M80 125Q145 75 184 90L310 130Z" fill="#0d212c" stroke="none" stroke-width="1"/><path d="M180 91Q135 100 170 105T151 131" fill="none" stroke="#e9bb6a" stroke-width="4"/></svg></header><main id=app>Opening saved workspace…</main><footer><span id=health></span> · <span id=save></span> <button id=retry>Check again</button><p id=msg role=status></p></footer><script>const $=id=>document.getElementById(id),app=$('app'),key='studio2/'+document.title
 let s={}
-try{s=JSON.parse(localStorage.getItem(key)||'{}')}catch{}
-function save(){try{localStorage.setItem(key,JSON.stringify(s));$('save').textContent='Saved on this device'}catch{$('save').textContent='Storage unavailable • session only'}}
+// Keep stale tabs from replacing a newer saved version. Read the actual
+// bytes again before writing, even when storage events have been delayed.
+const deviceSave=(()=>{
+ const baseline=new Map()
+ let blocked=false
+ function read(id){
+  const raw=localStorage.getItem(id)
+  baseline.set(id,raw)
+  return raw
+ }
+ function current(){
+  if(blocked)return false
+  for(const [id,raw] of baseline){
+   if(localStorage.getItem(id)===raw)continue
+   blocked=true
+   const bar=document.createElement('section')
+   bar.id='otherDeviceSave'
+   bar.setAttribute('role','status')
+   bar.setAttribute('aria-label','Save conflict')
+   bar.style.cssText='position:sticky;top:0;z-index:50;display:flex;flex-flow:row nowrap;align-items:center;gap:10px;padding:10px;background:#fff1ce;color:#352218;border-bottom:2px solid #a26935;font:15px/1.35 system-ui;letter-spacing:normal;grid-column:1/-1'
+   const message=document.createElement('span')
+   message.textContent='Another tab saved changes. Edits here are temporary. Copy what you need before reloading.'
+   const restore=document.createElement('button')
+   restore.type='button'
+   restore.style.cssText='min-height:44px;border:none;background:#492f24;color:#fff4dc;font:600 15px/1.25 system-ui;padding:8px 12px;border-radius:5px;flex:0 0 90px'
+   restore.textContent='Load latest'
+   restore.onclick=()=>location.reload()
+   bar.append(message,restore)
+   document.body.prepend(bar)
+   const status=document.getElementById('save')
+   if(status?.tagName==='SPAN')status.textContent='This tab only'
+   const info=document.getElementById('status')
+   if(info?.textContent.includes('Saved on this device'))info.textContent=info.textContent.replace('Saved on this device','This tab only')
+   return false
+  }
+  return true
+ }
+ function write(id,value){
+  if(!baseline.has(id))throw Error('Storage unavailable')
+  if(!current())return false
+  if(value!==baseline.get(id))localStorage.setItem(id,value)
+  baseline.set(id,value)
+  return true
+ }
+ function check(event){
+  if(event.key&&!baseline.has(event.key))return
+  try{current()}catch{} // Each app already handles denied storage.
+ }
+ addEventListener('storage',check)
+ addEventListener('pageshow',check)
+ return {read,write,get blocked(){return blocked}}
+})()
+
+try{s=JSON.parse(deviceSave.read(key)||'{}')}catch{}
+if(!s||Array.isArray(s)||typeof s!=='object')s={}
+function save(){try{$('save').textContent=deviceSave.write(key,JSON.stringify(s))?'Saved on this device':'This tab only'}catch{$('save').textContent='Storage unavailable • session only'}}
 function check(){
  const h=$('health');h.textContent='Checking edition…'
  fetch('stamp.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
@@ -30,17 +142,24 @@ const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll
 const btn=(label,code,on=false)=>`<button aria-pressed="${on}" onclick="${code}">${label}</button>`
 const link=(label,url)=>`<a target="_blank" rel="noopener noreferrer" href="${esc(url)}">${esc(label)} ↗</a>`
 const pick=(k,label,items)=>`<label>${label}<select id="${k}" onchange="set('${k}',this.value)">${items.map(x=>`<option ${s[k]==x?'selected':''}>${esc(x)}</option>`).join('')}</select></label>`
-const num=(k,label,d,min=0,max=9999)=>`<label>${label}<input id="${k}" type=number min=${min} max=${max} value="${s[k]??=d}" onchange="set('${k}',Math.max(${min},Math.min(${max},Math.round(+this.value))))"></label>`
+const num=(k,label,d,min=0,max=9999)=>`<label>${label}<input id="${k}" type=number min=${min} max=${max} value="${esc(s[k]??=d)}" onchange="set('${k}',Math.max(${min},Math.min(${max},Math.round(+this.value))))"></label>`
 function set(k,v){s[k]=v;render()}
 function toggle(k,x){let a=s[k]||[];set(k,a.includes(x)?a.filter(y=>y!==x):[...a,x])}
 const empty='<article>No matches. Widen a filter or change your starting point.</article>'
 function show(controls,result){
+ let openPanels=new Set(Array.from(app.querySelectorAll('details[open]'),d=>(d.closest('article')?.querySelector('h2')?.textContent||'')+d.querySelector('summary').textContent))
  let el=document.activeElement,id=el.id,t=el.getAttribute('onclick')
  app.innerHTML='<section>'+controls+'</section><div class=results>'+ (result||empty)+'</div>'
+ for(let d of app.querySelectorAll('details'))if(openPanels.has((d.closest('article')?.querySelector('h2')?.textContent||'')+d.querySelector('summary').textContent))d.open=true
  let next=id?$(id):t&&Array.from(app.querySelectorAll('button')).find(b=>b.getAttribute('onclick')===t)
  next?.focus({preventScroll:true});save()
 }
-function draft(t){return '<label>Editable draft<textarea id=draft rows=7>'+esc(t)+'</textarea></label>'+btn('Copy draft',"navigator.clipboard.writeText($('draft').value).then(()=>$('msg').textContent='Copied').catch(()=>$('draft').select())")}
+async function copyDraft(field){
+ const el=$(field)
+ try{await navigator.clipboard.writeText(el.value);el.parentElement.querySelector('output').textContent='Copied'}
+ catch{el.focus();el.select();el.parentElement.querySelector('output').textContent='Select Copy to finish'}
+}
+function draft(t){return '<label>Editable draft<textarea id=draft rows=5>'+esc(t)+'</textarea><output aria-live=polite></output></label>'+btn('Copy draft',"copyDraft('draft')")}
 
 const worlds=[
  ['The Lord of the Rings','The Fellowship of the Ring','J.R.R. Tolkien','A small community opens onto an entire continent.','The Two Towers • The Return of the King','The Hobbit · optional prelude','PRH • three parts','https://www.penguinrandomhouse.com/series/LOR/the-lord-of-the-rings/','https://www.tolkienestate.com/painting/maps/',['Shire','Bree','Rivendell'],true],
@@ -49,14 +168,25 @@ const worlds=[
  ['The Stormlight Archive','The Way of Kings','Brandon Sanderson','Follow contrasting lives across a landscape shaped by storms.','First arc only • main ending unconfirmed','Edgedancer and Dawnshard · novellas','Author • no confirmed series ending here','https://www.brandonsanderson.com/pages/the-stormlight-archive-series','',[],false]
 ]
 s.format??='Print';s.shelf??=[]
+function reading(i,first,later,done){
+ let books=done?[first,...later.split(' • ')]:[first]
+ let n=Number(s['book'+i]||0)
+ return '<div class=log><small>'+(done?'Reading order':'Opening volume')+' · '+n+'/'+books.length+'</small><p>'+(n<books.length?'Next · '+esc(books[n]):done?'Series finished':'First volume finished')+'</p><div class=trail aria-hidden=true>'+books.map((b,k)=>'<span class="'+(n>k?'read':'')+'">'+(n>k?'✓':k+1)+'</span>').join('')+'</div><div>'+(n<books.length?btn('Mark read', "advance("+i+","+(n+1)+")"):'')+(n?btn('Undo', "set('book"+i+"',"+(n-1)+")"):'')+'</div></div>'
+}
+
+function advance(i,n){
+ if(!s.shelf.includes(i))s.shelf.push(i)
+ set('book'+i,n)
+}
+
 function render(){
  let rows=worlds.map(([name,first,author,blurb,later,comp,state,url,map,nodes,done],i)=>{
  if(!done&&s.mode!=='Include open stories'||!map&&s.maps||s.mine&&!s.shelf.includes(i))return
- let query=encodeURIComponent(first+' '+author),borrow=s.format==='Print'?'https://search.worldcat.org/search?q='+query:'https://www.overdrive.com/search?q='+query+'&f-formatClassification='+(s.format==='Ebook'?'eBook':'Audiobook')
+ let query=encodeURIComponent(((done?[first,...later.split(' • ')]:[first])[s['book'+i]||0]||first)+' '+author),borrow=s.format==='Print'?'https://search.worldcat.org/search?q='+query:'https://www.overdrive.com/search?q='+query+'&f-formatClassification='+(s.format==='Ebook'?'eBook':'Audiobook')
  let score=4*done+2*!!map+Number(s.shelf.includes(i))
- return [score,'<article><small>'+state+'</small><h2>'+name+'</h2>'+blurb+'<h3>01 / '+first+'</h3>'+author+'<p>'+link('Find '+s.format,borrow)+btn('Keep',"toggle('shelf',"+i+")",s.shelf.includes(i))+'</p>'+(map?'<details><summary>Preview the map</summary>West → east · original sketch, not to scale<svg viewBox="0 0 300 85"><path d="M12 42 Q80 5 135 40 T280 40" stroke="currentColor" fill="none"/>'+nodes.map((n,j)=>'<text x="'+(10+100*j)+'" y="78" fill="currentColor">'+n+'</text>').join('')+'</svg>'+link('Estate maps',map)+'</details>':'Map unverified')+'<details><summary>Order & evidence · possible spoilers</summary>'+later+'<p>Companions • '+comp+'</p>'+link('Closure source',url)+(i===1?link('Trilogy guide','https://www.hachettebookgroup.com/articles/n-k-jemisin-broken-earth-trilogy-books-in-order/'):i===2?link('Original trilogy','https://www.brandonsanderson.com/pages/the-mistborn-saga-the-original-trilogy'):'')+'</details></article>']
+ return [score,'<article><small>'+state+'</small><h2>'+name+'</h2>'+blurb+'<h3>'+author+'</h3>'+reading(i,first,later,done)+'<p>'+link('Find '+s.format,borrow)+btn(s.shelf.includes(i)?'Kept ✓':'Keep',"toggle('shelf',"+i+")",s.shelf.includes(i))+'</p>'+(map?'<details><summary>Preview the map</summary>West → east · original sketch, not to scale<svg viewBox="0 0 300 85"><path d="M12 42 Q80 5 135 40 T280 40" stroke="currentColor" fill="none"/>'+nodes.map((n,j)=>'<text x="'+(10+100*j)+'" y="78" fill="currentColor">'+n+'</text>').join('')+'</svg>'+link('Estate maps',map)+'</details>':'Map unverified')+'<details><summary>Order & evidence · possible spoilers</summary>'+later+'<p>Companions • '+comp+'</p>'+link('Closure source',url)+(i===1?link('Trilogy guide','https://www.hachettebookgroup.com/articles/n-k-jemisin-broken-earth-trilogy-books-in-order/'):i===2?link('Original trilogy','https://www.brandonsanderson.com/pages/the-mistborn-saga-the-original-trilogy'):'')+'</details></article>']
  }).filter(Boolean).sort((a,b)=>b[0]-a[0])
- show(pick('mode','Ending',['Closed main stories','Include open stories'])+pick('format','Borrowing route',['Print','Ebook','Audiobook'])+btn('Mapped only',"set('maps',!s.maps)",s.maps)+btn('Kept only',"set('mine',!s.mine)",s.mine)+'<p>Closed +4 · map +2 · kept +1. Confirm format and loans in your library.</p>',rows.map(x=>x[1]).join(''))
+ show(pick('mode','Ending',['Closed main stories','Include open stories'])+pick('format','Borrowing route',['Print','Ebook','Audiobook'])+btn('Mapped only',"set('maps',!s.maps)",s.maps)+btn('Kept only',"set('mine',!s.mine)",s.mine)+'<p>Mark a volume read to keep the series. Check borrowing options with your library.</p>',rows.map(x=>x[1]).join(''))
 }
 
  render();check()</script></body></html>

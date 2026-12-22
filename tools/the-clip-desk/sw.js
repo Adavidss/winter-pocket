@@ -1,5 +1,28 @@
-const id=self.registration.scope+'06f2cd4abc28i';
- self.oninstall=e=>e.waitUntil(caches.open(id).then(c=>c.addAll(["./", "index.html", "stamp.json"])).then(()=>self.skipWaiting()));
- self.onactivate=e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith(self.registration.scope)&&k!==id).map(k=>caches.delete(k)))).then(()=>clients.claim()));
- self.onfetch=e=>{if(e.request.url.startsWith(self.registration.scope)&&!e.request.url.includes('stamp.json'))e.respondWith(fetch(e.request).catch(()=>caches.open(id).then(c=>c.match(e.request))))}
-/*touch-v1*/
+// Only manage this app's cache. Install all the files as one matching edition.
+const scope=self.registration.scope, prefix=scope+'atelier-',name=prefix+'50ab12df6e32ebc5', legacy=scope+"06f2cd4abc28i"
+const files=["./", "index.html", "stamp.json", "touch.png"]
+self.addEventListener('install',event=>event.waitUntil((async()=>{
+ const bucket=await caches.open(name)
+ await bucket.addAll(files.map(f=>new Request(new URL(f,scope),{cache:'reload'})))
+ await self.skipWaiting()
+})()))
+self.addEventListener('activate',event=>event.waitUntil((async()=>{
+ for(const key of await caches.keys()){
+  if(key===legacy||key!==name&&key.startsWith(prefix))await caches.delete(key)
+ }
+ await self.clients.claim()
+})()))
+self.addEventListener('fetch',event=>{
+ const req=event.request
+ if(req.method!=='GET'||!req.url.startsWith(scope)||req.url.endsWith('/stamp.json'))return
+ event.respondWith((async()=>{
+  let response
+  try{
+   response=await fetch(req)
+   if(response.ok||response.status<500)return response
+  }catch{}
+  const cache=await caches.open(name)
+  const saved=await cache.match(req,{ignoreSearch:true})
+  return saved||response||new Response('Reconnect to load this file.',{status:503})
+ })())
+})

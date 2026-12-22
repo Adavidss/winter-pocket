@@ -1,7 +1,8 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="apple-touch-icon" sizes="180x180" href="touch.png"><title>One Story Before Coffee</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><link rel="stylesheet" href="style.css"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" sizes="180x180" type="image/png" href="touch.png"><meta name="theme-color" content="#452039"><link rel="apple-touch-icon" sizes="180x180" href="touch.png"><title>One Story Before Coffee</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><link rel="stylesheet" href="style.css"></head>
 <body><main>
-<header><h1>One Story Before Coffee</h1><div><button id="undo" disabled>↶ Undo</button><button id="reset">Reset</button></div></header>
+<link rel="stylesheet" href="edition.css">
+<header><div class="signature"><h1>One Story Before Coffee</h1></div><div><button id="undo" disabled>↶ Undo</button><button id="reset">Reset</button></div></header>
 <div id="notice" role="status">Opening the shelf…</div>
 <section id="app" hidden>
 <div class="tools"><label for="budget">My break</label><select id="budget"></select>
@@ -25,7 +26,7 @@
 #ribbon i{background:#fac494}#ribbon i:nth-child(2){background:white}#ribbon i:nth-child(3){background:#b9dbef}
 #ribbon button{background:#fff4df;color:#482239;font-weight:bold;margin:.25rem;padding:.5rem;min-height:46px}
 #ribbon p{margin:.6rem 0;color:#fff4df}
-</style><div id="ribbon"></div><div id="actions"><button id="browseShelf">Browse stories</button><button id="read">Read along</button><button id="next" hidden></button><a id="source" target="_blank" rel="noopener">LibriVox ↗</a></div>
+</style><div id="ribbon"></div><div id="actions"><button id="another">Pick another</button><button id="browseShelf">Browse stories</button><button id="read">Read along</button><button id="next" hidden></button><a id="source" target="_blank" rel="noopener">LibriVox ↗</a></div>
 </article>
 <div id="player">
 <div id="seek"><output id="elapsed">0:00</output><input type="range" min="0" value="0" id="bar" aria-label="Playback position"><output id="duration"></output></div>
@@ -36,5 +37,15 @@
 <footer><span id="updated"></span> <button id="retry">Reload shelf</button>
 <p>LibriVox audio · Public domain in the US. Check local rights elsewhere. Abridged stories run through the ending of the 1884 Worthington edition. Reading text from <a href="https://www.gutenberg.org/ebooks/2776" target="_blank" rel="noopener">The Four Million ↗</a>.</p></footer>
 </main>
-<dialog id="reader"><div><button id="close">Close reading ×</button></div><article id="prose"></article></dialog>
+<dialog id="reader" aria-label="Read along">
+<div id="folioTools">
+<button id="folioListen">Play</button>
+<button id="smallerType" aria-label="Smaller type">A−</button><button id="largerType" aria-label="Larger type">A+</button>
+<button id="close" aria-label="Close reading">Close ×</button>
+<small id="folioInfo" role="status"></small>
+<progress id="folioProgress" aria-label="Reading position" max="100" value="0"></progress>
+</div>
+<article id="prose"></article>
+<button id="folioStart" hidden>Return to the beginning ↑</button>
+</dialog>
 <script src="pairs.js"></script><script src="app.js"></script></body></html>
