@@ -1,5 +1,5 @@
 // Only manage this app's cache. Install all the files as one matching edition.
-const scope=self.registration.scope, prefix=scope+'atelier-',name=prefix+'dbe1d9da3d0d02a3', legacy=scope+"fd856e6ed073i"
+const scope=self.registration.scope, prefix=scope+'atelier-',name=prefix+'8113e65fdaed4376', legacy=scope+"fd856e6ed073i"
 const files=["./", "index.html", "stamp.json", "touch.png"]
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const bucket=await caches.open(name)

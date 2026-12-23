@@ -128,7 +128,8 @@ function draw(){
  el('options').innerHTML=ids.filter(i=>i!==a&&i!==b).map(i=>'<button data-i="'+i+'"><img alt="" src="'+i+'.jpg"><span>'+places[i].name+'<small>'+places[i].kind+' · '+mins(i)+'</small><small class="'+(pending(i)?'bad':'')+'">'+status(i)+'</small>'+difference(i)+'</span></button>').join('')
  el('notes').innerHTML=[a,b,...ids.filter(i=>i!==a&&i!==b)].map(i=>{
   const p=places[i],cc=p.lic.startsWith('CC BY')
-  return '<p><b>'+p.name+'</b> · '+p.note+' '+p.sources.slice(1).map(u=>link(u,'Access')).join(' ')+'</p><small>'+link(p.photo,'Wikimedia Commons')+' · '+p.by+' · '+(cc?link('https://creativecommons.org/licenses/'+p.lic.slice(3,-4).toLowerCase()+'/'+p.lic.slice(-3)+'/',p.lic):p.lic)+' · resized and cropped</small>'
+  const resourceLabel=u=>u.includes('/mansions-and-gardens/')?'Mansion details':u.includes('/guest-info/')?'Guest info':u.includes('/parks-rules-and-regulations')?'Park rules':'Access'
+  return '<p><b>'+p.name+'</b> · '+p.note+' '+p.sources.slice(1).map(u=>link(u,resourceLabel(u))).join(' ')+'</p><small>'+link(p.photo,'Wikimedia Commons')+' · '+p.by+' · '+(cc?link('https://creativecommons.org/licenses/'+p.lic.slice(3,-4).toLowerCase()+'/'+p.lic.slice(-3)+'/',p.lic):p.lic)+' · resized and cropped</small>'
  }).join('')
  el('checked').textContent='Schedule sources checked '+data.checked.slice(0,10)+' • Weekly hours may change on holidays.'
 }

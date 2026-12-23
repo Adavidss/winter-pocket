@@ -59,7 +59,182 @@ header{border-bottom:2px solid #385244}.Crag h2{font-weight:850}.Crag #form{bord
  .Crag article .saved{background:#efb172;color:#132b22}
  .Crag #form label{display:grid;grid-template-rows:auto 1fr;align-items:end}.Crag #form label select{margin-bottom:0}.Crag .approach{margin:.72rem 0}.Crag .rail{padding:1rem 1rem .42rem}
   .Crag article label{display:block}.Crag article label select{margin-bottom:0}
-  @media(max-width:470px){.Crag #form{gap:.65rem}.Crag #form input{margin-bottom:0}.Crag article h2{font-size:1.7rem}.Crag .grid{gap:.4rem}.Crag #out>h2{margin-top:.2rem}}#form select,#form input{min-height:46px}#form label{line-height:1.3}#out a{min-height:44px}#out article small{line-height:1.46}#out button[aria-pressed=true]{outline-offset:2px}</style><body class=Crag><main><header><div><small>Sheffield / The Foundry</small><h1>Crag to Café</h1></div><svg class="scene" aria-hidden="true" viewBox="0 0 320 128"><path d="M4 125L49 14L121 2L198 36L135 112Z" fill="#688068" stroke="none" stroke-width="1"/><path d="M49 14L121 2L91 72L5 126Z" fill="#324f49" stroke="none" stroke-width="1"/><path d="M91 72L198 36L126 126Z" fill="#95a88c" stroke="none" stroke-width="1"/><g transform="translate(47 105) rotate(0)"><path d="M-8 0L-3 -6L7 -4L12 1L1 6Z" fill="#fc9653" stroke="none" stroke-width="1"/><circle cx="0" cy="0" r="1.6" fill="#152634"/></g><g transform="translate(105 88) rotate(25)"><path d="M-8 0L-3 -6L7 -4L12 1L1 6Z" fill="#fc9653" stroke="none" stroke-width="1"/><circle cx="0" cy="0" r="1.6" fill="#152634"/></g><g transform="translate(87 61) rotate(50)"><path d="M-8 0L-3 -6L7 -4L12 1L1 6Z" fill="#fc9653" stroke="none" stroke-width="1"/><circle cx="0" cy="0" r="1.6" fill="#152634"/></g><g transform="translate(141 48) rotate(75)"><path d="M-8 0L-3 -6L7 -4L12 1L1 6Z" fill="#fc9653" stroke="none" stroke-width="1"/><circle cx="0" cy="0" r="1.6" fill="#152634"/></g><g transform="translate(101 24) rotate(100)"><path d="M-8 0L-3 -6L7 -4L12 1L1 6Z" fill="#fc9653" stroke="none" stroke-width="1"/><circle cx="0" cy="0" r="1.6" fill="#152634"/></g><g transform="translate(151 98) rotate(125)"><path d="M-8 0L-3 -6L7 -4L12 1L1 6Z" fill="#e6d1aa" stroke="none" stroke-width="1"/><circle cx="0" cy="0" r="1.6" fill="#152634"/></g><g transform="translate(63 34) rotate(150)"><path d="M-8 0L-3 -6L7 -4L12 1L1 6Z" fill="#e6d1aa" stroke="none" stroke-width="1"/><circle cx="0" cy="0" r="1.6" fill="#152634"/></g><g transform="translate(197 55) rotate(0)"><path d="M66 12Q121 8 80 42H65" fill="none" stroke="#ed6b45" stroke-width="7"/><rect x="0" y="0" width="76" height="61" fill="#ee764d" rx="13"/><rect x="-2" y="-2" width="80" height="8" fill="#2f4d48" rx="3"/><path d="M8 44L25 20L33 31L41 17L68 44Z" fill="#ffedc2" stroke="none" stroke-width="1"/><path d="M37 -14Q24 -21 39 -32T38 -52M54 -15Q44 -21 52 -32" fill="none" stroke="#365747" stroke-width="3"/></g></svg></header>
+  @media(max-width:470px){.Crag #form{gap:.65rem}.Crag #form input{margin-bottom:0}.Crag article h2{font-size:1.7rem}.Crag .grid{gap:.4rem}.Crag #out>h2{margin-top:.2rem}}#form select,#form input{min-height:46px}#form label{line-height:1.3}#out a{min-height:44px}#out article small{line-height:1.46}#out button[aria-pressed=true]{outline-offset:2px}</style>
+<style id="finish">
+@media screen {
+/* Keep field labels at phone text size and targets at least one thumb wide. */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-block:24px}
+body{font-variant-numeric:tabular-nums}
+header small{display:block;line-height:1.4;letter-spacing:.08em;text-wrap:balance}
+header h1{line-height:1.03;overflow-wrap:normal}
+button,summary,a,select{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button,select,input,textarea,summary,a{scroll-margin-block:6px}
+button{min-height:44px;line-height:1.23;text-wrap:balance;transition:filter .13s,background-color .13s,border-color .13s,color .13s,box-shadow .13s}
+button:not(:disabled):active{filter:brightness(.91)}
+label{line-height:1.3}
+input:not([type=range]),textarea,select{font-size:max(1rem,16px);line-height:1.3;transition:border-color .14s,box-shadow .14s}
+textarea{line-height:1.48;resize:vertical}
+input[type=date],input[type=time]{text-align:left}
+input::-webkit-date-and-time-value{text-align:left}
+input::placeholder,textarea::placeholder{color:inherit;opacity:.72}
+a{text-decoration-thickness:.08em;text-underline-offset:.22em}
+details>summary{position:relative;display:flex;align-items:center;min-height:46px;line-height:1.4;padding:.7rem 1.8rem .7rem 0;font-size:.83rem;letter-spacing:.018em;list-style:none}
+summary::-webkit-details-marker{display:none}
+details>summary:after{content:"";position:absolute;right:.47rem;top:calc(50% - 6px);border:solid currentColor;border-width:0 2px 2px 0;width:9px;height:9px;transform:rotate(45deg)}
+details[open]>summary:after{transform:rotate(225deg);top:calc(50% - 3px)}
+details+details{margin-top:0}
+details[open]+details{margin-top:.7rem}
+body :focus-visible,body input:is([type=date],[type=time]):focus-within{outline:3px solid var(--ring)!important;outline-offset:2px!important}
+@media(hover:hover){
+  summary:hover{text-decoration:underline;text-underline-offset:.22em}
+  a:hover{text-decoration-thickness:.14em}
+  input:hover,select:hover,textarea:hover{border-color:currentColor}
+  button:not(:disabled):hover{box-shadow:inset 0 0 0 1px currentColor}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+@media(forced-colors:active){body :focus-visible{outline-color:Highlight!important}button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-4px}}
+/* Let large text move the illustration below the title. */
+header{container:heading / inline-size}
+@container heading (max-width:15rem){
+ header>div:first-child,header>.scene,#canopy{grid-column:1/-1}
+ header>.scene,#canopy{max-width:62%;justify-self:end}
+ body header>div>h1{font-size:clamp(1.2rem,13cqi,2rem);overflow-wrap:break-word}
+}
+
+main:not(#app){padding:clamp(14px,4vw,42px)}
+header{padding:clamp(10px,1.2vw,20px) 0;margin-bottom:0}
+header h1{margin:.35rem 0 0}
+#status{line-height:1.4;font-size:.82rem;padding:12px 0}
+#form label{margin:0;font:600 .875rem/1.32 system-ui;letter-spacing:0}
+#form :is(input,select,textarea){margin:5px 0 0;line-height:1.3}
+#form select{padding-left:.65rem;padding-right:1.68rem}
+#form input{padding:.58rem .65rem}
+#form textarea{line-height:1.5}
+button{min-height:46px}
+footer{padding-top:1rem;font-size:.855rem;line-height:1.48}
+@media(min-width:761px){header{grid-template-columns:minmax(0,1fr) min(39%,300px)}}
+@media(max-width:760px){header{padding:8px 0 12px}header small{font-size:.74rem}}
+#out #note:not(:empty){font-weight:620;font-size:.92rem;line-height:1.42;margin-block:10px}
+#out a,footer a{font-size:.905rem;padding:.65rem .24rem .65rem 0}
+footer summary{font:630 .93rem/1.3 system-ui;letter-spacing:0}
+footer summary:after{right:.4rem}
+footer details{margin:0;border-top:0}
+footer{padding:0;margin-top:24px}
+@media(min-width:761px){main:not(#app){max-width:1140px}}
+body #form select{background-image:linear-gradient(45deg,transparent 48%,currentColor 50% 74%,transparent 76%),linear-gradient(135deg,transparent 26%,currentColor 28% 52%,transparent 54%);background-position:calc(100% - 16px) 50%,calc(100% - 10px) 50%;background-size:6px 6px}
+main #form{container:options / inline-size}
+@container options (max-width:14.2rem){
+ body[class] main #form label:nth-child(n){display:block;grid-column:1/-1}
+ body[class] main #form label :is(select,input){margin-top:5px;padding-inline-start:8px}
+ body[class] main #form label select{padding-inline-end:25px}
+}
+
+/* Crag to Café • climbing log and route holds */
+body.Crag{--ring:#a44112;--fg:#173d33;--green:#214d3f;--soft:#acc0a6;--rail:#1b4336;background-color:#f4f5e8}
+.Crag header{border-bottom:2px solid #38634b}
+.Crag header small{color:#3b604d}
+.Crag #status{color:#405949;font-weight:550}
+.Crag #form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;gap:12px;padding:14px;box-shadow:inset 0 0 0 1px #bfccb0;background:#e4ebd5;border-radius:12px;margin-bottom:20px}
+.Crag #form label{display:block;align-self:end;line-height:1.3}
+.Crag #form label:first-of-type{grid-column:1/-1}
+.Crag :is(#form,#out article) :is(input,select){border-radius:6px;border:1px solid #7f997d;background-color:#fffef4;color:#123e32;min-height:46px;font-weight:520}
+.Crag #out>small{display:block;color:#396347;font-size:.765rem;letter-spacing:.065em}
+.Crag #out>h2{font-size:clamp(1.65rem,3vw,2.15rem);letter-spacing:-.042em;margin:.35rem 0 .85rem}
+.Crag #out .rail{background:var(--rail);color:#f9f9e9;padding:15px 18px;border-radius:11px;margin:0 0 14px;box-shadow:0 3px 0 #b6c6af}
+.Crag #out .approach{margin:10px 0 0;gap:0;grid-template-columns:1fr 1fr .73fr}
+.Crag #out .approach div{margin:0;font-size:.95rem;font-weight:560;border-top:2px dashed #75aa93}
+.Crag #out .approach div:last-child{border-color:transparent}
+.Crag #out .approach div:before{margin-top:-14px;width:16px;height:12px;background:#ffb875;box-shadow:0 0 0 4px var(--rail)}
+.Crag #out .approach div:nth-child(2):before{transform:rotate(17deg);border-radius:32% 58% 43% 50%}
+.Crag #out .approach div:nth-child(3):before{transform:rotate(-10deg);border-radius:45% 30% 54% 35%}
+.Crag #out .approach strong{font-size:clamp(1.21rem,4.6vw,1.56rem);color:#ffcf8b;letter-spacing:-.02em;line-height:1.28;margin:.48rem 0 .13rem}
+.Crag #out button{background:var(--green);color:white;border-radius:7px;font-weight:690;min-height:46px;margin:0;padding:.65rem 1rem}
+.Crag #out .rail:has(button){display:flex;align-items:center;gap:12px;justify-content:space-between}
+.Crag #out .rail button{flex:none;background:#ffc78d;color:#18372f}
+.Crag #out>p{font-size:.966rem;line-height:1.52;margin:.5rem 0}
+.Crag #out>p:has(>b:first-child){background:#fffdf2;border:1px solid #c6d1bb;border-left:4px solid #6d9071;border-radius:6px;padding:12px 14px 0;margin:0 0 10px}
+.Crag #out>p:has(>b:first-child) a{margin-right:.7rem}
+.Crag #out a{color:#195539;font-weight:640}
+.Crag #out .grid{gap:15px;margin:16px 0}
+.Crag #out .grid article{padding:clamp(15px,1.65vw,22px);margin:0;border:1px solid #adbfaa;border-top:5px solid var(--green);border-radius:12px;box-shadow:0 2px 0 #cdd8be;font-size:.965rem}
+.Crag #out article mark{display:inline-block;font:710 .855rem/1.35 system-ui;color:#62311a;background:#ffd9ab;border-radius:6px;padding:.32rem .62rem}
+.Crag #out article h2{font-size:1.68rem;letter-spacing:-.027em;margin:.7rem 0 .28rem}
+.Crag #out article p{font-size:.91rem;margin:.2rem 0 0;color:#355a49}
+.Crag #out article a{margin-right:.55rem}
+.Crag #out article button{width:100%;margin:.25rem 0 1rem;color:#1c4b37;border:1px solid #7f9c7a;background:#e4eddc;font-weight:655}
+.Crag #out article button.saved{color:white;background:#214d3f;border-color:#214d3f}
+.Crag #out article label{margin:.7rem 0 0;font:620 .895rem/1.25 system-ui}
+.Crag #out article :is(input,select){margin:5px 0 0;padding:.61rem .65rem;width:100%}
+.Crag #out summary{font:640 .93rem/1.4 system-ui;letter-spacing:0}
+.Crag #out #copy{min-width:160px;margin-top:.55rem}
+@media(min-width:760px){
+ .Crag #form{grid-template-columns:repeat(12,minmax(0,1fr));gap:15px;padding:18px}
+ .Crag #form label:first-of-type,.Crag #form label{grid-column:span 3}
+ .Crag #form label:nth-last-child(-n+3){grid-column:span 4}
+ .Crag #out .approach{grid-template-columns:1fr 1fr 145px}
+ .Crag #out .rail{padding-inline:26px}
+ .Crag #out>p:has(>b:first-child){display:inline-block;vertical-align:top;width:calc(50% - 9px);margin-right:12px}
+ .Crag #out>p:has(>b:first-child):not(:has(+p>b:first-child)){margin-right:0}
+}
+@media(max-width:759px){
+ .Crag #out #copy{width:100%}
+ .Crag #form{gap:11px}
+ .Crag #form label{font-size:.86rem}
+}
+@media(max-width:440px){
+ .Crag #form{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .Crag #form label{grid-column:span 3}
+ .Crag #form label:has(select[name=walk]){grid-column:span 2}
+ .Crag #form label:has(select[name=stop]){grid-column:span 4}
+}
+@media(max-width:364px){
+ .Crag #form{padding:11px;gap:10px}
+ .Crag #form label:has(select[name=walk]){grid-column:span 3}
+ .Crag #form label:has(select[name=stop]){grid-column:span 3}
+ .Crag #form label:has(select[name=stop] option:not(:first-child):checked){grid-column:1/-1}
+ .Crag #form:has(select[name=stop] option:not(:first-child):checked) label:has(select[name=walk]){grid-column:1/-1}
+ .Crag #form :is(input,select){padding-left:.38rem}
+ .Crag #form input{padding-right:.38rem}
+ .Crag header h1{font-size:1.55rem}
+}
+@media(hover:hover){.Crag #out button:hover{box-shadow:inset 0 0 0 2px #458751;filter:brightness(1.06)}}
+/* Native menu sizing also needs an explicit large target in landscape WebKit. */
+.Crag #out article label select[id]{appearance:none;height:max(46px,2.85rem);font-size:1rem;padding:.55rem 1.85rem .55rem .65rem;background-image:linear-gradient(45deg,transparent 48%,currentColor 50% 74%,transparent 76%),linear-gradient(135deg,transparent 26%,currentColor 28% 52%,transparent 54%);background-position:calc(100% - 16px) 50%,calc(100% - 10px) 50%;background-repeat:no-repeat;background-size:6px 6px}
+@media(max-width:440px){
+ .Crag #form label:last-child:nth-child(odd){grid-column:span 3}
+}
+@media(min-width:760px){
+ @container options (min-width:28rem) and (max-width:33rem){
+  .Crag #form label:nth-child(5){grid-column:span 5}
+  .Crag #form label:nth-child(7){grid-column:span 3}
+ }
+ @container options (max-width:27.99rem){
+  .Crag #form label:nth-child(n){grid-column:span 6}
+  .Crag #form label:nth-child(5){grid-column:1/-1}
+ }
+}
+@media(max-width:440px){
+ @container options (max-width:20rem){
+  .Crag #form label:has(select[name=walk]),.Crag #form label:has(select[name=stop]){grid-column:span 3}
+ }
+}
+@media(max-width:759px){
+ @container options (max-width:16rem){
+  .Crag #form label:has(select[name=style] option:not(:first-child):checked),
+  .Crag #form:has(select[name=style] option:not(:first-child):checked) label:last-child{grid-column:1/-1}
+ }
+ @container options (max-width:21rem){
+  .Crag #form:has(select[name=stop] option:not(:first-child):checked) label:has(:is([name=stop],[name=walk])){grid-column:1/-1}
+ }
+ @container options (max-width:9.5rem){
+  .Crag #form select[name=stop]{font-size:clamp(16px,10cqi,1rem)}
+ }
+}
+
+}
+</style>
+<body class=Crag><main><header><div><small>Sheffield / The Foundry</small><h1>Crag to Café</h1></div><svg class="scene" aria-hidden="true" viewBox="0 0 320 128"><path d="M4 125L49 14L121 2L198 36L135 112Z" fill="#688068" stroke="none" stroke-width="1"/><path d="M49 14L121 2L91 72L5 126Z" fill="#324f49" stroke="none" stroke-width="1"/><path d="M91 72L198 36L126 126Z" fill="#95a88c" stroke="none" stroke-width="1"/><g transform="translate(47 105) rotate(0)"><path d="M-8 0L-3 -6L7 -4L12 1L1 6Z" fill="#fc9653" stroke="none" stroke-width="1"/><circle cx="0" cy="0" r="1.6" fill="#152634"/></g><g transform="translate(105 88) rotate(25)"><path d="M-8 0L-3 -6L7 -4L12 1L1 6Z" fill="#fc9653" stroke="none" stroke-width="1"/><circle cx="0" cy="0" r="1.6" fill="#152634"/></g><g transform="translate(87 61) rotate(50)"><path d="M-8 0L-3 -6L7 -4L12 1L1 6Z" fill="#fc9653" stroke="none" stroke-width="1"/><circle cx="0" cy="0" r="1.6" fill="#152634"/></g><g transform="translate(141 48) rotate(75)"><path d="M-8 0L-3 -6L7 -4L12 1L1 6Z" fill="#fc9653" stroke="none" stroke-width="1"/><circle cx="0" cy="0" r="1.6" fill="#152634"/></g><g transform="translate(101 24) rotate(100)"><path d="M-8 0L-3 -6L7 -4L12 1L1 6Z" fill="#fc9653" stroke="none" stroke-width="1"/><circle cx="0" cy="0" r="1.6" fill="#152634"/></g><g transform="translate(151 98) rotate(125)"><path d="M-8 0L-3 -6L7 -4L12 1L1 6Z" fill="#e6d1aa" stroke="none" stroke-width="1"/><circle cx="0" cy="0" r="1.6" fill="#152634"/></g><g transform="translate(63 34) rotate(150)"><path d="M-8 0L-3 -6L7 -4L12 1L1 6Z" fill="#e6d1aa" stroke="none" stroke-width="1"/><circle cx="0" cy="0" r="1.6" fill="#152634"/></g><g transform="translate(197 55) rotate(0)"><path d="M66 12Q121 8 80 42H65" fill="none" stroke="#ed6b45" stroke-width="7"/><rect x="0" y="0" width="76" height="61" fill="#ee764d" rx="13"/><rect x="-2" y="-2" width="80" height="8" fill="#2f4d48" rx="3"/><path d="M8 44L25 20L33 31L41 17L68 44Z" fill="#ffedc2" stroke="none" stroke-width="1"/><path d="M37 -14Q24 -21 39 -32T38 -52M54 -15Q44 -21 52 -32" fill="none" stroke="#365747" stroke-width="3"/></g></svg></header>
 <div id="status" role=status>Reading the collection…</div><section id="form"></section><section id="out" aria-live="polite"></section><footer></footer></main>
 <script>const app="Crag";
 const fallback={"date": "2026-12-21", "links": [["Setting calendar", "https://www.foundryclimbing.com/setting-dates"], ["Grades", "https://www.foundryclimbing.com/the-climbing"], ["Opening times", "https://www.foundryclimbing.com/location-opening-times-accessibility"], ["Kitchen hours", "https://www.riversidesheffield.co.uk/food"], ["Reset archive", "https://foundryclimbing.blogspot.com/2011/09/"], ["Walk to Riverside", "https://www.google.com/maps/dir/?api=1&origin=45+Mowbray+Street+Sheffield&destination=Riverside+Kelham+Sheffield&travelmode=walking"], ["Wave report", "https://foundryclimbing.blogspot.com/2009/02/complete-reset-of-wave-bleaustone.html"], ["Slab report", "https://foundryclimbing.blogspot.com/2009/02/slab-reset.html"], ["Food service", "https://cutleryworks.co.uk/plan-a-visit/"], ["Walk to Cutlery Works", "https://www.google.com/maps/dir/?api=1&origin=45+Mowbray+Street+Sheffield&destination=Cutlery+Works+Sheffield&travelmode=walking"]], "rows": [["Main wall", "Lead", "2026-12-21", "2026-12-22", "f4–8b"], ["Upstairs", "Bouldering", "2027-01-07", "2027-01-08", "F5–7C+"], ["Wave", "Bouldering", "2027-01-21", "2027-01-22", "F5–7C+"]]};const $=q=>document.querySelector(q),form=$('#form'),out=$('#out'),statusBox=$('#status'),key='local-'+app

@@ -9,3 +9,115 @@ body header .signature small{font:700 10px/1.3 system-ui;max-width:59%;letter-sp
 @media(max-width:770px){body header>button{flex:1}body header>div:not(.signature){display:flex;width:100%;max-width:none}body header>div:not(.signature)>button{flex:1}}body header{border-bottom:4px solid #db8b4e}body .scene{border-radius:0}body .scene h2{font-family:Georgia,serif;font-weight:400}body .overlay{background:linear-gradient(90deg,#0d261ff2,transparent)}body #slot{font-variant-numeric:tabular-nums}body button{border-radius:5px}body #windowTime{font-weight:650}body #region{letter-spacing:.13em}body input[type=range]{accent-color:#a44520}body .track{background:#f6efdc}
 body #ticket{padding:10px;border:1px dashed #876344;background:#fffae9;margin:12px 0}body #ticket summary{display:flex;align-items:center;min-height:44px;color:#144536;font-weight:700;cursor:pointer}body #ticket summary:before{content:"＋";margin-right:6px}body #ticket[open] summary:before{content:"−"}body #itinerary{white-space:pre-line;font-variant-numeric:tabular-nums;color:#213e30;line-height:1.75;overflow-wrap:anywhere}body #exportTrip{color:white;background:#18493b}body #result{font-family:Georgia,serif}
 dialog.conflict{position:fixed;inset:0;max-width:min(420px,92vw);height:fit-content;max-height:85svh;margin:auto;padding:20px;background:#fffbf3;color:#202c33;border:2px solid;border-radius:8px;font:16px/1.45 system-ui;overflow:auto}dialog.conflict h2{font:700 21px/1.2 system-ui;color:inherit}dialog.conflict form{display:grid;gap:8px;background:transparent;float:none}dialog.conflict button{width:100%;min-height:44px;background:#1c3546;color:white;font:600 16px/1.25 system-ui}dialog.conflict::backdrop{background:#102436ab}
+
+/* Interface details · Time for a Detour */
+:root{--camp:#143d34;--grass:#2a6256;--map-paper:#fffdf6;--camp-rule:#c8d1c4;--camp-light:#e8f1e9;--warm:#ffd79a}
+body{background:#ecf0e7;color:#142f30;font-variant-numeric:tabular-nums}
+body main{width:min(1128px,94%);margin:14px auto calc(1.5rem + env(safe-area-inset-bottom))}
+body header{background:#153c34;padding-inline:18px;gap:3px;border-radius:12px 12px 0 0;border-bottom:3px solid #d78043}
+body header .signature small{letter-spacing:.11em;font-weight:720;color:#ffda9e}
+body header .signature h1{line-height:1.08;letter-spacing:-.035em}
+body button,body select,body .fields input{border-radius:7px;font-size:16px;min-height:46px;line-height:1.3;font-weight:590}
+body header>button,body header>button:disabled{font-size:15px;min-height:44px;min-width:58px;padding:0 12px;border:0;background:transparent;color:#ffebca;position:relative}
+body header>button:disabled{color:#b2c8bc;opacity:1}
+body #reset:before{content:"";position:absolute;left:-2px;top:25%;height:50%;border-left:1px solid #7c9885}
+body section{border-radius:0 0 10px 10px;background:var(--map-paper);border-color:var(--camp-rule)}
+body section .scene{border-radius:6px}
+body section .overlay{background:linear-gradient(10deg,#082a22f0 0%,#0a302483 37%,transparent 83%);padding:clamp(18px,3vw,29px)}
+body #title{font-size:clamp(34px,4.5vw,52px);line-height:1.08;color:#fffced;text-shadow:0 1px 3px #081e2490;text-wrap:balance;letter-spacing:-.04em}
+body #region{color:#fff1ce;font-size:12px;line-height:1.4;text-shadow:0 1px 3px #07191d}
+body #windowTime{font-size:16px;font-weight:630;letter-spacing:.01em;text-shadow:0 1px 2px #091f26}
+body #credit{font-size:13px;line-height:1.25;padding:9px 10px;border-radius:6px;background:#0c2724dd;text-underline-offset:3px}
+body .track{height:10px;margin-top:15px;gap:4px;background:transparent}
+body .track>*{border-radius:3px}
+body article .row strong{font-size:17px}
+body article .row small{letter-spacing:.07em;line-height:1.4;color:#35534c}
+body #source{font-size:14px;line-height:1.45;color:#485f54}
+body aside{border-radius:0;align-self:stretch}
+body aside .row{flex-wrap:nowrap;gap:8px}
+body aside #code{min-width:0;flex:1 1 50%;appearance:none;-webkit-appearance:none;height:46px;background:#fffcf5;color:var(--camp);border:1px solid #a3b2a2;padding:5px 29px 5px 11px;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-size:6px 6px;background-position:right 18px center,right 12px center;background-repeat:no-repeat}
+body aside #pin{background:#f2f6ee;color:var(--camp);border:1px solid #6e8c82;white-space:nowrap;font-size:15px;min-width:max-content;padding-inline:11px}
+body aside div[role=status]{padding:14px 16px;margin-block:15px;color:#173e39;background:#ecf5ef;border-radius:0 8px 8px 0}
+body aside div[role=status].late{background:#fff2e3;color:#472715}
+body #result{font-size:clamp(32px,3.15vw,39px);font-weight:500;letter-spacing:-.035em;line-height:1.08}
+body #proof{font-size:15px;line-height:1.45;margin:7px 0 4px}
+body #arrival{font-size:16px;line-height:1.35}
+body aside label{display:flex;align-items:center;justify-content:space-between;gap:10px;letter-spacing:-.01em;color:var(--camp);font-size:16px;font-weight:610;margin-top:8px}
+body aside output{display:inline-flex;align-items:center;justify-content:center;min-width:42px;padding:4px 9px;border-radius:5px;background:#e5eee9;font-weight:740;color:#17493e}
+body aside input[type=range]{min-height:44px;margin:0;padding:0;accent-color:#a54a23}
+body #trim,body #exportTrip{background:var(--camp);color:#fffbed;border:0;font-size:16px;min-height:48px}
+body #limit{font-size:15px;color:#214e46;margin:6px 0 12px}
+body #access{font-weight:560;line-height:1.45;font-size:15px;max-width:48ch}
+body #ticket{border-color:#a48059;border-radius:7px;margin:13px 0 0;padding:5px 13px;background:#fff9e7}
+body #ticket summary{font-size:16px;padding:8px 0;gap:5px;font-weight:650}
+body #ticket summary:before{color:#8b4827}
+body #ticket #exportTrip{margin-bottom:9px}
+body #itinerary{font-size:15px;margin:6px 0 12px}
+body #choices{background:#fffdf8;border-color:#c9d1c3;padding:14px 17px;border-radius:0 0 0 10px;font-size:15px;color:#36564d}
+body #choices strong{font-size:17px;color:var(--camp)}
+body #paths{margin:8px 0 4px}
+body #paths button{font-size:14px;grid-template-columns:57px auto 112px;gap:8px;border-radius:6px;min-height:46px;line-height:1.2;border:1px solid transparent;border-bottom:1px solid #d6dcd2}
+body #paths button[aria-pressed=true]{color:#662b12;border:1px solid #ae623b;background:#ffedd8;box-shadow:inset 3px 0 #ae5221}
+body #paths i{border-radius:3px}
+body #paths em{border-radius:2px}
+body #paths u{width:2px}
+body #choices small{font-size:11px;color:#4d6356;letter-spacing:.08em}
+body main>details{margin:14px 0 0;border:1px solid #c9d0c4;border-radius:8px;padding:3px 17px;background:#fbfcf7}
+body main>details[open]{padding-bottom:16px}
+body main>details summary{font-size:17px;padding:12px 0;line-height:1.35;letter-spacing:-.015em;color:#234c40;min-height:46px}
+body main>details summary::marker{color:#356658}
+body #checks nav{flex-wrap:wrap;gap:3px 16px}
+body #checks nav a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
+body :is(#checks,#trip) .fields{gap:10px 14px}
+body .fields label{min-width:0;font-weight:600;color:#24453d;font-size:15px}
+body .fields input{background:white;border-color:#a6b4a4;margin-top:5px;padding:6px 10px;min-width:0;width:100%;height:46px}
+body #checks label:has(input[type=checkbox]){display:flex;align-items:center;min-height:44px;font-size:15px;gap:10px;font-weight:590;cursor:pointer}
+body #checks input[type=checkbox]{accent-color:var(--camp);flex:none;margin:0;min-width:20px}
+body :is(#alerts,#weather){border-color:#849a87;color:#194d3d;background:#eff5ec;font-size:15px}
+body :is(button,summary,input,a,select):focus-visible,body :is(input[type=date],input[type=time]):focus-within{outline:3px solid #993d1a;outline-offset:2px;box-shadow:0 0 0 2px #fff}
+body header button:focus-visible{outline-color:#ffdb9c;box-shadow:0 0 0 2px #163f34}
+@media(hover:hover){
+ body header button:enabled:hover{background:#31584d;color:#ffebca}
+ body :is(summary,button):enabled:hover{text-decoration:none}
+ body #trim:hover,body #exportTrip:hover{background:#276051}
+ body :is(#alerts,#weather,#pin):hover{background:#e0ece0}
+}
+@media(max-width:800px){
+ body main{width:min(100%,630px);margin:0 auto;padding-inline:10px}
+ body header{border-radius:0;display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:0;padding:4px 9px 4px 13px}
+ body header .signature{min-height:78px}
+ body header .signature h1{font-size:clamp(24px,6.5vw,30px);width:57%}
+ body header .signature:after{width:40%}
+ body header>button{padding-inline:8px;font-size:14px}
+ body section .scene{border-radius:0}
+ body aside{padding:13px}
+ body #choices{padding:13px;border-radius:0 0 9px 9px}
+ body #checks .fields,body #trip .fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body main>details{padding-inline:13px}
+ body #paths button{grid-template-columns:55px minmax(0,1fr) 112px;gap:6px}
+ body #paths button[aria-pressed=true]{padding-left:7px}
+}
+@media(max-width:540px){
+ body header{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr 1fr;gap:0 5px}
+ body header .signature{grid-row:1/3;min-height:84px}
+ body #reset:before{left:10%;top:0;height:0;width:80%;border-left:none;border-top:1px solid #729383}
+ body #region{font-size:11px}
+ body #windowTime{font-size:15px}
+ body .scene{height:182px}
+ body aside div[role=status]{padding:12px 13px}
+ body #paths button{font-size:13px}
+}
+@media(max-width:360px){
+ body main{padding-inline:7px}
+ body header .signature h1{font-size:22px}
+ body header .signature small{font-size:9px;letter-spacing:.085em}
+ body #title{font-size:30px}
+ body aside #pin{font-size:14px;padding-inline:8px}
+ body aside #code{padding-inline:7px 23px;background-position:right 13px center,right 7px center}
+ body aside label{font-size:15px}
+ body #choices{padding-inline:9px}
+ body #paths button{grid-template-columns:52px minmax(0,1fr) 101px}
+ body :is(#alerts,#weather){font-size:14px;padding-inline:6px}
+}
+body aside .row:has(#code){flex-wrap:wrap}
+body aside #code{min-height:max(46px,2em);min-width:min(8rem,100%);text-overflow:ellipsis}

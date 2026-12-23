@@ -11,3 +11,149 @@ body header>div.row:first-child{display:flex;align-items:center;flex:1 1 100%;fl
 body article #slider #budget{color:#823211}body #dock #slider #budget{color:#ffdf9f}body #only{height:20px;width:20px}
 dialog.conflict{position:fixed;inset:0;max-width:min(420px,92vw);height:fit-content;max-height:85svh;margin:auto;padding:20px;background:#fffbf3;color:#202c33;border:2px solid;border-radius:8px;font:16px/1.45 system-ui;overflow:auto}dialog.conflict h2{font:700 21px/1.2 system-ui;color:inherit}dialog.conflict form{display:grid;gap:8px;background:transparent;float:none}dialog.conflict button{width:100%;min-height:44px;background:#1c3546;color:white;font:600 16px/1.25 system-ui}dialog.conflict::backdrop{background:#102436ab}
 @media(max-width:460px){body header .row:first-child{align-items:center}body #actions{width:100%;margin-bottom:4px}body #actions button{flex:1}body header #trip{grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);gap:4px;display:grid}body header #trip select{padding:3px 1px;width:100%;min-width:0}body header #swap{padding-inline:0}}
+
+/* Interface details · Coffee on the Way */
+:root{--espresso:#42241b;--cafe:#884226;--milk:#fffaf1;--chalk:#163f39;--route-h:clamp(156px,25dvh,245px)}
+body{color:#382921;background:#fcf9f2}
+body button,body input,body select{font-weight:600;border-radius:7px;min-height:44px}
+body header{gap:0;background:var(--espresso);border-bottom:3px solid #c5814c}
+body header>div.row:first-child{flex-wrap:nowrap;width:100%;gap:10px}
+body header .signature{flex:1 1 auto;min-width:0;min-height:86px}
+body header .signature h1{font-weight:500;line-height:1.05;letter-spacing:-.04em}
+body header .signature small{color:#f6c692}
+body header #actions{width:auto;gap:1px;margin:0;min-width:max-content;flex:0 0 auto}
+body header #actions button{border:none;background:transparent;color:#ffe1ba;padding-inline:12px;min-width:50px;font-size:14px;position:relative}
+body header #actions button:disabled{color:#c9ada2;opacity:1}
+#actions #reset:before{content:"";position:absolute;left:0;top:26%;height:48%;border-left:1px solid #9a735d}
+body header #trip{display:grid;gap:12px;align-items:end;grid-template-columns:minmax(0,1fr) 46px minmax(0,1fr);margin:0;padding-bottom:15px}
+body #trip label{color:#ffe0c0;font-size:14px;font-weight:600}
+body header #trip select{min-height:max(46px,1.85em);appearance:none;-webkit-appearance:none;height:46px;color:#46271e;line-height:1.27;background:#fff9f1;border-color:#fbe6cc;padding:0 30px 0 11px;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-size:6px 6px;background-position:right 17px center,right 11px center;background-repeat:no-repeat;font-size:16px;font-weight:600}
+body header #swap{justify-self:center;width:46px;height:46px;border-radius:50%;padding:0;color:#ffdeaf;background:#603726;border:1px solid #ad7754;line-height:1}
+body .key{background:#193f36;color:#fffbf1;font-weight:500;line-height:1.3;gap:6px 12px}
+body #direct{font-weight:700}
+body #via{color:#d9f0dc}
+body aside{border-color:#cebfab;scrollbar-width:thin}
+body aside article{background:#f9ecd6;border-color:#d3b38c}
+body #slider b{font-size:16px;color:#562a1e}
+body #slider #budget{font:700 15px ui-monospace,monospace;color:#853715}
+body #slider #limit{height:44px;margin:0;accent-color:#92451e;cursor:pointer}
+body aside article>.row{display:grid;grid-template-columns:48px minmax(0,1fr) minmax(0,1fr) 48px;gap:6px}
+body aside article>.row button{border-color:#c5a78b;background:#fffaf1;font-size:15px;line-height:1;padding-inline:5px;color:#4b2a20}
+body aside article>.row button[aria-pressed=true]{color:#fff9ef;background:#6c3620;border-color:#673222}
+body aside article>.row :is(#plus,#minus){border-radius:50%;min-height:46px}
+body aside article>label{display:flex;align-items:center;gap:9px;min-height:44px;font-size:15px;color:#453027;font-weight:550;cursor:pointer}
+body article input#only{min-height:0;margin:0;cursor:pointer}
+body article #count{color:#465e52;font-size:14px;line-height:1.4}
+body article #myOrders{border-radius:24px;padding-inline:16px;font-size:15px}
+body #extend{font-size:15px;border-radius:7px;line-height:1.4}
+body #stops button{align-items:start;line-height:1.4;background:#fffdf8;gap:12px;padding:15px 17px;color:#352821;border-color:#dfd5c7;position:relative}
+body #stops button[aria-pressed=true]{background:#e9f2e8;box-shadow:inset 4px 0 #246148}
+body #stops button .drive strong{font-size:17px;line-height:1.22;font-weight:700;letter-spacing:-.015em}
+body #stops button .drive small{color:#53665a;margin-top:3px;line-height:1.35}
+body #stops button .drive:after{height:4px;margin-top:10px;border-radius:2px}
+body #stops button .rust{color:#863b23;font-weight:650;font-size:15px}
+body #stops button i{box-shadow:0 0 0 2px #e6bfa0}
+body summary{min-height:44px;padding-block:12px;font-weight:620;cursor:pointer;color:var(--chalk)}
+body #stops details summary{padding-inline:14px;background:#f4efe5}
+body #compare:not(:empty){border:1px solid #d7bda2;background:#f5ead8;border-radius:10px;margin:12px;padding:10px}
+body #compare #keep{width:100%;border-color:var(--chalk);background:var(--chalk);color:#fffbec}
+body #compare strong{font:650 15px/1.5 system-ui;min-height:44px}
+body #compare button[data-stop]{font-size:15px;line-height:1.3;border-color:#d4b797}
+body #compare button[data-stop][aria-pressed=true]{background:#e3f4ec;outline:0;box-shadow:inset 0 0 0 2px var(--chalk)}
+body #compare small{font-size:14px;margin-top:3px}
+body #compare #drop,body #clear{border:1px solid #c19a74;background:#fff9ed;color:var(--cafe);font-size:14px}
+body #detail{background:#fffdf8}
+body #detail h2{font-weight:500;line-height:1.13;color:#533021;text-wrap:balance}
+body #detail input{margin-top:6px;padding:11px;font-weight:500;color:#3f3027;background:#fffaf0;border-color:#b9ad95;font-size:16px}
+body #detail label{font-weight:600;color:var(--espresso);font-size:15px}
+body #detail #photo::file-selector-button{border:0;background:var(--chalk);color:#fffaed;padding:10px;border-radius:5px;cursor:pointer}
+body #detail #photo{padding:6px}
+body #detail #math{color:var(--chalk);line-height:1.55}
+body :is(input,select,button,summary,a):focus-visible{outline:3px solid #1c655b;outline-offset:2px;box-shadow:0 0 0 2px #fff}
+body header :is(button,select):focus-visible{outline-color:#ffda9f;box-shadow:0 0 0 2px #372217}
+body #stops button:focus-visible{outline-offset:-4px}
+@media(hover:hover){
+ body #stops button:not([aria-pressed=true]):hover,body aside article button:not([aria-pressed=true]):hover{background:#fff1d9}
+ body header #actions button:enabled:hover,body header #swap:hover{background:#7a4733}
+}
+@media(min-width:1024px){
+ body header{display:grid;grid-template-columns:minmax(0,1fr) minmax(440px,48%);gap:24px;padding:6px 22px}
+ body header #trip{padding-bottom:0;gap:11px}
+ body header .signature h1{font-size:clamp(26px,2.45vw,34px)}
+ body header #actions{display:grid;gap:0}
+ body header #actions #reset:before{left:10%;top:0;height:0;width:80%;border-left:0;border-top:1px solid #936851}
+}
+@media(min-width:851px){
+ body article{position:static}
+ body aside{scroll-padding-top:12px}
+}
+@media(max-width:1023px){
+ body header{padding-inline:13px}
+ body header #actions{flex-direction:column}
+ body header #actions button{padding-inline:8px}
+ body header #actions #reset:before{top:0;height:0;width:80%;left:10%;border-left:0;border-top:1px solid #976e57}
+}
+@media(max-width:850px){
+ /* Keep the map and its key in view. The route form scrolls away with the page. */
+ body main section{display:contents}
+ body header{padding-bottom:0}
+ body #map{height:var(--route-h);position:sticky;top:0;z-index:3}
+ body .key{position:sticky;top:var(--route-h);z-index:3;min-height:36px;padding:8px 13px;box-shadow:0 2px 4px #40201615}
+ html{scroll-padding-top:calc(var(--route-h) + 54px)}
+ body #dock{padding:13px 14px 0;background:#f9ecd6}
+ body #dock #slider #budget{color:#853715}
+ body aside article{padding:2px 14px 10px}
+ body #actions{flex:0}
+ body #trip{margin:0}
+ body header .signature h1{font-size:clamp(25px,6.9vw,31px);text-wrap:balance}
+ body #stops button{padding:12px 13px}
+ body #detail{padding:16px}
+ body aside{border:0}
+}
+@media(max-width:460px){
+ body header #trip{gap:6px;padding-bottom:12px;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr)}
+ body header #trip select{padding:0 20px 0 7px;background-size:5px 5px;background-position:right 11px center,right 6px center}
+ body header #swap{width:44px;height:44px;margin-bottom:1px}
+ body header .signature small{font-size:9px;line-height:1.4}
+ body header>div.row:first-child{gap:6px}
+ body #slider #budget{font-size:14px}
+ body #stops button{gap:8px}
+ body #stops button .rust{font-size:14px}
+ body #stops>button:has(i) .drive:after{margin-left:-33px}
+}
+@media(max-width:365px){
+ body header{padding-inline:8px}
+ body header .signature h1{font-size:23px}
+ body #trip label{font-size:13px}
+ body header #trip select{padding-left:3px;padding-right:16px;background-position:right 9px center,right 4px center}
+ body .key{padding-inline:8px;gap:4px}
+ body #slider b{font-size:14px}
+ body #slider #budget{font-size:13px}
+ body #stops>button{grid-template-columns:25px minmax(0,1fr) 4.2em;padding-inline:9px}
+ body #stops button .drive strong{font-size:16px}
+ body #stops button .drive small{font-size:13px}
+}
+@media(max-height:600px){
+ body #map,body .key{position:relative;top:auto}
+ html{scroll-padding-top:10px}
+ body #map{height:170px}
+}
+body header .signature h1{width:54%}
+body header .signature small{max-width:54%}
+body header .signature:after{width:min(42%,220px)}
+body header #trip select{text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+/* Size the travel-time column to the label, including minutes and tenths. */
+body #stops>button{grid-template-columns:25px minmax(0,1fr) max-content}
+body #stops>button .rust{min-width:5.6em;letter-spacing:normal;word-spacing:normal;text-align:end}
+body #stops>button .drive{overflow-wrap:anywhere;font-size:1rem;line-height:1.34}
+@media(max-width:480px){
+ body header{container-name:coffee-route;container-type:inline-size}
+ @container coffee-route (max-width:18.85rem){
+  body header #trip{grid-template-columns:minmax(0,1fr) 44px;gap:8px}
+  body header #trip #swap{grid-column:2;grid-row:1/3;align-self:center;transform:rotate(90deg)}
+  body header #trip select{padding-inline:4px 17px}
+ }
+}
+
+/* Keep each map credit link and its focus ring together on a narrow screen. */
+body footer details a{display:inline-block;max-width:100%;vertical-align:baseline;overflow-wrap:anywhere;line-height:1.7;text-underline-offset:3px}

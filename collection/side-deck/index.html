@@ -211,6 +211,279 @@ article p.add,article p.cut{font: .94rem/1.4 ui-monospace,monospace}
  body:has(#otherSave){padding-bottom:40vh}
  html:has(#otherSave){scroll-padding-bottom:40vh}
  @media print{#otherSave{display:none}}
+
+/* Collection finish · Side Deck */
+@media screen {
+/* App inks, body rhythm and optical alignment */
+body{
+ --soft:color-mix(in srgb,var(--ink) 72%,var(--paper));
+ --edge:color-mix(in srgb,var(--ink) 34%,var(--paper));
+ --hair:color-mix(in srgb,var(--ink) 19%,var(--paper));
+ --tray:var(--wash);--field:#fff;--field-ink:var(--ink);
+ --face:var(--card);--on:var(--ink);--on-ink:var(--paper);--ring:var(--accent);
+ --curve:var(--radius);--groove:var(--curve);
+ -webkit-tap-highlight-color:color-mix(in srgb,var(--accent) 16%,transparent);
+ --editor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 6h13v15H7zM4 16V3h13M13.5 9l3.5 4.5-3.5 4.5-3.5-4.5Z' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E");
+ --copy:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 8h13v13H8zM4 16H3V3h13v1' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+main{padding-inline:max(clamp(14px,4.2vw,38px),env(safe-area-inset-left)) max(clamp(14px,4.2vw,38px),env(safe-area-inset-right));padding-bottom:max(30px,env(safe-area-inset-bottom))}
+body main header{row-gap:8px}
+body main header #k{font-size:clamp(.75rem,2.8vw,.81rem);line-height:1.36;letter-spacing:.087em;text-wrap:balance}
+body main header #lead{text-wrap:pretty;line-height:1.43}
+header h1,article h2{text-wrap:balance}
+article p{line-height:1.53;text-wrap:pretty}
+#changes:empty{display:none}
+#out{gap:18px}
+body main #out article{padding:clamp(16px,4.5vw,25px)}
+#out article>b{line-height:1.5;letter-spacing:.06em;text-wrap:balance}
+#out article h2{line-height:1.1;margin:.33em 0 .4em}
+#out article p:empty{display:none}
+#out article :last-child{margin-bottom:0}
+@media(max-width:899px){
+ body main header{padding-bottom:16px}
+ body main header .plate{margin-bottom:6px}
+ body main header h1{font-size:clamp(1.84rem,8.5vw,3.2rem)}
+}
+@media(min-width:900px){
+ body main:not(.skip){column-gap:clamp(22px,3vw,34px);row-gap:16px}
+ body main>header{padding-bottom:10px}
+ body main #out article{padding:clamp(19px,2.1vw,26px)}
+}
+/* Each disclosure is one continuous target, with an independent icon and value. */
+body main #controls{
+ margin:0;color:var(--ink);background:var(--tray);border:1px solid var(--hair);
+ padding:clamp(14px,1.45vw,18px);gap:13px 10px;border-radius:var(--groove)
+}
+body #controls label{color:var(--ink);font-weight:630;line-height:1.35}
+body #controls :is(input,select,textarea),#out textarea,footer input{
+ border:1px solid var(--edge);background-color:var(--field);color:var(--field-ink);
+ border-radius:var(--curve);margin-top:6px;font-size:1rem;line-height:1.32;
+ min-height:46px;box-shadow:inset 0 1px 2px #00000008
+}
+body main #controls :is(input:not([type=time],[type=date]),textarea){padding-inline:11px}
+body main #controls :is(input[type=time],input[type=date]){min-height:46px;text-align:left;line-height:1.25}
+body main #controls input::-webkit-date-and-time-value{text-align:left}
+body main #controls select{padding-left:10px;padding-right:32px}
+body main #controls input::placeholder,#out textarea::placeholder{color:color-mix(in srgb,var(--field-ink) 70%,var(--field));opacity:1}
+body main #controls .quick{gap:6px}
+body main #controls .quick button{font-size:.92rem;line-height:1.25;padding:8px 10px;min-height:44px}
+#controls #clearQuery,#controls #resetCost{text-decoration:underline;text-underline-offset:3px;border-color:transparent;background:none;color:var(--accent)}
+@media(max-width:899px){
+ body main #controls{gap:10px;padding:12px}
+ body main #controls:not(.expanded):not(:has(>label:not([hidden],.secondary),>.quick:not([hidden],.secondary))){
+  padding:0;background:transparent;border:0
+ }
+ body main #editView{
+  grid-template-columns:auto 1fr auto;column-gap:11px;row-gap:3px;align-items:center;
+  min-height:52px;font:680 1rem/1.26 system-ui;padding:11px 13px;
+  color:var(--editor-ink,var(--ink));background:var(--editor-bg,var(--face));
+  border:1px solid var(--edge);border-radius:var(--curve)
+ }
+ body main #editView span{grid-column:2;font-size:.875rem;line-height:1.36;opacity:.9}
+ body main #editView:before{content:"";width:21px;height:21px;grid-column:1;grid-row:1/3;background:currentColor;-webkit-mask:var(--editor) center/contain no-repeat;mask:var(--editor) center/contain no-repeat}
+ body main #editView:after{content:"";grid-column:3;grid-row:1/3;display:block;width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);margin-inline:1px 3px}
+ body main #editView[aria-expanded=true]{background:var(--on);color:var(--on-ink);border-color:transparent}
+ body main #editView[aria-expanded=true]:after{transform:translateY(2px) rotate(225deg)}
+ body main #controls:not(.expanded)~#jumpResults{display:none}
+ body main #controls.expanded~#jumpResults{display:block;border:none;color:var(--on-ink);background:var(--on);font-weight:700;margin:10px 0 0;border-radius:var(--curve)}
+}
+@media(max-width:349px){
+ body main #controls{padding:10px;column-gap:8px}
+ body main #editView{column-gap:8px;padding:10px}
+}
+/* Typography and target size remain stable when pressing or following. */
+body main button,body main summary,body main a{
+ font:600 .96rem/1.35 system-ui;letter-spacing:normal;min-height:46px;
+ padding:10px 13px;border-radius:var(--curve);border-color:var(--edge);
+ overflow-wrap:anywhere;text-wrap:pretty
+}
+body[class] main button{
+ background:var(--face);color:var(--ink);
+ transition:border-color .15s,box-shadow .15s,filter .1s
+}
+body main button[aria-pressed=true],body main #controls .quick button[aria-pressed=true],
+body main #out article nav button.selected{color:var(--on-ink);background:var(--on);border-color:transparent}
+body[class] main a{
+ display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;
+ background:transparent;color:var(--accent);margin:0 9px 0 0;
+ text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em;
+ padding:9px 2px;border:0
+}
+body main #out article nav{display:flex;align-items:center;gap:9px;border-top:1px solid var(--hair);padding-top:12px;margin-top:16px}
+body main #out article nav a{margin:0;font-size:.91rem}
+body main #out article nav button[data-action^="save:"]{flex:1 1 10.4rem;font-size:.91rem;padding:8px 10px;margin:0}
+body main #controls details summary,body main summary{
+ display:flex;align-items:center;gap:10px;padding:10px 2px;
+ color:var(--ink);background:none;border:0;list-style:none;text-align:left
+}
+body main summary::-webkit-details-marker{display:none}
+body main summary::before{
+ content:"";display:block;flex:0 0 7px;height:7px;border:solid currentColor;border-width:2px 2px 0 0;
+ transform:rotate(45deg);margin:0 3px 0 1px
+}
+body main details[open]>summary::before{transform:translateY(-2px) rotate(135deg)}
+body main details[open]>summary{color:var(--accent)}
+body main details:not([open]){margin-bottom:0}
+body main :is(button,a,summary):active{filter:brightness(.9)}
+@media(hover:hover){
+ body main :is(button,summary):not(:disabled):hover{box-shadow:inset 0 0 0 1.5px currentColor}
+ body main a:hover{text-decoration-thickness:2px}
+}
+body main #controls input:is([type=date],[type=time]):focus,
+body main :is(a,button,summary,input,select,textarea,[tabindex]):focus-visible,
+body main #controls :is(input,select,textarea,button,summary):focus-visible,body main #out :is(a,button,summary,textarea):focus-visible{
+ outline:3px solid var(--ring);outline-offset:3px;box-shadow:0 0 0 3px var(--paper)
+}
+body main button:disabled{cursor:default;opacity:.63}
+/* A record update may introduce long names, notes and identifiers. */
+body main #changes .changes{margin-bottom:12px;border-block:1px solid var(--hair)}
+body main #changes .change{
+ display:block;margin:0 0 9px;background:var(--tray);color:var(--ink);
+ border:1px solid var(--hair);border-radius:var(--groove);padding:13px 16px
+}
+body main #changes .change b{display:block;font-size:.8rem}
+body main #changes .change p{margin:6px 0;overflow-wrap:anywhere}
+body main #changes button{margin-bottom:13px}
+/* Snapshot, bookmarks, update and file actions */
+body main #notice{
+ display:grid;grid-template-columns:minmax(0,1fr) fit-content(46%);align-items:center;gap:4px 6px;
+ color:var(--soft);font:500 .82rem/1.45 system-ui;font-variant-numeric:tabular-nums;padding:5px 0
+}
+body main #notice>button[data-action=copy]{
+ display:inline-flex;align-items:center;justify-content:center;gap:6px;
+ margin-left:auto;background:transparent;color:var(--ink);font:620 .86rem/1.32 system-ui;
+ padding:8px 3px;border-color:transparent;min-height:44px
+}
+body main #notice>button[data-action=copy]:before{
+ content:"";display:inline-block;background:currentColor;width:16px;height:16px;
+ -webkit-mask:var(--copy) center/contain no-repeat;mask:var(--copy) center/contain no-repeat
+}
+body main #notice>div{display:grid;grid-column:1/-1;grid-template-columns:1fr 1fr;gap:6px;padding-bottom:9px}
+body main #notice>div button{min-height:44px;padding:7px 10px;font-size:.9rem}
+body main #notice>div button[data-action^="remove:"]{background:none;color:var(--soft);font-weight:530;border-color:var(--hair)}
+body main #notice>div button[data-action^="jump:"]{background:var(--tray);color:var(--ink)}
+body main footer{margin-top:28px;padding-top:8px;border-top:1px solid var(--hair)}
+body main footer details{max-width:66ch}
+body main footer summary{font-size:.95rem;color:var(--soft)}
+body main footer p{font-size:.95rem;line-height:1.55}
+body main footer label{display:block;font:600 .96rem/1.4 system-ui;margin:15px 0}
+body main footer input[type=file]{padding:6px;min-height:46px;font:500 1rem system-ui}
+body main footer input::file-selector-button{background:var(--on);color:var(--on-ink);border:0;border-radius:var(--curve);padding:10px;font:600 .9rem system-ui;cursor:pointer}
+body main footer button{margin:3px 6px 3px 0}
+body main footer details[open]{--soft:color-mix(in srgb,var(--ink) 86%,var(--tray));background:var(--tray);border:1px solid var(--hair);border-radius:var(--groove);padding:0 clamp(10px,2vw,20px) 15px}
+body main footer details[open]>summary{min-height:53px;border-bottom:1px solid var(--hair);margin-bottom:14px}
+body main footer #cache:empty{display:none}
+body main footer #source{border-inline-start:2px solid var(--accent);padding-left:11px;margin-block:15px}
+body main footer #source+p{font-size:.94rem;color:var(--soft);line-height:1.53}
+body main footer button#download{background:var(--on);color:var(--on-ink);border-color:transparent}
+body main footer #restore{background:transparent;color:var(--soft)}
+/* The version prompt can be inserted between the editor and Show results. */
+body main #controls+button:not(#jumpResults){
+ display:block;width:100%;margin-top:10px;background:var(--tray);color:var(--accent);
+ border-style:dashed;font-size:.95rem;text-underline-offset:3px;text-decoration:underline
+}
+body #otherSave{
+ box-shadow:0 -6px 22px #0002;border:1px solid var(--hair);border-top:3px solid var(--accent);
+ border-radius:12px 12px 0 0;background:var(--card);padding:13px 15px calc(12px + env(safe-area-inset-bottom))
+}
+body #otherSave button{background:var(--on);color:var(--on-ink);border:0;border-radius:var(--curve)}
+body #otherSave button:focus-visible{outline:3px solid var(--ring);outline-offset:3px}
+@media(min-width:900px){
+ body main #controls+button:not(#jumpResults){grid-column:2;margin:0}
+ body:is(.a12,.a9,.a0) main #controls+button:not(#jumpResults){grid-column:1/-1}
+ body main #notice{padding:0}
+ body main #notice>div{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){body main :is(a,button,summary){transition:none}}
+@media(max-width:899px){
+ body main #editView[aria-expanded=true]:after{content:""}
+ body main #controls:not(.expanded)>.secondary{display:none!important}
+}
+@media(min-width:900px) and (min-height:800px){
+ body:not(.a12,.a11,.a0,.a9) main #controls{position:sticky;top:20px}
+ body:not(.a12,.a11,.a0,.a9) main>footer{grid-column:2}
+}
+
+/* Native input chrome follows the dark artwork, including picker controls. */
+body{--field:#17172a;--field-ink:var(--ink);--edge:color-mix(in srgb,var(--ink) 39%,var(--paper));--ring:#ffde79}
+body main #controls :is(input,textarea,select),body main #out textarea,body main footer input{color-scheme:dark;border-color:var(--edge)}
+body main #controls select{
+ background-image:linear-gradient(45deg,transparent 50%,var(--field-ink) 50%),linear-gradient(135deg,var(--field-ink) 50%,transparent 50%);
+}
+body main #controls option{background:var(--field);color:var(--field-ink)}
+
+/* The two editions borrow their accent from the illustrated sleeves. */
+body.a8{
+ --card:#1a2140;--paper:#101429;--tray:#1d2442;--accent:#9af2e5;
+ --edge:#727da7;--hair:#424e73;--field:#10152b;--face:#252e50;
+ --on:#9af2e5;--on-ink:#141831;--curve:7px;--groove:11px;
+ --lilac:#d7b6fd;--check:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12l5 5L20 6' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E")
+}
+body.a8 main header h1{font-size:clamp(2.25rem,8vw,4.1rem);letter-spacing:-.052em}
+body.a8 main header .plate{border-radius:8px}
+body.a8 main #controls{border-color:#525b83}
+body.a8 main #editView:before{color:var(--lilac);width:22px;height:22px}
+body.a8 main #editView[aria-expanded=true]:before{color:currentColor}
+body.a8 main #out .variants{gap:10px}
+body.a8 main #out .variants a{
+ --lane:var(--accent);display:flex;gap:8px;padding:10px 6px;background:var(--card);
+ border:1px solid color-mix(in srgb,var(--lane) 70%,var(--card));color:var(--lane);
+ font-size:.96rem;font-variant-numeric:tabular-nums;line-height:1.25;text-decoration:none;
+ text-align:center;min-height:48px
+}
+body.a8 main #out .variants a:last-child{--lane:var(--lilac)}
+body.a8 main #out .variants a:after{
+ content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;
+ transform:translateY(-2px) rotate(45deg);flex:none
+}
+body.a8 main #out article{--sleeve:var(--accent);border:1px solid #465076;border-radius:11px;border-top:3px solid var(--sleeve)}
+body.a8 main #out article:nth-of-type(even){--sleeve:var(--lilac)}
+body.a8 main #out article:target{border-color:var(--sleeve);box-shadow:0 0 0 3px color-mix(in srgb,var(--sleeve) 18%,transparent)}
+body.a8 main #out article>b{color:var(--sleeve);letter-spacing:.044em;font-size:.8rem}
+body.a8 main #out article h2{font-size:clamp(1.54rem,5.8vw,1.98rem);letter-spacing:-.038em;line-height:1.14}
+body.a8 main #out article .swaps output{
+ margin:14px 0 16px;padding:10px 12px;color:#f3f0ff;background:var(--field);border-radius:6px;
+ font-size:.94rem;font-variant-numeric:tabular-nums;border-left:3px solid var(--sleeve)
+}
+body.a8 main #out article .swaps:not(:has(input:not(:checked))) output{color:var(--on-ink);background:var(--sleeve)}
+body.a8 main #out article .swaps h3{font-size:.9rem;margin:18px 0 5px;letter-spacing:.13em}
+body.a8 main #out article .swap{
+ --mark:#91efda;min-height:49px;display:flex;gap:11px;align-items:center;
+ border-color:#3b4563;font:520 .98rem/1.45 system-ui;font-variant-numeric:tabular-nums;
+ padding:10px 0;touch-action:manipulation
+}
+body.a8 main #out article .swap.cut{--mark:#ffc49e}
+body.a8 main #out .swap input{
+ appearance:none;width:24px;height:24px;margin:0;padding:0;cursor:pointer;
+ border-radius:6px;border:1.5px solid var(--mark);background:#12182e
+}
+body.a8 main #out .swap input:checked{background:var(--mark) var(--check) center/17px 17px no-repeat}
+body.a8 main #out .swap input:checked+span{color:#c1bfd5;text-decoration-thickness:1px}
+body.a8 main #out article details{border:0;padding:8px 0 0}
+body.a8 main #out>details{background:var(--card);border:1px solid var(--hair);padding:5px 14px;border-radius:8px}
+body.a8 main #out>details>p{font-variant-numeric:tabular-nums;border-top:1px solid var(--hair);margin:0;padding-block:8px}
+@media(min-width:1080px){
+ body.a8 main #out:has(.variants){grid-template-columns:1fr 1fr}
+ body.a8 main #out .variants{gap:18px}
+ body.a8 main #out article{padding:19px}
+ body.a8 main #out article h2{font-size:1.63rem}
+}
+@media(max-width:362px){
+ body.a8 main #out .variants{gap:6px}
+ body.a8 main #out .variants a{font-size:.9rem;gap:5px}
+}
+@media(hover:hover){body.a8 main #out article .swap:hover{background:#273259}}
+@media(forced-colors:active){body.a8 main #out .swap input{appearance:auto}}
+body.a8 main #out article>b{font-size:.76rem;letter-spacing:.014em}
+@media(max-width:355px){
+ body.a8 main #out article>nav{display:grid;grid-template-columns:1fr;gap:3px}
+}
+
+@media(max-width:385px){
+ body main #notice>div{grid-template-columns:1fr;gap:4px}
+ body main #notice>div button[data-action^="remove:"]{margin-bottom:5px;border:0;font-size:.87rem;text-decoration:underline;text-underline-offset:3px}
+}
+}
 </style><body class="a8"><main><header><svg class="plate" aria-hidden="true" viewBox="0 0 400 135" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="400" height="135" rx="0" fill="#121830"/><path d="M0 0l25 55v32l-10 13v34" stroke="#273352" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M16 0l25 55v32l-10 13v34" stroke="#273352" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M32 0l25 55v32l-10 13v34" stroke="#273352" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M48 0l25 55v32l-10 13v34" stroke="#273352" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M64 0l25 55v32l-10 13v34" stroke="#273352" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M80 0l25 55v32l-10 13v34" stroke="#273352" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M96 0l25 55v32l-10 13v34" stroke="#273352" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M112 0l25 55v32l-10 13v34" stroke="#273352" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M128 0l25 55v32l-10 13v34" stroke="#273352" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M144 0l25 55v32l-10 13v34" stroke="#273352" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M160 0l25 55v32l-10 13v34" stroke="#273352" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M176 0l25 55v32l-10 13v34" stroke="#273352" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M192 0l25 55v32l-10 13v34" stroke="#273352" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M208 0l25 55v32l-10 13v34" stroke="#273352" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M224 0l25 55v32l-10 13v34" stroke="#273352" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M240 0l25 55v32l-10 13v34" stroke="#273352" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M256 0l25 55v32l-10 13v34" stroke="#273352" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M272 0l25 55v32l-10 13v34" stroke="#273352" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M288 0l25 55v32l-10 13v34" stroke="#273352" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M304 0l25 55v32l-10 13v34" stroke="#273352" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M320 0l25 55v32l-10 13v34" stroke="#273352" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M336 0l25 55v32l-10 13v34" stroke="#273352" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M352 0l25 55v32l-10 13v34" stroke="#273352" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M368 0l25 55v32l-10 13v34" stroke="#273352" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M384 0l25 55v32l-10 13v34" stroke="#273352" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M400 0l25 55v32l-10 13v34" stroke="#273352" fill="none" stroke-linecap="round" stroke-width="1"/><g transform="translate(119 75) rotate(-23) scale(1)"><rect x="-38" y="-54" width="76" height="108" rx="5" fill="#6be7df"/><rect x="-35" y="-51" width="70" height="102" rx="4" fill="#252449"/><g transform="translate(0 0) rotate(0) scale(1)"><path d="M-27 0L0 -24L27 0L0 24Z" stroke="#6be7df" fill="none" stroke-linecap="round" stroke-width="1"/></g><g transform="translate(0 0) rotate(30) scale(1)"><path d="M-27 0L0 -24L27 0L0 24Z" stroke="#6be7df" fill="none" stroke-linecap="round" stroke-width="1"/></g><g transform="translate(0 0) rotate(60) scale(1)"><path d="M-27 0L0 -24L27 0L0 24Z" stroke="#6be7df" fill="none" stroke-linecap="round" stroke-width="1"/></g><g transform="translate(0 0) rotate(90) scale(1)"><path d="M-27 0L0 -24L27 0L0 24Z" stroke="#6be7df" fill="none" stroke-linecap="round" stroke-width="1"/></g><g transform="translate(0 0) rotate(120) scale(1)"><path d="M-27 0L0 -24L27 0L0 24Z" stroke="#6be7df" fill="none" stroke-linecap="round" stroke-width="1"/></g><g transform="translate(0 0) rotate(150) scale(1)"><path d="M-27 0L0 -24L27 0L0 24Z" stroke="#6be7df" fill="none" stroke-linecap="round" stroke-width="1"/></g><circle cx="0" cy="0" r="16" fill="#252449"/><path d="M0 -16L11 0L0 16L-11 0Z" fill="#6be7df" /><rect x="-26" y="35" width="52" height="1" rx="0" fill="#6be7df"/><rect x="-26" y="-36" width="52" height="1" rx="0" fill="#6be7df"/></g><g transform="translate(281 75) rotate(23) scale(1)"><rect x="-38" y="-54" width="76" height="108" rx="5" fill="#f69b6a"/><rect x="-35" y="-51" width="70" height="102" rx="4" fill="#252449"/><g transform="translate(0 0) rotate(0) scale(1)"><path d="M-27 0L0 -24L27 0L0 24Z" stroke="#f69b6a" fill="none" stroke-linecap="round" stroke-width="1"/></g><g transform="translate(0 0) rotate(30) scale(1)"><path d="M-27 0L0 -24L27 0L0 24Z" stroke="#f69b6a" fill="none" stroke-linecap="round" stroke-width="1"/></g><g transform="translate(0 0) rotate(60) scale(1)"><path d="M-27 0L0 -24L27 0L0 24Z" stroke="#f69b6a" fill="none" stroke-linecap="round" stroke-width="1"/></g><g transform="translate(0 0) rotate(90) scale(1)"><path d="M-27 0L0 -24L27 0L0 24Z" stroke="#f69b6a" fill="none" stroke-linecap="round" stroke-width="1"/></g><g transform="translate(0 0) rotate(120) scale(1)"><path d="M-27 0L0 -24L27 0L0 24Z" stroke="#f69b6a" fill="none" stroke-linecap="round" stroke-width="1"/></g><g transform="translate(0 0) rotate(150) scale(1)"><path d="M-27 0L0 -24L27 0L0 24Z" stroke="#f69b6a" fill="none" stroke-linecap="round" stroke-width="1"/></g><circle cx="0" cy="0" r="16" fill="#252449"/><path d="M0 -16L11 0L0 16L-11 0Z" fill="#f69b6a" /><rect x="-26" y="35" width="52" height="1" rx="0" fill="#f69b6a"/><rect x="-26" y="-36" width="52" height="1" rx="0" fill="#f69b6a"/></g><g transform="translate(200 64) rotate(0) scale(1)"><rect x="-38" y="-54" width="76" height="108" rx="5" fill="#d9bbff"/><rect x="-35" y="-51" width="70" height="102" rx="4" fill="#252449"/><g transform="translate(0 0) rotate(0) scale(1)"><path d="M-27 0L0 -24L27 0L0 24Z" stroke="#d9bbff" fill="none" stroke-linecap="round" stroke-width="1"/></g><g transform="translate(0 0) rotate(30) scale(1)"><path d="M-27 0L0 -24L27 0L0 24Z" stroke="#d9bbff" fill="none" stroke-linecap="round" stroke-width="1"/></g><g transform="translate(0 0) rotate(60) scale(1)"><path d="M-27 0L0 -24L27 0L0 24Z" stroke="#d9bbff" fill="none" stroke-linecap="round" stroke-width="1"/></g><g transform="translate(0 0) rotate(90) scale(1)"><path d="M-27 0L0 -24L27 0L0 24Z" stroke="#d9bbff" fill="none" stroke-linecap="round" stroke-width="1"/></g><g transform="translate(0 0) rotate(120) scale(1)"><path d="M-27 0L0 -24L27 0L0 24Z" stroke="#d9bbff" fill="none" stroke-linecap="round" stroke-width="1"/></g><g transform="translate(0 0) rotate(150) scale(1)"><path d="M-27 0L0 -24L27 0L0 24Z" stroke="#d9bbff" fill="none" stroke-linecap="round" stroke-width="1"/></g><circle cx="0" cy="0" r="16" fill="#252449"/><path d="M0 -16L11 0L0 16L-11 0Z" fill="#d9bbff" /><rect x="-26" y="35" width="52" height="1" rx="0" fill="#d9bbff"/><rect x="-26" y="-36" width="52" height="1" rx="0" fill="#d9bbff"/></g></svg><small id=k></small><h1>Side Deck</h1><p id=lead></p></header><section id=controls></section><button id=jumpResults>Show results ↓</button><div id=notice role=status>Loading local edition…</div><div id=changes></div><div id=out tabindex="-1"></div><footer><details><summary>Sources &amp; local data</summary><p id=cache></p><output id=updateResult role=status></output><button id=refresh>Check for an update</button><p>Compare the published snapshot with this browser’s copy. An update replaces imported records if they differ.</p><p id=source></p><p>Local edition · 20 Dec 2026. Check originals for changes. Imports replace this browser’s edition after validation. Use only records you have permission to use.</p><button id=download>Export records</button><label>Import JSON<input type=file accept=".json" id=upload></label><button id=undo hidden>Undo last update</button><button id=restore>Restore original records</button></details></footer></main><script>const cfg={"k": "Edison / March 2010 list", "lead": "Rebuild the Quickdraw main deck. Count every copy and price a one-off before changing slots.", "source": "Konami Edison profiles, April 2010 and Format Library IMNCS03. Same March 2010 restrictions. Ranking counts additions and adds entered cost for a pick appearing in one list. Reference prices are YGOPRODeck TCGplayer estimates at capture. Copy limits apply to known main deck cards only.", "rows": [["Quickdraw \u00b7 Dandywarrior", "40-card starting list", "https://yugiohblog.konami.com/2010/sjc/10-04-75thsjc/deck-profile-sorosh-saberians-quickdraw-dandywarrior-deck/", "2010-03", ["3x Ryko, Lightsworn Hunter", "3x Caius the Shadow Monarch", "3x Debris Dragon", "2x Quickdraw Synchron", "2x Dandylion", "2x Lonefire Blossom", "1x Cyber Valley", "1x Morphing Jar", "1x Battle Fader", "1x Gorz the Emissary of Darkness", "1x Tytannial, Princess of Camellias", "2x Pot of Avarice", "2x Book of Moon", "1x Charge of the Light Brigade", "1x Brain Control", "1x Heavy Storm", "1x Mystical Space Typhoon", "1x Foolish Burial", "3x Dimensional Prison", "2x Bottomless Trap Hole", "2x Dust Tornado", "1x Call of the Haunted", "1x Mirror Force", "1x Torrential Tribute", "1x Solemn Judgment"]], ["Quickdraw \u00b7 Light & Darkness", "Dragon variant", "https://yugiohblog.konami.com/2010/sjc/10-04-75thsjc/deck-profile-michael-smith-grants-quickdraw-light-darkness-deck/", "2010-03", ["3x Light and Darkness Dragon", "1x Tytannial, Princess of Camellias", "3x Caius the Shadow Monarch", "3x Ryko, Lightsworn Hunter", "2x Super-Nimble Mega Hamster", "2x Dandylion", "2x Debris Dragon", "1x Treeborn Frog", "2x Lonefire Blossom", "3x Quickdraw Synchron", "1x Sangan", "1x Soul Exchange", "1x Brain Control", "1x Charge of the Light Brigade", "1x Foolish Burial", "2x Book of Moon", "2x Pot of Avarice", "1x Heavy Storm", "1x Mystical Space Typhoon", "2x Trade-in", "1x Card Destruction", "2x Dimensional Prison", "1x Bottomless Trap Hole", "1x Torrential Tribute", "1x Mirror Force", "1x Trap Dustshoot"]], ["Quickdraw Plant \u00b7 HERO package", "IMNCS03 \u00b7 second place \u00b7 uploaded 29 March 2026", "https://formatlibrary.com/decks/73852", "2010-03", ["2x Caius the Shadow Monarch", "1x Card Trooper", "1x Cyber Valley", "1x D.D. Crow", "2x Dandylion", "3x Debris Dragon", "1x Destiny HERO - Plasma", "1x Elemental HERO Neos Alius", "1x Elemental HERO Stratos", "1x Evil HERO Infernal Prodigy", "1x Gorz the Emissary of Darkness", "2x Lonefire Blossom", "1x Necro Gardna", "2x Quickdraw Synchron", "1x Sangan", "1x Tytannial, Princess of Camellias", "1x Allure of Darkness", "1x Brain Control", "1x Foolish Burial", "1x Future Fusion", "1x Heavy Storm", "1x Mystical Space Typhoon", "1x Pot of Avarice", "1x Reinforcement of the Army", "1x Scapegoat", "2x Bottomless Trap Hole", "1x Dimensional Prison", "1x Mirror Force", "1x Raigeki Break", "1x Solemn Judgment", "1x Torrential Tribute", "1x Trap Dustshoot", "1x Trap Stun"]]], "limits": {"Ryko, Lightsworn Hunter": 3, "Caius the Shadow Monarch": 3, "Debris Dragon": 3, "Quickdraw Synchron": 3, "Dandylion": 2, "Lonefire Blossom": 2, "Cyber Valley": 3, "Morphing Jar": 1, "Battle Fader": 3, "Gorz the Emissary of Darkness": 1, "Tytannial, Princess of Camellias": 3, "Pot of Avarice": 3, "Book of Moon": 3, "Charge of the Light Brigade": 1, "Brain Control": 1, "Heavy Storm": 1, "Mystical Space Typhoon": 1, "Foolish Burial": 1, "Dimensional Prison": 3, "Bottomless Trap Hole": 2, "Dust Tornado": 3, "Call of the Haunted": 1, "Mirror Force": 1, "Torrential Tribute": 1, "Solemn Judgment": 1, "Light and Darkness Dragon": 3, "Super-Nimble Mega Hamster": 3, "Treeborn Frog": 2, "Sangan": 1, "Soul Exchange": 3, "Trade-in": 3, "Card Destruction": 1, "Trap Dustshoot": 1, "Card Trooper": 1, "D.D. Crow": 3, "Destiny HERO - Plasma": 3, "Elemental HERO Neos Alius": 3, "Elemental HERO Stratos": 1, "Evil HERO Infernal Prodigy": 3, "Necro Gardna": 1, "Allure of Darkness": 1, "Future Fusion": 1, "Reinforcement of the Army": 1, "Scapegoat": 1, "Raigeki Break": 3, "Trap Stun": 3}, "prices": {"allure of darkness": 0.2, "battle fader": 0.42, "book of moon": 0.18, "bottomless trap hole": 0.27, "brain control": 0.32, "caius the shadow monarch": 7.99, "call of the haunted": 0.1, "card destruction": 0.25, "card trooper": 0.1, "charge of the light brigade": 0.17, "cyber valley": 0.1, "d.d. crow": 0.44, "dandylion": 0.87, "debris dragon": 0.96, "destiny hero - plasma": 0.26, "dimensional prison": 9.28, "dust tornado": 0.38, "elemental hero neos alius": 0.2, "elemental hero stratos": 3.34, "evil hero infernal prodigy": 0.26, "foolish burial": 0.11, "future fusion": 0.2, "gorz the emissary of darkness": 3.19, "heavy storm": 0.1, "light and darkness dragon": 1.89, "lonefire blossom": 0.1, "mirror force": 0.65, "morphing jar": 3.49, "mystical space typhoon": 0.26, "necro gardna": 0.43, "pot of avarice": 0.64, "quickdraw synchron": 0.16, "raigeki break": 0.17, "reinforcement of the army": 0.16, "ryko, lightsworn hunter": 0.24, "sangan": 0.3, "scapegoat": 0.15, "solemn judgment": 1.17, "soul exchange": 0.17, "super-nimble mega hamster": 0.24, "torrential tribute": 0.2, "trade-in": 0.09, "trap dustshoot": 1.27, "trap stun": 3.44, "treeborn frog": 2.03, "tytannial, princess of camellias": 1.01}, "id": 8, "observed": "2026-12-20"};const $=id=>document.getElementById(id),esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),key='edition/'+document.title;
 const listingID=r=>Array.from(new TextEncoder().encode(r[2]),b=>b.toString(16).padStart(2,'0')).join('')
 let storageWarning='',state={},rows,view,summary='',error=''

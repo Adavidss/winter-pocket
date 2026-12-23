@@ -213,6 +213,287 @@ article{border:4px double var(--line)}.bar span{border-radius:2px;box-shadow:ins
  body:has(#otherSave){padding-bottom:40vh}
  html:has(#otherSave){scroll-padding-bottom:40vh}
  @media print{#otherSave{display:none}}
+
+/* Collection finish · Single Origin */
+@media screen {
+/* App inks, body rhythm and optical alignment */
+body{
+ --soft:color-mix(in srgb,var(--ink) 72%,var(--paper));
+ --edge:color-mix(in srgb,var(--ink) 34%,var(--paper));
+ --hair:color-mix(in srgb,var(--ink) 19%,var(--paper));
+ --tray:var(--wash);--field:#fff;--field-ink:var(--ink);
+ --face:var(--card);--on:var(--ink);--on-ink:var(--paper);--ring:var(--accent);
+ --curve:var(--radius);--groove:var(--curve);
+ -webkit-tap-highlight-color:color-mix(in srgb,var(--accent) 16%,transparent);
+ --editor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 21C3 12 7 4 20 4 21 15 13 21 3 21Zm0 0L20 4m-17 17c3-8 9-14 17-17M3 21c8-3 14-9 17-17l1-2' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E");
+ --copy:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 8h13v13H8zM4 16H3V3h13v1' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+main{padding-inline:max(clamp(14px,4.2vw,38px),env(safe-area-inset-left)) max(clamp(14px,4.2vw,38px),env(safe-area-inset-right));padding-bottom:max(30px,env(safe-area-inset-bottom))}
+body main header{row-gap:8px}
+body main header #k{font-size:clamp(.75rem,2.8vw,.81rem);line-height:1.36;letter-spacing:.087em;text-wrap:balance}
+body main header #lead{text-wrap:pretty;line-height:1.43}
+header h1,article h2{text-wrap:balance}
+article p{line-height:1.53;text-wrap:pretty}
+#changes:empty{display:none}
+#out{gap:18px}
+body main #out article{padding:clamp(16px,4.5vw,25px)}
+#out article>b{line-height:1.5;letter-spacing:.06em;text-wrap:balance}
+#out article h2{line-height:1.1;margin:.33em 0 .4em}
+#out article p:empty{display:none}
+#out article :last-child{margin-bottom:0}
+@media(max-width:899px){
+ body main header{padding-bottom:16px}
+ body main header .plate{margin-bottom:6px}
+ body main header h1{font-size:clamp(1.84rem,8.5vw,3.2rem)}
+}
+@media(min-width:900px){
+ body main:not(.skip){column-gap:clamp(22px,3vw,34px);row-gap:16px}
+ body main>header{padding-bottom:10px}
+ body main #out article{padding:clamp(19px,2.1vw,26px)}
+}
+/* Each disclosure is one continuous target, with an independent icon and value. */
+body main #controls{
+ margin:0;color:var(--ink);background:var(--tray);border:1px solid var(--hair);
+ padding:clamp(14px,1.45vw,18px);gap:13px 10px;border-radius:var(--groove)
+}
+body #controls label{color:var(--ink);font-weight:630;line-height:1.35}
+body #controls :is(input,select,textarea),#out textarea,footer input{
+ border:1px solid var(--edge);background-color:var(--field);color:var(--field-ink);
+ border-radius:var(--curve);margin-top:6px;font-size:1rem;line-height:1.32;
+ min-height:46px;box-shadow:inset 0 1px 2px #00000008
+}
+body main #controls :is(input:not([type=time],[type=date]),textarea){padding-inline:11px}
+body main #controls :is(input[type=time],input[type=date]){min-height:46px;text-align:left;line-height:1.25}
+body main #controls input::-webkit-date-and-time-value{text-align:left}
+body main #controls select{padding-left:10px;padding-right:32px}
+body main #controls input::placeholder,#out textarea::placeholder{color:color-mix(in srgb,var(--field-ink) 70%,var(--field));opacity:1}
+body main #controls .quick{gap:6px}
+body main #controls .quick button{font-size:.92rem;line-height:1.25;padding:8px 10px;min-height:44px}
+#controls #clearQuery,#controls #resetCost{text-decoration:underline;text-underline-offset:3px;border-color:transparent;background:none;color:var(--accent)}
+@media(max-width:899px){
+ body main #controls{gap:10px;padding:12px}
+ body main #controls:not(.expanded):not(:has(>label:not([hidden],.secondary),>.quick:not([hidden],.secondary))){
+  padding:0;background:transparent;border:0
+ }
+ body main #editView{
+  grid-template-columns:auto 1fr auto;column-gap:11px;row-gap:3px;align-items:center;
+  min-height:52px;font:680 1rem/1.26 system-ui;padding:11px 13px;
+  color:var(--editor-ink,var(--ink));background:var(--editor-bg,var(--face));
+  border:1px solid var(--edge);border-radius:var(--curve)
+ }
+ body main #editView span{grid-column:2;font-size:.875rem;line-height:1.36;opacity:.9}
+ body main #editView:before{content:"";width:21px;height:21px;grid-column:1;grid-row:1/3;background:currentColor;-webkit-mask:var(--editor) center/contain no-repeat;mask:var(--editor) center/contain no-repeat}
+ body main #editView:after{content:"";grid-column:3;grid-row:1/3;display:block;width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);margin-inline:1px 3px}
+ body main #editView[aria-expanded=true]{background:var(--on);color:var(--on-ink);border-color:transparent}
+ body main #editView[aria-expanded=true]:after{transform:translateY(2px) rotate(225deg)}
+ body main #controls:not(.expanded)~#jumpResults{display:none}
+ body main #controls.expanded~#jumpResults{display:block;border:none;color:var(--on-ink);background:var(--on);font-weight:700;margin:10px 0 0;border-radius:var(--curve)}
+}
+@media(max-width:349px){
+ body main #controls{padding:10px;column-gap:8px}
+ body main #editView{column-gap:8px;padding:10px}
+}
+/* Typography and target size remain stable when pressing or following. */
+body main button,body main summary,body main a{
+ font:600 .96rem/1.35 system-ui;letter-spacing:normal;min-height:46px;
+ padding:10px 13px;border-radius:var(--curve);border-color:var(--edge);
+ overflow-wrap:anywhere;text-wrap:pretty
+}
+body[class] main button{
+ background:var(--face);color:var(--ink);
+ transition:border-color .15s,box-shadow .15s,filter .1s
+}
+body main button[aria-pressed=true],body main #controls .quick button[aria-pressed=true],
+body main #out article nav button.selected{color:var(--on-ink);background:var(--on);border-color:transparent}
+body[class] main a{
+ display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;
+ background:transparent;color:var(--accent);margin:0 9px 0 0;
+ text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em;
+ padding:9px 2px;border:0
+}
+body main #out article nav{display:flex;align-items:center;gap:9px;border-top:1px solid var(--hair);padding-top:12px;margin-top:16px}
+body main #out article nav a{margin:0;font-size:.91rem}
+body main #out article nav button[data-action^="save:"]{flex:1 1 10.4rem;font-size:.91rem;padding:8px 10px;margin:0}
+body main #controls details summary,body main summary{
+ display:flex;align-items:center;gap:10px;padding:10px 2px;
+ color:var(--ink);background:none;border:0;list-style:none;text-align:left
+}
+body main summary::-webkit-details-marker{display:none}
+body main summary::before{
+ content:"";display:block;flex:0 0 7px;height:7px;border:solid currentColor;border-width:2px 2px 0 0;
+ transform:rotate(45deg);margin:0 3px 0 1px
+}
+body main details[open]>summary::before{transform:translateY(-2px) rotate(135deg)}
+body main details[open]>summary{color:var(--accent)}
+body main details:not([open]){margin-bottom:0}
+body main :is(button,a,summary):active{filter:brightness(.9)}
+@media(hover:hover){
+ body main :is(button,summary):not(:disabled):hover{box-shadow:inset 0 0 0 1.5px currentColor}
+ body main a:hover{text-decoration-thickness:2px}
+}
+body main #controls input:is([type=date],[type=time]):focus,
+body main :is(a,button,summary,input,select,textarea,[tabindex]):focus-visible,
+body main #controls :is(input,select,textarea,button,summary):focus-visible,body main #out :is(a,button,summary,textarea):focus-visible{
+ outline:3px solid var(--ring);outline-offset:3px;box-shadow:0 0 0 3px var(--paper)
+}
+body main button:disabled{cursor:default;opacity:.63}
+/* A record update may introduce long names, notes and identifiers. */
+body main #changes .changes{margin-bottom:12px;border-block:1px solid var(--hair)}
+body main #changes .change{
+ display:block;margin:0 0 9px;background:var(--tray);color:var(--ink);
+ border:1px solid var(--hair);border-radius:var(--groove);padding:13px 16px
+}
+body main #changes .change b{display:block;font-size:.8rem}
+body main #changes .change p{margin:6px 0;overflow-wrap:anywhere}
+body main #changes button{margin-bottom:13px}
+/* Snapshot, bookmarks, update and file actions */
+body main #notice{
+ display:grid;grid-template-columns:minmax(0,1fr) fit-content(46%);align-items:center;gap:4px 6px;
+ color:var(--soft);font:500 .82rem/1.45 system-ui;font-variant-numeric:tabular-nums;padding:5px 0
+}
+body main #notice>button[data-action=copy]{
+ display:inline-flex;align-items:center;justify-content:center;gap:6px;
+ margin-left:auto;background:transparent;color:var(--ink);font:620 .86rem/1.32 system-ui;
+ padding:8px 3px;border-color:transparent;min-height:44px
+}
+body main #notice>button[data-action=copy]:before{
+ content:"";display:inline-block;background:currentColor;width:16px;height:16px;
+ -webkit-mask:var(--copy) center/contain no-repeat;mask:var(--copy) center/contain no-repeat
+}
+body main #notice>div{display:grid;grid-column:1/-1;grid-template-columns:1fr 1fr;gap:6px;padding-bottom:9px}
+body main #notice>div button{min-height:44px;padding:7px 10px;font-size:.9rem}
+body main #notice>div button[data-action^="remove:"]{background:none;color:var(--soft);font-weight:530;border-color:var(--hair)}
+body main #notice>div button[data-action^="jump:"]{background:var(--tray);color:var(--ink)}
+body main footer{margin-top:28px;padding-top:8px;border-top:1px solid var(--hair)}
+body main footer details{max-width:66ch}
+body main footer summary{font-size:.95rem;color:var(--soft)}
+body main footer p{font-size:.95rem;line-height:1.55}
+body main footer label{display:block;font:600 .96rem/1.4 system-ui;margin:15px 0}
+body main footer input[type=file]{padding:6px;min-height:46px;font:500 1rem system-ui}
+body main footer input::file-selector-button{background:var(--on);color:var(--on-ink);border:0;border-radius:var(--curve);padding:10px;font:600 .9rem system-ui;cursor:pointer}
+body main footer button{margin:3px 6px 3px 0}
+body main footer details[open]{--soft:color-mix(in srgb,var(--ink) 86%,var(--tray));background:var(--tray);border:1px solid var(--hair);border-radius:var(--groove);padding:0 clamp(10px,2vw,20px) 15px}
+body main footer details[open]>summary{min-height:53px;border-bottom:1px solid var(--hair);margin-bottom:14px}
+body main footer #cache:empty{display:none}
+body main footer #source{border-inline-start:2px solid var(--accent);padding-left:11px;margin-block:15px}
+body main footer #source+p{font-size:.94rem;color:var(--soft);line-height:1.53}
+body main footer button#download{background:var(--on);color:var(--on-ink);border-color:transparent}
+body main footer #restore{background:transparent;color:var(--soft)}
+/* The version prompt can be inserted between the editor and Show results. */
+body main #controls+button:not(#jumpResults){
+ display:block;width:100%;margin-top:10px;background:var(--tray);color:var(--accent);
+ border-style:dashed;font-size:.95rem;text-underline-offset:3px;text-decoration:underline
+}
+body #otherSave{
+ box-shadow:0 -6px 22px #0002;border:1px solid var(--hair);border-top:3px solid var(--accent);
+ border-radius:12px 12px 0 0;background:var(--card);padding:13px 15px calc(12px + env(safe-area-inset-bottom))
+}
+body #otherSave button{background:var(--on);color:var(--on-ink);border:0;border-radius:var(--curve)}
+body #otherSave button:focus-visible{outline:3px solid var(--ring);outline-offset:3px}
+@media(min-width:900px){
+ body main #controls+button:not(#jumpResults){grid-column:2;margin:0}
+ body:is(.a12,.a9,.a0) main #controls+button:not(#jumpResults){grid-column:1/-1}
+ body main #notice{padding:0}
+ body main #notice>div{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){body main :is(a,button,summary){transition:none}}
+@media(max-width:899px){
+ body main #editView[aria-expanded=true]:after{content:""}
+ body main #controls:not(.expanded)>.secondary{display:none!important}
+}
+@media(min-width:900px) and (min-height:800px){
+ body:not(.a12,.a11,.a0,.a9) main #controls{position:sticky;top:20px}
+ body:not(.a12,.a11,.a0,.a9) main>footer{grid-column:2}
+}
+
+
+/* Cream paper, a foil double rule, and chocolate portions as tasting cues. */
+body.a0{
+ --paper:#f9efde;--ink:#3f211f;--face:#fff9ef;--field:#fffdf8;
+ --accent:#8d3c21;--card:#fffbf3;--tray:#f4e5d1;--edge:#b19177;--hair:#d6b89c;
+ --on:#572522;--on-ink:#fff3da;--groove:3px;--curve:5px;--tray-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 17h18M5 17l-2-6h18l-2 6M8 11V5h8v6m-4-6v6' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E");
+ background:var(--paper)
+}
+body.a0 main header{padding-bottom:17px;border-bottom:4px double #b88151;margin:0}
+body.a0 main header h1{line-height:1.1;font-size:clamp(2.11rem,8vw,4.15rem);letter-spacing:-.03em}
+body.a0 main header #lead{font:1.08rem/1.43 Georgia,serif}
+body.a0 main #controls{background:none;border:0;padding:0;gap:12px}
+body.a0 main #controls :is(input,select){border-color:var(--edge)}
+body.a0 main #editView{background:#572522;color:#fff5df;border-color:transparent}
+body.a0 main #editView:before{width:23px;height:23px;color:#ffd58c}
+body.a0 main #editView[aria-expanded=true]{background:#793b28}
+body.a0 main #controls .quick{display:grid;grid-template-columns:.84fr .96fr 1.12fr 1.12fr;gap:7px}
+body.a0 main #controls .quick button{border-radius:24px;font-size:.92rem;padding:9px 4px}
+body.a0 main #controls #quick #clearQuery{grid-column:1/-1}
+body.a0 main #controls .quick button[aria-pressed=true]{background:#7f3423;color:#fff9eb}
+body.a0 main #out article{
+ border:4px double #c9996a;background:#fffcf5;
+ box-shadow:0 4px 10px -7px #51291755;border-radius:6px
+}
+body.a0 main #out article h2{margin:8px 0 10px;font:italic 700 clamp(1.74rem,5vw,2.12rem)/1.13 Georgia,serif}
+body.a0 main #out article>b{color:#804022;letter-spacing:.07em;font-size:.81rem}
+body.a0 main #out .bar{margin:14px 0 18px;gap:clamp(2px,.95vw,4px);width:min(100%,352px);height:auto}
+body.a0 main #out .bar span{height:auto;aspect-ratio:.87;border-radius:3px;box-shadow:inset 0 1px 3px #0005}
+body.a0 main #out article>button[data-action^=pick]{
+ display:flex;align-items:center;justify-content:center;gap:9px;
+ width:100%;background:#592724;color:#fff6df;min-height:49px;
+ padding:12px 10px;font-weight:670;border:0
+}
+body.a0 main #out article>button[data-action^=pick]:before{
+ content:"";background:#ffd29f;width:21px;height:21px;flex:none;
+ -webkit-mask:var(--tray-icon) center/contain no-repeat;mask:var(--tray-icon) center/contain no-repeat
+}
+body.a0 main #out article>button+p{font-weight:610;color:#773422;margin:14px 0 5px}
+body.a0 main #out article>button+p+p{margin:0 0 14px;font-variant-numeric:tabular-nums}
+body.a0 main #out .ribbon{padding:10px 12px 2px;border-left:3px solid #bc854c;background:#f9ebcf}
+body.a0 main #out .ribbon b{display:block;font:650 .87rem/1.4 system-ui;letter-spacing:0;text-transform:none;color:#693218}
+body.a0 main #out .ribbon a{font-size:.92rem}
+body.a0 main #out .tasting{padding:clamp(13px,3.8vw,23px);border-color:#b88151;background:#fffcf4;border-radius:6px}
+body.a0 main #out .tasting h2{font-size:1.72rem;margin:0 0 14px}
+body.a0 main #out .tasting>div{display:grid;grid-template-columns:1fr;gap:9px}
+body.a0 main #out .tasting>div:has(>div+div){grid-template-columns:repeat(2,minmax(0,1fr))}
+body.a0 main #out .tasting>div>div{display:flex;flex-direction:column;align-items:start;gap:6px;background:var(--tray);padding:12px;border-radius:5px}
+body.a0 main #out .tasting b{font-size:.76rem;letter-spacing:.035em}
+body.a0 main #out .tasting h3{font-style:italic;margin:0;line-height:1.13}
+body.a0 main #out .tasting>div p{font-size:.94rem;margin:0}
+body.a0 main #out .tasting>div p:last-of-type{margin-top:auto;font-weight:680;font-variant-numeric:tabular-nums}
+body.a0 main #out .tasting>div button{background:none;color:#80391d;border:0;text-decoration:underline;text-underline-offset:.23em;padding:9px 0}
+body.a0 main #out .tasting>p:first-of-type{font:italic 1.12rem/1.4 Georgia,serif}
+body.a0 main #out>details{border-block:1px solid var(--hair);padding-block:5px}
+body.a0 main #out .originTrail span{font-size:1.06rem}
+@media(max-width:899px){
+ body.a0 main header .plate{width:100%;margin:0 auto 6px;max-width:480px;border-radius:5px}
+ body.a0 main #controls{margin-top:14px}
+ body.a0 main #controls label:has(#notes){grid-column:1/-1}
+}
+@media(max-width:354px){
+ body.a0 main #controls .quick{gap:4px}
+ body.a0 main #controls .quick button{font-size:.88rem;padding-inline:2px}
+ body.a0 main #out .tasting>div>div{padding:10px 7px}
+ body.a0 main #out .tasting h3{font-size:1.03rem}
+}
+@media(min-width:900px){
+ body.a0 main #controls{grid-template-columns:.95fr .95fr 2.1fr;gap:9px 17px}
+ body.a0 main #controls .quick button{min-height:46px}
+ body.a0 main #controls details{border-top:1px solid var(--hair);margin-top:6px}
+ body.a0 main #controls details[open] label{margin:0}
+}
+@media(min-width:900px){
+ body.a0 main #controls:not(:has(details)){grid-template-columns:repeat(4,minmax(0,1fr));row-gap:14px}
+ body.a0 main #controls:not(:has(details))>label{grid-column:auto}
+ body.a0 main #controls:not(:has(details)) #quick{grid-column:1/-1;grid-row:2;width:min(100%,532px);justify-self:center}
+ body.a0 main #out article h2+p{min-height:3.06em}
+}
+body.a0 #controls{container:chocolate / inline-size}
+@container chocolate (max-width:17.2rem){
+ body.a0 main #controls .quick{grid-template-columns:1fr 1fr}
+}
+
+@media(max-width:385px){
+ body main #notice>div{grid-template-columns:1fr;gap:4px}
+ body main #notice>div button[data-action^="remove:"]{margin-bottom:5px;border:0;font-size:.87rem;text-decoration:underline;text-underline-offset:3px}
+}
+}
 </style><body class="a0"><main><header><svg class="plate" aria-hidden="true" viewBox="0 0 400 135" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="400" height="135" rx="0" fill="#572827"/><g transform="translate(30 91) rotate(-36) scale(1)"><path d="M0 0Q-66 -65 -7 -119Q30 -85 0 0" fill="#4c7551" /><path d="M0 0L-7 -119" stroke="#9a9c5d" fill="none" stroke-linecap="round" stroke-width="2"/><path d="M-1 -20l-18 -14M-1 -20l12 -15" stroke="#9a9c5d" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M-2 -35l-18 -14M-2 -35l12 -15" stroke="#9a9c5d" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M-3 -50l-18 -14M-3 -50l12 -15" stroke="#9a9c5d" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M-4 -65l-18 -14M-4 -65l12 -15" stroke="#9a9c5d" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M-5 -80l-18 -14M-5 -80l12 -15" stroke="#9a9c5d" fill="none" stroke-linecap="round" stroke-width="1"/></g><g transform="translate(115 133) rotate(12) scale(1)"><path d="M0 0Q-66 -65 -7 -119Q30 -85 0 0" fill="#4c7551" /><path d="M0 0L-7 -119" stroke="#9a9c5d" fill="none" stroke-linecap="round" stroke-width="2"/><path d="M-1 -20l-18 -14M-1 -20l12 -15" stroke="#9a9c5d" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M-2 -35l-18 -14M-2 -35l12 -15" stroke="#9a9c5d" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M-3 -50l-18 -14M-3 -50l12 -15" stroke="#9a9c5d" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M-4 -65l-18 -14M-4 -65l12 -15" stroke="#9a9c5d" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M-5 -80l-18 -14M-5 -80l12 -15" stroke="#9a9c5d" fill="none" stroke-linecap="round" stroke-width="1"/></g><g transform="translate(304 67) rotate(-25) scale(1)"><path d="M0 0Q-66 -65 -7 -119Q30 -85 0 0" fill="#4c7551" /><path d="M0 0L-7 -119" stroke="#9a9c5d" fill="none" stroke-linecap="round" stroke-width="2"/><path d="M-1 -20l-18 -14M-1 -20l12 -15" stroke="#9a9c5d" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M-2 -35l-18 -14M-2 -35l12 -15" stroke="#9a9c5d" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M-3 -50l-18 -14M-3 -50l12 -15" stroke="#9a9c5d" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M-4 -65l-18 -14M-4 -65l12 -15" stroke="#9a9c5d" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M-5 -80l-18 -14M-5 -80l12 -15" stroke="#9a9c5d" fill="none" stroke-linecap="round" stroke-width="1"/></g><g transform="translate(368 74) rotate(31) scale(1)"><path d="M0 0Q-66 -65 -7 -119Q30 -85 0 0" fill="#4c7551" /><path d="M0 0L-7 -119" stroke="#9a9c5d" fill="none" stroke-linecap="round" stroke-width="2"/><path d="M-1 -20l-18 -14M-1 -20l12 -15" stroke="#9a9c5d" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M-2 -35l-18 -14M-2 -35l12 -15" stroke="#9a9c5d" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M-3 -50l-18 -14M-3 -50l12 -15" stroke="#9a9c5d" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M-4 -65l-18 -14M-4 -65l12 -15" stroke="#9a9c5d" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M-5 -80l-18 -14M-5 -80l12 -15" stroke="#9a9c5d" fill="none" stroke-linecap="round" stroke-width="1"/></g><g transform="translate(88 28) rotate(59) scale(1)"><path d="M0 0Q-66 -65 -7 -119Q30 -85 0 0" fill="#4c7551" /><path d="M0 0L-7 -119" stroke="#9a9c5d" fill="none" stroke-linecap="round" stroke-width="2"/><path d="M-1 -20l-18 -14M-1 -20l12 -15" stroke="#9a9c5d" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M-2 -35l-18 -14M-2 -35l12 -15" stroke="#9a9c5d" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M-3 -50l-18 -14M-3 -50l12 -15" stroke="#9a9c5d" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M-4 -65l-18 -14M-4 -65l12 -15" stroke="#9a9c5d" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M-5 -80l-18 -14M-5 -80l12 -15" stroke="#9a9c5d" fill="none" stroke-linecap="round" stroke-width="1"/></g><g transform="translate(116 70) rotate(48) scale(1)"><path d="M0 -62Q64 -12 0 62Q-64 -12 0 -62" fill="#e69a30" /><path d="M0 -61Q-28 -12 0 61" stroke="#742e23" fill="none" stroke-linecap="round" stroke-width="2"/><path d="M0 -61Q-12 -12 0 61" stroke="#742e23" fill="none" stroke-linecap="round" stroke-width="2"/><path d="M0 -61Q12 -12 0 61" stroke="#742e23" fill="none" stroke-linecap="round" stroke-width="2"/><path d="M0 -61Q28 -12 0 61" stroke="#742e23" fill="none" stroke-linecap="round" stroke-width="2"/></g><g transform="translate(296 70) rotate(145) scale(1)"><path d="M0 -62Q64 -12 0 62Q-64 -12 0 -62" fill="#b9422d" /><path d="M0 -61Q-28 -12 0 61" stroke="#742e23" fill="none" stroke-linecap="round" stroke-width="2"/><path d="M0 -61Q-12 -12 0 61" stroke="#742e23" fill="none" stroke-linecap="round" stroke-width="2"/><path d="M0 -61Q12 -12 0 61" stroke="#742e23" fill="none" stroke-linecap="round" stroke-width="2"/><path d="M0 -61Q28 -12 0 61" stroke="#742e23" fill="none" stroke-linecap="round" stroke-width="2"/></g><g transform="translate(202 68) rotate(13) scale(1)"><rect x="-41" y="-57" width="82" height="114" rx="0" fill="#2c130e"/><g transform="translate(-38 -54) rotate(0) scale(1)"><rect x="0" y="0" width="36" height="34" rx="0" fill="#773b28"/><rect x="4" y="4" width="28" height="26" rx="0" fill="#57261e"/><path d="M0 34L4 30H32L36 34" fill="#36150f" /></g><g transform="translate(-38 -17) rotate(0) scale(1)"><rect x="0" y="0" width="36" height="34" rx="0" fill="#773b28"/><rect x="4" y="4" width="28" height="26" rx="0" fill="#57261e"/><path d="M0 34L4 30H32L36 34" fill="#36150f" /></g><g transform="translate(-38 20) rotate(0) scale(1)"><rect x="0" y="0" width="36" height="34" rx="0" fill="#773b28"/><rect x="4" y="4" width="28" height="26" rx="0" fill="#57261e"/><path d="M0 34L4 30H32L36 34" fill="#36150f" /></g><g transform="translate(1 -54) rotate(0) scale(1)"><rect x="0" y="0" width="36" height="34" rx="0" fill="#773b28"/><rect x="4" y="4" width="28" height="26" rx="0" fill="#57261e"/><path d="M0 34L4 30H32L36 34" fill="#36150f" /></g><g transform="translate(1 -17) rotate(0) scale(1)"><rect x="0" y="0" width="36" height="34" rx="0" fill="#773b28"/><rect x="4" y="4" width="28" height="26" rx="0" fill="#57261e"/><path d="M0 34L4 30H32L36 34" fill="#36150f" /></g><g transform="translate(1 20) rotate(0) scale(1)"><rect x="0" y="0" width="36" height="34" rx="0" fill="#773b28"/><rect x="4" y="4" width="28" height="26" rx="0" fill="#57261e"/><path d="M0 34L4 30H32L36 34" fill="#36150f" /></g></g></svg><small id=k></small><h1>Single Origin</h1><p id=lead></p></header><section id=controls></section><button id=jumpResults>Show results ↓</button><div id=notice role=status>Loading local edition…</div><div id=changes></div><div id=out tabindex="-1"></div><footer><details><summary>Sources &amp; local data</summary><p id=cache></p><output id=updateResult role=status></output><button id=refresh>Check for an update</button><p>Compare the published snapshot with this browser’s copy. An update replaces imported records if they differ.</p><p id=source></p><p>Local edition · 20 Dec 2026. Check originals for changes. Imports replace this browser’s edition after validation. Use only records you have permission to use.</p><button id=download>Export records</button><label>Import JSON<input type=file accept=".json" id=upload></label><button id=undo hidden>Undo last update</button><button id=restore>Restore original records</button></details></footer></main><script>const cfg={"k": "Madagascar + Tanzania / harvest notebook", "lead": "Start with a favorite bar or type the flavors you want. Compare single bars and check which harvest earned an award.", "source": "Cococlectic, Bar & Cocoa, Good Eggs, Dandelion Chocolate and International Chocolate Awards. Kokoa Kamili is a fermentary pooling local farms. Bejofo is an estate. Award matches require the maker, named origin, harvest and cocoa percentage. Only priced single bars enter the cost comparison.", "rows": [["Fresco \u00b7 74%", "Bejofo \u00b7 vanilla, brown sugar, raisins \u00b7 sold out", "https://cococlectic.com/products/madagascar-74", 2021, 0, "Fresco", 74, "Bejofo"], ["Chocolat Chocolate \u00b7 70%", "Bejofo \u00b7 citrus, ripe red fruit \u00b7 sold out", "https://cococlectic.com/products/madagascar-71", 2022, 0, "Chocolat Chocolate", 70, "Bejofo"], ["Soma \u00b7 70%", "Bejofo \u00b7 red fruit and citrus origin \u00b7 65 g single bar listed in stock at capture", "https://barandcocoa.com/products/soma-bejofo-madagascar-70", 0, 15, "Soma", 70, "Bejofo"], ["Dandelion \u00b7 Tanzania 70%", "Kokoa Kamili \u00b7 green grapes, sourdough, chocolate gelato \u00b7 historical listing", "https://www.goodeggs.com/dandelionchocolate/kokoa-kamili-tanzania-70-dark-chocolate-bar/5d8d3133672933000ece0a71", 2016, 0, "Dandelion", 70, "Kokoa Kamili"], ["Dandelion \u00b7 Tanzania 70%", "Kokoa Kamili \u00b7 tropical fruit, guava, yogurt and fudge \u00b7 batch 1", "https://www.dandelionchocolate.com/products/kokoa-kamili-tanzania-70-chocolate-bar", 2025, 13, "Dandelion", 70, "Kokoa Kamili"]], "awards": [["Dandelion", "Kokoa Kamili", 2016, 70, "World silver \u00b7 2019", "https://www.internationalchocolateawards.com/2019/11/world-final-winners-2019/"], ["Soma", "Bejofo", 0, 0, "Americas bronze \u00b7 2019", "https://www.internationalchocolateawards.com/2019/06/americas-bean-to-bar-and-chocolatier-competition-winners-2019/"]], "id": 0, "observed": "2026-12-20"};const $=id=>document.getElementById(id),esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),key='edition/'+document.title;
 const listingID=r=>Array.from(new TextEncoder().encode(r[2]),b=>b.toString(16).padStart(2,'0')).join('')
 let storageWarning='',state={},rows,view,summary='',error=''

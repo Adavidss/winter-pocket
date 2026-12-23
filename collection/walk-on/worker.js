@@ -1,4 +1,4 @@
-const root=self.registration.scope, prefix='local-edition:'+root, version=prefix+'@5ccd9949120c25e0'
+const root=self.registration.scope, prefix='local-edition:'+root, version=prefix+'@3659cf0e54afc468'
 const assets=['index.html'].map(p=>new URL(p,root).href)
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const store=await caches.open(version)

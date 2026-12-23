@@ -10,3 +10,138 @@ body header .signature small{font:700 10px/1.3 system-ui;max-width:59%;letter-sp
 body #pinArea:not(:empty){background:#eff7fc;padding:12px;border-left:4px solid #2e5369}body .question{display:flex;align-items:center;gap:10px;font-size:16px;min-height:48px;line-height:1.45;border-top:1px dashed #8b9cab;margin:12px 0 3px;padding:8px 0}body .question input{width:24px;height:24px;flex:none;accent-color:#1f5d73}body .question input:checked+span{color:#325064;text-decoration:line-through}
 dialog.conflict{position:fixed;inset:0;max-width:min(420px,92vw);height:fit-content;max-height:85svh;margin:auto;padding:20px;background:#fffbf3;color:#202c33;border:2px solid;border-radius:8px;font:16px/1.45 system-ui;overflow:auto}dialog.conflict h2{font:700 21px/1.2 system-ui;color:inherit}dialog.conflict form{display:grid;gap:8px;background:transparent;float:none}dialog.conflict button{width:100%;min-height:44px;background:#1c3546;color:white;font:600 16px/1.25 system-ui}dialog.conflict::backdrop{background:#102436ab}
 body header button{border-color:#7b9cae;background:#1e3a4f;color:#f8fafc}body header button:disabled{opacity:.6}body .year h3{font-variant-numeric:tabular-nums;color:#1e3a4f}
+
+/* Interface details · Used Car Detective */
+:root{--metal:#173849;--yellow:#ffcd74;--coat:#eaf1f3;--claim:#835024;--garage:#125a52}
+body{background:#e9f0f2;font-variant-numeric:tabular-nums}
+body main{padding-top:clamp(4px,1.4vw,18px);padding-bottom:max(22px,env(safe-area-inset-bottom))}
+body header{background:#152f41;border-radius:10px 10px 0 0;border-bottom:3px solid #e9a854;gap:3px}
+body header .signature small{letter-spacing:.13em;font-size:11px}
+body header .signature h1{font-weight:760;line-height:1.05;letter-spacing:-.04em}
+body :is(button,input,textarea){min-height:44px;border-radius:6px;letter-spacing:-.01em}
+body :is(input,textarea){font-size:16px}
+body button{font-size:15px;line-height:1.25;font-weight:630}
+body header :is(#reset,#undo){color:#ffebc8;background:transparent;padding-inline:12px;font-size:15px;position:relative}
+body header #undo:disabled{color:#b4c7ce;opacity:1}
+body #reset:before{content:"";height:44%;position:absolute;top:28%;left:-1px;border-left:1px solid #628290}
+body #query{margin:0;background:#d6e3e9;padding:13px 15px;gap:12px}
+body #query label{font-size:14px;color:#1e4553;font-weight:670}
+body #query input{background:white;border-radius:6px;margin-top:5px;padding-inline:10px;border:1px solid #8caab7;color:#143345;font-size:16px;font-weight:550;height:46px}
+body #query .primary{border:0;box-shadow:inset 0 -2px #104a40;background:var(--garage);color:white;font-size:16px;min-height:46px;border-radius:6px;padding-inline:20px;letter-spacing:0}
+body main>.tools{gap:6px;background:#d6e3e9;padding:11px 13px}
+body main>.tools button{background:#f6fbff;color:#173e50;border:1px solid #91adbb;border-radius:6px;padding-inline:11px;font-size:14px;min-height:46px}
+body main>.tools button:disabled{color:#476172;opacity:1;background:#e8eef1}
+body #options:not(:empty){background:#fff;padding:10px;border:1px solid #cfddde}
+body #options button{padding:7px 11px;margin:3px}
+body #layout{gap:18px;margin-top:15px}
+body #diagram{background-color:#143648;border-radius:8px;box-shadow:inset 0 0 0 1px #284d61;overflow:hidden}
+body .caption{gap:5px;flex-wrap:wrap}
+body #car{color:#ffd494;letter-spacing:.015em;line-height:1.25}
+body .caption span{color:#c7e2eb;font-size:13px;line-height:1.3;letter-spacing:.03em}
+body #diagram .point circle{r:20px}
+body #diagram .point[aria-pressed=true] circle{fill:#ffc264;stroke-width:3}
+body #diagram .point:focus-visible{outline:2px solid #82f4e0;outline-offset:2px}
+body #diagram .point text{font-size:19px;pointer-events:none}
+body #controls{gap:6px;margin:10px 0}
+body #controls button{font-size:14px;font-weight:620;min-height:46px;background:#fff;color:var(--metal);border-color:#b1c4cd;padding:7px 5px;line-height:1.25;overflow-wrap:anywhere}
+body #controls button[aria-pressed=true]{color:#fff;background:#143f51;box-shadow:inset 0 -4px var(--yellow);border-color:#163e51}
+body #controls button small{font-weight:720;font-size:14px}
+body #scan{background:white;border:1px solid #bfd0d6;border-radius:7px;margin:12px 0;padding:0 10px}
+body #scan summary{min-height:48px;font-weight:650;font-size:15px;padding:11px 2px}
+body #scan[open]{padding-bottom:11px}
+body #matrix{margin-block:6px 12px}
+body #matrix .pair{padding:8px 5px;border-top:1px solid #dbe4e8;border-radius:0}
+body #matrix .pair[aria-current=true]{background:#e8f4ef;box-shadow:inset 3px 0 var(--garage)}
+body #layout article{padding:17px;border-radius:9px;border:1px solid #beced3}
+body #part{font-size:clamp(21px,2vw,28px);color:var(--metal);letter-spacing:-.03em}
+body .heading{gap:6px;margin-bottom:7px}
+body #pin{border:1px solid #759497;color:#11594f;background:#eef9f4;padding-inline:11px;white-space:nowrap}
+body #status{color:#425d68;font-size:15px;line-height:1.5}
+body #extra button{font-size:14px;min-height:44px;color:#15485b;background:white;border-color:#a0b7c2}
+body #columns{gap:14px;margin-top:14px}
+body #columns .year{border-color:var(--metal);padding:0}
+body .year h3{font-size:27px;font-weight:720;line-height:1.25;letter-spacing:-.04em;padding:7px 0}
+body #columns .year small{font-size:14px;line-height:1.45}
+body .year .error{color:#91360f;font-size:14px;line-height:1.38;margin:0 0 6px}
+body .totals{padding:11px;line-height:1.5;background:#e3eeec;border-radius:7px;color:#183f36;font-weight:520}
+body .totals b:first-child{color:#724115}
+body .category{font-size:14px;line-height:1.35;font-weight:690;color:#1d4557;margin-top:18px}
+body #columns .row{border-radius:7px;border-color:#bdcdd0;padding:12px;font-weight:660;margin:7px 0 0;color:#193546;line-height:1.4}
+body #columns .row.recall{background:#fff4da;border-color:#e4c88c}
+body #columns .row span{font-size:14px;line-height:1.45;color:#2c464c}
+body #columns .row b{font-size:13px;color:#72441a;margin-bottom:4px}
+body #pinArea:not(:empty){background:#fffdf5;border-radius:7px;border:1px solid #cdb482;padding:13px;margin-block:12px}
+body #pinArea h3{font-size:17px;letter-spacing:-.02em;margin-bottom:8px}
+body #pinArea p{border-top:1px solid #dcd1b9;padding-top:12px}
+body #pinArea .question{display:flex;align-items:flex-start;gap:9px;line-height:1.5;font-size:15px;cursor:pointer}
+body #pinArea input[type=checkbox]{margin:1px 0 0;min-height:22px;width:22px;height:22px;flex:none;accent-color:var(--garage)}
+body #pinArea p button{margin-top:6px;color:#923e20;background:transparent;border:0;font-size:14px}
+body dialog:not(.conflict){border-radius:12px;border:1px solid #91a6b0;width:min(94vw,570px);overscroll-behavior:contain;padding:clamp(16px,3vw,24px);box-shadow:0 18px 60px #0a243257}
+body dialog::backdrop{background:#0b2232bf}
+body dialog #close{color:#164358;line-height:1.2;padding-inline:9px;min-width:75px;margin-left:12px;background:#f2f7fa}
+body dialog #body h2{min-height:44px;line-height:1.13;letter-spacing:-.03em}
+body dialog #body textarea{font-weight:460;line-height:1.55;padding:11px;border-color:#849faa;color:#183847;background:#fbfdff}
+body dialog #body button.primary{width:100%;background:var(--garage);border:0;min-height:47px}
+body :is(button,input,textarea,a,summary):focus-visible{outline:3px solid #934313;outline-offset:2px;box-shadow:0 0 0 2px white}
+body header button:focus-visible{outline-color:#ffd484;box-shadow:0 0 0 2px var(--metal)}
+@media(hover:hover){
+ body :is(button,summary):hover{border-color:#476a76;text-decoration:none}
+ body :is(#controls,.tools) button:enabled:not([aria-pressed=true]):hover,body #columns .row:hover{background:#e2f0ea;border-color:#357267}
+ body header button:enabled:hover{background:#24495b}
+ body #diagram .point:hover circle{stroke:#ffbd61}
+}
+@media(min-width:980px){body main>.tools{padding:13px 15px 13px 0;align-items:end}}
+@media(max-width:979px){
+ body main>.tools{border-top:1px solid #b5cbd2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:8px 12px}
+ body main>.tools button{padding-inline:6px}
+}
+@media(max-width:810px){
+ body main{padding:0 10px}
+ body header{padding-inline:12px;border-radius:0}
+ body #query{padding:11px;gap:9px 7px}
+ body #query input{padding-inline:7px}
+ body #layout{margin-top:10px}
+ body #diagram{padding:10px}
+ body #layout article{padding:12px}
+ body #columns{gap:9px}
+ body #columns .row{padding:9px}
+ body #columns .row span,body #columns .year small{font-size:13px;line-height:1.4}
+ body .totals{font-size:13px;padding:9px 7px}
+ body #controls button{font-size:14px;padding:6px 7px}
+}
+@container(max-width:800px){body #layout aside{position:static;max-height:none;overflow:visible}}
+@media(max-width:770px){
+ body header{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr 1fr;gap:0 6px;padding-block:4px}
+ body header .signature{grid-row:1/3;min-height:84px;gap:4px}
+ body header .signature h1{font-size:clamp(22px,6.25vw,31px);width:55%}
+ body header .signature small{font-size:10px}
+ body header :is(#reset,#undo){font-size:14px;padding-inline:8px;min-width:58px}
+ body header #reset:before{top:0;height:0;border-top:1px solid #6a879a;left:10%;width:80%;border-left:0}
+}
+@media(max-width:480px){
+ body #controls button{font-size:14px;text-align:left;padding:7px 10px;justify-content:flex-start;gap:3px}
+ body #controls button small{margin-left:auto;font-size:13px}
+ body #matrix .pair{font-size:13px}
+ body #status{font-size:14px}
+}
+@media(max-width:369px){
+ body main{padding-inline:7px}
+ body #query{grid-template-columns:1fr 1fr}
+ body #query input{padding-inline:8px}
+ body main>.tools{padding-inline:7px;gap:4px}
+ body main>.tools button{font-size:13px;padding-inline:3px}
+ body #diagram{padding:8px}
+ body .caption strong{font-size:14px}
+ body .caption span{font-size:12px}
+ body #controls button{padding-inline:6px;font-size:13px}
+ body #columns .year h3{font-size:23px}
+ body #pin{font-size:14px}
+}
+@media(min-width:980px) and (max-width:1150px){
+ body #query{gap:9px;grid-template-columns:minmax(82px,1fr) minmax(86px,1fr) 83px 83px auto}
+ body #query :is(#a,#b){padding-inline:7px}
+ body #query .primary{padding-inline:14px}
+}
+@media(min-width:980px){
+ body #controls{grid-template-columns:repeat(auto-fit,minmax(min(100%,max(22%,6.75rem)),1fr))}
+}

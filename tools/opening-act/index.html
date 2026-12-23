@@ -77,7 +77,190 @@ body{--bg:#17131d;--ink:#ffedca;--pop:#342239}header{border-block:2px solid #f4b
   .a1 .tuned .record{border:2px solid var(--record)}.a1 article.tuned small:after{content:" · player open"}
   @media(max-width:390px){.a1 #player .deck{flex-wrap:wrap}.a1 #player .deck div{width:100%}}
   .a1 .deck button{padding:.5rem}.a1 .deck div{font-weight:600}.a1 .deck{gap:.42rem}.a1 details a{display:inline-block}
-  @media(max-width:390px){.a1 #player .deck div{width:auto;flex:1}.a1 #player .deck{gap:.36em}.a1 #player .deck small{font-size:11px}.a1 #player .deck div{font-size:14px}}.a1 #app section a:hover{background:none;color:#ffd387}.a1 #app article button:hover{background:#ffcf83;color:#1d1229}#app article.tuned small{color:#ffd387}.a1 #player button:hover{color:#170c1c}</style><body class=a1><header><div><small>Washington, DC · Live bills</small><h1>Opening Act</h1></div><svg class="scene" aria-hidden="true" viewBox="0 0 320 128"><path d="M15 87L24 8L307 32L304 100Z" fill="#eb7555" stroke="none" stroke-width="1"/><g transform="translate(164 61) rotate(0)"><circle cx="0" cy="0" r="61" fill="#150f1e"/><circle cx="0" cy="0" r="58" fill="#3e2949"/><circle cx="0" cy="0" r="57" fill="#150f1e"/><circle cx="0" cy="0" r="52" fill="#422b47"/><circle cx="0" cy="0" r="51" fill="#150f1e"/><circle cx="0" cy="0" r="43" fill="#422b47"/><circle cx="0" cy="0" r="42" fill="#150f1e"/><circle cx="0" cy="0" r="32" fill="#422b47"/><circle cx="0" cy="0" r="31" fill="#150f1e"/><circle cx="0" cy="0" r="22" fill="#f9c554"/><circle cx="0" cy="0" r="17" fill="#f26553"/><circle cx="0" cy="0" r="4" fill="#152634"/><path d="M-20 -14L-49 -29L-32 -43Z M20 14L49 29L32 43Z" fill="#ffffff25" stroke="none" stroke-width="1"/></g><g transform="translate(4 67) rotate(0)"><rect x="0" y="-2" width="4" height="4" fill="#f9c554" rx="2"/></g><g transform="translate(14 67) rotate(0)"><rect x="0" y="-7" width="4" height="14" fill="#f9c554" rx="2"/></g><g transform="translate(24 67) rotate(0)"><rect x="0" y="-7" width="4" height="14" fill="#f9c554" rx="2"/></g><g transform="translate(34 67) rotate(0)"><rect x="0" y="-5" width="4" height="10" fill="#f9c554" rx="2"/></g><g transform="translate(44 67) rotate(0)"><rect x="0" y="-8" width="4" height="16" fill="#f9c554" rx="2"/></g><g transform="translate(54 67) rotate(0)"><rect x="0" y="-16" width="4" height="32" fill="#f9c554" rx="2"/></g><g transform="translate(64 67) rotate(0)"><rect x="0" y="-19" width="4" height="38" fill="#f9c554" rx="2"/></g><g transform="translate(74 67) rotate(0)"><rect x="0" y="-15" width="4" height="30" fill="#f9c554" rx="2"/></g><g transform="translate(84 67) rotate(0)"><rect x="0" y="-6" width="4" height="12" fill="#f9c554" rx="2"/></g><g transform="translate(244 67) rotate(0)"><rect x="0" y="-17" width="4" height="34" fill="#f9c554" rx="2"/></g><g transform="translate(254 67) rotate(0)"><rect x="0" y="-19" width="4" height="38" fill="#f9c554" rx="2"/></g><g transform="translate(264 67) rotate(0)"><rect x="0" y="-13" width="4" height="26" fill="#f9c554" rx="2"/></g><g transform="translate(274 67) rotate(0)"><rect x="0" y="-5" width="4" height="10" fill="#f9c554" rx="2"/></g><g transform="translate(284 67) rotate(0)"><rect x="0" y="-2" width="4" height="4" fill="#f9c554" rx="2"/></g><g transform="translate(294 67) rotate(0)"><rect x="0" y="-3" width="4" height="6" fill="#f9c554" rx="2"/></g><g transform="translate(304 67) rotate(0)"><rect x="0" y="-9" width="4" height="18" fill="#f9c554" rx="2"/></g><g transform="translate(314 67) rotate(0)"><rect x="0" y="-17" width="4" height="34" fill="#f9c554" rx="2"/></g><path d="M270 18V61L227 78" fill="none" stroke="#ffedc2" stroke-width="5"/><circle cx="270" cy="18" r="10" fill="#152634"/><circle cx="270" cy="18" r="5" fill="#ffedc2"/><g transform="translate(226 78) rotate(-20)"><rect x="-12" y="-6" width="22" height="12" fill="#ffedc2" rx="0"/></g></svg></header><main id=app>Opening saved workspace…</main><aside id="player" aria-label="Selected recording" hidden></aside><footer><span id=health></span> · <span id=save></span> <button id=retry>Check again</button><p id=msg role=status></p></footer><script>const $=id=>document.getElementById(id),app=$('app'),key='studio2/'+document.title
+  @media(max-width:390px){.a1 #player .deck div{width:auto;flex:1}.a1 #player .deck{gap:.36em}.a1 #player .deck small{font-size:11px}.a1 #player .deck div{font-size:14px}}.a1 #app section a:hover{background:none;color:#ffd387}.a1 #app article button:hover{background:#ffcf83;color:#1d1229}#app article.tuned small{color:#ffd387}.a1 #player button:hover{color:#170c1c}</style>
+<style id="finish">
+@media screen {
+/* Keep field labels at phone text size and targets at least one thumb wide. */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-block:24px}
+body{font-variant-numeric:tabular-nums}
+header small{display:block;line-height:1.4;letter-spacing:.08em;text-wrap:balance}
+header h1{line-height:1.03;overflow-wrap:normal}
+button,summary,a,select{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button,select,input,textarea,summary,a{scroll-margin-block:6px}
+button{min-height:44px;line-height:1.23;text-wrap:balance;transition:filter .13s,background-color .13s,border-color .13s,color .13s,box-shadow .13s}
+button:not(:disabled):active{filter:brightness(.91)}
+label{line-height:1.3}
+input:not([type=range]),textarea,select{font-size:max(1rem,16px);line-height:1.3;transition:border-color .14s,box-shadow .14s}
+textarea{line-height:1.48;resize:vertical}
+input[type=date],input[type=time]{text-align:left}
+input::-webkit-date-and-time-value{text-align:left}
+input::placeholder,textarea::placeholder{color:inherit;opacity:.72}
+a{text-decoration-thickness:.08em;text-underline-offset:.22em}
+details>summary{position:relative;display:flex;align-items:center;min-height:46px;line-height:1.4;padding:.7rem 1.8rem .7rem 0;font-size:.83rem;letter-spacing:.018em;list-style:none}
+summary::-webkit-details-marker{display:none}
+details>summary:after{content:"";position:absolute;right:.47rem;top:calc(50% - 6px);border:solid currentColor;border-width:0 2px 2px 0;width:9px;height:9px;transform:rotate(45deg)}
+details[open]>summary:after{transform:rotate(225deg);top:calc(50% - 3px)}
+details+details{margin-top:0}
+details[open]+details{margin-top:.7rem}
+body :focus-visible,body input:is([type=date],[type=time]):focus-within{outline:3px solid var(--ring)!important;outline-offset:2px!important}
+@media(hover:hover){
+  summary:hover{text-decoration:underline;text-underline-offset:.22em}
+  a:hover{text-decoration-thickness:.14em}
+  input:hover,select:hover,textarea:hover{border-color:currentColor}
+  button:not(:disabled):hover{box-shadow:inset 0 0 0 1px currentColor}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+@media(forced-colors:active){body :focus-visible{outline-color:Highlight!important}button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-4px}}
+/* Let large text move the illustration below the title. */
+header{container:heading / inline-size}
+@container heading (max-width:15rem){
+ header>div:first-child,header>.scene,#canopy{grid-column:1/-1}
+ header>.scene,#canopy{max-width:62%;justify-self:end}
+ body header>div>h1{font-size:clamp(1.2rem,13cqi,2rem);overflow-wrap:break-word}
+}
+
+body{padding:clamp(16px,3.4vw,42px)}
+#app{gap:clamp(18px,2.2vw,28px)}
+header{padding:clamp(10px,1.6vw,22px) 0;margin-bottom:clamp(14px,2vw,24px)}
+header h1{margin:.35rem 0 0}
+#app :is(input:not([type=range]),textarea,select){margin-block:5px 0}
+#app input:not([type=range]),#app select{padding:.57rem .65rem}
+#app select{appearance:none;background-image:linear-gradient(45deg,transparent 48%,currentColor 50% 74%,transparent 76%),linear-gradient(135deg,transparent 26%,currentColor 28% 52%,transparent 54%);background-size:6px 6px;background-repeat:no-repeat;background-position:calc(100% - 16px) 50%,calc(100% - 10px) 50%;padding-right:1.85rem}
+#app section>label{margin-top:0}
+article>small{line-height:1.4;letter-spacing:.05em}
+article>h2{margin-block:.45rem .5rem}
+#app :is(section,article)>details:last-child{margin-bottom:-.4rem}
+#app :is(section,article)>details[open]:last-child{margin-bottom:0}
+footer{font-size:.82rem;line-height:1.5;padding:12px 0 0;margin:.75rem 0 0;border-top:1px solid var(--soft)}
+footer #retry{margin:2px 0 2px 8px;background:none;color:inherit;font:600 .84rem/1.25 system-ui;border:0;padding:.4rem;text-decoration:underline;text-underline-offset:.18em}
+footer #msg:empty{margin:0}
+@media(max-width:740px){
+ header{padding:8px 0 13px;margin-bottom:14px}
+ body{padding:clamp(12px,4vw,20px)}
+ header small{font-size:.74rem}
+ footer #retry{margin:0 0 0 5px;padding-left:3px}
+}
+@media(min-width:741px){header{grid-template-columns:minmax(0,1fr) min(39%,310px)}}
+#app>section{container:filters / inline-size}
+#app article{container:entry / inline-size}
+footer #save{white-space:normal;display:inline-block}
+@container filters (max-width:11rem){
+ #app section select{padding-left:8px;padding-right:25px}
+}
+
+/* Opening Act • the bill and the listening deck */
+body.a1{--ring:#9cede3;--amber:#ffc467;--rose:#ff8474;--stroke:#75556e;--paper:#ffedd2;--soft:#6c4d61;color:#fff0dc;background:#19141d}
+.a1 header{border-top:2px solid var(--amber);border-bottom:1px solid #995567;padding-inline:5px}
+.a1 header h1{color:#ffbe5f;text-shadow:2px 2px 0 #852f41;letter-spacing:-.047em}
+.a1 header small{color:#ffd7b7}
+.a1 #app section{padding:clamp(14px,1.5vw,22px);background:#302032;border:1px solid #6b4c66;border-radius:7px}
+.a1 #app section label{display:block;font-weight:650;color:#f5d8be}
+.a1 #app select{border:1px solid #a48290;border-radius:5px;background-color:#201722;color:#fff2df}
+.a1 #app button,.a1 #player button{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 14px;font-size:.94rem;font-weight:720;letter-spacing:-.01em;border-radius:5px;border:1px solid #daa065;color:#ffd8a2;background:#211622;margin:0}
+.a1 #app button[aria-pressed=true]{color:#221421;background:#ffc76e;border-color:#ffc76e}
+.a1 #app section button{width:100%;min-height:44px;margin-block:.65rem .9rem}
+.a1 #app section button:before{content:"";width:.84em;height:.84em;border:1px solid currentColor;border-radius:50%;box-shadow:inset 0 0 0 3px #211622}
+.a1 #app section button[aria-pressed=true]:before{background:#391b31;box-shadow:inset 0 0 0 2px var(--amber)}
+.a1 #app section details{margin-top:0}
+.a1 #app summary{font-family:system-ui;font-weight:630;letter-spacing:.005em;color:#ffd6b9}
+.a1 #app section>a{margin:0;padding-block:10px}
+.a1 #app article{padding:clamp(16px,2.4vw,29px);border-radius:5px;border-color:#735065;border-left:5px solid #f36a5f;background:linear-gradient(108deg,#31212c,#231b2a 72%);position:relative}
+.a1 #app article.tuned{border-color:var(--amber);box-shadow:0 0 0 2px #ffad6144}
+.a1 #app h2{font-size:clamp(1.7rem,3.65vw,2.95rem);line-height:1.03;letter-spacing:-.04em;color:#fff2dc;max-width:26ch;text-wrap:pretty}
+.a1 #app article>small{display:block;color:#ffbd7d}
+.a1 #app article>p{text-wrap:balance;margin:.68rem 0 .95rem;font-size:.975rem;color:#ecd6d2}
+.a1 #app article>div:empty{display:none}
+.a1 #app .tracks{display:flex;flex-wrap:wrap;align-items:stretch;gap:9px;clear:both}
+.a1 #app .tracks [onclick^=listen]{background:#ffc363;border-color:#ffcf80;color:#251724;box-shadow:0 2px 0 #b26b3a}
+.a1 #app .tracks [onclick^=listen]:before{content:"";flex:none;border:solid transparent;border-width:6px 0 6px 9px;border-left-color:currentColor}
+.a1 #app .tracks button:first-child[aria-pressed=true]{background:#473043;color:#ffde9d;border-color:#f0c376}
+.a1 #app .tracks [aria-pressed=true]:before{content:"";display:block;width:11px;height:6px;border-bottom:2px solid;border-left:2px solid;transform:rotate(-45deg) translateY(-1px)}
+.a1 #app article>details{margin-top:3px;border-color:#785468}
+.a1 #app article>a{display:inline-flex;align-items:center;color:#ffd6a7;font-size:.91rem;margin:.25rem 0 0}
+.a1 #app article details a{margin:0 8px 0 0;color:#ffcd87}
+.a1 #app article details p{color:#eeddd5;font-size:.93rem}
+.a1 .record{width:clamp(48px,5vw,72px);height:auto;aspect-ratio:1;box-shadow:0 0 0 1px #a57b8c,0 4px 9px #0f091990;margin:1px 1px 12px 14px}
+.a1 #player{padding:12px 15px max(14px,env(safe-area-inset-bottom));background:#2f1c30;border:1px solid #b7705b;border-top:3px solid var(--amber);border-radius:9px 9px 0 0;max-height:75svh;overflow:auto}
+.a1 #player .deck{gap:9px}
+.a1 #player .deck>div{margin-right:auto;line-height:1.24;color:#fff0d8}
+.a1 #player small{color:#ffbe79;font-size:.76rem;margin-bottom:.25rem}
+.a1 #player button[onclick^=listen]{background:#ffc363;color:#201222}
+.a1 #player button[onclick^=close]{border-color:#aa8398}
+.a1 #player iframe{margin-top:12px;background:#fff;border-radius:4px}
+.a1 #player iframe:focus{outline:3px solid var(--ring);outline-offset:2px}
+@media(max-height:480px) and (min-width:500px){
+ .a1 #player{padding-block:6px max(6px, env(safe-area-inset-bottom))}
+ .a1 #player iframe{margin-top:6px}
+ .a1 #player .deck div{font-size:.9rem}
+ .a1 #player .deck small{display:inline;margin-right:.6rem}
+}
+.a1:has(#player:not([hidden])) #app :is(button,summary,a,select){scroll-margin-bottom:260px}
+@media(min-width:741px){
+ .a1 #app{grid-template-columns:minmax(clamp(258px,14.8rem,44%),29%) minmax(0,1fr)}
+ .a1 #app section>label+label{margin-top:14px}
+ .a1 #app article>a{padding-top:11px}
+}
+@media(min-width:741px) and (max-width:1023px){
+ .a1 #app .tracks [onclick^=listen]{min-width:min(100%,12.5rem)}
+}
+@media(max-width:740px){
+ .a1 header h1{font-size:clamp(1.58rem,7.7vw,2.65rem)}
+ .a1 #app section{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:10px;margin-bottom:14px;padding:13px}
+ .a1 #app section label{margin:0;font-size:.86rem}
+ .a1 #app section>a{grid-column:1/-1;grid-row:2}
+ .a1 #app section details{grid-column:1/-1;margin-bottom:-6px}
+ .a1 #app section button{grid-column:1/-1;margin:0;flex:none}
+ .a1 #app .tracks{display:grid;grid-template-columns:auto minmax(0,1fr)}
+ .a1 #app .tracks button{font-size:.9rem;padding-inline:10px}
+ .a1 #app select{padding-left:.56rem}
+ .a1 #app article>small{font-size:.73rem}
+ .a1 #app article>p{font-size:.94rem}
+ .a1 #player{padding-inline:12px}
+ .a1 #player button{padding:9px 12px}
+}
+@media(max-width:365px){
+ .a1 #app section{grid-template-columns:1fr}
+ .a1 #app section>a{grid-row:auto}
+ .a1 #app article .record{width:40px;margin-left:8px}
+ .a1 header small{font-size:.68rem}
+ .a1 #player .deck button{padding-inline:9px;font-size:.9rem}
+}
+@media(hover:hover){
+ .a1 #app :is(article,section) button:hover,.a1 #player button:hover{border-color:#fff2cb;background:#532940;color:#ffe1ae}
+ .a1 #app article [onclick^=listen]:hover,.a1 #player .deck button[onclick^=listen]:hover{background:#ffd188;color:#271525}
+}
+@media(min-width:1024px){
+ .a1 #app{grid-template-columns:minmax(clamp(262px,14.8rem,36%),24%) minmax(0,1fr);gap:20px}
+ .a1 #app .results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+ .a1 #app .results article{margin:0;padding:20px}
+ .a1 #app h2{font-size:clamp(1.75rem,2.4vw,2.2rem);min-height:2.1em;display:flex;align-items:flex-end;text-wrap:balance}
+ .a1 .record{width:46px;margin:0 0 6px 8px}
+ .a1 #app .tracks{display:grid;grid-template-columns:auto minmax(0,1fr)}
+ .a1 #app .tracks button{font-size:.925rem;padding-inline:10px;min-width:0}
+ .a1 #app article>p{min-height:3em}
+}
+@container filters (max-width:25.5rem){
+ .a1 #app section:has(#band option:not(:first-child):checked) label{grid-column:1/-1}
+ .a1 #app section:has(#band option:not(:first-child):checked)>a{grid-row:auto}
+}
+@container filters (max-width:19.9rem){
+ .a1 #app section label{grid-column:1/-1}
+}
+@container entry (max-width:15rem){
+ .a1 #app article .tracks{display:grid;grid-template-columns:minmax(0,1fr)}
+ .a1 #app article .tracks button{min-width:0}
+}
+@container filters (max-width:12.9rem){
+ .a1 #app section #band{font-size:clamp(16px,8cqi,1rem);padding-left:8px;padding-right:26px}
+}
+@container filters (max-width:10rem){
+ .a1 #app section select{font-size:clamp(16px,11cqi,1rem)}
+}
+
+}
+</style>
+<body class=a1><header><div><small>Washington, DC · Live bills</small><h1>Opening Act</h1></div><svg class="scene" aria-hidden="true" viewBox="0 0 320 128"><path d="M15 87L24 8L307 32L304 100Z" fill="#eb7555" stroke="none" stroke-width="1"/><g transform="translate(164 61) rotate(0)"><circle cx="0" cy="0" r="61" fill="#150f1e"/><circle cx="0" cy="0" r="58" fill="#3e2949"/><circle cx="0" cy="0" r="57" fill="#150f1e"/><circle cx="0" cy="0" r="52" fill="#422b47"/><circle cx="0" cy="0" r="51" fill="#150f1e"/><circle cx="0" cy="0" r="43" fill="#422b47"/><circle cx="0" cy="0" r="42" fill="#150f1e"/><circle cx="0" cy="0" r="32" fill="#422b47"/><circle cx="0" cy="0" r="31" fill="#150f1e"/><circle cx="0" cy="0" r="22" fill="#f9c554"/><circle cx="0" cy="0" r="17" fill="#f26553"/><circle cx="0" cy="0" r="4" fill="#152634"/><path d="M-20 -14L-49 -29L-32 -43Z M20 14L49 29L32 43Z" fill="#ffffff25" stroke="none" stroke-width="1"/></g><g transform="translate(4 67) rotate(0)"><rect x="0" y="-2" width="4" height="4" fill="#f9c554" rx="2"/></g><g transform="translate(14 67) rotate(0)"><rect x="0" y="-7" width="4" height="14" fill="#f9c554" rx="2"/></g><g transform="translate(24 67) rotate(0)"><rect x="0" y="-7" width="4" height="14" fill="#f9c554" rx="2"/></g><g transform="translate(34 67) rotate(0)"><rect x="0" y="-5" width="4" height="10" fill="#f9c554" rx="2"/></g><g transform="translate(44 67) rotate(0)"><rect x="0" y="-8" width="4" height="16" fill="#f9c554" rx="2"/></g><g transform="translate(54 67) rotate(0)"><rect x="0" y="-16" width="4" height="32" fill="#f9c554" rx="2"/></g><g transform="translate(64 67) rotate(0)"><rect x="0" y="-19" width="4" height="38" fill="#f9c554" rx="2"/></g><g transform="translate(74 67) rotate(0)"><rect x="0" y="-15" width="4" height="30" fill="#f9c554" rx="2"/></g><g transform="translate(84 67) rotate(0)"><rect x="0" y="-6" width="4" height="12" fill="#f9c554" rx="2"/></g><g transform="translate(244 67) rotate(0)"><rect x="0" y="-17" width="4" height="34" fill="#f9c554" rx="2"/></g><g transform="translate(254 67) rotate(0)"><rect x="0" y="-19" width="4" height="38" fill="#f9c554" rx="2"/></g><g transform="translate(264 67) rotate(0)"><rect x="0" y="-13" width="4" height="26" fill="#f9c554" rx="2"/></g><g transform="translate(274 67) rotate(0)"><rect x="0" y="-5" width="4" height="10" fill="#f9c554" rx="2"/></g><g transform="translate(284 67) rotate(0)"><rect x="0" y="-2" width="4" height="4" fill="#f9c554" rx="2"/></g><g transform="translate(294 67) rotate(0)"><rect x="0" y="-3" width="4" height="6" fill="#f9c554" rx="2"/></g><g transform="translate(304 67) rotate(0)"><rect x="0" y="-9" width="4" height="18" fill="#f9c554" rx="2"/></g><g transform="translate(314 67) rotate(0)"><rect x="0" y="-17" width="4" height="34" fill="#f9c554" rx="2"/></g><path d="M270 18V61L227 78" fill="none" stroke="#ffedc2" stroke-width="5"/><circle cx="270" cy="18" r="10" fill="#152634"/><circle cx="270" cy="18" r="5" fill="#ffedc2"/><g transform="translate(226 78) rotate(-20)"><rect x="-12" y="-6" width="22" height="12" fill="#ffedc2" rx="0"/></g></svg></header><main id=app>Opening saved workspace…</main><aside id="player" aria-label="Selected recording" hidden></aside><footer><span id=health></span> · <span id=save></span> <button id=retry>Check again</button><p id=msg role=status></p></footer><script>const $=id=>document.getElementById(id),app=$('app'),key='studio2/'+document.title
 let s={}
 // Keep stale tabs from replacing a newer saved version. Read the actual
 // bytes again before writing, even when storage events have been delayed.
@@ -190,7 +373,7 @@ let queued=null;function render(){
  let hits=slots(id),local=city==='DC',follow=s.follow.includes(id)
  if((s.band!=='All headliners'&&!hits.some(b=>headMatch(s.band,b)))||s.area==='DC only'&&!local||s.only&&!follow)return
  let upcoming=hits.some(b=>b[1]>=new Date().toISOString().slice(0,10));let score=4*upcoming+hits.length*3+2*local+Number(!!track)+Number(follow)
- return [score,'<article data-track="'+track+'" class="'+(queued===track?'tuned':'')+'"><span class=record aria-hidden=true style="--record:'+['#ff7069','#8bc8d8','#d9a8f3','#ffc655'][artists.findIndex(a=>a[0]===id)]+'"></span><small>Black Cat • '+city+' / '+(upcoming?'Coming up':'Archive')+'</small><h2>'+name+'</h2>'+'<p>'+note+'</p>'+btn(follow?'Following':'Follow',"toggle('follow','"+id+"')",follow)+btn('Listen • '+title,'listen('+track+')')+'<div id=p'+track+'></div>'+link('Artist recording','https://'+id+'.bandcamp.com/track/'+path)+'<details><summary>Show history · '+hits.length+'</summary>'+hits.map(([head,date,k])=>link(date+' · supporting '+head,venue(k))).join('')+(poster.support.includes(id)&&hits.some(b=>b[4]===poster.head)?'<p>Poster and venue agree • DC record release.</p>'+link('Poster',poster.url)+link('Date listing','https://happeningnext.com/event/the-fuss-record-release-party-w-eastern-standard-time-andamp-palmardy-eid3a0ecvar21'):'')+(id==='lightbeams'?link('Release show','https://www.viewcy.com/event/light_beams__we_got'):id==='badmoves'?link('Farewell',venue('bad-moves')):'')+'</details></article>']
+ return [score,'<article data-track="'+track+'" class="'+(queued===track?'tuned':'')+'"><span class=record aria-hidden=true style="--record:'+['#ff7069','#8bc8d8','#d9a8f3','#ffc655'][artists.findIndex(a=>a[0]===id)]+'"></span><small>Black Cat • '+city+' / '+(upcoming?'Coming up':'Archive')+'</small><h2>'+name+'</h2>'+'<p>'+note+'</p><div class=tracks>'+btn(follow?'Following':'Follow',"toggle('follow','"+id+"')",follow)+btn('Listen • '+title,'listen('+track+')')+'</div><div id=p'+track+'></div>'+link('Artist recording','https://'+id+'.bandcamp.com/track/'+path)+'<details><summary>Show history · '+hits.length+'</summary>'+hits.map(([head,date,k])=>link(date+' · supporting '+head,venue(k))).join('')+(poster.support.includes(id)&&hits.some(b=>b[4]===poster.head)?'<p>Poster and venue agree • DC record release.</p>'+link('Poster',poster.url)+link('Date listing','https://happeningnext.com/event/the-fuss-record-release-party-w-eastern-standard-time-andamp-palmardy-eid3a0ecvar21'):'')+(id==='lightbeams'?link('Release show','https://www.viewcy.com/event/light_beams__we_got'):id==='badmoves'?link('Farewell',venue('bad-moves')):'')+'</details></article>']
  }).filter(Boolean).sort((a,b)=>b[0]-a[0])
  show(pick('band','Who do you love?',['All headliners',...Object.keys(aliases),...bills.slice(1).map(b=>b[0])])+(aliases[s.band]?link('Check headliner','https://'+aliases[s.band]+'.bandcamp.com/'):'')+pick('area','Home base',['DC + region','DC only'])+btn('Following only',"set('only',!s.only)",s.only)+'<details><summary>Dates &amp; sources</summary><p>Selected DC bills, past and announced. Confirm dates before heading out.</p>'+link('Live venue calendar','https://www.blackcatdc.com/schedule.html')+link('2024 show report','https://parklifedc.com/2024/11/27/live-review-velocity-girl-w-bad-moves-and-outer-world-black-cat-11-23-24/')+'</details>',rows.map(r=>r[1]).join('')||(s.only?'<article>Follow a band to keep it here, or show the full bill. '+btn('Show all artists',"s.only=false;s.band='All headliners';set('area','DC + region')")+'</article>':!selected.length?'<article>The Des Moines band has no verified opening bill in this DC selection. '+btn('See DC headliners',"set('band','All headliners')")+'</article>':''))
 }

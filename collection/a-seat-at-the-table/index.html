@@ -213,6 +213,271 @@ main #notice{font-size:1rem}
  body:has(#otherSave){padding-bottom:40vh}
  html:has(#otherSave){scroll-padding-bottom:40vh}
  @media print{#otherSave{display:none}}
+
+/* Collection finish · A Seat at the Table */
+@media screen {
+/* App inks, body rhythm and optical alignment */
+body{
+ --soft:color-mix(in srgb,var(--ink) 72%,var(--paper));
+ --edge:color-mix(in srgb,var(--ink) 34%,var(--paper));
+ --hair:color-mix(in srgb,var(--ink) 19%,var(--paper));
+ --tray:var(--wash);--field:#fff;--field-ink:var(--ink);
+ --face:var(--card);--on:var(--ink);--on-ink:var(--paper);--ring:var(--accent);
+ --curve:var(--radius);--groove:var(--curve);
+ -webkit-tap-highlight-color:color-mix(in srgb,var(--accent) 16%,transparent);
+ --editor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 6v14m0-14C9 3 5 3 2 4v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-3-1-7-1-10 2Z M6 8h2m-2 4h2' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E");
+ --copy:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 8h13v13H8zM4 16H3V3h13v1' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+main{padding-inline:max(clamp(14px,4.2vw,38px),env(safe-area-inset-left)) max(clamp(14px,4.2vw,38px),env(safe-area-inset-right));padding-bottom:max(30px,env(safe-area-inset-bottom))}
+body main header{row-gap:8px}
+body main header #k{font-size:clamp(.75rem,2.8vw,.81rem);line-height:1.36;letter-spacing:.087em;text-wrap:balance}
+body main header #lead{text-wrap:pretty;line-height:1.43}
+header h1,article h2{text-wrap:balance}
+article p{line-height:1.53;text-wrap:pretty}
+#changes:empty{display:none}
+#out{gap:18px}
+body main #out article{padding:clamp(16px,4.5vw,25px)}
+#out article>b{line-height:1.5;letter-spacing:.06em;text-wrap:balance}
+#out article h2{line-height:1.1;margin:.33em 0 .4em}
+#out article p:empty{display:none}
+#out article :last-child{margin-bottom:0}
+@media(max-width:899px){
+ body main header{padding-bottom:16px}
+ body main header .plate{margin-bottom:6px}
+ body main header h1{font-size:clamp(1.84rem,8.5vw,3.2rem)}
+}
+@media(min-width:900px){
+ body main:not(.skip){column-gap:clamp(22px,3vw,34px);row-gap:16px}
+ body main>header{padding-bottom:10px}
+ body main #out article{padding:clamp(19px,2.1vw,26px)}
+}
+/* Each disclosure is one continuous target, with an independent icon and value. */
+body main #controls{
+ margin:0;color:var(--ink);background:var(--tray);border:1px solid var(--hair);
+ padding:clamp(14px,1.45vw,18px);gap:13px 10px;border-radius:var(--groove)
+}
+body #controls label{color:var(--ink);font-weight:630;line-height:1.35}
+body #controls :is(input,select,textarea),#out textarea,footer input{
+ border:1px solid var(--edge);background-color:var(--field);color:var(--field-ink);
+ border-radius:var(--curve);margin-top:6px;font-size:1rem;line-height:1.32;
+ min-height:46px;box-shadow:inset 0 1px 2px #00000008
+}
+body main #controls :is(input:not([type=time],[type=date]),textarea){padding-inline:11px}
+body main #controls :is(input[type=time],input[type=date]){min-height:46px;text-align:left;line-height:1.25}
+body main #controls input::-webkit-date-and-time-value{text-align:left}
+body main #controls select{padding-left:10px;padding-right:32px}
+body main #controls input::placeholder,#out textarea::placeholder{color:color-mix(in srgb,var(--field-ink) 70%,var(--field));opacity:1}
+body main #controls .quick{gap:6px}
+body main #controls .quick button{font-size:.92rem;line-height:1.25;padding:8px 10px;min-height:44px}
+#controls #clearQuery,#controls #resetCost{text-decoration:underline;text-underline-offset:3px;border-color:transparent;background:none;color:var(--accent)}
+@media(max-width:899px){
+ body main #controls{gap:10px;padding:12px}
+ body main #controls:not(.expanded):not(:has(>label:not([hidden],.secondary),>.quick:not([hidden],.secondary))){
+  padding:0;background:transparent;border:0
+ }
+ body main #editView{
+  grid-template-columns:auto 1fr auto;column-gap:11px;row-gap:3px;align-items:center;
+  min-height:52px;font:680 1rem/1.26 system-ui;padding:11px 13px;
+  color:var(--editor-ink,var(--ink));background:var(--editor-bg,var(--face));
+  border:1px solid var(--edge);border-radius:var(--curve)
+ }
+ body main #editView span{grid-column:2;font-size:.875rem;line-height:1.36;opacity:.9}
+ body main #editView:before{content:"";width:21px;height:21px;grid-column:1;grid-row:1/3;background:currentColor;-webkit-mask:var(--editor) center/contain no-repeat;mask:var(--editor) center/contain no-repeat}
+ body main #editView:after{content:"";grid-column:3;grid-row:1/3;display:block;width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);margin-inline:1px 3px}
+ body main #editView[aria-expanded=true]{background:var(--on);color:var(--on-ink);border-color:transparent}
+ body main #editView[aria-expanded=true]:after{transform:translateY(2px) rotate(225deg)}
+ body main #controls:not(.expanded)~#jumpResults{display:none}
+ body main #controls.expanded~#jumpResults{display:block;border:none;color:var(--on-ink);background:var(--on);font-weight:700;margin:10px 0 0;border-radius:var(--curve)}
+}
+@media(max-width:349px){
+ body main #controls{padding:10px;column-gap:8px}
+ body main #editView{column-gap:8px;padding:10px}
+}
+/* Typography and target size remain stable when pressing or following. */
+body main button,body main summary,body main a{
+ font:600 .96rem/1.35 system-ui;letter-spacing:normal;min-height:46px;
+ padding:10px 13px;border-radius:var(--curve);border-color:var(--edge);
+ overflow-wrap:anywhere;text-wrap:pretty
+}
+body[class] main button{
+ background:var(--face);color:var(--ink);
+ transition:border-color .15s,box-shadow .15s,filter .1s
+}
+body main button[aria-pressed=true],body main #controls .quick button[aria-pressed=true],
+body main #out article nav button.selected{color:var(--on-ink);background:var(--on);border-color:transparent}
+body[class] main a{
+ display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;
+ background:transparent;color:var(--accent);margin:0 9px 0 0;
+ text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em;
+ padding:9px 2px;border:0
+}
+body main #out article nav{display:flex;align-items:center;gap:9px;border-top:1px solid var(--hair);padding-top:12px;margin-top:16px}
+body main #out article nav a{margin:0;font-size:.91rem}
+body main #out article nav button[data-action^="save:"]{flex:1 1 10.4rem;font-size:.91rem;padding:8px 10px;margin:0}
+body main #controls details summary,body main summary{
+ display:flex;align-items:center;gap:10px;padding:10px 2px;
+ color:var(--ink);background:none;border:0;list-style:none;text-align:left
+}
+body main summary::-webkit-details-marker{display:none}
+body main summary::before{
+ content:"";display:block;flex:0 0 7px;height:7px;border:solid currentColor;border-width:2px 2px 0 0;
+ transform:rotate(45deg);margin:0 3px 0 1px
+}
+body main details[open]>summary::before{transform:translateY(-2px) rotate(135deg)}
+body main details[open]>summary{color:var(--accent)}
+body main details:not([open]){margin-bottom:0}
+body main :is(button,a,summary):active{filter:brightness(.9)}
+@media(hover:hover){
+ body main :is(button,summary):not(:disabled):hover{box-shadow:inset 0 0 0 1.5px currentColor}
+ body main a:hover{text-decoration-thickness:2px}
+}
+body main #controls input:is([type=date],[type=time]):focus,
+body main :is(a,button,summary,input,select,textarea,[tabindex]):focus-visible,
+body main #controls :is(input,select,textarea,button,summary):focus-visible,body main #out :is(a,button,summary,textarea):focus-visible{
+ outline:3px solid var(--ring);outline-offset:3px;box-shadow:0 0 0 3px var(--paper)
+}
+body main button:disabled{cursor:default;opacity:.63}
+/* A record update may introduce long names, notes and identifiers. */
+body main #changes .changes{margin-bottom:12px;border-block:1px solid var(--hair)}
+body main #changes .change{
+ display:block;margin:0 0 9px;background:var(--tray);color:var(--ink);
+ border:1px solid var(--hair);border-radius:var(--groove);padding:13px 16px
+}
+body main #changes .change b{display:block;font-size:.8rem}
+body main #changes .change p{margin:6px 0;overflow-wrap:anywhere}
+body main #changes button{margin-bottom:13px}
+/* Snapshot, bookmarks, update and file actions */
+body main #notice{
+ display:grid;grid-template-columns:minmax(0,1fr) fit-content(46%);align-items:center;gap:4px 6px;
+ color:var(--soft);font:500 .82rem/1.45 system-ui;font-variant-numeric:tabular-nums;padding:5px 0
+}
+body main #notice>button[data-action=copy]{
+ display:inline-flex;align-items:center;justify-content:center;gap:6px;
+ margin-left:auto;background:transparent;color:var(--ink);font:620 .86rem/1.32 system-ui;
+ padding:8px 3px;border-color:transparent;min-height:44px
+}
+body main #notice>button[data-action=copy]:before{
+ content:"";display:inline-block;background:currentColor;width:16px;height:16px;
+ -webkit-mask:var(--copy) center/contain no-repeat;mask:var(--copy) center/contain no-repeat
+}
+body main #notice>div{display:grid;grid-column:1/-1;grid-template-columns:1fr 1fr;gap:6px;padding-bottom:9px}
+body main #notice>div button{min-height:44px;padding:7px 10px;font-size:.9rem}
+body main #notice>div button[data-action^="remove:"]{background:none;color:var(--soft);font-weight:530;border-color:var(--hair)}
+body main #notice>div button[data-action^="jump:"]{background:var(--tray);color:var(--ink)}
+body main footer{margin-top:28px;padding-top:8px;border-top:1px solid var(--hair)}
+body main footer details{max-width:66ch}
+body main footer summary{font-size:.95rem;color:var(--soft)}
+body main footer p{font-size:.95rem;line-height:1.55}
+body main footer label{display:block;font:600 .96rem/1.4 system-ui;margin:15px 0}
+body main footer input[type=file]{padding:6px;min-height:46px;font:500 1rem system-ui}
+body main footer input::file-selector-button{background:var(--on);color:var(--on-ink);border:0;border-radius:var(--curve);padding:10px;font:600 .9rem system-ui;cursor:pointer}
+body main footer button{margin:3px 6px 3px 0}
+body main footer details[open]{--soft:color-mix(in srgb,var(--ink) 86%,var(--tray));background:var(--tray);border:1px solid var(--hair);border-radius:var(--groove);padding:0 clamp(10px,2vw,20px) 15px}
+body main footer details[open]>summary{min-height:53px;border-bottom:1px solid var(--hair);margin-bottom:14px}
+body main footer #cache:empty{display:none}
+body main footer #source{border-inline-start:2px solid var(--accent);padding-left:11px;margin-block:15px}
+body main footer #source+p{font-size:.94rem;color:var(--soft);line-height:1.53}
+body main footer button#download{background:var(--on);color:var(--on-ink);border-color:transparent}
+body main footer #restore{background:transparent;color:var(--soft)}
+/* The version prompt can be inserted between the editor and Show results. */
+body main #controls+button:not(#jumpResults){
+ display:block;width:100%;margin-top:10px;background:var(--tray);color:var(--accent);
+ border-style:dashed;font-size:.95rem;text-underline-offset:3px;text-decoration:underline
+}
+body #otherSave{
+ box-shadow:0 -6px 22px #0002;border:1px solid var(--hair);border-top:3px solid var(--accent);
+ border-radius:12px 12px 0 0;background:var(--card);padding:13px 15px calc(12px + env(safe-area-inset-bottom))
+}
+body #otherSave button{background:var(--on);color:var(--on-ink);border:0;border-radius:var(--curve)}
+body #otherSave button:focus-visible{outline:3px solid var(--ring);outline-offset:3px}
+@media(min-width:900px){
+ body main #controls+button:not(#jumpResults){grid-column:2;margin:0}
+ body:is(.a12,.a9,.a0) main #controls+button:not(#jumpResults){grid-column:1/-1}
+ body main #notice{padding:0}
+ body main #notice>div{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){body main :is(a,button,summary){transition:none}}
+@media(max-width:899px){
+ body main #editView[aria-expanded=true]:after{content:""}
+ body main #controls:not(.expanded)>.secondary{display:none!important}
+}
+@media(min-width:900px) and (min-height:800px){
+ body:not(.a12,.a11,.a0,.a9) main #controls{position:sticky;top:20px}
+ body:not(.a12,.a11,.a0,.a9) main>footer{grid-column:2}
+}
+
+
+/* Linen, dark ink and the bookmark in the illustration. */
+body.a13{
+ --paper:#fffbf5;--ink:#153f3a;--accent:#813628;--tray:#f6efe2;
+ --edge:#9faca5;--hair:#d4cbbe;--curve:11px;--groove:16px;
+ --phone:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 3h3l1 6-2 2 5 5 2-2 6 1v3c0 5-7 4-13-2S1 3 6 3Z' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E");--monitor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 4h20v13H2zM8 21h8m-4-4v4' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E");--type:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 17 8 5l6 12M4 13h8m5-4h5m-2.5 0v8m-2 0h4' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E");
+ --back:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M21 12H3m7-7-7 7 7 7' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E");--forward:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 12h18m-7-7 7 7-7 7' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E")
+}
+.a13 header #k{color:#8f3726}
+.a13 header #lead{font-size:1.09rem}
+.a13 main header .plate{border-radius:13px}
+body.a13 main #controls{gap:9px;padding:10px;border-color:#d9cfbc}
+body.a13 main #controls .quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+body.a13 main #controls .quick button,body.a13 main #controls>button[aria-pressed]{
+ display:flex;justify-content:center;align-items:center;gap:9px;font-size:1.05rem;
+ min-height:50px;padding:9px 7px
+}
+.a13 #controls button[data-choice=Landline]{--symbol:var(--phone)}
+.a13 #controls button[data-choice=Online]{--symbol:var(--monitor)}
+body.a13 main #controls>button[aria-pressed]{--symbol:var(--type);background:none;color:var(--ink);border:0;font-size:1rem;min-height:44px}
+body.a13 main #controls>button[aria-pressed=true]{color:var(--accent);background:#fff9ed}
+.a13 #controls :is(button[data-choice],button[aria-pressed])::before,
+.a13 #out [data-action=previous]::before,.a13 #out [data-action=next]::after{
+ content:"";width:19px;height:19px;flex:none;background:currentColor;
+ -webkit-mask:var(--symbol) center/contain no-repeat;mask:var(--symbol) center/contain no-repeat
+}
+body.a13 main #out{gap:14px;grid-template-columns:minmax(0,1fr);padding-top:14px}
+body.a13 main #out .quicknext{margin:0;gap:10px}
+body.a13 main #out :is(button,a){
+ margin:0;display:flex;align-items:center;justify-content:center;
+ text-align:center;gap:10px;border:1px solid var(--edge);color:var(--ink);background:#fff;
+ font:630 1.08rem/1.35 system-ui;padding:12px 10px;min-height:52px
+}
+body.a13 main #out [data-action=previous]{--symbol:var(--back)}
+body.a13 main #out [data-action=next]{--symbol:var(--forward);background:var(--ink);color:var(--paper);border-color:var(--ink)}
+body.a13 main #out article{
+ background:#fff;border:1px solid var(--hair);border-top:4px solid var(--accent);
+ border-radius:13px;box-shadow:0 3px 0 -1px #ede2cf,0 8px 16px -14px #67392555
+}
+body.a13 main #out article h2{line-height:1.14;font-size:1.48em;letter-spacing:-.026em}
+body.a13 main #out article>b{letter-spacing:.01em;font-size:1.02rem}
+body.a13 main #out article>a{margin-top:10px;border-color:transparent;background:transparent;color:var(--accent)}
+body.a13 main #out article>a:first-of-type{background:var(--accent);color:#fff;border:0;text-decoration:none}
+body.a13 main #out article nav{display:grid;grid-template-columns:1fr;gap:6px;margin-top:10px}
+body.a13 main #out article nav a{font-size:1rem;color:var(--ink);border:0}
+body.a13 main #out article nav button[data-action^=save]{font-size:1rem}
+body.a13 main #out article nav button.selected{background:var(--ink);color:var(--paper)}
+body.a13 main #out .conversation{border-radius:12px;border:1px solid #dbcbb0;background:#faf1e0;padding:1px 15px;margin:4px 0 0}
+body.a13 main #out .conversation summary{font-size:1.06rem;min-height:54px}
+body.a13 main #out .conversation p{font-family:Georgia,serif;border-color:#b05739}
+body.a13 main #notice{font-size:.93rem}
+@media(min-width:900px){body.a13 main #out{padding-top:0}body.a13 main #controls{padding:15px}}
+@media(max-width:360px){
+ body.a13 main #out .quicknext button{font-size:1rem;padding-inline:7px;gap:6px}
+ body.a13 main #controls .quick button{font-size:1rem;gap:7px}
+}
+body.a13.large main #out :is(button,a),body.a13.large main #out .conversation summary,
+body.a13.large main #out article nav button[data-action^=save]{font-size:1.26rem}
+body.a13.large main #out article>b{font-size:1.16rem}
+body.a13.large main #out article h2{font-size:1.4em}
+@media(max-width:370px){body.a13.large main #out .quicknext button{font-size:1.15rem;gap:4px;padding-inline:5px}}
+@media(min-width:570px){
+ body.a13 main #out article nav{grid-template-columns:minmax(102px,1fr) 2fr}
+}
+
+@media(max-width:385px){
+ body main #notice>div{grid-template-columns:1fr;gap:4px}
+ body main #notice>div button[data-action^="remove:"]{margin-bottom:5px;border:0;font-size:.87rem;text-decoration:underline;text-underline-offset:3px}
+}
+
+body.a13 main #out article>a{text-wrap:balance}
+}
 </style><body class="a13"><main><header><svg class="plate" aria-hidden="true" viewBox="0 0 400 135" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="400" height="135" rx="0" fill="#efe0ca"/><rect x="0" y="19" width="400" height="1" rx="0" fill="#d5c2a9"/><rect x="0" y="39" width="400" height="1" rx="0" fill="#d5c2a9"/><rect x="0" y="59" width="400" height="1" rx="0" fill="#d5c2a9"/><rect x="0" y="79" width="400" height="1" rx="0" fill="#d5c2a9"/><rect x="0" y="99" width="400" height="1" rx="0" fill="#d5c2a9"/><g transform="translate(22 106) rotate(-3) scale(1)"><rect x="0" y="0" width="146" height="22" rx="4" fill="#944330"/><rect x="14" y="4" width="134" height="14" rx="0" fill="#fff1c8"/><rect x="15" y="7" width="118" height="1" rx="0" fill="#ceb587"/><rect x="15" y="11" width="118" height="1" rx="0" fill="#ceb587"/><rect x="15" y="14" width="118" height="1" rx="0" fill="#ceb587"/></g><g transform="translate(16 82) rotate(2) scale(1)"><rect x="0" y="0" width="146" height="22" rx="4" fill="#22786d"/><rect x="14" y="4" width="134" height="14" rx="0" fill="#fff1c8"/><rect x="15" y="7" width="118" height="1" rx="0" fill="#ceb587"/><rect x="15" y="11" width="118" height="1" rx="0" fill="#ceb587"/><rect x="15" y="14" width="118" height="1" rx="0" fill="#ceb587"/></g><g transform="translate(37 61) rotate(-6) scale(1)"><rect x="0" y="0" width="146" height="22" rx="4" fill="#22334d"/><rect x="14" y="4" width="134" height="14" rx="0" fill="#fff1c8"/><rect x="15" y="7" width="118" height="1" rx="0" fill="#ceb587"/><rect x="15" y="11" width="118" height="1" rx="0" fill="#ceb587"/><rect x="15" y="14" width="118" height="1" rx="0" fill="#ceb587"/></g><g transform="translate(137 72) rotate(-8) scale(1)"><path d="M-70 -37Q-23 -49 0 -23Q20 -44 74 -27V34Q19 17 0 37Q-22 18 -70 26Z" fill="#682934" /><path d="M-66 -43Q-21 -50 0 -27Q20 -44 70 -33V28Q20 12 0 33Q-25 11 -66 20Z" fill="#fff1c8" /><path d="M-58 -34q26 -3 49 9M8 -22q19 -13 52 -5" stroke="#bf9868" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M-58 -28q26 -3 49 9M8 -16q19 -13 52 -5" stroke="#bf9868" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M-58 -22q26 -3 49 9M8 -10q19 -13 52 -5" stroke="#bf9868" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M-58 -16q26 -3 49 9M8 -4q19 -13 52 -5" stroke="#bf9868" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M-58 -10q26 -3 49 9M8 2q19 -13 52 -5" stroke="#bf9868" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M-58 -4q26 -3 49 9M8 8q19 -13 52 -5" stroke="#bf9868" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M-58 2q26 -3 49 9M8 14q19 -13 52 -5" stroke="#bf9868" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M-58 8q26 -3 49 9M8 20q19 -13 52 -5" stroke="#bf9868" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M23 -35L35 -37V14L29 8L23 13" fill="#d34b2f" /></g><g transform="translate(281 67) rotate(0) scale(1)"><ellipse cx="0" cy="43" rx="68" ry="13" fill="#b98a69"/><path d="M39 -3Q90 -11 64 17L41 25" stroke="#22786d" fill="none" stroke-linecap="round" stroke-width="10"/><path d="M-47 -11Q-49 41 -19 44H21Q45 38 48 -11" fill="#22786d" /><ellipse cy="-11" rx="47" ry="12" fill="#fff2d7"/><ellipse cy="-9" rx="40" ry="8" fill="#5c3322"/><path d="M-20 -26q-10 -6 0 -13t0 -13" stroke="#fff9ef" fill="none" stroke-linecap="round" stroke-width="4"/><path d="M-2 -26q-10 -6 0 -13t0 -13" stroke="#fff9ef" fill="none" stroke-linecap="round" stroke-width="4"/><path d="M16 -26q-10 -6 0 -13t0 -13" stroke="#fff9ef" fill="none" stroke-linecap="round" stroke-width="4"/></g></svg><small id=k></small><h1>A Seat at the Table</h1><p id=lead></p></header><section id=controls></section><button id=jumpResults>Show results ↓</button><div id=notice role=status>Loading local edition…</div><div id=changes></div><div id=out tabindex="-1"></div><footer><details><summary>Sources &amp; local data</summary><p id=cache></p><output id=updateResult role=status></output><button id=refresh>Check for an update</button><p>Compare the published snapshot with this browser’s copy. An update replaces imported records if they differ.</p><p id=source></p><p>Local edition · 20 Dec 2026. Check originals for changes. Imports replace this browser’s edition after validation. Use only records you have permission to use.</p><button id=download>Export records</button><label>Import JSON<input type=file accept=".json" id=upload></label><button id=undo hidden>Undo last update</button><button id=restore>Restore original records</button></details></footer></main><script>const cfg={"k": "Library conversations", "lead": "Choose how to join. See one invitation at a time.", "source": "Virginia Beach Public Library, Texas Talking Book Program, Braille Institute and Rogers Free Library. Verify session details on the original invitation.", "rows": [["Read & Share Book Club", "Virginia Beach Public Library \u00b7 Adults 18+. No assigned title. Talk about favorites or hear what others enjoy. No registration required. Telephone charges may apply.", "https://vbpl.librarymarket.com/webex-live-read-share-book-club-257", "Landline", "2026-12-21", "2026-12-28", "https://vbpl.librarymarket.com/webex-live-read-share-book-club-258"], ["Phone-In Book Club", "Texas residents with qualifying reading disabilities can apply. Registered patrons receive joining details about a week ahead. A landline works. Ask whether you may listen without finishing.", "https://www.tsl.texas.gov/tbp/tbpbookclub/index.html", "Landline", "", "", ""], ["Science Fiction Book Club", "Braille Institute \u00b7 second Monday, 2\u20134 pm Pacific. Teams dial-in available. Free for students. Ask about enrollment and listening without finishing.", "https://www.brailleinstitute.org/find-services/offerings/science-fiction-book-club/", "Landline", "", "", ""], ["Book Chat", "Rogers Free Library \u00b7 no assigned reading. Register for Zoom by email. Last listed date 9 December 2026. Check for another session. Phone access unknown.", "https://rogersfreelibrary.libcal.com/event/16029059", "Online", "", "", ""], ["Online Book Club access", "The same discussion also offers a direct link and one-tap phone access after registration.", "https://www.tsl.texas.gov/tbp/tbpbookclub/index.html", "Online", "", "", ""]], "id": 13, "observed": "2026-12-20"};const $=id=>document.getElementById(id),esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),key='edition/'+document.title;
 const listingID=r=>Array.from(new TextEncoder().encode(r[2]),b=>b.toString(16).padStart(2,'0')).join('')
 let storageWarning='',state={},rows,view,summary='',error=''

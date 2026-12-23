@@ -51,3 +51,102 @@ body #compare{
  background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);
  background-position:right 15px center,right 10px center;background-size:5px 5px;background-repeat:no-repeat;
 }
+
+/* Interface details · Mathematics of the Ocean */
+:root{--sounder:#73efce;--wire:#31546a;--brass:#ffce93}
+body{padding:clamp(8px,2vw,22px);padding-bottom:max(24px,env(safe-area-inset-bottom))}
+body header{padding-inline:16px;border-radius:11px 11px 0 0;border-bottom:2px solid #56cbbb}
+body header .signature h1{line-height:1.1}
+body button,body summary,body select{font:600 15px/1.3 system-ui;min-height:44px;border-radius:7px;letter-spacing:-.012em}
+body input,body select{font-size:16px}
+body button:not(:disabled),body summary{transition:background-color .14s,border-color .14s}
+body button:disabled{opacity:1;background:#122b3c;color:#92aebe;border-color:#254152}
+body header .row{display:grid;grid-template-columns:44px minmax(0,1fr) 44px auto;gap:0;align-items:stretch}
+body header .row :is(#back,#forward){background:#19455b;border:1px solid #54798c;color:#d4fff8;padding:0;font-size:20px;line-height:1;border-radius:8px 0 0 8px}
+body header .row #forward{border-radius:0 8px 8px 0}
+body header #date{min-width:0;width:100%;min-height:46px;border-color:#54798c;border-inline:0;border-radius:0;font-weight:600;text-align:center;padding:6px 8px;color-scheme:dark}
+body header #today{margin-left:9px;border-color:transparent;background:var(--sounder);color:#082e39}
+body header+.row{padding:9px 2px;gap:2px 10px}
+body header+.row small{line-height:1.35;margin:0}
+body #count{color:#99d8dc}
+body #warning:not(:empty){line-height:1.4;font-size:14px;padding:8px 12px;background:#293239;color:#ffe5bc;border-radius:0 6px 6px 0}
+body #samples{margin-block:8px}
+#samples button{background:transparent;color:#caf7f4;font-weight:550;border:1px solid #456678;border-radius:22px;padding-inline:12px}
+#samples button[aria-pressed=true]{background:#133e4b;border-color:#6bdbcf;color:#a0f6e4;box-shadow:inset 0 0 0 1px #6bdbcf}
+body #panel{border-radius:11px;overflow:visible;padding:clamp(9px,1.4vw,18px)}
+#panel .grid{border-radius:7px;align-items:start;gap:4px;background:linear-gradient(115deg,#15394c,#0e3045);padding:12px}
+#panel .grid div{line-height:1.18;gap:5px}
+#panel .grid small{font-size:14px;margin:0;color:#c6e3ed}
+#panel .grid :is(b,em){font-weight:600}
+#panel .grid #gap{color:var(--sounder)}
+#panel #quality{color:#bce2ec;margin:8px 2px 6px;font-size:13px}
+#panel #quality:not(:empty):before{content:"";display:inline-block;width:6px;height:6px;background:currentColor;border-radius:50%;margin:0 6px 2px 1px}
+#ink{margin:0 2px 6px}
+#probe{padding:8px 0;gap:6px}
+#probe button,#spanDay,#retry{background:#112e40;border-color:#41637a;color:#c8eeff}
+#panel #actions{gap:6px}
+#panel #actions :is(#prev,#next){background:#1b4158;color:#fff}
+#panel #actions #reset{background:transparent;border-color:transparent;color:#bed9e6}
+#panel #actions #pin,#panel #save{background:#86edd8;color:#062b3b;border-color:#86edd8;font-weight:750}
+#panel #guide{margin-block:10px;line-height:1.5;text-wrap:pretty}
+#panel #movement{border:none;border-left:3px solid var(--sounder);border-radius:0 6px 6px 0;padding:10px 13px}
+#panel #measure{border:1px solid #38607a;border-radius:8px;background:#0c293e;margin:12px 0}
+#panel #analysis{gap:0;margin:6px 0}
+#analysis>div+div{padding-left:10px;border-left:1px solid #346075}
+#analysis strong{margin-top:4px}
+#measure summary{padding-block:12px}
+#measure summary::marker,body details summary::marker{color:#80dcc7}
+#limits{gap:8px;margin-block:10px}
+#limits #undo{min-width:56px}
+#panel #extreme{margin-block:10px}
+#panel #compare{min-height:max(44px,2em);text-overflow:ellipsis;background-color:#0b2334}
+#panel #compare+#save{margin-left:auto}
+#checks label{border:1px solid var(--wire);border-radius:6px;min-height:44px}
+#saved button{border-color:#477c8b}
+#saved:empty{display:none}
+body details[open]:not(#measure details)>summary{background:#183f52}
+body :is(button,input,summary,select,a):focus-visible,body :is(input[type=date],input[type=time]):focus-within{outline:3px solid var(--brass);outline-offset:2px;box-shadow:0 0 0 2px #0b2334;position:relative;z-index:2}
+@media(hover:hover){
+ body :is(button,summary):not(:disabled):hover{border-color:#92ddd6;box-shadow:inset 0 0 0 1px #92ddd6}
+ #pin:enabled:hover,#save:enabled:hover,#today:hover{filter:brightness(1.1)}
+}
+@media(max-width:770px){
+ body header{padding:0 10px 12px;gap:4px}
+ body header .row{width:100%}
+ body header #today{padding-inline:9px}
+ #panel #probe{display:grid;grid-template-columns:1fr 1fr}
+ #probe #gapScale{grid-column:1/-1;margin:0}
+ #probe button{padding-inline:5px;font-size:14px}
+ #panel #actions button{padding-inline:4px;font-size:14px;white-space:nowrap}
+ #panel .grid{gap:5px;padding:10px}
+ #panel #analysis small{font-size:13px}
+}
+@media(max-width:440px){
+ body #samples{gap:5px}
+ #samples button{padding:5px 9px}
+ #panel .grid small{font-size:13px}
+ #panel .grid #gap{font-size:21px}
+ #panel .grid{display:grid;grid-template-columns:auto auto auto}
+ #panel .grid div{font-size:17px}
+}
+@media(max-width:375px){
+ body header #date{padding-inline:3px}
+ body header #today{padding-inline:6px;margin-left:5px;font-size:14px}
+ body #samples{font-size:13px}
+ #samples button{font-size:13px;padding-inline:6px}
+ #panel .grid{grid-template-columns:1fr 1fr;gap:9px}
+ #panel .grid div:first-child{grid-column:span 2;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #3f6576;padding-bottom:8px}
+ #panel #analysis>div+div{padding-left:6px}
+ #panel #actions{gap:4px}
+ #panel #actions button{font-size:13px}
+ #panel #measure{padding:7px}
+ #panel #period{font-size:17px}
+ #panel #spanDay{font-size:14px;padding-inline:8px}
+ #panel #compare,#panel #save{width:100%}
+ #limits #undo{min-width:0}
+}
+@media(prefers-reduced-motion:reduce){body :is(button,summary){transition:none}}
+
+/* The selected day uses the same sea-glass fill as the tide marker. */
+body #samples button[aria-pressed=true]{background:#a3eddd;color:#092d3c;border-color:#c8fff0;box-shadow:inset 0 -3px #55bbae;font-weight:720}
+body #samples button[aria-pressed=true]:focus-visible{outline-offset:2px}

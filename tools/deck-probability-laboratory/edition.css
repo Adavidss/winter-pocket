@@ -19,3 +19,140 @@ body #readout button{flex:none;padding:6px;background:#ffdda2;color:#241734}
 body #toHand{margin:6px 0;background:#302240;color:#ffe0a9;border-color:#302240}
 @media(max-width:405px){body #fan .card{padding:3px 0 4px;min-height:94px}body #fan .card svg{height:39px}}
 @media(prefers-reduced-motion:no-preference){body #fan .card{transition:transform .14s}}
+
+/* Card table — discrete deck actions and a gilt dealing rail */
+body{--mulberry:#302040;--gilt:#ffda95;--violet:#725283;--paper:#fffdf8;background:#ece8ef;color:#292034}
+main{padding:16px}
+body header{border-bottom:4px double #eac48a;gap:10px;padding-inline:18px;border-radius:10px 10px 0 0}
+body header .signature{margin-right:10px}
+body header #load,body header #save{display:flex;align-items:center;justify-content:center;padding:10px 14px;min-height:44px;border:1px solid #bcabca;background:#372748;color:#fff8ed;border-radius:6px;font-weight:640;gap:8px}
+body header #save{background:#291c38;border-color:#c9aa74;color:var(--gilt)}
+#save::before{content:"";display:inline-block;width:17px;height:17px;vertical-align:-.17em;background:currentColor;margin-inline-end:0px;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%203%202%208l10%205%2010-5ZM2%2012l10%205%2010-5M2%2016l10%205%2010-5%22%20stroke%3D%22black%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22/%3E%3C/svg%3E") center/contain no-repeat}
+#load::before{content:"";display:inline-block;width:17px;height:17px;vertical-align:-.17em;background:currentColor;margin-inline-end:0px;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%203v12m-5-5%205%205%205-5M4%2016v5h16v-5%22%20stroke%3D%22black%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22/%3E%3C/svg%3E") center/contain no-repeat}
+body .workspace{margin-top:12px;gap:14px;align-items:flex-start}
+.workspace article,.workspace aside{background:var(--paper);padding:18px;border:1px solid #d3cad7;border-radius:9px;min-width:0}
+.workspace article>.row:first-child{display:grid;grid-template-columns:minmax(0,1fr) 80px;gap:12px}
+article .row label{font-weight:620;font-size:14px;color:#432e53;min-width:0}
+body article select{display:block;width:100%;max-width:100%;border-radius:6px;color:#2d1f37;background:white url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22m6%209%206%206%206-6%22%20stroke%3D%22%23493457%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22/%3E%3C/svg%3E") right 10px center/16px no-repeat;border:1px solid #b5a6bf;appearance:none;-webkit-appearance:none;min-height:46px;font-size:16px;padding:9px 28px 9px 12px;margin-top:5px}
+body article #odds{display:grid;grid-template-columns:1fr 1fr 1fr;padding:13px 2px;background:#f9f0dc;gap:0;text-align:center;border:1px solid #d8b986;border-radius:7px;margin-top:14px}
+body #odds div{font-size:13px;line-height:1.4;white-space:nowrap;font-weight:620}
+body #odds div+div{border-left:1px solid #decca4}
+body #odds b{font-size:clamp(17px,1.8vw,22px);letter-spacing:-.035em;line-height:1.28;margin-top:3px}
+article .scale,article .ticks{margin-inline:6px}
+article .ticks{font:600 13px/1.5 system-ui;color:#5e5167;margin-bottom:10px}
+body article .tray{position:relative;padding:18px 16px 4px;border:1px solid #4e3763;box-shadow:inset 0 0 0 3px #312343,inset 0 0 0 4px #a78360;border-radius:10px;background:radial-gradient(ellipse at 50% 5%,#553b69,#271936 82%)}
+body article #fan{background:none;margin:11px 0 20px}
+body article #fan .card{border-radius:6px;cursor:pointer}
+body article #fan .card:focus-visible{outline:3px solid #fff;outline-offset:3px;z-index:4}
+body article #deal{border-radius:6px;min-height:46px;background:#ffdb93;box-shadow:inset 0 -3px #d19a57;padding:9px 16px;white-space:nowrap}
+body #outcome{font:650 16px/1.3 system-ui;letter-spacing:.005em;color:#fff8df}
+body article #trials{background:none;border-top:1px solid #997d9d80;margin-top:14px}
+body article #trials #record{font-size:14px;font-weight:570;letter-spacing:.01em;padding-left:0}
+body #trials summary::marker{color:#ffdb93}
+body .controls{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:5px;margin:12px 0;background:#f0ecf3;padding:4px;border-radius:8px}
+body .controls button{border:1px solid transparent;color:#342344;font-size:14px;font-weight:620;background:none;padding:7px 4px}
+body .controls button:disabled{opacity:1;color:#746d78}
+body .controls #pin{background:#fff;border:1px solid #d6cbdd;box-shadow:0 1px 2px #2e19330d;border-radius:5px}
+body :is(#curve,#split,#search){border-top:1px solid #dbd1e1}
+body :is(#curve,#split,#search) summary{display:flex;align-items:center;gap:9px;list-style:none;cursor:pointer;min-height:46px;line-height:1.4;font-weight:630}
+body :is(#curve,#split,#search) summary::-webkit-details-marker{display:none}
+body :is(#curve,#split,#search) summary::before{content:'';flex:none;width:8px;height:8px;border:1px solid #6d5376;transform:rotate(45deg);margin:0 4px}
+body :is(#curve,#split,#search)[open] summary::before{background:#654776;box-shadow:0 0 0 2px white,0 0 0 3px #9d89ab}
+body #editor{background:#f0eaf5;border:1px solid #d8cce5;border-radius:8px;padding:14px}
+body #slotNav button,body #toHand{border-radius:6px;min-height:44px}
+body #chosen{color:#311f42;line-height:1.25}
+#liveOdds{font-variant-numeric:tabular-nums}
+#roles{gap:5px}
+#roles button{border-radius:5px;min-width:0;font-weight:650;line-height:1.25;min-height:46px;border-color:#b5aac2}
+#roles button[aria-pressed=true]{box-shadow:inset 0 -4px #dfaf69}
+#swaps button{padding:10px 6px;background:#f8fffc;border-radius:6px}
+#previewLabel{line-height:1.5;margin-top:15px}
+aside #search{margin-top:12px}
+#slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:7px;margin-top:14px}
+body #slots button{border-radius:6px;width:100%;padding:9px 5px;min-height:72px;line-height:1.28}
+body #slots button[aria-pressed=true]{outline:2px solid #dfb576;outline-offset:-4px}
+#slots small{letter-spacing:.012em}
+#variants input,#importBox textarea{background:white;border:1px solid #a08eaa;border-radius:6px;font-size:16px}
+#variants button,#importBox button,#variants a{border-radius:6px;min-height:44px}
+body #importBox{max-height:90dvh;border:1px solid #b58f58;padding:18px}
+body dialog::backdrop{background:#181027bd}
+@media(max-width:830px){
+ body main{padding:0 10px 16px}
+ body header{margin-inline:-10px;gap:8px;padding:0 12px 12px;border-radius:0}
+ body header .signature{min-height:70px;margin:0}
+ body .workspace{margin-top:10px}
+ .workspace article,.workspace aside{padding:12px}
+ .workspace aside{margin-top:14px}
+ body article #odds b{font-size:clamp(16px,4.7vw,22px)}
+ body article .tray{padding:14px 12px 4px}
+ body article #deal{font-size:14px;padding-inline:13px}
+ body #editor{padding:11px}
+}
+@media(min-width:831px) and (max-width:1080px){.workspace article,.workspace aside{padding:11px}body #odds b{font-size:16px}body article #odds div{font-size:12px}}
+@media(max-width:430px){
+ body article>.row:first-child{grid-template-columns:minmax(0,1fr) 66px;gap:8px}
+ body article select{padding-inline:8px 21px;background-position:right 6px center}
+ body article #odds div{font-size:12px}
+ #slots{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:364px){
+ .workspace article,.workspace aside{padding:9px}
+ body article #odds div{font-size:11px}
+ body article #odds b{font-size:15px}
+ body header #load,body header #save{font-size:13px;padding:8px 6px}
+ body #fan .card{font-size:10px}
+ body #outcome{font-size:14px}
+ #roles{display:grid;grid-template-columns:1fr 1fr}
+ body .controls button{font-size:13px}
+ #slotNav button{padding-inline:8px}
+}
+@media(hover:hover){body header :is(#load,#save):hover{background:#513861;border-color:#ffdc97}body #slots button:hover{border-color:#392646}body .controls button:enabled:hover{border-color:#826a92}}
+@media (prefers-reduced-motion:no-preference){
+  :where(button,summary,select){transition:background-color .14s,border-color .14s,box-shadow .14s,color .14s}
+}
+@media (hover:hover){:where(button:enabled,summary,select:enabled):hover{filter:brightness(.95)}}
+body :is(button,select,summary,input,textarea,a,[tabindex]):focus-visible{outline:3px solid #86571c;outline-offset:1px;box-shadow:0 0 0 5px #fffbeb}
+body :is(button:enabled,summary):active{filter:brightness(.89)}
+@media (forced-colors:active){[aria-pressed=true],[aria-selected=true]{outline:2px solid Highlight;outline-offset:-4px}}
+/* Keep all five opening cards and Deal again together on small screens. */
+@media(max-width:385px){
+ body #fan:has(>:nth-child(5):last-child){gap:1.5%;display:flex;flex-wrap:nowrap}
+ body #fan:has(>:nth-child(5):last-child) .card{width:18.6%;border-width:2px;min-height:94px;min-width:44px}
+ body #fan .card em{font-size:10px}
+ body #fan .card span{font-size:10px;overflow-wrap:anywhere}
+ body article .tray{padding-inline:10px}
+}
+body #trials #redeal{border:1px solid #b69abd;border-radius:6px;color:#fff0d4;background:#49375b;min-height:44px;font-size:14px}
+body :is(button,summary,.card,a,label){-webkit-tap-highlight-color:#996dca2b}
+@media(max-width:830px){
+ body article #fan .card{height:auto;aspect-ratio:auto;display:flex;flex-direction:column;align-items:stretch;justify-content:center;padding-block:5px;min-height:96px}
+ body article #fan .card svg{height:clamp(36px,10vw,54px);flex:none}
+ body article #fan .card em{font-size:10px;line-height:1.25}
+ body article #fan .card span{min-height:2.12em;line-height:1.08;overflow-wrap:anywhere}
+ body article #fan{align-items:stretch}
+ body article #odds{grid-template-columns:1.06fr 1.06fr .88fr}
+ body article #odds div{white-space:normal}
+ body article #odds b{word-spacing:normal;font-variant-numeric:tabular-nums}
+ body .tray .row{align-items:center}
+}
+@media(max-width:360px){
+ body header #load,body header #save{gap:4px;padding-inline:5px}
+ body header #load::before,body header #save::before{width:14px;height:14px}
+ body #deal{flex:1}
+}
+body footer{color:#52455e;line-height:1.65;font-size:14px;padding-block:14px}
+body footer a,body footer a:visited{color:#573274;text-underline-offset:3px;text-decoration-thickness:1px;font-weight:650}
+body footer a:active,body footer a:hover{color:#5d3516;text-decoration-thickness:2px}
+/* Preserve the complete numeric labels if the user enlarges text. */
+body article #odds{display:flex;align-items:stretch;flex-wrap:wrap;gap:8px 0}
+body article #odds div{flex:1 1 auto;min-width:max-content;display:flex;flex-direction:column;justify-content:space-between;gap:4px;padding-inline:6px;white-space:nowrap}
+body #odds b{white-space:nowrap;margin:0}
+@media(max-width:369px){
+ body article #odds div{padding-inline:3px}
+}
+body footer a{display:inline-block;vertical-align:top;max-width:100%;overflow-wrap:anywhere}
+/* At the split-pane threshold reserve two full lines below the artwork. */
+@media(min-width:831px){
+ body article #fan .card{min-height:max(126px,9.6em)}
+ body article #fan .card span{font-size:clamp(12px,1.32vw,15px);line-height:1.13;overflow-wrap:anywhere}
+}

@@ -11,3 +11,140 @@ body header>button:last-child{margin-left:auto}body header .signature h1{font-st
 #streaks{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-block:12px}#streaks small{grid-column:1/-1;letter-spacing:0;line-height:1.4;color:#bdd0cd}#streaks button{font-size:14px;color:#dcff64;background:#183c40}#streaks button+button{color:#ffe3ac}body #court{background-color:#134c55}
 dialog.conflict{position:fixed;inset:0;max-width:min(420px,92vw);height:fit-content;max-height:85svh;margin:auto;padding:20px;background:#fffbf3;color:#202c33;border:2px solid;border-radius:8px;font:16px/1.45 system-ui;overflow:auto}dialog.conflict h2{font:700 21px/1.2 system-ui;color:inherit}dialog.conflict form{display:grid;gap:8px;background:transparent;float:none}dialog.conflict button{width:100%;min-height:44px;background:#1c3546;color:white;font:600 16px/1.25 system-ui}dialog.conflict::backdrop{background:#102436ab}
 @media(max-width:770px){body header .signature{flex:1 1 130px}body header{padding-bottom:0}body header .signature h1{white-space:nowrap}body header .signature:after{width:32%}body #find{padding-inline:7px}body #streaks small{letter-spacing:0;text-transform:none;font:14px/1.4 system-ui}}
+
+/* Interface details · Second Serve */
+:root{color-scheme:dark}
+body{--court:#0c353b;--edge:#396269;--mint:#b8ebde;--deep:#091e25;--ball:#d9ff69}
+body main{padding-bottom:max(1rem,env(safe-area-inset-bottom))}
+body header{background:transparent;border-color:var(--edge);padding-inline:4px;gap:10px;margin-bottom:12px}
+body header .signature{min-height:88px}
+body header .signature:after{background-position:right 8px center}
+body header .signature h1{letter-spacing:-.045em;font-weight:850}
+body button{min-height:44px;border-radius:6px;font-weight:620;letter-spacing:-.01em;line-height:1.22}
+body button:disabled{color:#a7bec2;opacity:.83}
+body #find{background:#13373b;color:var(--ball);font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:.6rem;padding-inline:14px;border-color:#769371;border-radius:24px;white-space:nowrap}
+body #find span{display:inline-block;margin-right:3px;border:2px solid currentColor;border-radius:50%;width:13px;height:13px;font-size:0;position:relative}
+body #find span:after{content:"";position:absolute;width:7px;height:2px;background:currentColor;right:-6px;bottom:-3px;transform:rotate(45deg);border-radius:1px}
+body article{border:1px solid #21474e;border-radius:10px 10px 5px 5px;background:linear-gradient(160deg,#0e3037,#081d23 53%)}
+body article>.line{border-bottom:1px solid #365b63;padding-bottom:12px;flex-direction:row;align-items:center;gap:8px}
+body article>.line #names{letter-spacing:-.032em;font-weight:740;line-height:1.13;text-wrap:balance;margin-top:4px}
+#event{color:var(--mint);font-weight:750;font-size:12px;letter-spacing:.1em;line-height:1.28}
+body article .tools{background:#0a2128;border-radius:7px;flex-direction:row;gap:0;align-self:center}
+body .tools button{background:transparent;min-width:56px;color:#e3f1f0;padding:6px 12px;border:none;font-size:14px}
+body .tools button:disabled{color:#a1bcbf;opacity:.85}
+body .tools #reset{position:relative}
+body .tools #reset:before{content:"";position:absolute;left:0;top:25%;height:50%;width:1px;background:#315660}
+body .control{gap:6px}
+body .control b{color:#c0dede;font-size:12px;font-weight:710;letter-spacing:.09em}
+body #servers,body #sets{gap:3px;background:var(--deep);border-radius:8px;padding:3px}
+body #servers button,body #sets button{border:1px solid transparent;min-width:44px;border-radius:6px;font-size:15px;color:#d4e4e4;background:transparent}
+body #servers button[aria-pressed=true]{background:var(--ball);color:#0e2b26}
+body #sets button[aria-pressed=true]{background:var(--mint);color:var(--deep)}
+body #court{margin-block:14px;border-radius:8px;background:linear-gradient(145deg,#236e6d,#124649);box-shadow:0 2px 4px #020c135c}
+body #samples button{font-weight:650;line-height:1.33}
+body #samples button[aria-pressed=true]{color:#092220;background:var(--ball)}
+body #take{color:#f4fcff}
+body #take .split{height:8px;background:linear-gradient(to right,var(--ball) var(--share),#09242c var(--share));outline-color:#74a9a5}
+body #streaks{gap:8px;margin-block:12px}
+#streaks button{border-color:#3b6166;line-height:1.2;padding:8px 6px;background:#15383e}
+#streaks button+button{background:#1e3536;color:#ffe1ab}
+body #streaks small{font:400 14px/1.45 system-ui;color:#bcd1d5;text-transform:none}
+body #setsChart:not(:empty){color:#deeded;font-size:15px}
+body #setsChart button{background:#102e36;border:1px solid #34565e;gap:9px;padding-inline:11px;margin-top:6px}
+body #setsChart button[aria-pressed=true]{outline:none;border-color:var(--ball);background:#193b3e;color:var(--ball);box-shadow:inset 3px 0 var(--ball)}
+body #setsChart span{height:8px;background:linear-gradient(to right,var(--ball) var(--rate),#40707b var(--rate))}
+body #setsChart b{color:inherit;font-weight:600;font-size:13px;letter-spacing:.01em}
+body #ledger{border-radius:6px;background:#0a242c;min-width:0}
+body #ledger .reader{gap:12px;background:#11373e;border-radius:7px}
+body #context{padding-top:0}
+body #ledger #step button{background:#0f3038;border-color:#42737a}
+body #ledger #step #nextPoint:enabled{background:var(--ball);color:#092526;border-color:var(--ball)}
+body #ledger .head{background:#081a20;color:#cae0e2;border-radius:5px 5px 0 0;min-height:40px;align-items:center}
+body #points button{border-color:#26454a;border-radius:0}
+body #points button[aria-pressed=true]{background:#23545e}
+body #points :is(.win,.loss){font-size:13px;font-weight:700;padding:4px 2px}
+body details summary{min-height:44px;padding-block:12px;cursor:pointer;color:var(--mint)}
+body dialog:not(.conflict){border-color:#50777b;background:#0c292f;border-radius:14px;padding:clamp(12px,3vw,20px);box-shadow:0 14px 65px #0008;overscroll-behavior:contain}
+body dialog:not(.conflict)::backdrop{background:#011619d9}
+body dialog #close{color:#ddff91;border-color:#4b7063}
+body dialog input[type=search]{color:#f5fffd;background:#071e25;border:1px solid #578387;border-radius:6px;padding:10px 14px;min-height:48px}
+body dialog input::placeholder{color:#b1cecf;opacity:1}
+body #results{scrollbar-width:thin;overscroll-behavior:contain}
+body #results button{background:#12363e;line-height:1.4;text-wrap:pretty;border:0;border-left:3px solid #397978;padding:12px 14px;margin-bottom:6px;font-size:15px;font-weight:540}
+body :is(button,a,input,summary):focus-visible{outline:3px solid #f9b752;outline-offset:2px;box-shadow:0 0 0 2px #061f28}
+body :is(#results,#points) button:focus-visible{outline-offset:-3px}
+@media(hover:hover){
+ body :is(#sets,#servers,#step,.tools,#streaks,#points,#results,#setsChart) button:not([aria-pressed=true]):enabled:hover,body #find:hover{background:#245660;color:#f3ffdc}
+ body #samples button:not([aria-pressed=true]):hover{background:#1b716c}
+}
+@media(min-width:1024px){
+ body article{padding:20px}
+ body .layout section:first-child{grid-template-columns:minmax(0,1fr) auto;gap:0 14px}
+ body .control:has(#servers){min-width:0}
+ body #servers button{padding-inline:9px}
+ body #sets button{padding-inline:8px}
+ body #sets,body #servers{max-width:100%;flex-wrap:wrap;justify-content:flex-start}
+ body :is(#setsChart,#streaks){grid-column:1/-1}
+}
+@media(max-width:1023px){
+ body article .control{justify-content:space-between;align-items:center;flex-direction:row;margin-bottom:6px}
+ body #sets,body #servers{justify-content:flex-end;flex-wrap:wrap}
+}
+@media(max-width:820px){
+ body header{margin-bottom:9px;flex-direction:row;align-items:center;gap:5px}
+ body header .signature{min-height:72px}
+ body header .signature h1{font-size:clamp(21px,6.2vw,29px)}
+ body article{padding:11px}
+ body article>.line{padding-bottom:10px}
+ body .layout{margin-block:10px}
+ body #sets button{padding:5px 8px}
+ body #setsChart button{grid-template-columns:46px 1fr 107px;padding-inline:8px;gap:7px}
+ body #setsChart b{font-size:12px}
+ body #ledger{padding:9px 0 0}
+ body #ledger>.line:not(.head),body #context{padding-inline:7px}
+ body #ledger .reader{padding:11px 9px}
+ body #ledger .head{font-size:11px;letter-spacing:.01em}
+}
+@media(max-width:540px){
+ body article .tools{flex-direction:column}
+ body .tools button{padding:4px 7px;font-size:13px}
+ body .tools #reset:before{top:0;left:20%;width:60%;height:1px}
+ body #find{font-size:14px;padding:5px 10px;gap:6px}
+ body header .signature:after{background-position:right center}
+ body article>.line #names{font-size:clamp(19px,5.4vw,24px)}
+ #event{font-size:10px}
+}
+@media(max-width:360px){
+ body header .signature:after{width:27%}
+ body header .signature h1{font-size:20px}
+ body #find{font-size:13px}
+ body #find span{display:none}
+ body #servers button,body #sets button{font-size:14px;padding-inline:6px}
+ body article{padding:8px}
+ body #setsChart button{grid-template-columns:44px 1fr 100px}
+ body #streaks button{font-size:13px}
+ body #ledger .head{font-size:10px}
+ body #points button{font-size:12px}
+ body #points :is(.win,.loss){font-size:12px}
+ body #ledger>.line:not(.head){flex-direction:row;align-items:center;flex-wrap:wrap}
+ body #samples button{font-size:12px}
+}
+body .tools button{white-space:nowrap;min-width:65px}
+body #setsChart button[aria-pressed=true]:focus-visible{outline:3px solid #f9b752;outline-offset:2px}
+/* Let the service boxes set court height for taller score labels. The
+   court lines in the SVG remain aligned with the grid at every height. */
+body #court{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:6.6fr 55.9fr 37.5fr;aspect-ratio:auto}
+body #court:before{content:"";grid-area:2/1;padding-top:37.78%;pointer-events:none}
+body #court #samples{position:relative;inset:auto;grid-area:2/1;margin-inline:9.8%}
+body #court #samples button{min-width:0;overflow-wrap:anywhere}
+@media(max-width:370px){body #court:before{padding-top:45.1%}}
+@media(max-width:374px){
+ body #sets:has(button:nth-child(6)){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));flex:1;min-width:0}
+ body #sets:has(button:nth-child(6)) button{white-space:normal;overflow-wrap:anywhere}
+}
+
+/* Keep citation text and the keyboard outline in one block. */
+body footer details a{display:inline-block;max-width:100%;vertical-align:top;overflow-wrap:anywhere;line-height:1.6;text-underline-offset:3px}
+@media(max-height:460px){
+ body #points{max-height:min(226px,55dvh);scroll-padding-block:8px}
+}

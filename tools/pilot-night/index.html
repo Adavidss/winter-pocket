@@ -11,7 +11,7 @@
 <div class="track"><button id="minus" aria-label="One minute less">−</button><input id="time" type="range" min="5" max="180"><button id="plus" aria-label="One minute more">+</button></div>
 <div id="presets" role="group" aria-label="Time tonight in minutes"><button>30</button><button>45</button><button>60</button><button>90</button></div></div>
 <div class="genres"><div class="line"><b>Genres</b><button id="more">All genres ▾</button></div><div id="chips"></div></div></div>
-<div class="line"><h2 id="count" aria-live="polite"></h2><button id="undo">↶ Undo</button><button id="reset">Reset</button></div>
+<div class="line"><h2 id="count" aria-live="polite"></h2><button id="undo">↶ Undo</button><button id="reset">Reset</button><button type="button" id="toFilters" aria-label="Back to time and genre filters" title="Back to time and genre filters" onclick="document.getElementById('time').focus({preventScroll:true});this.closest('main').querySelector('.controls').scrollIntoView({block:'start'})"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 6h3m4 0h7M3 14h7m4 0h3"/><circle cx="8" cy="6" r="2"/><circle cx="12" cy="14" r="2"/></svg><span>Filters</span></button></div>
 <button id="suggest" hidden></button>
 <div id="status" role="status"></div>
 <div id="grid"></div>

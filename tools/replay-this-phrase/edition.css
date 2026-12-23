@@ -10,3 +10,113 @@ body header .signature{min-height:88px}body header{padding-bottom:0}body header{
 body #listen{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:6px;align-items:end;padding:9px;background:#15253b;color:#ffe1b6}body #listen label{color:inherit;font-weight:650;min-width:0}body #listen select,body #listen button{width:100%;min-width:0;min-height:44px;margin:4px 0 0;padding:4px;background:#fff7e8;color:#192035}body #listen button[aria-pressed=true]{background:#ffc677;color:#17283f}body #phrase[hidden]{display:none}
 body .record #title{overflow:visible;max-height:none;line-height:1.4;overflow-wrap:anywhere}body .record>div{min-width:0}body .record{background:#fff8ed;border:1px solid #d8ba97;border-left:4px solid #a14728;padding:10px;margin-bottom:10px}
 dialog.conflict{position:fixed;inset:0;max-width:min(420px,92vw);height:fit-content;max-height:85svh;margin:auto;padding:20px;background:#fffbf3;color:#202c33;border:2px solid;border-radius:8px;font:16px/1.45 system-ui;overflow:auto}dialog.conflict h2{font:700 21px/1.2 system-ui;color:inherit}dialog.conflict form{display:grid;gap:8px;background:transparent;float:none}dialog.conflict button{width:100%;min-height:44px;background:#1c3546;color:white;font:600 16px/1.25 system-ui}dialog.conflict::backdrop{background:#102436ab}
+
+/* Interface details · Replay This Phrase */
+:root{--deck:#17273e;--lamp:#ffb277;--radio-orange:#9d341a;--dial-text:#faedda;--steel:#8291a4}
+body{background:#d9dfe5;color:#162639;font-variant-numeric:tabular-nums}
+body main{padding-top:clamp(4px,1.5vw,18px);padding-bottom:max(22px,env(safe-area-inset-bottom))}
+body header{background:#19293f;border-radius:11px 11px 0 0;overflow:hidden;border-bottom:3px solid #d78750}
+body header .signature{min-height:86px;gap:5px}
+body header .signature h1{letter-spacing:-.045em;font-weight:790}
+body header .signature small{font-size:11px;letter-spacing:.09em}
+body header .signature:after{background-size:auto 88%;background-position:right center}
+body .layout{background:#b4bec8;border-color:#b4bec8}
+body aside{background:linear-gradient(172deg,#f3f4f3,#e5e8eb)}
+body aside>.row:first-child strong{font-size:19px;letter-spacing:-.02em}
+body section{background:#fbfaf7}
+body button,body select,body input{min-height:44px;border-radius:7px;letter-spacing:-.01em;font-size:16px;line-height:1.3}
+body button{font-weight:620;border-color:#98a6b7;line-height:1.22;color:var(--deck);box-shadow:0 2px 0 #27304418}
+body button:disabled{box-shadow:none;opacity:1;color:#687488;border-color:#bdc7cf;background-color:#eff1f3}
+body #retry{font-size:15px;background:transparent;border:0;color:#714026;box-shadow:none;padding-inline:7px}
+body :is(#lookup,#kind,#episodes){background-color:#fff;border:1px solid #9cabbc;border-radius:6px;padding:7px 10px;font-weight:540;min-height:46px;margin:5px 0}
+body #lookup{cursor:text;padding-left:39px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2346586d' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='m15.3 15.3 5.7 5.7'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 11px center;background-size:18px}
+body #kind,body #episodes,body #listen :is(#rate,#rounds){appearance:none;-webkit-appearance:none;height:46px;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:right 17px center,right 11px center;background-repeat:no-repeat;background-size:6px 6px;padding-right:28px}
+body #episodes{background-color:#fff9ed;font-weight:650;border-color:#bc9177}
+body #matches{padding:8px;border:1px solid #c1cbd5;border-radius:6px}
+body #matches small{display:block;margin:2px 0 9px}
+body #matches button{font-size:15px;border-color:#dbdfe3;box-shadow:none;padding:11px 8px;line-height:1.45}
+body .tuner{gap:5px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;padding:3px;background:#dfe5eb;border-radius:8px;margin:5px 0 11px}
+body .tuner button{font-size:15px;border-color:#bdc6d2;min-width:76px}
+body .tuner #position{text-align:center;font:650 15px/1.2 ui-monospace,monospace;letter-spacing:.015em}
+body .record{background:#fff8eb;border:1px solid #d8b89a;border-left:4px solid #b85a35;border-radius:5px;box-shadow:none;padding:12px;gap:12px}
+body .record #credit{font-size:15px;color:#84391c;text-underline-offset:3px}
+body .record #title{font-weight:550;line-height:1.45;letter-spacing:.01em;margin-top:4px}
+body #dial{position:relative;background:linear-gradient(110deg,#1e344c,#0e1e34);border:1px solid #131f34;box-shadow:inset 0 0 0 3px #273a50,inset 0 0 0 4px #62708369,0 3px 6px #13264218;color:var(--dial-text);border-radius:11px;padding:clamp(17px,3vw,30px)}
+body #dial .row{font:700 14px/1.2 ui-monospace,monospace;color:var(--lamp);text-transform:uppercase}
+body #dial #band{text-overflow:ellipsis;overflow:hidden;white-space:nowrap;max-width:52%}
+body #dial h2{letter-spacing:-.03em;font-weight:550}
+body #dial #steps{line-height:1.5;text-wrap:pretty}
+body #tuning{height:38px;border-bottom:1px solid #efa570;margin-block:22px}
+body #tuning:after{width:3px;background:#ff9c5e;box-shadow:0 0 9px #f08e5f74}
+body #notice{padding:5px 1px;font-size:15px;font-weight:520;color:#415369;margin-bottom:10px}
+body #check,body #loop{background:var(--radio-orange);color:#fff7ef;min-height:50px;border:0;border-radius:8px;box-shadow:inset 0 1px #cf7451,0 2px 0 #672c1c;font-size:17px}
+body #check:disabled,body #loop:disabled{background:#596984;box-shadow:none;color:#edf3f8}
+body #practice>.row:first-child{padding:8px 2px 10px}
+body #times{font:600 14px/1.3 ui-monospace,monospace}
+body #listen{gap:9px;background:#1a2d46;padding:12px;border-radius:9px}
+body #listen label{font-size:14px;font-weight:620;color:#ffd0a7}
+body #listen select{font-size:16px;padding-left:8px}
+body #listen #blind{font-size:15px;height:46px;background:#2e455d;color:#ffeadb;border-color:#7890a8;box-shadow:none}
+body #listen #blind[aria-pressed=true]{background:#ffbf84;color:#16243c;border-color:#ffbf84}
+body #phrase{font-weight:520;letter-spacing:.02em;line-height:1.65;margin-block:15px}
+body #practice .row:has(#back){display:grid;grid-template-columns:1.1fr 1fr 1fr}
+body #practice .row button{font-size:15px;line-height:1.2}
+body #blocks{gap:5px;margin-block:12px}
+body #blocks button{box-shadow:inset 0 -3px #a0adbd;background:#dfe6ef;color:#162941;font:700 15px ui-monospace,monospace;border-radius:6px}
+body #blocks button small{font-weight:550;color:#3a4a5c}
+body #blocks button[aria-pressed=true]{background:#ffcca0;box-shadow:inset 0 -4px #ad481f;color:#5e220e}
+body #blocks button[aria-pressed=true] small{color:#703118}
+body #actions>.row:first-child{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+body #actions>.row:first-child button{min-height:48px}
+body #actions>.row:nth-child(2){padding:8px 0;border-top:1px solid #c6ced4;justify-content:flex-start}
+body #actions .row :is(#reset,#undo){min-width:44px;background:transparent;border:0;box-shadow:none;font-size:15px;padding-inline:6px}
+body #actions>.row label{margin-left:auto;font-size:14px}
+body #jump{width:74px;margin-left:4px;font-size:16px}
+body #finder{border-radius:10px;padding:15px;background:#1c3047}
+body #finder label{font-size:15px;font-weight:600}
+body #term{font-weight:500;line-height:1.4;padding-inline:11px}
+body #wave{gap:4px}
+body #wave button{border-radius:3px;box-shadow:none}
+body #wave button[aria-current=true]{outline:2px solid #fff4e5;outline-offset:1px}
+body #finder .row button{font-size:15px}
+body #hits{font-size:14px}
+body footer{padding:13px 16px;border-radius:0 0 9px 9px;margin-bottom:10px}
+body main>small{display:block;line-height:1.52;color:#354356}
+body :is(input,button,a,select):focus-visible{outline:3px solid #175e80;outline-offset:2px;box-shadow:0 0 0 2px white}
+body :is(#listen,#finder) :is(input,button,select):focus-visible,body #wave button[aria-current=true]:focus-visible{outline:3px solid #ffbf83;box-shadow:0 0 0 2px #152939}
+@media(hover:hover){
+ body button:enabled:hover{text-decoration:none;border-color:#a04a2c}
+ body :is(#check,#loop):enabled:hover{background:#853019}
+ body #matches button:hover{background:#f9eadb}
+}
+@media(max-width:720px){
+ body main{padding:0 9px calc(18px + env(safe-area-inset-bottom))}
+ body header{border-radius:0}
+ body header .signature{min-height:74px}
+ body aside,body section{padding:11px}
+ body aside{padding-top:3px}
+ body #dial{padding:16px;margin-bottom:9px}
+ body #dial h2{font-size:28px}
+ body #tuning{height:24px;margin-block:16px}
+ body #notice{font-size:14px}
+ body .record{padding:10px;margin:9px 0 2px}
+ body .record #title{font-size:15px}
+ body #listen{gap:5px;padding:8px}
+ body #listen #rate,body #listen #rounds{padding-inline:6px 19px;background-size:5px 5px;background-position:right 11px center,right 6px center}
+ body #practice .row:has(#back){gap:5px}
+ body #practice .row button{font-size:14px;padding-inline:4px}
+}
+@media(max-width:375px){
+ body #dial .row{font-size:12px}
+ body #dial #band{max-width:36%}
+ body #practice .row button{font-size:13px}
+ body #listen #blind{font-size:14px}
+ body #finder{padding:10px}
+ body #finder .row button{font-size:14px;padding-inline:5px}
+ body #wave{gap:3px}
+ body #actions>.row label{font-size:13px}
+ body #jump{width:57px;padding-inline:3px}
+ body #actions .row #undo,body #actions .row #reset{padding-inline:3px}
+}
+body aside #episodes,body aside #kind{min-height:max(44px,2.1em);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body .record #credit,body main>small a{display:inline-block;vertical-align:middle;max-width:100%;overflow-wrap:anywhere}

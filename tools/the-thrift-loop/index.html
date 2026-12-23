@@ -26,4 +26,16 @@
 <p id=dates></p>Regular retail hours only. Check holiday changes and the customer entrance for your date. No live traffic. Lines show approximate roads, not directions. Time includes parking and waiting until open. More shops first, then less driving, then more new shops. Pins are required. Reset keeps your journal on this browser.
 <p>Places © <a href="https://docs.overturemaps.org/attribution/">Overture Maps Foundation &amp; contributors</a> · <a href=CDLA.txt>CDLA Permissive 2.0</a>. <span id=count></span> Raleigh locations.</p></details>
 </section></div></main>
-<script src=data.js></script><script src=plan.js></script><script src=app.js></script></html>
+<script src=data.js></script><script src=plan.js></script><script src=app.js></script>
+<script>
+// Only correct partial keyboard focus. Touch placement and restored scroll stay native.
+document.addEventListener('keyup', event => {
+  const field = event.target
+  if (event.key !== 'Tab' || !(field instanceof HTMLTextAreaElement)) return
+  const bounds = field.getBoundingClientRect()
+  if (bounds.height <= innerHeight && (bounds.top < 6 || bounds.bottom > innerHeight - 6)) {
+    field.scrollIntoView({block: 'center', inline: 'nearest', behavior: 'instant'})
+  }
+})
+</script>
+</html>

@@ -209,6 +209,280 @@ article h2{font-weight:400}
  body:has(#otherSave){padding-bottom:40vh}
  html:has(#otherSave){scroll-padding-bottom:40vh}
  @media print{#otherSave{display:none}}
+
+/* Collection finish · The Prop Cabinet */
+@media screen {
+/* App inks, body rhythm and optical alignment */
+body{
+ --soft:color-mix(in srgb,var(--ink) 72%,var(--paper));
+ --edge:color-mix(in srgb,var(--ink) 34%,var(--paper));
+ --hair:color-mix(in srgb,var(--ink) 19%,var(--paper));
+ --tray:var(--wash);--field:#fff;--field-ink:var(--ink);
+ --face:var(--card);--on:var(--ink);--on-ink:var(--paper);--ring:var(--accent);
+ --curve:var(--radius);--groove:var(--curve);
+ -webkit-tap-highlight-color:color-mix(in srgb,var(--accent) 16%,transparent);
+ --editor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 9l5-6h10l5 6-10 12L2 9Zm0 0h20M7 9l5-6 5 6-5 12-5-12Z' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E");
+ --copy:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 8h13v13H8zM4 16H3V3h13v1' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+main{padding-inline:max(clamp(14px,4.2vw,38px),env(safe-area-inset-left)) max(clamp(14px,4.2vw,38px),env(safe-area-inset-right));padding-bottom:max(30px,env(safe-area-inset-bottom))}
+body main header{row-gap:8px}
+body main header #k{font-size:clamp(.75rem,2.8vw,.81rem);line-height:1.36;letter-spacing:.087em;text-wrap:balance}
+body main header #lead{text-wrap:pretty;line-height:1.43}
+header h1,article h2{text-wrap:balance}
+article p{line-height:1.53;text-wrap:pretty}
+#changes:empty{display:none}
+#out{gap:18px}
+body main #out article{padding:clamp(16px,4.5vw,25px)}
+#out article>b{line-height:1.5;letter-spacing:.06em;text-wrap:balance}
+#out article h2{line-height:1.1;margin:.33em 0 .4em}
+#out article p:empty{display:none}
+#out article :last-child{margin-bottom:0}
+@media(max-width:899px){
+ body main header{padding-bottom:16px}
+ body main header .plate{margin-bottom:6px}
+ body main header h1{font-size:clamp(1.84rem,8.5vw,3.2rem)}
+}
+@media(min-width:900px){
+ body main:not(.skip){column-gap:clamp(22px,3vw,34px);row-gap:16px}
+ body main>header{padding-bottom:10px}
+ body main #out article{padding:clamp(19px,2.1vw,26px)}
+}
+/* Each disclosure is one continuous target, with an independent icon and value. */
+body main #controls{
+ margin:0;color:var(--ink);background:var(--tray);border:1px solid var(--hair);
+ padding:clamp(14px,1.45vw,18px);gap:13px 10px;border-radius:var(--groove)
+}
+body #controls label{color:var(--ink);font-weight:630;line-height:1.35}
+body #controls :is(input,select,textarea),#out textarea,footer input{
+ border:1px solid var(--edge);background-color:var(--field);color:var(--field-ink);
+ border-radius:var(--curve);margin-top:6px;font-size:1rem;line-height:1.32;
+ min-height:46px;box-shadow:inset 0 1px 2px #00000008
+}
+body main #controls :is(input:not([type=time],[type=date]),textarea){padding-inline:11px}
+body main #controls :is(input[type=time],input[type=date]){min-height:46px;text-align:left;line-height:1.25}
+body main #controls input::-webkit-date-and-time-value{text-align:left}
+body main #controls select{padding-left:10px;padding-right:32px}
+body main #controls input::placeholder,#out textarea::placeholder{color:color-mix(in srgb,var(--field-ink) 70%,var(--field));opacity:1}
+body main #controls .quick{gap:6px}
+body main #controls .quick button{font-size:.92rem;line-height:1.25;padding:8px 10px;min-height:44px}
+#controls #clearQuery,#controls #resetCost{text-decoration:underline;text-underline-offset:3px;border-color:transparent;background:none;color:var(--accent)}
+@media(max-width:899px){
+ body main #controls{gap:10px;padding:12px}
+ body main #controls:not(.expanded):not(:has(>label:not([hidden],.secondary),>.quick:not([hidden],.secondary))){
+  padding:0;background:transparent;border:0
+ }
+ body main #editView{
+  grid-template-columns:auto 1fr auto;column-gap:11px;row-gap:3px;align-items:center;
+  min-height:52px;font:680 1rem/1.26 system-ui;padding:11px 13px;
+  color:var(--editor-ink,var(--ink));background:var(--editor-bg,var(--face));
+  border:1px solid var(--edge);border-radius:var(--curve)
+ }
+ body main #editView span{grid-column:2;font-size:.875rem;line-height:1.36;opacity:.9}
+ body main #editView:before{content:"";width:21px;height:21px;grid-column:1;grid-row:1/3;background:currentColor;-webkit-mask:var(--editor) center/contain no-repeat;mask:var(--editor) center/contain no-repeat}
+ body main #editView:after{content:"";grid-column:3;grid-row:1/3;display:block;width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);margin-inline:1px 3px}
+ body main #editView[aria-expanded=true]{background:var(--on);color:var(--on-ink);border-color:transparent}
+ body main #editView[aria-expanded=true]:after{transform:translateY(2px) rotate(225deg)}
+ body main #controls:not(.expanded)~#jumpResults{display:none}
+ body main #controls.expanded~#jumpResults{display:block;border:none;color:var(--on-ink);background:var(--on);font-weight:700;margin:10px 0 0;border-radius:var(--curve)}
+}
+@media(max-width:349px){
+ body main #controls{padding:10px;column-gap:8px}
+ body main #editView{column-gap:8px;padding:10px}
+}
+/* Typography and target size remain stable when pressing or following. */
+body main button,body main summary,body main a{
+ font:600 .96rem/1.35 system-ui;letter-spacing:normal;min-height:46px;
+ padding:10px 13px;border-radius:var(--curve);border-color:var(--edge);
+ overflow-wrap:anywhere;text-wrap:pretty
+}
+body[class] main button{
+ background:var(--face);color:var(--ink);
+ transition:border-color .15s,box-shadow .15s,filter .1s
+}
+body main button[aria-pressed=true],body main #controls .quick button[aria-pressed=true],
+body main #out article nav button.selected{color:var(--on-ink);background:var(--on);border-color:transparent}
+body[class] main a{
+ display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;
+ background:transparent;color:var(--accent);margin:0 9px 0 0;
+ text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em;
+ padding:9px 2px;border:0
+}
+body main #out article nav{display:flex;align-items:center;gap:9px;border-top:1px solid var(--hair);padding-top:12px;margin-top:16px}
+body main #out article nav a{margin:0;font-size:.91rem}
+body main #out article nav button[data-action^="save:"]{flex:1 1 10.4rem;font-size:.91rem;padding:8px 10px;margin:0}
+body main #controls details summary,body main summary{
+ display:flex;align-items:center;gap:10px;padding:10px 2px;
+ color:var(--ink);background:none;border:0;list-style:none;text-align:left
+}
+body main summary::-webkit-details-marker{display:none}
+body main summary::before{
+ content:"";display:block;flex:0 0 7px;height:7px;border:solid currentColor;border-width:2px 2px 0 0;
+ transform:rotate(45deg);margin:0 3px 0 1px
+}
+body main details[open]>summary::before{transform:translateY(-2px) rotate(135deg)}
+body main details[open]>summary{color:var(--accent)}
+body main details:not([open]){margin-bottom:0}
+body main :is(button,a,summary):active{filter:brightness(.9)}
+@media(hover:hover){
+ body main :is(button,summary):not(:disabled):hover{box-shadow:inset 0 0 0 1.5px currentColor}
+ body main a:hover{text-decoration-thickness:2px}
+}
+body main #controls input:is([type=date],[type=time]):focus,
+body main :is(a,button,summary,input,select,textarea,[tabindex]):focus-visible,
+body main #controls :is(input,select,textarea,button,summary):focus-visible,body main #out :is(a,button,summary,textarea):focus-visible{
+ outline:3px solid var(--ring);outline-offset:3px;box-shadow:0 0 0 3px var(--paper)
+}
+body main button:disabled{cursor:default;opacity:.63}
+/* A record update may introduce long names, notes and identifiers. */
+body main #changes .changes{margin-bottom:12px;border-block:1px solid var(--hair)}
+body main #changes .change{
+ display:block;margin:0 0 9px;background:var(--tray);color:var(--ink);
+ border:1px solid var(--hair);border-radius:var(--groove);padding:13px 16px
+}
+body main #changes .change b{display:block;font-size:.8rem}
+body main #changes .change p{margin:6px 0;overflow-wrap:anywhere}
+body main #changes button{margin-bottom:13px}
+/* Snapshot, bookmarks, update and file actions */
+body main #notice{
+ display:grid;grid-template-columns:minmax(0,1fr) fit-content(46%);align-items:center;gap:4px 6px;
+ color:var(--soft);font:500 .82rem/1.45 system-ui;font-variant-numeric:tabular-nums;padding:5px 0
+}
+body main #notice>button[data-action=copy]{
+ display:inline-flex;align-items:center;justify-content:center;gap:6px;
+ margin-left:auto;background:transparent;color:var(--ink);font:620 .86rem/1.32 system-ui;
+ padding:8px 3px;border-color:transparent;min-height:44px
+}
+body main #notice>button[data-action=copy]:before{
+ content:"";display:inline-block;background:currentColor;width:16px;height:16px;
+ -webkit-mask:var(--copy) center/contain no-repeat;mask:var(--copy) center/contain no-repeat
+}
+body main #notice>div{display:grid;grid-column:1/-1;grid-template-columns:1fr 1fr;gap:6px;padding-bottom:9px}
+body main #notice>div button{min-height:44px;padding:7px 10px;font-size:.9rem}
+body main #notice>div button[data-action^="remove:"]{background:none;color:var(--soft);font-weight:530;border-color:var(--hair)}
+body main #notice>div button[data-action^="jump:"]{background:var(--tray);color:var(--ink)}
+body main footer{margin-top:28px;padding-top:8px;border-top:1px solid var(--hair)}
+body main footer details{max-width:66ch}
+body main footer summary{font-size:.95rem;color:var(--soft)}
+body main footer p{font-size:.95rem;line-height:1.55}
+body main footer label{display:block;font:600 .96rem/1.4 system-ui;margin:15px 0}
+body main footer input[type=file]{padding:6px;min-height:46px;font:500 1rem system-ui}
+body main footer input::file-selector-button{background:var(--on);color:var(--on-ink);border:0;border-radius:var(--curve);padding:10px;font:600 .9rem system-ui;cursor:pointer}
+body main footer button{margin:3px 6px 3px 0}
+body main footer details[open]{--soft:color-mix(in srgb,var(--ink) 86%,var(--tray));background:var(--tray);border:1px solid var(--hair);border-radius:var(--groove);padding:0 clamp(10px,2vw,20px) 15px}
+body main footer details[open]>summary{min-height:53px;border-bottom:1px solid var(--hair);margin-bottom:14px}
+body main footer #cache:empty{display:none}
+body main footer #source{border-inline-start:2px solid var(--accent);padding-left:11px;margin-block:15px}
+body main footer #source+p{font-size:.94rem;color:var(--soft);line-height:1.53}
+body main footer button#download{background:var(--on);color:var(--on-ink);border-color:transparent}
+body main footer #restore{background:transparent;color:var(--soft)}
+/* The version prompt can be inserted between the editor and Show results. */
+body main #controls+button:not(#jumpResults){
+ display:block;width:100%;margin-top:10px;background:var(--tray);color:var(--accent);
+ border-style:dashed;font-size:.95rem;text-underline-offset:3px;text-decoration:underline
+}
+body #otherSave{
+ box-shadow:0 -6px 22px #0002;border:1px solid var(--hair);border-top:3px solid var(--accent);
+ border-radius:12px 12px 0 0;background:var(--card);padding:13px 15px calc(12px + env(safe-area-inset-bottom))
+}
+body #otherSave button{background:var(--on);color:var(--on-ink);border:0;border-radius:var(--curve)}
+body #otherSave button:focus-visible{outline:3px solid var(--ring);outline-offset:3px}
+@media(min-width:900px){
+ body main #controls+button:not(#jumpResults){grid-column:2;margin:0}
+ body:is(.a12,.a9,.a0) main #controls+button:not(#jumpResults){grid-column:1/-1}
+ body main #notice{padding:0}
+ body main #notice>div{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){body main :is(a,button,summary){transition:none}}
+@media(max-width:899px){
+ body main #editView[aria-expanded=true]:after{content:""}
+ body main #controls:not(.expanded)>.secondary{display:none!important}
+}
+@media(min-width:900px) and (min-height:800px){
+ body:not(.a12,.a11,.a0,.a9) main #controls{position:sticky;top:20px}
+ body:not(.a12,.a11,.a0,.a9) main>footer{grid-column:2}
+}
+
+/* Native input chrome follows the dark artwork, including picker controls. */
+body{--field:#17172a;--field-ink:var(--ink);--edge:color-mix(in srgb,var(--ink) 39%,var(--paper));--ring:#ffde79}
+body main #controls :is(input,textarea,select),body main #out textarea,body main footer input{color-scheme:dark;border-color:var(--edge)}
+body main #controls select{
+ background-image:linear-gradient(45deg,transparent 50%,var(--field-ink) 50%),linear-gradient(135deg,var(--field-ink) 50%,transparent 50%);
+}
+body main #controls option{background:var(--field);color:var(--field-ink)}
+
+/* Dark walnut drawers with brass labels, cabinet tabs and maker stamps. */
+body.a9{
+ --paper:#231c1a;--card:#342724;--ink:#faedcf;--field:#211917;
+ --face:#3c2d28;--editor-bg:#3a2a24;--on:#e7ba78;--on-ink:#281e19;
+ --edge:#947052;--hair:#755d47;--tray:#2c211d;--curve:4px;--groove:5px;
+ --accent:#f5c780;--stamp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 9l5-6h10l5 6-10 12L2 9Zm0 0h20M7 9l5-6 5 6-5 12-5-12Z' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E")
+}
+body.a9 main header h1{font-size:clamp(1.97rem,7.6vw,3.8rem);letter-spacing:-.025em}
+body.a9 main header .plate{border:4px double #b58655}
+body.a9 main header #lead{max-width:42ch;line-height:1.46;color:#efdec9}
+body.a9 main #controls{border:0;padding:0;background:none}
+body.a9 main #editView{border-color:var(--edge)}
+body.a9 main #editView:before{color:#f2c479}
+body.a9 main #editView[aria-expanded=true]:before{color:currentColor}
+body.a9 main #controls .quick{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+body.a9 main #controls .quick button{padding:9px 3px;min-height:46px;font-size:.96rem}
+body.a9 main #controls #quick #clearQuery{grid-column:1/-1}
+body.a9 main #out aside{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr));
+ gap:5px;background:none;padding:8px 0;
+ border-block:3px double #9d774e
+}
+body.a9 main #out aside button{
+ border:none;background:#382922;min-height:44px;margin:0;padding:10px 6px;
+ color:var(--accent);font:600 .94rem/1.25 system-ui
+}
+body.a9 main #out aside [data-action=backtrack]{grid-column:1/-1;background:var(--on);color:var(--on-ink)}
+body.a9 main #out article{
+ border-color:#a98657;box-shadow:inset 0 0 0 4px var(--card),inset 0 0 0 5px #765739;
+ padding:clamp(19px,4vw,27px);border-radius:6px
+}
+body.a9 main #out article>b{
+ background:#e1bc82;color:#302018;padding:5px 10px;
+ font:720 .78rem/1.4 ui-monospace,monospace;letter-spacing:.084em;border-radius:2px
+}
+body.a9 main #out article h2{font:500 clamp(1.74rem,5.2vw,2.06rem)/1.12 Georgia,serif;margin:.39em 0 .34em;letter-spacing:-.029em}
+body.a9 main #out article>p{color:#f0e2ca}
+body.a9 main #out .credit{
+ padding:15px;background:var(--tray);border:1px solid #65503e;border-radius:4px;
+ color:var(--accent);margin:13px 0 9px;font-size:.91rem
+}
+body.a9 main #out .credit h3{
+ font:500 1.58rem/1.17 Georgia,serif;margin:5px 0 12px;color:var(--ink)
+}
+body.a9 main #out .credit>button{
+ display:flex;align-items:center;justify-content:center;gap:8px;border:none;min-height:48px;
+ background:var(--on);color:var(--on-ink);width:100%;font-weight:680
+}
+body.a9 main #out .credit>button:before{
+ content:"";display:block;background:currentColor;width:18px;height:18px;flex:none;
+ -webkit-mask:var(--stamp) center/contain no-repeat;mask:var(--stamp) center/contain no-repeat
+}
+body.a9 main #out .credit p{margin:10px 0 0;font-size:.92rem;color:#e3d3bf}
+body.a9 main #out article .credit details summary{font-size:.95rem}
+body.a9 main #out .credit details>button,body.a9 main #out article>button[data-action^="piece:"]{
+ text-align:left;font-weight:550;width:100%;margin:5px 0
+}
+body.a9 main #out article>a{font-size:.91rem}
+body.a9 main #out article nav{margin-top:6px}
+@media(max-width:450px){
+ body.a9 main #out aside{grid-template-columns:repeat(2,1fr)}
+ body.a9 main #out aside button:nth-child(odd):last-child:not([data-action=backtrack]~button),
+ body.a9 main #out aside [data-action=backtrack]~button:nth-child(even):last-child{grid-column:1/-1}
+ body.a9 main #out article .credit{padding:12px}
+}
+@media(min-width:900px){
+ body.a9 main #controls{grid-template-columns:1.42fr .75fr 1.42fr;gap:10px 18px}
+ body.a9 main #controls>label:has(#q){grid-column:1}
+ body.a9 main #controls>label:has(#kind){grid-column:2}
+ body.a9 main #controls #quick{grid-column:3;grid-row:1}
+ body.a9 main #out aside [data-action=backtrack]{grid-column:auto}
+}
+}
 </style><body class="a9"><main><header><svg class="plate" aria-hidden="true" viewBox="0 0 400 135" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="400" height="135" rx="0" fill="#2d2320"/><path d="M0 0L0 135" stroke="#4b372e" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M33 0L33 135" stroke="#4b372e" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M66 0L66 135" stroke="#4b372e" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M99 0L99 135" stroke="#4b372e" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M132 0L132 135" stroke="#4b372e" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M165 0L165 135" stroke="#4b372e" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M198 0L198 135" stroke="#4b372e" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M231 0L231 135" stroke="#4b372e" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M264 0L264 135" stroke="#4b372e" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M297 0L297 135" stroke="#4b372e" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M330 0L330 135" stroke="#4b372e" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M363 0L363 135" stroke="#4b372e" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M396 0L396 135" stroke="#4b372e" fill="none" stroke-linecap="round" stroke-width="1"/><path d="M429 0L429 135" stroke="#4b372e" fill="none" stroke-linecap="round" stroke-width="1"/><rect x="12" y="0" width="5" height="135" rx="0" fill="#966f49"/><rect x="119" y="0" width="5" height="135" rx="0" fill="#966f49"/><rect x="274" y="0" width="5" height="135" rx="0" fill="#966f49"/><rect x="388" y="0" width="5" height="135" rx="0" fill="#966f49"/><rect x="0" y="113" width="400" height="9" rx="0" fill="#af7e45"/><g transform="translate(24 110) rotate(0) scale(1)"><rect x="0" y="-60" width="13" height="62" rx="0" fill="#22786d"/><rect x="0" y="-9" width="13" height="3" rx="0" fill="#ffce65"/><rect x="0" y="-54" width="13" height="1" rx="0" fill="#ffce65"/></g><g transform="translate(38 110) rotate(0) scale(1)"><rect x="0" y="-75" width="13" height="77" rx="0" fill="#862d28"/><rect x="0" y="-9" width="13" height="3" rx="0" fill="#ffce65"/><rect x="0" y="-54" width="13" height="1" rx="0" fill="#ffce65"/></g><g transform="translate(52 110) rotate(0) scale(1)"><rect x="0" y="-90" width="13" height="92" rx="0" fill="#a3663c"/><rect x="0" y="-9" width="13" height="3" rx="0" fill="#ffce65"/><rect x="0" y="-54" width="13" height="1" rx="0" fill="#ffce65"/></g><g transform="translate(66 110) rotate(0) scale(1)"><rect x="0" y="-60" width="13" height="62" rx="0" fill="#22786d"/><rect x="0" y="-9" width="13" height="3" rx="0" fill="#ffce65"/><rect x="0" y="-54" width="13" height="1" rx="0" fill="#ffce65"/></g><g transform="translate(80 110) rotate(0) scale(1)"><rect x="0" y="-75" width="13" height="77" rx="0" fill="#862d28"/><rect x="0" y="-9" width="13" height="3" rx="0" fill="#ffce65"/><rect x="0" y="-54" width="13" height="1" rx="0" fill="#ffce65"/></g><g transform="translate(94 110) rotate(-8) scale(1)"><rect x="0" y="-90" width="13" height="92" rx="0" fill="#a3663c"/><rect x="0" y="-9" width="13" height="3" rx="0" fill="#ffce65"/><rect x="0" y="-54" width="13" height="1" rx="0" fill="#ffce65"/></g><g transform="translate(200 68) rotate(-42) scale(1)"><path d="M-6 26L-5 -50L0 -63L6 -50V26Z" fill="#e2ddc4" /><path d="M0 21V-62L6 -50V26Z" fill="#859da4" /><rect x="-2" y="26" width="5" height="27" rx="0" fill="#a06641"/><rect x="-18" y="24" width="36" height="6" rx="0" fill="#ffce65"/><circle cx="0" cy="55" r="5" fill="#ffce65"/></g><g transform="translate(200 68) rotate(42) scale(1)"><path d="M-6 26L-5 -50L0 -63L6 -50V26Z" fill="#e2ddc4" /><path d="M0 21V-62L6 -50V26Z" fill="#859da4" /><rect x="-2" y="26" width="5" height="27" rx="0" fill="#a06641"/><rect x="-18" y="24" width="36" height="6" rx="0" fill="#ffce65"/><circle cx="0" cy="55" r="5" fill="#ffce65"/></g><g transform="translate(332 66) rotate(0) scale(1)"><path d="M-30 -29Q0 -44 30 -29L26 15L0 39L-26 15Z" fill="#ffce65" /><path d="M-26 -26Q0 -39 26 -26L22 13L0 34L-22 13Z" fill="#22786d" /><path d="M0 -29L5 -4L18 0L5 5L0 25L-5 5L-18 0L-5 -4Z" fill="#fff1c8" /></g></svg><small id=k></small><h1>The Prop Cabinet</h1><p id=lead></p></header><section id=controls></section><button id=jumpResults>Show results ↓</button><div id=notice role=status>Loading local edition…</div><div id=changes></div><div id=out tabindex="-1"></div><footer><details><summary>Sources &amp; local data</summary><p id=cache></p><output id=updateResult role=status></output><button id=refresh>Check for an update</button><p>Compare the published snapshot with this browser’s copy. An update replaces imported records if they differ.</p><p id=source></p><p>Local edition · 20 Dec 2026. Check originals for changes. Imports replace this browser’s edition after validation. Use only records you have permission to use.</p><button id=download>Export records</button><label>Import JSON<input type=file accept=".json" id=upload></label><button id=undo hidden>Undo last update</button><button id=restore>Restore original records</button></details></footer></main><script>const cfg={"k": "Workshop / armoury", "lead": "Start with a sword, a suit or a robot rig. Trace a workshop credit across films and check what the person actually did.", "source": "W\u0113t\u0101 Workshop production portfolio, collectibles catalogue and making-of video. A returning maker does not make a replica screen-used.", "rows": [["Mulan \u00b7 sword", "Peter Lyon \u00b7 hand-crafted for the film. Watch the workshop process.", "https://www.youtube.com/watch?v=GXInMNRtkRw", "Production", "Peter Lyon", "Armoury", "https://www.wetaworkshop.com/projects/mulan"], ["Warcraft \u00b7 hero swords", "Peter Lyon \u00b7 aluminium weapons for lead performers.", "https://www.wetaworkshop.com/projects/warcraft", "Production", "Peter Lyon", "Armoury", ""], ["Master Swordsmith\u2019s Collection", "Peter Lyon \u00b7 collectible recreations.", "https://www.wetaworkshop.com/projects/master-swordsmiths-collection", "Replica", "Peter Lyon", "Armoury", ""], ["Thor \u00b7 Love and Thunder", "Master swordsmith in the production credits. No individual blade assigned here.", "https://www.wetaworkshop.com/projects/thor-love-and-thunder/credits", "Production", "Peter Lyon", "Armoury", ""], ["Ghost in the Shell \u00b7 robot rigs", "Supervised manufacturing and managed sequences with the animatronic rigs.", "https://www.wetaworkshop.com/projects/ghost-in-the-shell", "Production", "Rob Gillies", "Manufacture", "https://www.youtube.com/watch?v=Ej-hC4VaWLw"], ["Warcraft \u00b7 armour and weapons", "Supervised the crew making practical armour and weapons. See the separate swordsmith credit.", "https://www.wetaworkshop.com/projects/warcraft", "Production", "Rob Gillies", "Manufacture", ""], ["Ghost in the Shell \u00b7 thermoptic suit", "Co-led the suit team with Jason and Kim Docherty.", "https://www.wetaworkshop.com/projects/ghost-in-the-shell", "Production", "Flo Foxworthy", "Costume", "https://www.youtube.com/watch?v=Ej-hC4VaWLw"], ["The Wandering Earth \u00b7 soft costume", "Pattern cutting and assembly leadership with Alistair McDougall.", "https://www.wetaworkshop.com/projects/the-wandering-earth", "Production", "Flo Foxworthy", "Costume", ""], ["Pacific Rim Uprising \u00b7 suit pattern", "Worked with Lans Hansen on coverage across layers.", "https://www.wetaworkshop.com/projects/pacific-rim-uprising", "Production", "Flo Foxworthy", "Costume", ""]], "id": 9, "observed": "2026-12-20"};const $=id=>document.getElementById(id),esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),key='edition/'+document.title;
 const listingID=r=>Array.from(new TextEncoder().encode(r[2]),b=>b.toString(16).padStart(2,'0')).join('')
 let storageWarning='',state={},rows,view,summary='',error=''

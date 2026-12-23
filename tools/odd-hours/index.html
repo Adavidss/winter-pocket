@@ -55,7 +55,134 @@ header{border-bottom:4px double}
 .Odd .stop{border-left:2px dotted #9d5c4b;margin-left:.5rem;line-height:1.35}
  .Odd .stop:before{content:'';display:inline-block;margin-left:-1.1rem;margin-right:.56rem;width:9px;height:9px;background:#653145;border-radius:100%}
  .Odd article:first-of-type{border-width:3px}.Odd article mark{font-weight:bold}
- .Odd #form{padding:.65rem}.Odd #form label{display:block}.Odd #form label select{margin-bottom:0}.Odd article mark{font-size:.9rem}.Odd article{margin-top:0}.Odd #out>p{font-size:.92rem}.Odd #out>small{display:block}#form select,#form input{min-height:46px}#form label{line-height:1.3}#out a{min-height:44px}#out article small{line-height:1.46}#out button[aria-pressed=true]{outline-offset:2px}</style><body class=Odd><main><header><div><small>Edinburgh / Saturday field guide</small><h1>Odd Hours</h1></div><svg class="scene" aria-hidden="true" viewBox="0 0 320 128"><circle cx="175" cy="70" r="57" fill="#ffc97e"/><path d="M18 120L52 81H75V38H92L98 22L104 38H122V64H132V28H150V58H166V47H182V82L235 110Z" fill="#463353" stroke="none" stroke-width="1"/><rect x="79" y="68" width="4" height="10" fill="#ffedc2" rx="0"/><rect x="93" y="68" width="4" height="10" fill="#ffedc2" rx="0"/><rect x="107" y="68" width="4" height="10" fill="#ffedc2" rx="0"/><rect x="121" y="68" width="4" height="10" fill="#ffedc2" rx="0"/><rect x="135" y="68" width="4" height="10" fill="#ffedc2" rx="0"/><rect x="149" y="68" width="4" height="10" fill="#ffedc2" rx="0"/><rect x="163" y="68" width="4" height="10" fill="#ffedc2" rx="0"/><g transform="translate(243 64) rotate(0)"><circle cx="0" cy="0" r="54" fill="#683c4d"/><circle cx="0" cy="0" r="48" fill="#ffedc2"/><g transform="translate(0 0) rotate(0)"><rect x="-1" y="-43" width="2" height="8" fill="#54384c" rx="0"/></g><g transform="translate(0 0) rotate(30)"><rect x="-1" y="-43" width="2" height="8" fill="#54384c" rx="0"/></g><g transform="translate(0 0) rotate(60)"><rect x="-1" y="-43" width="2" height="8" fill="#54384c" rx="0"/></g><g transform="translate(0 0) rotate(90)"><rect x="-1" y="-43" width="2" height="8" fill="#54384c" rx="0"/></g><g transform="translate(0 0) rotate(120)"><rect x="-1" y="-43" width="2" height="8" fill="#54384c" rx="0"/></g><g transform="translate(0 0) rotate(150)"><rect x="-1" y="-43" width="2" height="8" fill="#54384c" rx="0"/></g><g transform="translate(0 0) rotate(180)"><rect x="-1" y="-43" width="2" height="8" fill="#54384c" rx="0"/></g><g transform="translate(0 0) rotate(210)"><rect x="-1" y="-43" width="2" height="8" fill="#54384c" rx="0"/></g><g transform="translate(0 0) rotate(240)"><rect x="-1" y="-43" width="2" height="8" fill="#54384c" rx="0"/></g><g transform="translate(0 0) rotate(270)"><rect x="-1" y="-43" width="2" height="8" fill="#54384c" rx="0"/></g><g transform="translate(0 0) rotate(300)"><rect x="-1" y="-43" width="2" height="8" fill="#54384c" rx="0"/></g><g transform="translate(0 0) rotate(330)"><rect x="-1" y="-43" width="2" height="8" fill="#54384c" rx="0"/></g><path d="M0 -25V0L24 10" fill="none" stroke="#442349" stroke-width="4"/><circle cx="0" cy="0" r="5" fill="#f55837"/></g></svg></header>
+ .Odd #form{padding:.65rem}.Odd #form label{display:block}.Odd #form label select{margin-bottom:0}.Odd article mark{font-size:.9rem}.Odd article{margin-top:0}.Odd #out>p{font-size:.92rem}.Odd #out>small{display:block}#form select,#form input{min-height:46px}#form label{line-height:1.3}#out a{min-height:44px}#out article small{line-height:1.46}#out button[aria-pressed=true]{outline-offset:2px}</style>
+<style id="finish">
+@media screen {
+/* Keep field labels at phone text size and targets at least one thumb wide. */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-block:24px}
+body{font-variant-numeric:tabular-nums}
+header small{display:block;line-height:1.4;letter-spacing:.08em;text-wrap:balance}
+header h1{line-height:1.03;overflow-wrap:normal}
+button,summary,a,select{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button,select,input,textarea,summary,a{scroll-margin-block:6px}
+button{min-height:44px;line-height:1.23;text-wrap:balance;transition:filter .13s,background-color .13s,border-color .13s,color .13s,box-shadow .13s}
+button:not(:disabled):active{filter:brightness(.91)}
+label{line-height:1.3}
+input:not([type=range]),textarea,select{font-size:max(1rem,16px);line-height:1.3;transition:border-color .14s,box-shadow .14s}
+textarea{line-height:1.48;resize:vertical}
+input[type=date],input[type=time]{text-align:left}
+input::-webkit-date-and-time-value{text-align:left}
+input::placeholder,textarea::placeholder{color:inherit;opacity:.72}
+a{text-decoration-thickness:.08em;text-underline-offset:.22em}
+details>summary{position:relative;display:flex;align-items:center;min-height:46px;line-height:1.4;padding:.7rem 1.8rem .7rem 0;font-size:.83rem;letter-spacing:.018em;list-style:none}
+summary::-webkit-details-marker{display:none}
+details>summary:after{content:"";position:absolute;right:.47rem;top:calc(50% - 6px);border:solid currentColor;border-width:0 2px 2px 0;width:9px;height:9px;transform:rotate(45deg)}
+details[open]>summary:after{transform:rotate(225deg);top:calc(50% - 3px)}
+details+details{margin-top:0}
+details[open]+details{margin-top:.7rem}
+body :focus-visible,body input:is([type=date],[type=time]):focus-within{outline:3px solid var(--ring)!important;outline-offset:2px!important}
+@media(hover:hover){
+  summary:hover{text-decoration:underline;text-underline-offset:.22em}
+  a:hover{text-decoration-thickness:.14em}
+  input:hover,select:hover,textarea:hover{border-color:currentColor}
+  button:not(:disabled):hover{box-shadow:inset 0 0 0 1px currentColor}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+@media(forced-colors:active){body :focus-visible{outline-color:Highlight!important}button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-4px}}
+/* Let large text move the illustration below the title. */
+header{container:heading / inline-size}
+@container heading (max-width:15rem){
+ header>div:first-child,header>.scene,#canopy{grid-column:1/-1}
+ header>.scene,#canopy{max-width:62%;justify-self:end}
+ body header>div>h1{font-size:clamp(1.2rem,13cqi,2rem);overflow-wrap:break-word}
+}
+
+main:not(#app){padding:clamp(14px,4vw,42px)}
+header{padding:clamp(10px,1.2vw,20px) 0;margin-bottom:0}
+header h1{margin:.35rem 0 0}
+#status{line-height:1.4;font-size:.82rem;padding:12px 0}
+#form label{margin:0;font:600 .875rem/1.32 system-ui;letter-spacing:0}
+#form :is(input,select,textarea){margin:5px 0 0;line-height:1.3}
+#form select{padding-left:.65rem;padding-right:1.68rem}
+#form input{padding:.58rem .65rem}
+#form textarea{line-height:1.5}
+button{min-height:46px}
+footer{padding-top:1rem;font-size:.855rem;line-height:1.48}
+@media(min-width:761px){header{grid-template-columns:minmax(0,1fr) min(39%,300px)}}
+@media(max-width:760px){header{padding:8px 0 12px}header small{font-size:.74rem}}
+#out #note:not(:empty){font-weight:620;font-size:.92rem;line-height:1.42;margin-block:10px}
+#out a,footer a{font-size:.905rem;padding:.65rem .24rem .65rem 0}
+footer summary{font:630 .93rem/1.3 system-ui;letter-spacing:0}
+footer summary:after{right:.4rem}
+footer details{margin:0;border-top:0}
+footer{padding:0;margin-top:24px}
+@media(min-width:761px){main:not(#app){max-width:1140px}}
+body #form select{background-image:linear-gradient(45deg,transparent 48%,currentColor 50% 74%,transparent 76%),linear-gradient(135deg,transparent 26%,currentColor 28% 52%,transparent 54%);background-position:calc(100% - 16px) 50%,calc(100% - 10px) 50%;background-size:6px 6px}
+main #form{container:options / inline-size}
+@container options (max-width:14.2rem){
+ body[class] main #form label:nth-child(n){display:block;grid-column:1/-1}
+ body[class] main #form label :is(select,input){margin-top:5px;padding-inline-start:8px}
+ body[class] main #form label select{padding-inline-end:25px}
+}
+
+/* Odd Hours • railway timetables and the Edinburgh afternoon */
+body.Odd{--ring:#235e58;--fg:#462041;--plum:#502944;--soft:#c89b71;--rule:#a96e58;--paper:#fff7e2;background-color:#fff1d8}
+.Odd header small{color:#733a45}
+.Odd header h1{font-family:Georgia,serif;letter-spacing:-.045em;line-height:1.06}
+.Odd #status{color:#704350}
+.Odd #form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;gap:13px;padding:clamp(13px,1.9vw,21px);border-radius:8px;border:1px solid #d7ac84;background:#f5dfbd;box-shadow:inset 0 0 0 4px #fbe9cf;margin:0 0 20px}
+.Odd #form label{font-weight:645;letter-spacing:.003em;font-size:.9rem}
+.Odd #form :is(input,select){background-color:#fff9eb;color:#462041;border:1px solid #997269;border-radius:5px;min-height:46px;font-variant-numeric:tabular-nums;font-weight:500}
+.Odd #form input[type=time]{font-weight:670;color:var(--plum);letter-spacing:.01em}
+.Odd #out>small{letter-spacing:.06em;font-size:.78rem;line-height:1.45;color:#7a4147}
+.Odd #out>p{line-height:1.5;font-size:.97rem;margin:.42rem 0 .72rem;color:#603741}
+.Odd #out>h2{font-size:1.7rem;margin:.55rem 0 0}
+.Odd #out article{background:var(--paper);border:1px solid #af775f;border-radius:22px 22px 4px 4px;box-shadow:inset 0 0 0 4px var(--paper),inset 0 0 0 5px #d59d7e8c,0 3px 0 #ebcca2;padding:clamp(20px,2.1vw,26px);margin:5px 0 16px}
+.Odd #out article:first-of-type{border:2px solid #784151;box-shadow:inset 0 0 0 4px var(--paper),inset 0 0 0 5px #bc775e,0 3px 0 #ebcca2}
+.Odd #out article mark{display:inline-flex;align-items:center;justify-content:center;min-height:30px;padding:.35rem .66rem;background:#f3ddbf;color:#5d2d40;border-radius:4px;font-size:.88rem;font-weight:680;line-height:1.28}
+.Odd #out article:first-of-type mark{color:#fff7de;background:var(--plum)}
+.Odd #out article h2{font-size:clamp(1.78rem,3.35vw,2.25rem);font-family:Georgia,serif;letter-spacing:-.04em;margin:.8rem 0 .67rem}
+.Odd #out article>p{font-size:.98rem;line-height:1.48}
+.Odd #out article>p:has(.stop){padding:.72rem .62rem .72rem .8rem;margin:1rem 0 .52rem;background:#f8e8c9;border-radius:6px}
+.Odd #out article .stop{position:relative;padding:.35rem 0 .35rem 1rem;margin:0 0 0 5px;background:none;border:0;font-size:.965rem;line-height:1.4;color:#4e2a3e}
+.Odd #out article .stop:before{position:absolute;left:-5px;top:calc(.35rem + .7em - 5px);width:10px;height:10px;background:#f8e8c9;border:2px solid #883f48;margin:0;z-index:1}
+.Odd #out article .stop:after{content:"";position:absolute;left:-1px;top:0;bottom:0;border-left:2px dotted #99594f}
+.Odd #out article .stop:first-child:after{top:calc(.35rem + .7em)}
+.Odd #out article .stop:last-child:after{bottom:50%}
+.Odd #out article .stop:is(:first-child,:last-child){font-weight:680}
+.Odd #out article .stop:is(:first-child,:last-child):before{background:#883f48}
+.Odd #out article a{display:inline-flex;align-items:center;color:#742d39;margin:0 7px 0 0;padding:.67rem 2px .67rem 0;font-size:.91rem;font-weight:620}
+.Odd #out button{background:#512642;color:var(--paper);border-radius:8px;min-height:48px;padding:.69rem 1.35rem;font-size:1rem;font-weight:700;margin:.28rem 0 .75rem;width:100%;box-shadow:0 2px 0 #331c2b}
+.Odd #out #earlier{background:#ffb682;color:#46243b;box-shadow:0 2px 0 #a56947}
+@media(min-width:650px){.Odd #form{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 16px}.Odd #out button{max-width:310px}}
+@media(min-width:820px){
+ .Odd #out{gap:0 20px;align-items:start}
+ .Odd #out article{align-self:stretch}
+ .Odd #out article h2{min-height:2.2em;display:flex;align-items:flex-end;text-wrap:balance}
+}
+@media(max-width:415px){
+ .Odd #form{padding:13px;gap:11px}
+ .Odd #form label{font-size:.855rem}
+ .Odd #form :is(input,select){padding-left:.55rem}
+ .Odd #form input{padding-right:.42rem}
+ .Odd #out>small{font-size:.73rem}
+ .Odd #out article a{margin-right:4px}
+}
+@media(max-width:355px){
+ .Odd #form{padding:12px;gap:10px}
+ .Odd #form :is(input,select){padding-left:.36rem}
+ .Odd #form input{padding-right:.38rem}
+ .Odd #form label{font-size:.825rem}
+ .Odd #out article{padding:17px}
+ .Odd #out article mark{font-size:.82rem}
+}
+@media(hover:hover){.Odd #out button:hover{background:#693a59;color:white}}
+@media(min-width:1060px){.Odd #out article h2{min-height:0}}
+
+}
+</style>
+<body class=Odd><main><header><div><small>Edinburgh / Saturday field guide</small><h1>Odd Hours</h1></div><svg class="scene" aria-hidden="true" viewBox="0 0 320 128"><circle cx="175" cy="70" r="57" fill="#ffc97e"/><path d="M18 120L52 81H75V38H92L98 22L104 38H122V64H132V28H150V58H166V47H182V82L235 110Z" fill="#463353" stroke="none" stroke-width="1"/><rect x="79" y="68" width="4" height="10" fill="#ffedc2" rx="0"/><rect x="93" y="68" width="4" height="10" fill="#ffedc2" rx="0"/><rect x="107" y="68" width="4" height="10" fill="#ffedc2" rx="0"/><rect x="121" y="68" width="4" height="10" fill="#ffedc2" rx="0"/><rect x="135" y="68" width="4" height="10" fill="#ffedc2" rx="0"/><rect x="149" y="68" width="4" height="10" fill="#ffedc2" rx="0"/><rect x="163" y="68" width="4" height="10" fill="#ffedc2" rx="0"/><g transform="translate(243 64) rotate(0)"><circle cx="0" cy="0" r="54" fill="#683c4d"/><circle cx="0" cy="0" r="48" fill="#ffedc2"/><g transform="translate(0 0) rotate(0)"><rect x="-1" y="-43" width="2" height="8" fill="#54384c" rx="0"/></g><g transform="translate(0 0) rotate(30)"><rect x="-1" y="-43" width="2" height="8" fill="#54384c" rx="0"/></g><g transform="translate(0 0) rotate(60)"><rect x="-1" y="-43" width="2" height="8" fill="#54384c" rx="0"/></g><g transform="translate(0 0) rotate(90)"><rect x="-1" y="-43" width="2" height="8" fill="#54384c" rx="0"/></g><g transform="translate(0 0) rotate(120)"><rect x="-1" y="-43" width="2" height="8" fill="#54384c" rx="0"/></g><g transform="translate(0 0) rotate(150)"><rect x="-1" y="-43" width="2" height="8" fill="#54384c" rx="0"/></g><g transform="translate(0 0) rotate(180)"><rect x="-1" y="-43" width="2" height="8" fill="#54384c" rx="0"/></g><g transform="translate(0 0) rotate(210)"><rect x="-1" y="-43" width="2" height="8" fill="#54384c" rx="0"/></g><g transform="translate(0 0) rotate(240)"><rect x="-1" y="-43" width="2" height="8" fill="#54384c" rx="0"/></g><g transform="translate(0 0) rotate(270)"><rect x="-1" y="-43" width="2" height="8" fill="#54384c" rx="0"/></g><g transform="translate(0 0) rotate(300)"><rect x="-1" y="-43" width="2" height="8" fill="#54384c" rx="0"/></g><g transform="translate(0 0) rotate(330)"><rect x="-1" y="-43" width="2" height="8" fill="#54384c" rx="0"/></g><path d="M0 -25V0L24 10" fill="none" stroke="#442349" stroke-width="4"/><circle cx="0" cy="0" r="5" fill="#f55837"/></g></svg></header>
 <div id="status" role=status>Reading the collection…</div><section id="form"></section><section id="out" aria-live="polite"></section><footer></footer></main>
 <script>const app="Odd";
 const fallback={"date": "2026-12-21", "links": [["Gate times", "https://www.edinburghcastle.scot/plan-your-visit/opening-times/"], ["Time signal", "https://www.edinburghcastle.scot/see-and-do/highlights/one-oclock-gun/"], ["Tickets", "https://www.edinburghcastle.scot/plan-your-visit/tickets/"], ["Admission", "https://www.nms.ac.uk/national-museum-of-scotland"], ["Clock schedule", "https://www.nms.ac.uk/national-museum-of-scotland/plan-your-visit/accessibility"], ["Grand Gallery", "https://www.nms.ac.uk/national-museum-of-scotland/see-and-do/explore-the-galleries/grand-gallery"]], "rows": [["Edinburgh Castle", 25, 23.5, 120, [780]], ["National Museum of Scotland", 18, 0, 60, [660, 720, 780, 840, 900, 960]]]};const $=q=>document.querySelector(q),form=$('#form'),out=$('#out'),statusBox=$('#status'),key='local-'+app
