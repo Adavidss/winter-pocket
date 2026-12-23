@@ -100,7 +100,7 @@ summary{min-height:36px;padding:8px 0}
 <div id=trip class=row><label>A · From Raleigh<select id=from></select></label><button id=swap aria-label="Reverse trip">⇄</button><label>B · To<select id=to></select></label></div></header>
 <div id=map><canvas role=img aria-label="Raleigh roads and selected driving route"></canvas></div>
 <div class="row key"><span id=direct>Loading drive…</span><span id=via></span><a style="color:inherit" href="https://www.openstreetmap.org/copyright">© OSM</a></div><div id=dock></div></section>
-<aside><div id=error role=status></div><article>
+<aside><div id=saveStatus role=status></div><div id=error role=status></div><article>
 <div id=slider><div class=row><b>Max extra driving</b><output id=budget for=limit></output></div>
 <input id=limit aria-label="Extra seconds" type=range min=0 max=900 step=1></div>
 <div class=row><button id=minus aria-label="Subtract one second">−1s</button><button id=forty>40 sec</button><button id=five>5 min</button><button id=plus aria-label="Add one second">+1s</button></div>

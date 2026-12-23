@@ -1,8 +1,32 @@
 'use strict'
+// Keep the unreadable original intact. Read and write one scoped slot
+// throughout this visit, including conflict checks and explicit removal.
+function selectSaveSlot(primary,valid){
+ for(let n=0;n<4;n++){
+  const name=n?primary+'.recovered'+(n===1?'':n):primary
+  let raw
+  try{raw=localStorage.getItem(name)}catch{return primary}
+  if(raw!==null){
+   try{if(!valid(JSON.parse(raw)))continue}catch{continue}
+  }
+  if(n){
+   const note=document.createElement('p')
+   note.setAttribute('role','status')
+   note.style.cssText='margin:0;padding:5px 12px;font-size:14px;line-height:1.3;text-align:center'
+   note.textContent='Unreadable save preserved. Using a separate save.'
+   document.querySelector('header').after(note)
+  }
+  return name
+ }
+ // Four damaged versions are unusual. Stop rather than overwriting one.
+ return null
+}
+const saveSlot=selectSaveSlot('sail3',v=>v&&Array.isArray(v.waters)&&v.waters.length&&Number.isInteger(v.index)&&v.waters[v.index]&&v.waters.every(w=>Array.isArray(w)&&typeof w[0]==='string'&&Number.isFinite(w[1])&&Number.isFinite(w[2]))&&Array.isArray(v.limits))
 let lastRead
 function storeChoice(value){
+ if(!saveSlot)throw Error('No safe save slot')
  const encoded=JSON.stringify(value)
- const current=localStorage.getItem('sail3')
+ const current=(saveSlot?localStorage.getItem(saveSlot):null)
  if(current!==lastRead&&current!==encoded){
   canStore=false
   const message=$('persistence')
@@ -14,7 +38,7 @@ function storeChoice(value){
   message.append(reload)
   return
  }
- localStorage.setItem('sail3',encoded)
+ localStorage.setItem(saveSlot,encoded)
  lastRead=encoded
 }
 
@@ -37,14 +61,14 @@ function groups(rows,limits){
 const defaults={index:2,waters:[
  ['Newport · Brenton Point',41.43167,-71.37667],['Block Island Sound',41.25,-71.48],['Faxaflói · Iceland',64.21,-22.12]
 ],limits:[20,20],times:{}}
-let state={...defaults}, canStore=true
+let state={...defaults,waters:defaults.waters.slice()}, canStore=true
 const pair=x=>Array.isArray(x)&&x.length===2&&x.every(n=>Number.isFinite(n)&&n>=0&&n<=150)
 function storageWarning(message){
  canStore=false
  $('persistence').textContent=message
 }
 try{
- const old=JSON.parse((lastRead=localStorage.getItem('sail3')))
+ const old=JSON.parse((lastRead=(saveSlot?localStorage.getItem(saveSlot):null)))
  if(old!=null){
   if(!old.waters?.length||!old.waters.every(([name,a,b])=>typeof name==='string'&&Number.isFinite(a)&&Math.abs(a)<=90&&Number.isFinite(b)&&Math.abs(b)<=180)||
    !Number.isInteger(old.index)||!old.waters[old.index]||!pair(old.limits)||old.pin&&!pair(old.pin)||
@@ -60,9 +84,31 @@ function save(){
  catch{storageWarning('Storage unavailable. Changes only last in this tab.')}
 }
 const point=()=>state.waters[state.index].slice(1).join(',')
+const forgetWater=document.createElement('button')
+forgetWater.id='forgetWater'
+forgetWater.type='button'
+forgetWater.textContent='Remove this location'
+forgetWater.hidden=true
+$('places').after(forgetWater)
+function removalState(){
+ const water=state.waters[state.index]
+ forgetWater.hidden=state.waters.length<=1||defaults.waters.some(w=>w[1]===water[1]&&w[2]===water[2])
+ if(!forgetWater.hidden)forgetWater.setAttribute('aria-label','Remove '+water[0]+' from saved waters')
+}
+forgetWater.onclick=()=>{
+ if(forgetWater.hidden)return
+ const [name,lat,lon]=state.waters[state.index]
+ if(!confirm('Remove '+name+' ('+lat+', '+lon+') from saved waters?'))return
+ delete state.times[point()]
+ state.waters.splice(state.index,1)
+ state.index=Math.min(state.index,state.waters.length-1)
+ options()
+ $('water').focus()
+ $('water').onchange()
+}
 function options(){
  $('water').replaceChildren(...state.waters.map(([name],i)=>new Option(name,i)))
- $('water').value=state.index
+ $('water').value=state.index;removalState()
 }
 function report(msg,warn=false){
  $('status').textContent=msg;$('status').className=warn?'warn':''
@@ -127,7 +173,7 @@ async function refresh(force=false){
 }
 $('water').onchange=()=>{
  originalTime=null
- state.index=+$('water').value;save()
+ state.index=+$('water').value;removalState();save()
  data=null;historyStack=[];$('view').hidden=true;$('scroll').scrollLeft=0
  render();refresh()
 }

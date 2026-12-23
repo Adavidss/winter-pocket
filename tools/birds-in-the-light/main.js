@@ -1,8 +1,32 @@
 'use strict'
+// Keep the unreadable original intact. Read and write one scoped slot
+// throughout this visit, including conflict checks and explicit removal.
+function selectSaveSlot(primary,valid){
+ for(let n=0;n<4;n++){
+  const name=n?primary+'.recovered'+(n===1?'':n):primary
+  let raw
+  try{raw=localStorage.getItem(name)}catch{return primary}
+  if(raw!==null){
+   try{if(!valid(JSON.parse(raw)))continue}catch{continue}
+  }
+  if(n){
+   const note=document.createElement('p')
+   note.setAttribute('role','status')
+   note.style.cssText='margin:0;padding:5px 12px;font-size:14px;line-height:1.3;text-align:center'
+   note.textContent='Unreadable save preserved. Using a separate save.'
+   document.querySelector('header').after(note)
+  }
+  return name
+ }
+ // Four damaged versions are unusual. Stop rather than overwriting one.
+ return null
+}
+const saveSlot=selectSaveSlot('birds.v1',v=>v&&Number.isInteger(v.bird)&&typeof v.place==='string'&&Number.isInteger(v.hour))
 let lastRead
 function storeChoice(value){
+ if(!saveSlot)throw Error('No safe save slot')
  const encoded=JSON.stringify(value)
- const current=localStorage.getItem('birds.v1')
+ const current=(saveSlot?localStorage.getItem(saveSlot):null)
  if(current!==lastRead&&current!==encoded){
   canStore=false
   const message=$('storage')
@@ -14,7 +38,7 @@ function storeChoice(value){
   message.append(reload)
   return
  }
- localStorage.setItem('birds.v1',encoded)
+ localStorage.setItem(saveSlot,encoded)
  lastRead=encoded
 }
 
@@ -27,7 +51,7 @@ const stamp=t=>new Date(t*1000).toLocaleString('en-US',{...et,dateStyle:'medium'
 const initial=()=>({bird:9083,place:'Chapel Hill',day:today(),hour:12,month:null})
 let s=initial(),historyStack=[],generation=0,data,active,drag
 let canStore=true,checking=false
-try{s={...s,...JSON.parse((lastRead=localStorage.getItem('birds.v1')))}}catch{
+try{s={...s,...JSON.parse((lastRead=(saveSlot?localStorage.getItem(saveSlot):null)))}}catch{
  canStore=false;$('storage').textContent='Unable to read saved choices. Changes stay in this tab.'
 }
 if(!Number.isInteger(s.month)||s.month<0||s.month>11)s.month=null
@@ -246,7 +270,7 @@ function light(){
   const days=Array.from({length:3},(_,i)=>new Date(Date.parse(today())+86400000*i).toISOString().slice(0,10))
   $('day').disabled=days.length===1
   if(!days.includes(s.day))s.day=days[0]
-  $('day').replaceChildren(...days.map(day=>new Option(new Date(day+'T12:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric'})+(day===today()?' · Today':''),day,false,day===s.day)))
+  $('day').replaceChildren(...days.map(day=>new Option(new Date(day+'T12:00Z').toLocaleDateString('en-US',{...et,month:'short',day:'numeric'})+(day===today()?' · Today':''),day,false,day===s.day)))
   const forecast=fresh&&w.value?.[s.day],h=s.hour,clock=String(h).padStart(2,'0')+':00'
   const a=angles(),skipped=a[h]===null,lit=!skipped&&(forecast?clock>=forecast.rise&&clock<forecast.set:a[h]>=-.833)
   $('hour').value=h
@@ -313,7 +337,7 @@ $('retry').onclick=load
 window.addEventListener('online',load)
 function checkAge(){
   if(!data||s.place!==active)return
-  if(!checking&&(expired(data.weather,3600)||s.day<today())){
+  if(!checking&&(expired(data.weather,3600)||$('day').options[0]?.value!==today())){
     light()
     if(!document.hidden)load()
   }

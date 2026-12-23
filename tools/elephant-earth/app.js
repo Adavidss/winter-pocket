@@ -4,12 +4,13 @@
 const notebook=(()=>{
  const seen=new Map()
  let prompt
- function getItem(k){
+ function getItem(k){if(!k)return null
    const raw=localStorage.getItem(k)
    if(!seen.has(k))seen.set(k,raw)
    return raw
  }
  function write(k,value){
+   if(!k)throw Error('No safe save slot')
    const now=localStorage.getItem(k)
    if(now!==value&&seen.has(k)&&now!==seen.get(k)){
      if(!prompt){
@@ -19,6 +20,17 @@ const notebook=(()=>{
        prompt.innerHTML='<h2 id="conflictTitle">Another window saved changes</h2><p>This window still has your version. New edits here won’t replace the other copy. Keep this window open to copy your edits or reload to open the newer save.</p><form method="dialog"><button>Keep this view</button> <button type="button">Reload newer save</button></form>'
        document.body.append(prompt)
        prompt.querySelector('button[type=button]').onclick=()=>location.reload()
+       const retry=document.createElement('button')
+       retry.type='button'
+       retry.textContent='Temporary view · Reload newer save…'
+       retry.hidden=true
+       retry.style.cssText='display:none;max-width:100%;white-space:normal;min-height:42px;line-height:1.3'
+       retry.onclick=()=>{if(!prompt.open)prompt.showModal()}
+       prompt.onclose=()=>{
+         retry.hidden=false
+         retry.style.removeProperty('display')
+       }
+       document.querySelector('header').after(retry)
        prompt.showModal()
      }
      throw new Error('Save changed in another window')
@@ -31,11 +43,34 @@ const notebook=(()=>{
  }
  return {getItem,setItem:(k,v)=>write(k,String(v)),removeItem:k=>write(k,null)}
 })()
+// Keep the unreadable original intact. Read and write one scoped slot
+// throughout this visit, including conflict checks and explicit removal.
+function selectSaveSlot(primary,valid){
+ for(let n=0;n<4;n++){
+  const name=n?primary+'.recovered'+(n===1?'':n):primary
+  let raw
+  try{raw=notebook.getItem(name)}catch{return primary}
+  if(raw!==null){
+   try{if(!valid(JSON.parse(raw)))continue}catch{continue}
+  }
+  if(n){
+   const note=document.createElement('p')
+   note.setAttribute('role','status')
+   note.style.cssText='margin:0;padding:5px 12px;font-size:14px;line-height:1.3;text-align:center'
+   note.textContent='Unreadable save preserved. Using a separate save.'
+   document.querySelector('header').after(note)
+  }
+  return name
+ }
+ // Four damaged versions are unusual. Stop rather than overwriting one.
+ return null
+}
+const saveSlot=selectSaveSlot('earth:view:1',v=>v&&typeof v.s==='string'&&typeof v.c==='string'&&['1990','2000','2010'].includes(v.y))
 
 const $=s=>document.getElementById(s)
 const fmt=n=>n.toLocaleString('en-US')
 const defaults={s:'2435350',y:'2010',c:'ZA',off:null}
-const key='earth:view:1'
+const key=saveSlot
 const colors=['#fff','#d8d88b','#9abd78','#4c9673','#226a60','#0c403c']
 const names={'2435350':'Savanna','2435349':'Forest','5219461':'Asian'}
 const make=(parent,tag,text='')=>{

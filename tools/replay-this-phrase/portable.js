@@ -9,15 +9,19 @@ async function handle(path,q,body){
 const lib=state.lib??=await read('library.json')
 if(path==='/library')return lib
 if(!body.sub||!Object.values(lib).some(x=>x.items.some(e=>e.sub===body.sub)))throw Error()
-const text=await (await net(body.sub,{signal:AbortSignal.timeout(10000)})).text()
+const response=await net(body.sub,{signal:AbortSignal.timeout(10000)})
+if(!response.ok)throw Error()
+const text=await response.text()
 const sec=s=>s.replace(',','.').split(':').reduce((a,x)=>60*a+Number(x),0)
 const cues=[]
 for(const block of text.replaceAll('\r','').split(/\n\s*\n/)){
  const m=block.match(/([\d:.,]+) --> ([\d:.,]+).*\n([\s\S]+)/)
- if(m&&sec(m[2])>sec(m[1]))cues.push([sec(m[1]),sec(m[2]),m[3].replace(/<[^>]*>/g,'').trim()])
+ if(!m)continue
+ const start=sec(m[1]),end=sec(m[2]),words=m[3].replace(/<[^>]*>/g,'').trim()
+ if(start>=0&&Number.isFinite(end)&&end>start&&words)cues.push([start,end,words])
 }
 if(!cues.length)throw Error()
-return cues
+return cues.sort((a,b)=>a[0]-b[0])
 
 }
 window.fetch=async(url,opt)=>{

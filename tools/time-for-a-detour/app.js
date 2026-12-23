@@ -58,11 +58,16 @@ function openSession(){
  }
  if(raw===null){notice('Storage blocked. Changes last for this visit.');return [key,fallback]}
  try{
-   const v=JSON.parse(notebook.getItem(alt))
+   const alternate=notebook.getItem(alt)
+   if(alternate===null){
+     notice('An older save could not be read. It has been left untouched. New changes use a separate save.')
+     return [alt,fallback]
+   }
+   const v=JSON.parse(alternate)
    if(accept(v))return [alt,v]
  }catch{}
- notice('An older save could not be read. It has been left untouched. New changes use a separate save.')
- return [alt,fallback]
+ notice('Both saves are unreadable. Neither was replaced. Keep this tab open to retain your selection.')
+ return [null,fallback]
 }
 const [storageAddress,restored]=openSession()
 x={...init,...restored}
@@ -79,7 +84,7 @@ function span(v){
  return [(t>=60?Math.floor(t/60)+'m':''),(t%60?t%60+'s':'')].join(' ').trim()||'0s'
 }
 function render(){
- try{notebook.setItem(storageAddress,JSON.stringify(x))}catch{put('news','Device storage blocked. Save a trip card before leaving.')}
+ if(storageAddress!==null)try{notebook.setItem(storageAddress,JSON.stringify(x))}catch{put('saveNotice','Changes are temporary. Save a trip card before leaving.')}
  const p=catalog?.parks?.[x.code], d=seconds(x.direct),l=seconds(x.first),r=seconds(x.last),v=x.visit*600,
  t=time(x.depart),start=t+l,finish=start+v,cost=l+r-d,left=x.spare*600-cost-v,
  valid=d>0&&Number.isFinite(t)&&x.day&&x.from.trim()&&x.to.trim()&&['direct','first','last'].every(k=>$(k).validity.valid),
@@ -168,7 +173,7 @@ function sync(){
 }
 function invalidate(){
  revision++
- put('news','');put('message','')
+ put('alertResult','');put('weatherResult','');put('message','')
  for(let k of ['opens','closes','rise','set'])$(k).value=''
  $('margin').checked=false
  $('entrance').checked=$('clearance').checked=false
@@ -198,22 +203,27 @@ $('pin').onclick=()=>{save();x.pin=!x.pin;invalidate();sync()}
 $('checks').oninput=e=>{if(e.target.id==='clearance')stamp=Date.now();render()}
 $('photo').onerror=()=>{$('photo').hidden=true;$('empty').setAttribute('aria-hidden',String(!x.pin))}
 $('photo').onload=()=>{$('photo').hidden=!x.pin;$('empty').setAttribute('aria-hidden','true')}
+// A weather lookup and a park alert can finish in either order. Neither
+// should cancel the other, and neither may follow the user to a new stop.
+const latest={alerts:0,weather:0,route:0}
 for(let id of ['alerts','weather','route'])$(id).onclick=async()=>{
- put('news','');put('message','')
- let rev=++revision,where=id==='route'?'message':'news'
+ const rev=revision,request=++latest[id]
+ const current=()=>rev===revision&&request===latest[id]
+ const where={route:'message',alerts:'alertResult',weather:'weatherResult'}[id]
+ const label={route:'Drive time',alerts:'NPS alerts',weather:'Hourly forecast'}[id]
  if(id==='alerts'){$('clearance').checked=false;render()}
- put(where,' Checking…')
+ put(where,label+' · Checking…')
  try{
  let res=await fetch('/'+id,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:x.code,points:[x.a,x.b,x.c]})})
  let rows=await res.json()
- if(rev!==revision)return
+ if(!current())return
  if(id==='route'){
   if(rows.length!==3||!rows.every(n=>n>0))throw Error()
   save();invalidate();[x.direct,x.first,x.last]=rows.map(n=>n/60);x.mode='osrm';sync()
   put(where,' Updated. Verify snapped locations.')
- }else if(id==='alerts')put(where,rows.join('\n')||'No titles returned. Verify on NPS.')
- else put(where,rows.filter(r=>r.startTime.startsWith(x.day)).map(r=>r.startTime.slice(11,16)+' '+r.shortForecast).join('\n')||'No forecast for this date.')
- }catch{if(rev===revision)put(where,' Unavailable. '+(id==='route'?'Check OSRM_URL or enter drive times.':'Check official sources.'))}
+ }else if(id==='alerts')put(where,label+' · '+(rows.join('\n')||'No titles returned. Verify on NPS.'))
+ else put(where,label+' · '+(rows.filter(r=>r.startTime.startsWith(x.day)).map(r=>r.startTime.slice(11,16)+' '+r.shortForecast).join('\n')||'No forecast for this date.'))
+ }catch{if(current())put(where,label+' · Unavailable. '+(id==='route'?'Check OSRM_URL or enter drive times.':'Check official sources.'))}
 }
 document.querySelectorAll('a').forEach(a=>a.target='_blank')
 sync()

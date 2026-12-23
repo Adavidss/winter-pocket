@@ -14,6 +14,7 @@
 <p id=source></p></article>
 <aside>
 <div class=row><select id=code aria-label="Historic stop"><option value=gett>Gettysburg</option><option value=anti>Antietam</option><option value=mono>Monocacy</option></select><button id=pin></button></div>
+<div id=saveNotice role=status></div>
 <div role=status><h2 id=result></h2><div id=proof></div><strong id=arrival></strong></div>
 <label for=visit>Minutes on site <output id=v></output></label><input type=range id=visit min=1 max=180>
 <label for=spare>Minutes beyond direct drive <output id=s></output></label><input type=range id=spare min=0 max=240>
@@ -40,7 +41,7 @@
 <nav><a id=directions>Entrance</a><a id=hours>Opening hours</a><a id=conditions>Alerts</a><a id=rv href="https://www.nps.gov/gett/planyourvisit/oversized-vehicle-and-rv-parking.htm">RV parking</a></nav>
 <p>Car estimates only. RV clearance is separate and unknown. Recheck official alerts before departure.</p>
 <button id=alerts>Check NPS alerts</button> <button id=weather>Hourly forecast</button>
-<p id=news role=status></p>
+<div id=news><p id=alertResult role=status></p><p id=weatherResult role=status></p></div>
 <label><input id=entrance type=checkbox> I verified the route to this entrance</label>
 <label><input id=clearance type=checkbox> I checked official alerts and the stop is accessible</label>
 <p>For your travel date, enter verified local hours and daylight. Checks expire on reload or a route change.</p>

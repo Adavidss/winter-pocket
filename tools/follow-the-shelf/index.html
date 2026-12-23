@@ -143,13 +143,42 @@ const deviceSave=(()=>{
  return {read,write,get blocked(){return blocked}}
 })()
 
-const trackedKeys=['view', 'saved']
+const trackedKeys=['view', 'saved', 'cache']
 /* end bindings: tab guard */
+// Keep an unreadable save intact. Edits use a separate slot with the same cross-tab checks.
+const recoveryKeys=new Map()
+function saveAddress(key){
+ const id=recoveryKeys.get(key)
+ if(id===false)throw Error('Recovery unavailable')
+ return id||key
+}
+function readLocal(key,get,legacy){
+ const raw=get(key)
+ if(raw===null)return JSON.parse(legacy())
+ try{return JSON.parse(raw)}catch{}
+ const alt=key+'.recovered'
+ recoveryKeys.set(key,false)
+ let el=document.getElementById('saveRecovery')
+ if(!el){
+  el=document.createElement('p')
+  el.id='saveRecovery';el.setAttribute('role','status')
+  el.style.cssText='padding:10px 14px;background:#fff3d5;color:#442812;font:15px/1.45 system-ui'
+  document.querySelector('header').after(el)
+ }
+ el.textContent='An older save could not be read. It is untouched. New edits use a separate save.'
+ try{
+  const value=JSON.parse(get(alt))
+  recoveryKeys.set(key,alt)
+  return value
+ }catch{
+  el.textContent='Both saves are unreadable. Neither was replaced. Keep this tab open to retain edits.'
+  throw Error('Recovery unavailable')
+ }
+}
 function restoreItem(k,d){
  try{
-  const raw=(trackedKeys.includes(k)?deviceSave.read(prefix+k):localStorage.getItem(prefix+k))??localStorage.getItem(k)
-  if(raw===null)return d
-  const v=JSON.parse(raw)
+  const v=trackedKeys.includes(k)?readLocal(prefix+k,deviceSave.read,()=>localStorage.getItem(k)):
+   JSON.parse(localStorage.getItem(prefix+k)??localStorage.getItem(k))
   if(v==null)return d
   const valid=k==='view'?Array.isArray(v.trail)&&/^OL[0-9]+W$/.test(v.id)&&['word','author'].includes(v.mode):
    k==='saved'?typeof v==='object'&&!Array.isArray(v)&&Object.entries(v).every(([id,list])=>/^OL[0-9]+W$/.test(id)&&Array.isArray(list)):
@@ -158,7 +187,7 @@ function restoreItem(k,d){
  }catch{storageNote();return d}
 }
 function recordItem(k,v){
- try{if(trackedKeys.includes(k))return deviceSave.write(prefix+k,JSON.stringify(v));localStorage.setItem(prefix+k,JSON.stringify(v));return true}
+ try{if(trackedKeys.includes(k))return deviceSave.write(saveAddress(prefix+k),JSON.stringify(v));localStorage.setItem(prefix+k,JSON.stringify(v));return true}
  catch{storageNote();return false}
 }
 let s=restoreItem('view',start), saved=restoreItem('saved',{}),historyStack=[],db,B,seq=0,online=true
@@ -343,8 +372,19 @@ function change(diff,top=false){
  s={...s,edOpen:!!$('editions')?.open}; historyStack.push({s:{...s},saved:{...saved},y:scrollY,ed:document.querySelector('.ed')?.scrollTop})
  cancel();s={...s,...diff};render();if(top)scrollTo(0,0)
 }
-function panel(mode){
+let drawerOpener
+function closeDrawer(){
  cancel()
+ const trigger=drawerOpener?.isConnected?drawerOpener:$('find')
+ drawerOpener=null
+ trigger.focus()
+}
+$('panel').onkeydown=e=>{
+ if(e.key==='Escape'&&!e.isComposing){e.preventDefault();closeDrawer()}
+}
+function panel(mode,trigger){
+ cancel()
+ drawerOpener=trigger
  $('panel').innerHTML='<div class=drawer>'+btn('Close','close')+' <form class=line><input aria-label="Title or ID" placeholder="Title or Open Library ID"><button>Filter</button>'+(mode==='saved'?'':'<button value="remote">Search Open Library</button>')+'</form><div class=limit id=choices></div></div>'
  let input=$('panel').querySelector('input')
  function filter(){
@@ -367,7 +407,7 @@ async function request(data){
  if(data.q){
  $('choices').innerHTML=out.filter(x=>/^\/works\/OL\d+W$/.test(x.key)).map(x=>btn(x.title+' · '+(x.author_name||[]).join(', '),'remote',x.key.slice(7))).join(' ')||'No results returned.'
  }else{load(out);if(data.open)openBook(data.id);else render()}
- $('msg').textContent='Retrieved · available in this tab'
+ $('msg').textContent='Retrieved · linked from this shelf'
  }catch{if(ticket===seq)$('msg').textContent='Lookup unavailable or empty. Local records retained. Try again later.'}
 }
 function openBook(id){
@@ -379,8 +419,8 @@ document.onchange=ev=>{if(['a','lang','term'].includes(ev.target.id)){change({[e
 document.onclick=ev=>{
  const el=ev.target.closest('button');if(!el)return
  const op=el.dataset.op||el.id,v=el.dataset.v
- if(op==='find'||op==='browse'||op==='saved')panel(op)
- if(op==='close'){cancel();$('find').focus()}
+ if(op==='find'||op==='browse'||op==='saved')panel(op,el)
+ if(op==='close')closeDrawer()
  if(op==='undo'&&historyStack.length){let prev=historyStack.pop();cancel();s=prev.s;saved=prev.saved;render();document.querySelector('.ed').scrollTop=prev.ed;scrollTo(0,prev.y)}
  if(op==='reset')change({...start,edOpen:false},true)
  if(op==='rewind')change({...start,...s.trail[+v],trail:s.trail.slice(0,+v),edOpen:false},true)
@@ -405,10 +445,11 @@ document.onclick=ev=>{
  if(['mode','save','more'].includes(op))Array.from(document.querySelectorAll('[data-op]')).find(x=>x.dataset.op===op&&x.dataset.v===v)?.focus({preventScroll:true})
 }
 function load(out){db=out;B=out.books;online=true;recordItem('cache',out)}
+const initialCache=restoreItem('cache',null)
 async function init(){
  const ticket=++seq
  try{let r=await fetch('/data');if(!r.ok)throw Error();let out=await r.json();if(ticket!==seq)return;load(out);cancel()}
- catch{if(ticket!==seq)return;online=false;$('msg').innerHTML='Offline · '+btn('Retry','retry');const cached=restoreItem('cache',null);if(!cached){$('app').textContent='Reconnect to open your shelf.';return}db=cached;B=db.books}
+ catch{if(ticket!==seq)return;online=false;$('msg').innerHTML='Offline · '+btn('Retry','retry');const cached=db||initialCache;if(!cached){$('app').textContent='Reconnect to open your shelf.';return}db=cached;B=db.books}
  render()
  for(const id of ['find','surprise','reset'])$(id).disabled=false
 }

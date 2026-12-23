@@ -691,7 +691,7 @@ const inBudget=picks.filter(x=>x.price>0)
 const policy=picks.filter(x=>!x.price)
 function tee({r,price,context,links,eligible}){
  const head=price?'<div class=costline><strong>$'+Number(price).toFixed(2)+'</strong> · '+esc(val('holes'))+'<small>$'+(num('cap')-price).toFixed(2)+' left in budget</small><meter min=0 max="'+Math.max(1,num('cap'))+'" value="'+price+'" aria-label="Price against budget"></meter></div>':''
- return '<article>'+tag(eligible?'Observed single · recheck':price?weekday+' · '+val('hour')+' local':'Policy only · unpriced')+
+ return '<article>'+tag(eligible?'Observed single · recheck':price?date.toLocaleDateString('en',{weekday:'short',month:'short',day:'numeric',year:'numeric'})+' · '+val('hour')+' local':'Policy only · unpriced')+
  '<h2>'+esc(r[0])+'</h2>'+head+p(context)+links+'<details><summary>Single player policy</summary>'+p(r[1])+'</details><nav>'+link(r[2],'Course site')+btn('save:'+r[0],state.saved.includes(r[0])?'★ Following':'☆ Follow')+'</nav></article>'
 }
 return (inBudget.length?'':p('No priced round fits. Check the course sites or change your round.'))+list(inBudget,tee)+
@@ -709,6 +709,19 @@ action=a=>{
 }
 
 
+function renderNotice(){
+ $('notice').innerHTML=(navigator.onLine?'':'Offline · originals require a connection. ')+esc(storageWarning+' '+error)+' '+(Date.now()-(Math.min(state.importTime||Infinity,Date.parse(state.observed||cfg.observed)))>604800000?'Verify · ':'')+(state.records?'Imported '+esc(state.importDate||new Date(state.importTime).toLocaleDateString())+(state.observed?' · source '+esc(state.observed):' · source date unverified'):esc(cfg.observed)+' · snapshot')+(state.saved.length?' · '+state.saved.length+' followed ':' ')+btn('copy','Copy results')+(state.saved.length?'<div>'+state.saved.map(x=>btn('jump:'+x,'Recall '+x)+btn('remove:'+x,'Forget '+x)).join('')+'</div>':'')
+}
+function syncFollows(){
+ for(const b of document.querySelectorAll('button[data-action^="save:"]')){
+  const key=b.dataset.action.slice(5)
+  const yes=state.saved.includes(key)
+  b.classList.toggle('selected',yes)
+  b.setAttribute('aria-pressed',String(yes))
+  const label=yes?'★ Following':'☆ Follow'
+  if(b.textContent!==label)b.textContent=label
+ }
+}
 function draw(){
  $('clearQuery').hidden=!val('q')
  $('quick').hidden=!choicesVisible()
@@ -722,12 +735,9 @@ let html=view()
 if(document.title==='A Seat at the Table')$('out').setAttribute('aria-live','polite')
  $('out').innerHTML=html||'<article>No matches. Clear the search or broaden the filters.</article>'
  summary=[...document.querySelectorAll('section input,section select')].filter(x=>x.value&&x.labels?.length).map(x=>x.labels[0].firstChild.textContent+' · '+x.value).join('\n')+'\n'+$('out').innerText.replace(/(?:☆ Follow |★ Following |Cancel stop|Mark phrase).*$/gm,'')+'\n'+[...$('out').querySelectorAll('a')].filter(a=>!a.download&&!a.getAttribute('href').startsWith('#')&&a.getClientRects().length).map(a=>a.href).join('\n')
- $('notice').innerHTML=(navigator.onLine?'':'Offline · originals require a connection. ')+esc(storageWarning+' '+error)+' '+(Date.now()-(Math.min(state.importTime||Infinity,Date.parse(state.observed||cfg.observed)))>604800000?'Verify · ':'')+(state.records?'Imported '+esc(state.importDate||new Date(state.importTime).toLocaleDateString())+(state.observed?' · source '+esc(state.observed):' · source date unverified'):esc(cfg.observed)+' · snapshot')+(state.saved.length?' · '+state.saved.length+' followed ':' ')+btn('copy','Copy results')+(state.saved.length?'<div>'+state.saved.map(x=>btn('jump:'+x,'Recall '+x)+btn('remove:'+x,'Forget '+x)).join('')+'</div>':'')
+ renderNotice()
  after()
- for(const b of document.querySelectorAll('button[data-action^="save:"]')){
- const yes=state.saved.includes(b.dataset.action.slice(5));b.classList.toggle('selected',yes)
- b.setAttribute('aria-pressed',String(yes))
-}
+ syncFollows()
 }
 $('controls').oninput=e=>{state.position=0;state[e.target.id]=e.target.value;persist();draw()}
 document.addEventListener('click',async e=>{
@@ -751,7 +761,35 @@ for(let [id,value] of Object.entries(state.queries['@'+x]||{q:x})){if(id==="posi
  const occurrence=follow?matching().indexOf(source):0
  const center=el=>{const r=el.getBoundingClientRect();return r.top+r.height/2}
  const anchor=follow?center(source):null
- persist();draw()
+ persist()
+ if(follow||a.startsWith('remove:')){
+  // Keep open details, keyboard position and any playing media intact.
+  renderNotice()
+  syncFollows()
+  $('changes').innerHTML=state.unread?reviewChanges():''
+ }else draw()
+ if(a.startsWith('jump:')){
+  const title=state.queries['@'+x]?.articleTitle
+  const matches=[...$('out').querySelectorAll('article')].filter(el=>
+   [...el.querySelectorAll('[data-action]')].some(b=>b.dataset.action==='save:'+x))
+  const card=matches.find(el=>el.querySelector('h2')?.textContent===title)||matches[0]
+  if(card){
+   for(let el=card.parentElement;el;el=el.parentElement)if(el.tagName==='DETAILS')el.open=true
+   const heading=card.querySelector('h2')||card
+   heading.tabIndex=-1
+   heading.focus({preventScroll:true})
+   card.scrollIntoView({block:'start',behavior:'instant'})
+  }else{
+   $('out').focus({preventScroll:true})
+   $('out').scrollIntoView({block:'start',behavior:'instant'})
+  }
+  return
+ }
+ if(a==='week'){
+  $('out').focus({preventScroll:true})
+  $('out').scrollIntoView({block:'start',behavior:'instant'})
+  return
+ }
  const active=matching()[occurrence]
  active?.focus({preventScroll:true})
  if(follow&&active?.getClientRects().length&&anchor>=0&&anchor<=innerHeight){
@@ -858,7 +896,7 @@ if(!state.records){
  state.lastBuilt=rows;persist()
 }
 
-$('jumpResults').onclick=()=>{$('out').focus({preventScroll:true});$('out').scrollIntoView({block:'start'})}
+
 if(blocked){
  for(const id of ['upload','restore','refresh','undo'])$(id).disabled=true
  $('updateResult').textContent=storageWarning
@@ -877,7 +915,11 @@ function toggleForm(open){
 }
 changer.onclick=()=>toggleForm(!expandState())
 function expandState(){return $('controls').classList.contains('expanded')}
-$('jumpResults').addEventListener('click',()=>{toggleForm(false);changer.scrollIntoView({block:'start'})})
+$('jumpResults').onclick=()=>{
+ toggleForm(false)
+ $('out').focus({preventScroll:true})
+ $('out').scrollIntoView({block:'start',behavior:'instant'})
+}
 if(val('q'))toggleForm(true)
 
 function resetClock(){
@@ -887,5 +929,5 @@ function resetClock(){
 }
 window.addEventListener('pageshow',e=>{if(e.persisted)resetClock()})
 document.addEventListener('visibilitychange',resetClock)
-window.onoffline=window.ononline=draw;draw()
+window.onoffline=window.ononline=renderNotice;draw()
 </script></body></html>

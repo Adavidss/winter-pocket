@@ -19,6 +19,17 @@ const notebook=(()=>{
        prompt.innerHTML='<h2 id="conflictTitle">Another window saved changes</h2><p>This window still has your version. New edits here won’t replace the other copy. Keep this window open to copy your edits or reload to open the newer save.</p><form method="dialog"><button>Keep this view</button> <button type="button">Reload newer save</button></form>'
        document.body.append(prompt)
        prompt.querySelector('button[type=button]').onclick=()=>location.reload()
+       const retry=document.createElement('button')
+       retry.type='button'
+       retry.textContent='Temporary view · Reload newer save…'
+       retry.hidden=true
+       retry.style.cssText='display:none;max-width:100%;white-space:normal;min-height:42px;line-height:1.3'
+       retry.onclick=()=>{if(!prompt.open)prompt.showModal()}
+       prompt.onclose=()=>{
+         retry.hidden=false
+         retry.style.removeProperty('display')
+       }
+       document.querySelector('header').after(retry)
        prompt.showModal()
      }
      throw new Error('Save changed in another window')
@@ -314,16 +325,32 @@ $('undo').onclick=()=>{if(historyStack.length){view=historyStack.pop();render();
 $('pin').onclick=()=>change(()=>view.original=copy(view.deck))
 $('reset').onclick=()=>change(()=>view.deck=copy(view.original))
 $('load').onclick=()=>$('importBox').showModal()
+// A failed or slow file read must never apply the preceding deck.
+let reading=0
+$('ydk').oninput=()=>{
+ reading++
+ $('file').value=''
+ $('bad').textContent=''
+ $('apply').disabled=!$('ydk').value.trim()
+}
 $('file').onchange=async e=>{
  const input=e.target,file=input.files[0]
  if(!file)return
+ const request=++reading
+ $('apply').disabled=true
+ $('bad').textContent='Reading deck…'
  try{
    if(file.size>65536)throw Error()
    const text=await file.text()
-   if(input.files[0]!==file)return
+   if(request!==reading)return
    parse(text)
    $('ydk').value=text;$('bad').textContent=''
- }catch{$('bad').textContent='Choose a YDK text file under 64 KB with a #main section. The current deck is unchanged.'}
+   $('apply').disabled=false
+ }catch{
+   if(request!==reading)return
+   input.value=''
+   $('bad').textContent='Could not load this file. Choose a YDK file under 64 KB with a #main section, or edit the text below. Your deck is unchanged.'
+ }
 }
 function parse(text){
  const deck={main:[],extra:[],side:[],roles:{}}
@@ -381,7 +408,26 @@ function compareShelf(){
   const diff=document.createElement('details'),title=document.createElement('summary')
   title.textContent='Main deck changes from current'
   diff.append(title);differences(deck,d,diff)
-  row.append(open,caption,diff)
+  const remove=document.createElement('button')
+  remove.type='button'
+  remove.textContent='Remove variant'
+  remove.setAttribute('aria-label','Remove variant '+entry.name)
+  remove.onclick=()=>{
+   if(!confirm('Remove “'+entry.name+'” from this browser? The active deck will stay open.'))return
+   const index=vault.saved.indexOf(entry)
+   if(index<0)return
+   vault.saved.splice(index,1)
+   if(!persist()){
+    vault.saved.splice(index,0,entry)
+    $('warning').textContent='Removal failed. Your variant is still here.'
+    return
+   }
+   compareShelf()
+   $('warning').textContent='Removed “'+entry.name+'”. Your active deck is unchanged.'
+   const next=$('list').children[Math.min(index,vault.saved.length-1)]
+   ;(next?.querySelector('button')||$('title')).focus()
+  }
+  row.append(open,caption,diff,remove)
   $('list').append(row)
   if(d.main.length<k){caption.textContent='Only '+d.main.length+' cards. Reduce the draw to compare.';continue}
   caption.textContent='Calculating…'
@@ -409,13 +455,24 @@ $('store').onclick=()=>{
 }
 async function data(){
  const key=++ticket
- const read=async path=>(await fetch(path+'.json',{cache:'no-store'})).json()
+ const read=async path=>{
+  const response=await fetch(path+'.json',{cache:'no-store',signal:AbortSignal.timeout(10000)})
+  if(!response.ok)throw Error('Unavailable')
+  return response.json()
+ }
+ // Revision metadata is optional. It must not delay names or a usable deck.
+ const revisionCheck=read('check').catch(()=>null)
  try{
-  const [c,check]=await Promise.all([read('catalog'),read('check').catch(()=>null)])
+  const c=await read('catalog')
   if(ticket!==key)return
-  if(!c.cards?.[20932152])throw Error()
+  if(!c.cards?.[20932152]||typeof c.at!=='string'||!Number.isFinite(+c.priceTime))throw Error()
   cards=c.cards;editor();fan()
-  $('status').textContent='Local v'+c.version+' · '+c.at.slice(0,10)+' · TCGplayer USD reference '+new Date(c.priceTime*1000).toISOString().slice(0,10)+'. '+(!check?.at||Date.now()-Date.parse(check.at)>86400000?'Revision unverified. ':check.version!==c.version?'New revision available. ':'Checked '+check.at.slice(0,10)+'. ')+(Date.now()/1000-c.priceTime>86400?'Prices stale. ':'')
+  function describe(check){
+   $('status').textContent='Local v'+c.version+' · '+c.at.slice(0,10)+' · TCGplayer USD reference '+new Date(c.priceTime*1000).toISOString().slice(0,10)+'. '+(!check?.at||Date.now()-Date.parse(check.at)>86400000?'Revision unverified. ':check.version!==c.version?'New revision available. ':'Checked '+check.at.slice(0,10)+'. ')+(Date.now()/1000-c.priceTime>86400?'Prices stale. ':'')
+  }
+  describe(null)
+  const check=await revisionCheck
+  if(ticket===key&&typeof check?.at==='string'&&Number.isFinite(Date.parse(check.at)))describe(check)
  }catch{if(key===ticket)$('status').textContent='Catalog unavailable. Using last loaded names or IDs.'}
 }
 $('retry').onclick=data

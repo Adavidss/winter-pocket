@@ -5,8 +5,35 @@ async function read(url){
  if(!r.ok)throw Error(r.status)
  return r.json()
 }
+// Reopen the catalogue that powers lookups as well as the rendered shelf.
+// Refresh bundled records without throwing out a saved live work or edition.
+async function openCatalog(){
+ const db=await read('data.json')
+ let prior
+ const key='winter.v2.follow-the-shelf.cache'
+ try{prior=JSON.parse(localStorage.getItem(key))}
+ catch{try{prior=JSON.parse(localStorage.getItem(key+'.recovered'))}catch{}}
+ if(!prior?.books||!prior?.pages)return db
+ for(const [id,work] of Object.entries(prior.books)){
+  if(!/^OL\d+W$/.test(id)||work?.id!==id||typeof work.title!=='string'||
+    typeof work.body!=='string'||!Array.isArray(work.authors)||!work.authors.every(a=>/^OL\d+A$/.test(a))||
+    !Array.isArray(work.terms)||!work.terms.every(t=>typeof t==='string')||!Array.isArray(work.ed))continue
+  const seed=db.books[id]
+  const editions=new Map((seed?.ed||[]).map(e=>[e.id,e]))
+  for(const e of work.ed){
+   if(/^OL\d+M$/.test(e?.id)&&e.work===id&&typeof e.title==='string'&&typeof e.lang==='string'&&!editions.has(e.id))editions.set(e.id,e)
+  }
+  const current=!seed||Date.parse(work.updated)>Date.parse(seed.updated)?work:seed
+  db.books[id]={...current,ed:[...editions.values()]}
+ }
+ for(const [key,value] of Object.entries(prior.pages)){
+  if(!/^(?:authors\/OL\d+A\/works|works\/OL\d+W(?:\/editions)?)\.json(?:\?limit=50(?:&offset=\d+)?)?$/.test(key))continue
+  if(Array.isArray(value)&&Number.isInteger(value[1])&&(!db.pages[key]||Date.parse(value[0])>Date.parse(db.pages[key][0])))db.pages[key]=value
+ }
+ return db
+}
 async function handle(path,q,body){
-const db=state.db??=await read('data.json'),base='https://openlibrary.org/'
+const db=state.db??=await openCatalog(),base='https://openlibrary.org/'
 if(path==='/data')return db
 if(path==='/find')return (await read(base+'search.json?q='+enc(body.q)+'&limit=10&fields=key,title,author_name')).docs
 const {id,page=0,ed}=body

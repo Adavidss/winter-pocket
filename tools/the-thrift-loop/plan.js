@@ -1,5 +1,8 @@
 function plan(data,state,visited){
- const {seconds,shops}=data, {start,end,day,pins,dwell,parking}=state
+ const {seconds,shops}=data, {start,end,day,dwell,parking}=state
+ // Pins last across days. A date-specific skip pauses that requirement
+ // for this itinerary without losing the pin when the day changes.
+ const pins=state.pins.filter(id=>!state.skip?.includes(id))
  const dow=new Date(day+'T12:00:00').getDay()
  const windows=shops.map((s,i)=>[s.opens[dow],s.close[dow]])
  const choices=[]

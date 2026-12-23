@@ -408,7 +408,7 @@ function switchTo(n){
  sketches[book]=s;book=n
  s=sketches[n]||{f:0,color:n===1?5:3,layer:'Leaves',frames:Array.from({length:8},(_,i)=>mushroom(n,i))}
  delete sketches[n];s.pause=pause
- undo=[];removed=null;cursor=119;render()
+ undo=[];cursor=119;render()
 }
 function choices(){
  return '<div class=books aria-label="Separate animations" role=group>'+names.map((t,i)=>btn('<canvas width=16 height=16 aria-hidden=true></canvas>'+t,'switchTo('+i+')',i===book)).join('')+'</div>'
@@ -452,7 +452,7 @@ function largeLoop(){
  // A GIF sub-block holds up to 255 bytes. Reset the LZW table before
  // each pixel, keeping codes at four bits in this eight-colour format.
  const word=n=>[n&255,n>>8],text=t=>[...new TextEncoder().encode(t)]
- const note=text(credit)
+ const note=text(credit())
  const chunks=[new Uint8Array([...text('GIF89a'),0,1,0,1,242,0,0,...pal.flatMap(v=>(v||'#000000').slice(1).match(/../g).map(x=>parseInt(x,16))),33,254,note.length,...note,0,33,255,11,...text('NETSCAPE2.0'),3,1,0,0,0])]
  for(const f of s.frames){
   const px=painted(f)
@@ -493,14 +493,14 @@ function mark(i,start=true){
  F().layers[+(s.layer==='Leaves')][i]=s.color;refresh();save()
 }
 function add(copy){s.frames.splice(++s.f,0,copy?structuredClone(s.frames[s.f-1]):{layers:[blank(),blank()],delay:200});undo=[];render()}
-let removed=null
+
 function removeFrame(){
- removed=[s.f,s.frames.splice(s.f,1)[0]]
+ s.removed=[s.f,s.frames.splice(s.f,1)[0]]
  s.f=Math.min(s.f,s.frames.length-1);undo=[];render()
 }
 function recoverFrame(){
- if(!removed||s.frames.length>=60)return
- const [j,f]=removed;s.frames.splice(j,0,f);s.f=j;removed=null;undo=[];render()
+ if(!s.removed||s.frames.length>=60)return
+ const [j,f]=s.removed;s.f=Math.min(j,s.frames.length);s.frames.splice(s.f,0,f);delete s.removed;undo=[];render()
 }
 function flip(){
  undo.push([s.f,JSON.stringify(F())]);if(undo.length>60)undo.shift()
@@ -509,16 +509,28 @@ function flip(){
  render()
 }
 
+function duration(field,commit=false){
+ if(!field.isConnected)return
+ const v=field.valueAsNumber
+ if(Number.isFinite(v))F().delay=Math.min(60000,Math.max(20,Math.round(v/10)*10))
+ if(commit)field.value=F().delay
+ // Keep this native field mounted while a tap transfers to a timeline action.
+ const timeline=field.closest('article')
+ timeline.querySelector('small').textContent='Timeline · '+s.frames.reduce((total,f)=>total+f.delay,0)+' ms per loop'
+ const label=timeline.querySelectorAll('.film button')[s.f].lastChild
+ label.textContent=(s.f+1)+' · '+F().delay+' ms'
+ save()
+}
 function render(){
  clearTimeout(timer)
  show(choices()+(book?refPanel():'<small>Pin a reference · tap again to clear</small><div class=pin-strip>'+['Seed','Root','Shoot','Leaves'].map((v,i)=>btn('<img alt="" width=85 src="'+i+'.jpg"><br>'+v,'set(\'pin\','+(s.pin===i?'null':i)+')',s.pin===i)).join('')+
  '</div>'+(s.pin!=null?'<figure><img alt="Pinned growth stage" src="'+s.pin+'.jpg"><figcaption>'+['Seed coat','First root','Growing shoot','Leaves opening'][s.pin]+'</figcaption></figure>':'')),
- '<article><div class=row><canvas tabindex=0 aria-label="Pixel editor. Arrows move, space paints" id=board width=16 height=16 style="width:min(100%,352px);background:repeating-conic-gradient(#fff 0 25%,#eee 0 50%) 0/12.5% 12.5%"></canvas><div style="flex:1 1 176px">'+pick('layer','Active layer',['Leaves','Stems'])+'<div class=swatches role=group aria-label="Paint colour">'+pal.map((v,i)=>btn(v?'<span style="display:block;background:'+v+';width:24px;height:24px"><span style="display:block;opacity:0;overflow:hidden">'+['Clear','Pine','Moss','Lime','Gold','Rose','Bark','Cream'][i]+'</span></span>':'Erase','set(\'color\','+i+')',s.color===i)).join('')+'</div><div class=layers role=group aria-label="Layer tools">'+btn('Onion skin','set(\'hide\',!s.hide)',!s.hide)+btn('Undo','restore()')+btn('Flip layer','flip()')+'</div><p>Arrow keys move • Space paints</p></div></div></article><article><small>Timeline · '+s.frames.reduce((a,f)=>a+f.delay,0)+' ms per loop</small><p class=film>'+s.frames.map((f,i)=>btn('<canvas width=16 height=16 aria-hidden=true></canvas>'+(i+1)+' · '+f.delay+' ms','set(\'f\','+i+')',s.f===i)).join('')+'</p><label>Frame duration (ms)<input id=delay type=number min=20 max=60000 step=10 value='+F().delay+' onchange="F().delay=Math.min(60000,Math.max(20,Math.round(this.value/10)*10));render()"></label><div class=editFrames role=group aria-label="Frame tools">'+ (s.frames.length<60?btn('Duplicate','add(true)')+btn('Blank frame','add(false)'):'')+(s.frames.length>1?btn('Remove','removeFrame()'):'')+
- (removed&&s.frames.length<60?btn('Restore frame','recoverFrame()'):'')+'</div><div class=loop-tools><canvas aria-label="Animation preview" width=16 height=16 id=loop></canvas> '+btn(s.pause?'Play':'Pause','set(\'pause\',!s.pause)')+' '+btn('Check seam','seam()')+'</div><div class=exports role=group aria-label="Export animation">'+btn('Share GIF · 256 px','largeLoop()')+btn('Loop GIF','gif()')+btn('Frame PNG · 1024 px','picture()')+btn('Sprite PNG','sheet()')+btn('Credits + timing','credits()')+'</div></article>')
+ '<article><div class=row><canvas tabindex=0 aria-label="Pixel editor. Arrows move, space paints" id=board width=16 height=16 style="width:min(100%,352px);background:repeating-conic-gradient(#fff 0 25%,#eee 0 50%) 0/12.5% 12.5%"></canvas><div style="flex:1 1 176px">'+pick('layer','Active layer',['Leaves','Stems'])+'<div class=swatches role=group aria-label="Paint colour">'+pal.map((v,i)=>btn(v?'<span style="display:block;background:'+v+';width:24px;height:24px"><span style="display:block;opacity:0;overflow:hidden">'+['Clear','Pine','Moss','Lime','Gold','Rose','Bark','Cream'][i]+'</span></span>':'Erase','set(\'color\','+i+')',s.color===i)).join('')+'</div><div class=layers role=group aria-label="Layer tools">'+btn('Onion skin','set(\'hide\',!s.hide)',!s.hide)+btn('Undo','restore()')+btn('Flip layer','flip()')+'</div><p>Arrow keys move • Space paints</p></div></div></article><article><small>Timeline · '+s.frames.reduce((a,f)=>a+f.delay,0)+' ms per loop</small><p class=film>'+s.frames.map((f,i)=>btn('<canvas width=16 height=16 aria-hidden=true></canvas>'+(i+1)+' · '+f.delay+' ms','set(\'f\','+i+')',s.f===i)).join('')+'</p><label>Frame duration (ms)<input id=delay type=number min=20 max=60000 step=10 value='+F().delay+' oninput="duration(this)" onchange="duration(this,true)" onblur="duration(this,true)"></label><div class=editFrames role=group aria-label="Frame tools">'+ (s.frames.length<60?btn('Duplicate','add(true)')+btn('Blank frame','add(false)'):'')+(s.frames.length>1?btn('Remove','removeFrame()'):'')+
+ (s.removed&&s.frames.length<60?btn('Restore frame','recoverFrame()'):'')+'</div><div class=loop-tools><canvas aria-label="Animation preview" width=16 height=16 id=loop></canvas> '+btn(s.pause?'Play':'Pause','set(\'pause\',!s.pause)')+' '+btn('Check seam','seam()')+'</div><div class=exports role=group aria-label="Export animation">'+btn('Share GIF · 256 px','largeLoop()')+btn('Loop GIF','gif()')+btn('Frame PNG · 1024 px','picture()')+btn('Sprite PNG','sheet()')+btn('Credits + timing','credits()')+'</div></article>')
  dress()
  document.querySelector('.results article').prepend(document.querySelector('.loop-tools'))
  document.querySelectorAll('.film canvas').forEach((cv,i)=>draw(cv,s.frames[i]))
- function thumbnail(){const cv=document.querySelectorAll('.film canvas')[s.f];cv.width=16;draw(cv,F())}
+ function thumbnail(){const cv=document.querySelectorAll('.film canvas')[s.f];cv.width=16;draw(cv,F());if(s.pause){clearTimeout(timer);play(s.f)}}
  const stage=s.pin??(s.f%4)
  document.querySelectorAll('.scene>g').forEach((el,i)=>{el.style.opacity=i===stage?'1':'.54'})
  let c=$('board');refresh();c.onfocus=c.onblur=refresh
@@ -541,11 +553,11 @@ function restore(){if(undo.length){let [i,v]=undo.pop();s.frames[i]=JSON.parse(v
 function play(i,force=false){let f=s.frames[i];$('loop').width=16;draw($('loop'),f);if(force||!s.pause)timer=setTimeout(()=>play((i+1)%s.frames.length),f.delay)}
 function seam(){clearTimeout(timer);play(s.frames.length-1,true)}
 function dl(blob,name){let a=document.createElement('a');a.download=name;a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
-const credit='Mung bean reference • Wjh31 • https://commons.wikimedia.org/wiki/File:Mung_bean_germination.ogv • resized stills CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ • original pixel drawing'
-function credits(){dl(new Blob([JSON.stringify({credit,frames:s.frames.map((f,i)=>({x:i*16,y:0,width:16,height:16,ms:f.delay}))},null,2)]),'garden.json')}
+const credit=()=>book?names[book]+' • Loop Garden • original pixel drawing':'Mung bean reference • Wjh31 • https://commons.wikimedia.org/wiki/File:Mung_bean_germination.ogv • resized stills CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ • original pixel drawing'
+function credits(){dl(new Blob([JSON.stringify({credit:credit(),collection:names[book],frames:s.frames.map((f,i)=>({x:i*16,y:0,width:16,height:16,ms:f.delay}))},null,2)]),'garden.json')}
 function sheet(){let c=document.createElement('canvas');c.width=s.frames.length*16;c.height=16;s.frames.forEach((f,i)=>draw(c,f,i*16));c.toBlob(b=>dl(b,'garden.png'))}
 function gif(){
- const str=t=>[...new TextEncoder().encode(t)],word=n=>[n&255,n>>8],note=str(credit)
+ const str=t=>[...new TextEncoder().encode(t)],word=n=>[n&255,n>>8],note=str(credit())
  let out=[...str('GIF89a'),16,0,16,0,242,0,0,...pal.flatMap(v=>(v||'#000000').slice(1).match(/../g).map(x=>parseInt(x,16))),33,254,note.length,...note,0,33,255,11,...str('NETSCAPE2.0'),3,1,0,0,0]
  for(let f of s.frames){
  let data=painted(f).map(p=>8+(p<<4))

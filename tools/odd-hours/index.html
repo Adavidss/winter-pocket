@@ -251,7 +251,27 @@ function field(k,title,v,opts,attrs=''){
  return '<label>'+title+(Array.isArray(opts)?'<select name="'+k+'">'+opts.map(x=>`<option ${String(x)==val?'selected':''}>${esc(x)}</option>`).join('')+'</select>':`<input name="${k}" type="${opts}" value="${esc(val)}" ${attrs}>`)+'</label>'
 }
 const btn=(id,t)=>`<button id="${id}">${t}</button>`,clock=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0'),mins=t=>t?+t.slice(0,2)*60 + +t.slice(3):NaN
-function share(t){out.insertAdjacentHTML('beforeend',btn('copy','Copy plan')+'<div id="note" role=status></div>');$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(t);$('#note').textContent='Plan copied'}catch{$('#note').innerHTML='<textarea aria-label="Plan">'+esc(t)+'</textarea>'}}}
+function share(t){
+ out.insertAdjacentHTML('beforeend',btn('copy','Copy plan')+'<div id="note" role=status></div>')
+ const note=$('#note')
+ let attempt=0
+ $('#copy').onclick=async()=>{
+  const request=++attempt
+  try{
+   await navigator.clipboard.writeText(t)
+   if(note.isConnected&&request===attempt)note.textContent='Plan copied'
+  }catch{
+   // A permission prompt can settle after a new plan has replaced this one.
+   if(!note.isConnected||request!==attempt)return
+   note.innerHTML='<label>Select Copy to finish<textarea rows=5 aria-label="Plan" readonly></textarea></label>'
+   const field=note.querySelector('textarea')
+   field.value=t
+   field.focus()
+   field.select()
+   field.setSelectionRange(0,t.length)
+  }
+ }
+}
 function refresh(){save();draw()}
 form.onchange=e=>{s[e.target.name]=e.target.value;refresh()}
 function banner(){statusBox.textContent=(backup?'Source unavailable • bundled copy • ':navigator.onLine?'':'Offline • ')+stamp+' · edition'+(Date.now()-Date.parse(stamp)>86400000*14?' • Older than two weeks. Recheck sources.':'')+(storageOK&&!deviceSave.blocked?' · Saved on this device':' · Session only')}

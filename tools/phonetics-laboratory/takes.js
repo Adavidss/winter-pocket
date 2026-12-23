@@ -19,7 +19,7 @@ const lanes=['a','b'].map((key,i)=>{
   })
   return lane
 })
-let ctx,source,busy,recorder,timer
+let ctx,source,busy,recorder,endTake
 function context(){return ctx??=new AudioContext()}
 let sequence=[],playToken=0,compareTimer
 function stop(){
@@ -58,7 +58,7 @@ $('alternating').onclick=async()=>{
 $('tempo').onchange=stop
 function hush(){
  stop()
- if(recorder?.state==='recording')recorder.stop()
+ endTake?.()
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)hush()})
 addEventListener('pagehide',hush)
@@ -120,36 +120,64 @@ async function decode(t){
 }
 async function record(l){
   if(busy){
-    if(busy===l&&recorder?.state==='recording'){recorder.stop();updateLanes()}
+    if(busy===l)endTake?.()
     return
   }
   stop()
   const label=state[l.key],chunks=[]
   busy=l;updateLanes()
-  let stream
-  const release=()=>{clearTimeout(timer);stream?.getTracks().forEach(t=>t.stop())}
-  const finish=()=>{busy=recorder=null;updateLanes()}
+  let stream,timer,deadline,closed=false,stopping=false
+  const release=()=>{
+    clearTimeout(timer)
+    stream?.getTracks().forEach(t=>t.stop())
+    stream=null
+  }
+  const finish=message=>{
+    if(closed)return
+    closed=true
+    clearTimeout(deadline)
+    release()
+    endTake=busy=recorder=null
+    updateLanes()
+    $('notice').textContent=message
+  }
+  const failedTake=()=>finish('Could not finish this take. Try recording again. Earlier takes are unchanged.')
+  // A recorder can stop without delivering its final event, or the codec can
+  // hang. Release the stream and ignore any result from an abandoned take.
+  const watch=()=>{deadline??=setTimeout(failedTake,8000)}
   try{
     stream=await navigator.mediaDevices.getUserMedia({audio:true})
-    if(document.hidden){release();finish();$('notice').textContent='Recording cancelled while away.';return}
-    recorder=new MediaRecorder(stream)
-    recorder.ondataavailable=e=>chunks.push(e.data)
-    recorder.onstop=async()=>{
-      release()
+    if(document.hidden){finish('Recording cancelled while away.');return}
+    const capture=recorder=new MediaRecorder(stream)
+    capture.ondataavailable=e=>{if(!closed)chunks.push(e.data)}
+    capture.onerror=failedTake
+    capture.onstop=async()=>{
+      if(closed)return
+      watch();release()
       try{
-        l.take=await decode({label,start:0,blob:new Blob(chunks,{type:recorder.mimeType})})
+        const take=await decode({label,start:0,blob:new Blob(chunks,{type:capture.mimeType})})
+        if(closed)return
+        l.take=take
         draw(l)
-        $('notice').textContent='Adjust start and end, then tap the waveform to replay.'
-      }catch{$('notice').textContent='Could not read the take. Try a longer recording.'}
-      finish()
+        finish('Adjust start and end, then tap the waveform to replay.')
+      }catch{failedTake()}
     }
-    recorder.start()
-    timer=setTimeout(()=>{if(recorder?.state==='recording')recorder.stop()},15000)
+    endTake=()=>{
+      if(closed||stopping)return
+      stopping=true
+      watch()
+      try{
+        if(capture.state==='recording')capture.stop()
+        release()
+        if(!closed){$('notice').textContent='Preparing your take…';updateLanes()}
+      }catch{failedTake()}
+    }
+    capture.start()
+    timer=setTimeout(endTake,15000)
     $('notice').textContent='Recording '+label+' · stops after 15 seconds'
     updateLanes()
   }catch{
-    release();finish()
-    $('notice').textContent='Microphone unavailable. You can still compare and save words.'
+    finish('Microphone unavailable. You can still compare and save words.')
   }
 }
 $('clear').onclick=()=>{
@@ -169,8 +197,21 @@ async function storage(op,value){
   const db=await database
   return new Promise((resolve,reject)=>{
     const tx=db.transaction('pairs','readwrite')
-    const request=tx.objectStore('pairs')[op](value)
-    tx.oncomplete=()=>resolve(request.result)
+    const store=tx.objectStore('pairs')
+    let request
+    if(op==='add'&&!value.takes.some(Boolean)){
+      // Check and write in one transaction so a double tap cannot race itself.
+      const cursor=store.openCursor()
+      cursor.onsuccess=()=>{
+        const row=cursor.result
+        if(!row){request=store.add(value);return}
+        const old=row.value
+        if(!old.takes.some(Boolean)&&JSON.stringify(old.state)===JSON.stringify(value.state)
+            &&JSON.stringify(old.phones)===JSON.stringify(value.phones))return
+        row.continue()
+      }
+    }else request=store[op](value)
+    tx.oncomplete=()=>resolve(request?.result)
     tx.onabort=reject
   })
 }
@@ -189,9 +230,9 @@ $('save').onclick=async()=>{
       t.bytes=await t.blob.arrayBuffer()
       delete t.blob
     }
-    await storage('add',item)
+    const id=await storage('add',item)
     $('include').checked=false
-    $('msg').textContent='Saved in this browser.'
+    $('msg').textContent=id==null?'Already saved. Choose another contrast to add a new pair.':'Saved in this browser.'
     await refreshList()
   }catch{failed()}
 }

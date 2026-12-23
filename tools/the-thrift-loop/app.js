@@ -33,6 +33,36 @@ const notebook=(()=>{
 })()
 
 const $=id=>document.getElementById(id), data=window.snapshot
+// Keep an unreadable save intact. Edits use a separate slot with the same cross-tab checks.
+const recoveryKeys=new Map()
+function saveAddress(key){
+ const id=recoveryKeys.get(key)
+ if(id===false)throw Error('Recovery unavailable')
+ return id||key
+}
+function readLocal(key,get){
+ const raw=get(key)
+ if(raw===null)return null
+ try{return JSON.parse(raw)}catch{}
+ const alt=key+'.recovered'
+ recoveryKeys.set(key,false)
+ let el=document.getElementById('saveRecovery')
+ if(!el){
+  el=document.createElement('p')
+  el.id='saveRecovery';el.setAttribute('role','status')
+  el.style.cssText='padding:10px 14px;background:#fff3d5;color:#442812;font:15px/1.45 system-ui'
+  document.querySelector('header').after(el)
+ }
+ el.textContent='An older save could not be read. It is untouched. New edits use a separate save.'
+ try{
+  const value=JSON.parse(get(alt))
+  recoveryKeys.set(key,alt)
+  return value
+ }catch{
+  el.textContent='Both saves are unreadable. Neither was replaced. Keep this tab open to retain edits.'
+  throw Error('Recovery unavailable')
+ }
+}
 function init(){
  const {coords,shops,lines}=data
  $('count').textContent=shops.length
@@ -44,8 +74,17 @@ function init(){
  const scale=Math.min(340/(rightEdge-left)/.81,205/(high-low))
  const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York'}).format(new Date())
  const defaults={day:today,start:600,end:720,parking:5,dwell:25,pins:[],skip:[]}
- function read(k,d){try{return JSON.parse(notebook.getItem('loop2'+k))||d}catch{return d}}
- function save(k,v){try{notebook.setItem(k==='view'?storageAddress:'loop2'+k,JSON.stringify(v))}catch{$('notice').textContent='Storage unavailable. Changes are temporary.'}}
+ function read(k,d){try{return readLocal('loop2'+k,notebook.getItem)||d}catch{return d}}
+ const pendingWrites=new Set()
+ function save(k,v){
+   if(k==='view'&&storageAddress===null)return
+   try{
+     notebook.setItem(k==='view'?storageAddress:saveAddress('loop2'+k),JSON.stringify(v))
+     pendingWrites.delete(k)
+   }catch{pendingWrites.add(k)}
+   const note=pendingWrites.size?'Some changes are temporary. Copy your route and notes before leaving.':''
+   if($('saveStatus').textContent!==note)$('saveStatus').textContent=note
+ }
 
 function openSession(){
  const key='loop2view'
@@ -66,11 +105,16 @@ function openSession(){
  }
  if(raw===null){notice('Storage blocked. Changes last for this visit.');return [key,fallback]}
  try{
-   const v=JSON.parse(notebook.getItem(alt))
+   const alternate=notebook.getItem(alt)
+   if(alternate===null){
+     notice('An older save could not be read. It has been left untouched. New changes use a separate save.')
+     return [alt,fallback]
+   }
+   const v=JSON.parse(alternate)
    if(accept(v))return [alt,v]
  }catch{}
- notice('An older save could not be read. It has been left untouched. New changes use a separate save.')
- return [alt,fallback]
+ notice('Both saves are unreadable. Neither was replaced. Keep this tab open to retain your selection.')
+ return [null,fallback]
 }
 const [storageAddress,restored]=openSession()
  let state=restored,journal=read('notes',{}),checks=read('verified',{}),history=[],drag
@@ -115,7 +159,11 @@ const [storageAddress,restored]=openSession()
    q('textarea').ariaLabel=name+' finds'
    q('textarea').oninput=e=>{note.text=e.target.value;save('notes',journal)}
    verified.onchange=()=>{checks[key(id)]=verified.checked;save('verified',checks);render()}
-   q('button').onclick=()=>{edit({pins:state.pins.includes(id)?state.pins.filter(p=>p!==id):[...state.pins,id]});if($('result').getBoundingClientRect().top<0)$('result').scrollIntoView({block:'center'})}
+   q('button').onclick=()=>{
+     if(state.pins.includes(id))edit({pins:state.pins.filter(p=>p!==id)})
+     else edit({pins:[...state.pins,id],skip:(state.skip||[]).filter(p=>p!==id)})
+     if($('result').getBoundingClientRect().top<0)$('result').scrollIntoView({block:'center'})
+   }
  })
  function key(id){return [data.release,data.date,state.day,id].join('/')}
  function render(){
@@ -185,10 +233,11 @@ const [storageAddress,restored]=openSession()
      const [open,close]=windows[i]
      const skipped=state.skip?.includes(id)
      el.querySelectorAll('input')[2].checked=!!skipped
-     q('small').textContent=addr+' · '+(skipped?'Skipped':close?time(open)+'–'+time(close):'Closed')+(pos(i)?' · Browse '+time(Math.ceil(order[pos(i)-1].browse/60)):'')+(journal[id].visited?' · Visited':'')
      const pinned=state.pins.includes(id)
+     const skippedLabel=pinned?'Skipped · pin paused for this date':'Skipped'
+     q('small').textContent=addr+' · '+(skipped?skippedLabel:close?time(open)+'–'+time(close):'Closed')+(pos(i)?' · Browse '+time(Math.ceil(order[pos(i)-1].browse/60)):'')+(journal[id].visited?' · Visited':'')
      q('button').textContent=pinned?'✓ Pinned':'+ Pin'
-     q('button').ariaLabel=(pinned?'Unpin ':'Pin ')+name
+     q('button').ariaLabel=(pinned?'Unpin ':skipped?'Include and pin ':'Pin ')+name
      q('button').setAttribute('aria-pressed',pinned)
      q('input').checked=!!checks[key(id)]
      q('span').textContent='for '+state.day

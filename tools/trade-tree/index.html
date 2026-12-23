@@ -198,6 +198,7 @@ body.Trade{--ring:#a43a0b;--fg:#112f4e;--navy:#123253;--teal:#1b7164;--line:#a3b
 @media(hover:hover){.Trade #prompt button:not(:disabled):hover,.Trade #out article .edges button:hover{background:#cce7ec;box-shadow:inset 0 0 0 1px #538f94}.Trade #out article>button:hover{background:#1e5469}}
 
 }
+#prompt button[aria-pressed=true]:disabled{opacity:1;box-shadow:inset 0 0 0 2px currentColor}#prompt button[hidden]{display:none}
 </style>
 <body class=Trade><main><header><div><small>NBA / Transaction desk</small><h1>Trade Tree</h1></div><svg class="scene" aria-hidden="true" viewBox="0 0 320 128"><path d="M14 21L107 21V102H15ZM15 38H46V86H15Z" fill="#255682" stroke="#9bdcd0" stroke-width="2"/><circle cx="44" cy="61" r="12" fill="#a7deca"/><path d="M108 62H145V26H198 M145 62V98H198 M203 26H253V62H286 M203 98H253V62" fill="none" stroke="#abdaca" stroke-width="4"/><circle cx="108" cy="62" r="18" fill="#ff9457"/><g transform="translate(108 62) rotate(0)"><path d="M0 -17V17M-17 0H17M-12 -12Q1 0 -12 12M12 -12Q-1 0 12 12" fill="none" stroke="#653226" stroke-width="1.6"/></g><circle cx="201" cy="26" r="18" fill="#ff9457"/><g transform="translate(201 26) rotate(0)"><path d="M0 -17V17M-17 0H17M-12 -12Q1 0 -12 12M12 -12Q-1 0 12 12" fill="none" stroke="#653226" stroke-width="1.6"/></g><circle cx="201" cy="98" r="18" fill="#ff9457"/><g transform="translate(201 98) rotate(0)"><path d="M0 -17V17M-17 0H17M-12 -12Q1 0 -12 12M12 -12Q-1 0 12 12" fill="none" stroke="#653226" stroke-width="1.6"/></g><circle cx="286" cy="62" r="18" fill="#ff9457"/><g transform="translate(286 62) rotate(0)"><path d="M0 -17V17M-17 0H17M-12 -12Q1 0 -12 12M12 -12Q-1 0 12 12" fill="none" stroke="#653226" stroke-width="1.6"/></g></svg></header>
 <div id="status" role=status>Reading the collection…</div><section id="form"></section><section id="out" aria-live="polite"></section><footer></footer></main>
@@ -284,26 +285,78 @@ function init(){
  form.innerHTML=field('case','Trade', 'All',['All',...rows.map(x=>x[2])])+field('filter','Asset status','All',['All','Conveyed','Protected','Extinguished','Following'])
 }
 function count(a){return new Set(a.filter(x=>x[1]==='Conveyed').map(x=>x[0])).size}
+function solved(){
+ return s.practiceRound||s.study||[]
+}
 function testPick(slot,selection){
  const row=rows[slot]
  const hit=selection===row[1].split(' ')[0]
- const card=document.getElementById('prompt')
- card.querySelector('output').textContent=(hit?'Right. ':'This one is '+row[1].toLowerCase()+'. ')+row[4].at(-1)[1]
- if(hit){s.study=Array.from(new Set([...(s.study||[]),slot]));save()}
- card.querySelector('small').textContent=(s.study||[]).length+' / '+rows.length+' solved'
- card.querySelectorAll('button[data-option]').forEach(el=>el.disabled=true)
- card.querySelector('#another').hidden=false
+ if(hit){
+  s.study=Array.from(new Set([...(s.study||[]),slot]))
+  if(s.practiceRound)s.practiceRound=Array.from(new Set([...s.practiceRound,slot]))
+  delete s.practiceSlot
+  delete s.wrongPick
+ }else{
+  s.practiceSlot=slot
+  s.wrongPick=selection
+ }
+ s.practiceOpen=!hit
+ save()
+ feedback(slot,hit)
+}
+function feedback(slot,hit){
+ const card=document.getElementById('prompt'),row=rows[slot]
+ const complete=solved().length===rows.length
+ card.querySelector('output').textContent=(hit?'Right. ':'You chose '+s.wrongPick+'. This one is '+row[1].toLowerCase()+'. ')+row[4].at(-1)[1]
+ card.querySelector('small').textContent=solved().length+' / '+rows.length+' solved'
+ card.querySelectorAll('button[data-option]').forEach(el=>{
+  el.disabled=true
+  if(!hit&&el.textContent===s.wrongPick)el.setAttribute('aria-pressed','true')
+ })
+ card.querySelector('#retryPick').hidden=hit
+ card.querySelector('#another').hidden=complete||(!hit&&solved().length===rows.length-1)
+ card.querySelector('#again').hidden=!complete
 }
 function nextPick(slot){
- let pool=rows.map((r,i)=>i).filter(i=>!(s.study||[]).includes(i)&&i!==slot)
- const idx=pool[0]??((slot+1)%rows.length),r=rows[idx]
- document.getElementById('prompt').innerHTML='<small>'+(s.study||[]).length+' / '+rows.length+' solved</small><h2>'+r[0]+'</h2><p>'+['Los Angeles selected Hunter and later transferred his draft rights. Did the slot change hands?','A future swap option has a top-two exception. How should it be tracked today?','The pick is protected 1–55, lands at 55 and cannot roll over. What happens?'][idx]+'</p>'+['Conveyed','Protected','Extinguished'].map(x=>'<button data-option onclick="testPick('+idx+',this.textContent)">'+x+'</button>').join('')+'<output role=status></output><button hidden id=another onclick="nextPick('+idx+')">Another right →</button>'
+ const pool=rows.map((r,i)=>i).filter(i=>!solved().includes(i))
+ const idx=pool.find(i=>i!==slot)??pool[0]
+ s.practiceSlot=idx
+ s.practiceOpen=true
+ delete s.wrongPick
+ save()
+ showPick()
 }
-
+function repeatRound(){
+ s.practiceRound=[]
+ nextPick(-1);
+}
+function retryQuestion(){
+ delete s.wrongPick
+ save()
+ showPick()
+}
+function showPick(){
+ const pool=rows.map((r,i)=>i).filter(i=>!solved().includes(i))
+ const idx=pool.includes(s.practiceSlot)?s.practiceSlot:pool[0],r=rows[idx]
+ const prompt=document.getElementById('prompt')
+ const again='<button id=again onclick="repeatRound()">Practice again</button>'
+ if(!r){
+  prompt.innerHTML='<small>'+rows.length+' / '+rows.length+' solved</small><h2>All three rights traced</h2>'+again
+  return
+ }
+ const question=['Los Angeles selected Hunter and later transferred his draft rights. Did the slot change hands?','A future swap option has a top-two exception. How should it be tracked today?','The pick is protected 1–55, lands at 55 and cannot roll over. What happens?'][idx]
+ prompt.innerHTML='<small>'+solved().length+' / '+rows.length+' solved</small><h2>'+r[0]+'</h2><p>'+question+'</p>'+['Conveyed','Protected','Extinguished'].map(x=>'<button data-option onclick="testPick('+idx+',this.textContent)">'+x+'</button>').join('')+'<output role=status></output><button hidden id=retryPick onclick="retryQuestion()">Try again</button><button hidden id=another onclick="nextPick('+idx+')">Another right →</button>'+again.replace('<button ','<button hidden ')
+ if(s.wrongPick&&s.practiceSlot===idx)feedback(idx,false)
+}
 function draw(){
  let set=rows.filter(([id,state,name])=>(s.case==='All'||s.case===name)&&(s.filter==='All'||state.includes(s.filter)||s.filter==='Following'&&s[id])).sort((a,b)=>Number(!!s[b[0]])-Number(!!s[a[0]])||b[4].length-a[4].length)
  out.innerHTML='<details class=practice><summary>Test yourself · Where did the pick go?</summary><div id=prompt></div></details><small>Unique selections conveyed · '+count(set)+' · followed first, then longest chain</small>'+(set.length?'':'<h2>No matching rights</h2>')+set.map(([id,state,name,end,edges],i)=>`<article><div class=rightName><mark>${state}</mark> ${id}</div><h2>${name} / ${end}</h2>${edges.length>1?'<div class="edges">'+edges.map(([date],j)=>'<button data-jump="chain'+i+'-'+j+'">'+date+'</button>').join('')+'</div>':''}${edges.map(([date,t,...sources],j)=>'<div class="edge" tabindex="-1" id="chain'+i+'-'+j+'"><small>'+date+'</small><p>'+t+'</p>'+sources.map(link).join(' ')+'</div>').join('')}${btn('f'+i,s[id]?'Following ✓':'Follow this right')}</article>`).join('')+'<p>Each chain isolates one asset. Count the original slot once across all transfers. Follow saves it locally for your next review.</p>'
- nextPick(-1)
+ const practice=out.querySelector('.practice')
+ practice.open=!!s.practiceOpen
+ practice.ontoggle=()=>{
+  if(practice.isConnected&&practice.open!==!!s.practiceOpen){s.practiceOpen=practice.open;save()}
+ }
+ showPick()
  out.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>{
  const dest=document.getElementById(b.dataset.jump);dest.focus();dest.scrollIntoView({block:'center'})
  })

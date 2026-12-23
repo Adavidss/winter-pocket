@@ -302,8 +302,28 @@ function field(k,title,v,opts,attrs=''){
  let val=s[k]??=v
  return '<label>'+title+(Array.isArray(opts)?'<select name="'+k+'">'+opts.map(x=>`<option ${String(x)==val?'selected':''}>${esc(x)}</option>`).join('')+'</select>':`<input name="${k}" type="${opts}" value="${esc(val)}" ${attrs}>`)+'</label>'
 }
-const btn=(id,t)=>`<button id="${id}">${t}</button>`,clock=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0'),mins=t=>t?+t.slice(0,2)*60 + +t.slice(3):NaN
-function share(t){out.insertAdjacentHTML('beforeend',btn('copy','Copy plan')+'<div id="note" role=status></div>');$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(t);$('#note').textContent='Plan copied'}catch{$('#note').innerHTML='<textarea aria-label="Plan">'+esc(t)+'</textarea>'}}}
+const btn=(id,t)=>`<button id="${id}">${t}</button>`,clock=n=>String(Math.floor(n/60)%24).padStart(2,'0')+':'+String(n%60).padStart(2,'0')+(n>=1440?' next day':''),mins=t=>t?+t.slice(0,2)*60 + +t.slice(3):NaN
+function share(t){
+ out.insertAdjacentHTML('beforeend',btn('copy','Copy plan')+'<div id="note" role=status></div>')
+ const note=$('#note')
+ let attempt=0
+ $('#copy').onclick=async()=>{
+  const request=++attempt
+  try{
+   await navigator.clipboard.writeText(t)
+   if(note.isConnected&&request===attempt)note.textContent='Plan copied'
+  }catch{
+   // A permission prompt can settle after a new plan has replaced this one.
+   if(!note.isConnected||request!==attempt)return
+   note.innerHTML='<label>Select Copy to finish<textarea rows=5 aria-label="Plan" readonly></textarea></label>'
+   const field=note.querySelector('textarea')
+   field.value=t
+   field.focus()
+   field.select()
+   field.setSelectionRange(0,t.length)
+  }
+ }
+}
 function refresh(){save();draw()}
 form.onchange=e=>{s[e.target.name]=e.target.value;refresh()}
 function banner(){statusBox.textContent=(backup?'Source unavailable • bundled copy • ':navigator.onLine?'':'Offline • ')+stamp+' · edition'+(Date.now()-Date.parse(stamp)>86400000*14?' • Older than two weeks. Recheck sources.':'')+(storageOK&&!deviceSave.blocked?' · Saved on this device':' · Session only')}
@@ -350,7 +370,10 @@ function draw(){
  out.innerHTML=`<small>The Foundry · 45 Mowbray St</small><h2>${!gym?'Outside gym hours':!food?'Kitchen misses this slot':'Dinner fits · '+clock(arrival)}</h2>${guide(choices,begin,open,gym,food,arrival,end)}<p>${Number.isFinite(end)?'Finish '+clock(end):'Select a start time'} · ${s.walk} min estimated walk per option · allow 15 min to order. Dinner service only. Later closing times first when both fit. Check holiday hours. ${link(2)}</p>${meals}<p>Fresh first, then followed walls, then closest setting date. Lowercase f for routes, uppercase F for boulders. Centre ranges only. Confirm wall grades and completion with staff.</p><div class="grid">`+set.map(([wall,type,a,b,g],i)=>{
  let ok=confirmed(wall),bands=type==='Lead'?['Unknown','f4–5','f6–7','f8']:['Unknown','F5–6','F7']
  return `<article><mark>${ok?'Fresh · your confirmation':'Planned only'}</mark><h2>${wall}</h2>${type} · ${g}<p>${a} → ${b}</p>${link(0)} ${link(1)}${btn('w'+i,s[wall]?'Following ✓':'Follow wall')}<label>Staff-confirmed reset date<input type=date max="${new Date().toISOString().slice(0,10)}" id="d${i}" value="${esc(s['done'+wall]||'')}"></label><label>Band confirmed on this set<select id="b${i}">${bands.map(b=>'<option '+(s['band'+wall]===b?'selected':'')+'>'+b+'</option>').join('')}</select></label></article>`
- }).join('')+'</div>'+(set.length?'':'No grade match.')+'<details><summary>Completed resets · expired</summary><p>3 Feb 2009 • Wave and Bleaustone, over 60 problems across both walls, Font 3–7C+. '+link(6)+'</p><p>19 Feb 2009 • slab beside Crag X, 5–6b. '+link(7)+'</p></details><p>Fresh for 14 days. Excluded • Wave circuits reported reset by 1 Sep 2011. The 7 Oct notice was prospective. '+link(4)+'</p>'
+ }).join('')+'</div>'+(set.length?'':'<p>No grade match. '+(s.grade==='F8'?'These walls list bouldering up to F7. ':'')+'</p>'+btn('allGrades','Show all grades'))+'<details><summary>Completed resets · expired</summary><p>3 Feb 2009 • Wave and Bleaustone, over 60 problems across both walls, Font 3–7C+. '+link(6)+'</p><p>19 Feb 2009 • slab beside Crag X, 5–6b. '+link(7)+'</p></details><p>Fresh for 14 days. Excluded • Wave circuits reported reset by 1 Sep 2011. The 7 Oct notice was prospective. '+link(4)+'</p>'
+ if($('#allGrades'))$('#allGrades').onclick=()=>{
+  s.grade='Any';form.querySelector('[name=grade]').value='Any';refresh();form.querySelector('[name=grade]').focus({preventScroll:true})
+ }
  set.forEach(([wall],i)=>{
  $('#w'+i).classList.toggle('saved',!!s[wall])
  $('#w'+i).onclick=()=>{s[wall]=!s[wall];refresh();Array.from(out.querySelectorAll('article')).find(el=>el.querySelector('h2').textContent===wall)?.querySelector('button')?.focus({preventScroll:true})}

@@ -55,15 +55,45 @@ const deviceSave=(()=>{
  return {read,write,get blocked(){return blocked}}
 })()
 /* end bindings: tab guard */
+// Keep an unreadable save intact. Edits use a separate slot with the same cross-tab checks.
+const recoveryKeys=new Map()
+function saveAddress(key){
+ const id=recoveryKeys.get(key)
+ if(id===false)throw Error('Recovery unavailable')
+ return id||key
+}
+function readLocal(key,get){
+ const raw=get(key)
+ if(raw===null)return null
+ try{return JSON.parse(raw)}catch{}
+ const alt=key+'.recovered'
+ recoveryKeys.set(key,false)
+ let el=document.getElementById('saveRecovery')
+ if(!el){
+  el=document.createElement('p')
+  el.id='saveRecovery';el.setAttribute('role','status')
+  el.style.cssText='padding:10px 14px;background:#fff3d5;color:#442812;font:15px/1.45 system-ui'
+  document.querySelector('header').after(el)
+ }
+ el.textContent='An older save could not be read. It is untouched. New edits use a separate save.'
+ try{
+  const value=JSON.parse(get(alt))
+  recoveryKeys.set(key,alt)
+  return value
+ }catch{
+  el.textContent='Both saves are unreadable. Neither was replaced. Keep this tab open to retain edits.'
+  throw Error('Recovery unavailable')
+ }
+}
 let saved={}
-try{saved=JSON.parse(deviceSave.read(key))||{}}catch{}
+try{saved=readLocal(key,deviceSave.read)||{}}catch{}
 let view={...defaults,...saved.view}, times=saved.times||{}, scrolls=saved.scrolls||{}
 let rows=[],historyStack=[],current,audio,choices=[],revision=0,reading=0,delay,broken=false
 const stamp=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
 const author=s=>s.book==='388'?'O. Henry':'Hans Christian Andersen'
 const kind=s=>s.decision==='complete'?'Full story':'Abridged tale'
 const save=()=>{
- try{deviceSave.write(key,JSON.stringify({view,times,scrolls,places,typeLevel}))}
+ try{deviceSave.write(saveAddress(key),JSON.stringify({view,times,scrolls,places,typeLevel}))}
  catch{$('notice').textContent='Storage unavailable. Positions may disappear on reload.'}
 }
 for(let n=3;n<=30;n++)$('budget').add(new Option(n+' min',n))

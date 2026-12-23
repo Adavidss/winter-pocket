@@ -47,15 +47,43 @@ function storageNote(){
  if(document.getElementById('noStore'))return
  const note=document.createElement('p')
  note.id='noStore';note.role='status'
- note.textContent='Device storage unavailable. Changes may last only for this visit.'
+ note.textContent='Could not save on this device. Changes may last only for this visit.'
  note.style='background:#fff1ca;color:#42270f;padding:12px;margin:6px 0;font:15px/1.4 system-ui'
  document.querySelector('header').after(note)
 }
+// Keep an unreadable save intact. Edits use a separate slot with the same cross-tab checks.
+const recoveryKeys=new Map()
+function saveAddress(key){
+ const id=recoveryKeys.get(key)
+ if(id===false)throw Error('Recovery unavailable')
+ return id||key
+}
+function readLocal(key,get,legacy){
+ const raw=get(key)
+ if(raw===null)return JSON.parse(legacy())
+ try{return JSON.parse(raw)}catch{}
+ const alt=key+'.recovered'
+ recoveryKeys.set(key,false)
+ let el=document.getElementById('saveRecovery')
+ if(!el){
+  el=document.createElement('p')
+  el.id='saveRecovery';el.setAttribute('role','status')
+  el.style.cssText='padding:10px 14px;background:#fff3d5;color:#442812;font:15px/1.45 system-ui'
+  document.querySelector('header').after(el)
+ }
+ el.textContent='An older save could not be read. It is untouched. New edits use a separate save.'
+ try{
+  const value=JSON.parse(get(alt))
+  recoveryKeys.set(key,alt)
+  return value
+ }catch{
+  el.textContent='Both saves are unreadable. Neither was replaced. Keep this tab open to retain edits.'
+  throw Error('Recovery unavailable')
+ }
+}
 function restoreItem(k,d){
  try{
-  const raw=notebook.getItem(prefix+k)??notebook.getItem(k)
-  if(raw===null)return d
-  const v=JSON.parse(raw)
+  const v=readLocal(prefix+k,notebook.getItem,()=>notebook.getItem(k))
   if(v==null)return d
   const valid=k==='state'?isPair(v):k==='watch'?isPair(v.state)&&Array.isArray(v.ids):
   Array.isArray(v)&&v.every(p=>typeof p?.text==='string'&&typeof p.key==='string'&&systems[p.part])
@@ -63,12 +91,15 @@ function restoreItem(k,d){
  }catch{storageNote();return d}
 }
 function recordItem(k,v){
- try{notebook.setItem(prefix+k,JSON.stringify(v));return true}
+ try{notebook.setItem(saveAddress(prefix+k),JSON.stringify(v));return true}
  catch{storageNote();return false}
 }
 const get=restoreItem,save=recordItem
 let compareIds=false,reportsFirst=false
-let watched=get('watch'),state=watched?.state||get('state')||initial,pins=get('pins')||[],historyList=[],epoch=0,data=[],pending=false
+// Read the current pair even when a watch opens first. That records its
+// original value before the initial render can write to this slot.
+const lastPair=get('state')
+let watched=get('watch'),state=watched?.state||lastPair||initial,pins=get('pins')||[],historyList=[],epoch=0,data=[],pending=false
 const key=s=>JSON.stringify([s.make.toUpperCase(),s.model.toUpperCase(),s.a,s.b])
 const active=()=>watched&&key(state)===key(watched.state)
 function el(parent,tag,text,cls='',fn){

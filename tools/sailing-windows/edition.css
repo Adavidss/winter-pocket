@@ -219,3 +219,6 @@ body footer a{display:inline-block;max-width:100%;line-height:1.6;text-underline
 body :is(button,summary,a){-webkit-tap-highlight-color:#57aba937}
 body #places :is(#add,#reload){height:auto;line-height:1.25;white-space:normal}
 body #controls #undo:disabled{color:#516b78;background:#e4eff3;border-color:#bfced6;box-shadow:none;opacity:1;cursor:default}
+
+body #forgetWater{display:block;margin:6px 0 8px auto;min-height:44px;border:1px solid currentColor;border-radius:6px;background:#fffcf3;color:#79382a;padding:7px 12px;font:inherit}
+body #forgetWater[hidden]{display:none}

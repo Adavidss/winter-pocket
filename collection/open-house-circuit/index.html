@@ -732,7 +732,8 @@ setup('<label class=wide>Open house windows<textarea autocomplete=off id=agenda 
   stops.set(stop.key,stop)
  }
  active=[...stops.values()].filter(s=>match(s.name,val('q')))
- if(!active.length)return !val('agenda')?p('Add a time window to begin.')+(state.beforeCancel?btn('undoCancel','Undo cancellation'):'')+btn('sample','Load edition windows'):''
+ if(!active.length)return !val('agenda')?p('Add a time window to begin.')+(state.beforeCancel?btn('undoCancel','Undo cancellation'):'')+btn('sample','Load edition windows'):
+   p('No stops match this address filter.')+(state.beforeCancel?btn('undoCancel','Undo cancellation'):'')+btn('showStops','Show all stops')
  if(active.length>9||!validClock(val('start'))||num('stay')<1||['stay','park','drive','delay'].some(k=>!val(k)||!Number.isInteger(num(k))||num(k)<0))return p('Use up to nine stops, a valid start, whole minutes and a positive visit length.')
  const {best,finish,driveTotal}=optimize(active,mins(val('start')),num('stay'),num('park'),num('drive'),num('delay'))
  const addresses=best.map(x=>encodeURIComponent(x.stop.name))
@@ -765,6 +766,7 @@ action=a=>{
    return
  }
  if(a.startsWith('pace:')){state.delay=$('delay').value=a.slice(5);return}
+ if(a==='showStops'){state.q=$('q').value='';return}
  if(a==='undoCancel'){state.agenda=$('agenda').value=state.beforeCancel;delete state.beforeCancel;return}
  if(a==='sample'){state.beforeCancel=val('agenda');state.agenda=$('agenda').value=plan;return}
  if(!a.startsWith('drop'))return
@@ -774,6 +776,19 @@ action=a=>{
 }
 
 
+function renderNotice(){
+ $('notice').innerHTML=(navigator.onLine?'':'Offline · originals require a connection. ')+esc(storageWarning+' '+error)+' '+(Date.now()-(Math.min(state.importTime||Infinity,Date.parse(state.observed||cfg.observed)))>604800000?'Verify · ':'')+(state.records?'Imported '+esc(state.importDate||new Date(state.importTime).toLocaleDateString())+(state.observed?' · source '+esc(state.observed):' · source date unverified'):esc(cfg.observed)+' · snapshot')+(state.saved.length?' · '+state.saved.length+' followed ':' ')+btn('copy','Copy results')+(state.saved.length?'<div>'+state.saved.map(x=>btn('jump:'+x,'Recall '+x)+btn('remove:'+x,'Forget '+x)).join('')+'</div>':'')
+}
+function syncFollows(){
+ for(const b of document.querySelectorAll('button[data-action^="save:"]')){
+  const key=b.dataset.action.slice(5)
+  const yes=state.saved.includes(key)
+  b.classList.toggle('selected',yes)
+  b.setAttribute('aria-pressed',String(yes))
+  const label=(yes?'★ Following ':'☆ Follow ')+key
+  if(b.textContent!==label)b.textContent=label
+ }
+}
 function draw(){
  $('clearQuery').hidden=!val('q')
  $('quick').hidden=!choicesVisible()
@@ -787,12 +802,9 @@ let html=view();$('undo').hidden=!state.rollback
 if(document.title==='A Seat at the Table')$('out').setAttribute('aria-live','polite')
  $('out').innerHTML=html||'<article>No matches. Clear the search or broaden the filters.</article>'
  summary=[...document.querySelectorAll('section input,section select')].filter(x=>x.value&&x.labels?.length).map(x=>x.labels[0].firstChild.textContent+' · '+x.value).join('\n')+'\n'+$('out').innerText.replace(/(?:☆ Follow |★ Following |Cancel stop|Mark phrase).*$/gm,'')+'\n'+[...$('out').querySelectorAll('a')].filter(a=>!a.download&&!a.getAttribute('href').startsWith('#')&&a.getClientRects().length).map(a=>a.href).join('\n')
- $('notice').innerHTML=(navigator.onLine?'':'Offline · originals require a connection. ')+esc(storageWarning+' '+error)+' '+(Date.now()-(Math.min(state.importTime||Infinity,Date.parse(state.observed||cfg.observed)))>604800000?'Verify · ':'')+(state.records?'Imported '+esc(state.importDate||new Date(state.importTime).toLocaleDateString())+(state.observed?' · source '+esc(state.observed):' · source date unverified'):esc(cfg.observed)+' · snapshot')+(state.saved.length?' · '+state.saved.length+' followed ':' ')+btn('copy','Copy results')+(state.saved.length?'<div>'+state.saved.map(x=>btn('jump:'+x,'Recall '+x)+btn('remove:'+x,'Forget '+x)).join('')+'</div>':'')
+ renderNotice()
  after()
- for(const b of document.querySelectorAll('button[data-action^="save:"]')){
- const yes=state.saved.includes(b.dataset.action.slice(5));b.classList.toggle('selected',yes)
- b.setAttribute('aria-pressed',String(yes))
-}
+ syncFollows()
 }
 $('controls').oninput=e=>{state.position=0;state[e.target.id]=e.target.value;persist();draw()}
 document.addEventListener('click',async e=>{
@@ -816,7 +828,38 @@ for(let [id,value] of Object.entries(state.queries['@'+x]||{q:x})){if(id==="posi
  const occurrence=follow?matching().indexOf(source):0
  const center=el=>{const r=el.getBoundingClientRect();return r.top+r.height/2}
  const anchor=follow?center(source):null
- persist();draw()
+ persist()
+ if(follow||a.startsWith('remove:')){
+  // Keep open details, keyboard position and any playing media intact.
+  renderNotice()
+  syncFollows()
+  $('changes').innerHTML=state.unread?reviewChanges():''
+  routePrivacy()
+ }else draw()
+ if(a.startsWith('jump:')){
+  const title=state.queries['@'+x]?.articleTitle
+  const matches=[...$('out').querySelectorAll('article')].filter(el=>
+   [...el.querySelectorAll('[data-action]')].some(b=>b.dataset.action==='save:'+x))
+  const card=matches.find(el=>el.querySelector('h2')?.textContent===title)||matches[0]
+  if(card){
+   for(let el=card.parentElement;el;el=el.parentElement)if(el.tagName==='DETAILS')el.open=true
+   const heading=card.querySelector('h2')||card
+   heading.tabIndex=-1
+   heading.focus({preventScroll:true})
+   card.scrollIntoView({block:'start',behavior:'instant'})
+  }else{
+   $('out').focus({preventScroll:true})
+   $('out').scrollIntoView({block:'start',behavior:'instant'})
+  }
+  return
+ }
+ if(a.startsWith('drop')||a==='undoCancel'||a==='showStops'||a==='sample'){
+  const control=a.startsWith('drop')&&$('out').querySelector('[data-action=undoCancel]')
+  const target=control||$('out')
+  target.focus({preventScroll:true})
+  target.scrollIntoView({block:control?'center':'start',behavior:'instant'})
+  return
+ }
  const active=matching()[occurrence]
  active?.focus({preventScroll:true})
  if(follow&&active?.getClientRects().length&&anchor>=0&&anchor<=innerHeight){
@@ -926,7 +969,7 @@ if(!state.records){
  state.lastBuilt=rows;persist()
 }
 
-$('jumpResults').onclick=()=>{$('out').focus({preventScroll:true});$('out').scrollIntoView({block:'start'})}
+
 if(blocked){
  for(const id of ['upload','restore','refresh','undo'])$(id).disabled=true
  $('updateResult').textContent=storageWarning
@@ -945,8 +988,12 @@ function toggleForm(open){
 }
 changer.onclick=()=>toggleForm(!expandState())
 function expandState(){return $('controls').classList.contains('expanded')}
-$('jumpResults').addEventListener('click',()=>{toggleForm(false);changer.scrollIntoView({block:'start'})})
+$('jumpResults').onclick=()=>{
+ toggleForm(false)
+ $('out').focus({preventScroll:true})
+ $('out').scrollIntoView({block:'start',behavior:'instant'})
+}
 if(val('q'))toggleForm(true)
 
-window.onoffline=window.ononline=draw;draw()
+window.onoffline=window.ononline=renderNotice;draw()
 </script></body></html>

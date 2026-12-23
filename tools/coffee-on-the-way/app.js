@@ -33,7 +33,13 @@ const notebook=(()=>{
 })()
 
 const $=s=>document.querySelector(s),key='coffee-trip:1',seed={keep:null,a:0,b:1,max:300,id:null,only:false},names=['Dan Allen Dr','Brookside Dr','Fayetteville St']
-const tripRead=k=>{try{return notebook.getItem(k)}catch{return null}}
+// Keep typed drink orders usable during a storage failure. A temporary
+// order can be cleared just like a stored one. Photos are never queued.
+const temporaryEdits=new Map()
+function tripRead(k){
+ if(temporaryEdits.has(k))return temporaryEdits.get(k)
+ try{return notebook.getItem(k)}catch{return null}
+}
 
 
 function openSession(){
@@ -55,16 +61,26 @@ function openSession(){
  }
  if(raw===null){notice('Storage blocked. Changes last for this visit.');return [key,fallback]}
  try{
-   const v=JSON.parse(notebook.getItem(alt))
+   const alternate=notebook.getItem(alt)
+   if(alternate===null){
+     notice('An older save could not be read. It has been left untouched. New changes use a separate save.')
+     return [alt,fallback]
+   }
+   const v=JSON.parse(alternate)
    if(accept(v))return [alt,v]
  }catch{}
- notice('An older save could not be read. It has been left untouched. New changes use a separate save.')
- return [alt,fallback]
+ notice('Both saves are unreadable. Neither was replaced. Keep this tab open to retain your selection.')
+ return [null,fallback]
 }
 const [storageAddress,restored]=openSession()
-let s=restored,prev,d,current,token=0,leaders=[]
+let s=restored,prev,d,current,token=0,mapStops=[],leaders=[]
 const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
-function save(k,v){try{notebook.setItem(k,v)}catch{$('#error').textContent='Storage full. Changes may not persist.'}}
+function save(k,v){
+ try{notebook.setItem(k,v);temporaryEdits.delete(k)}
+ catch{temporaryEdits.set(k,v)}
+ const note=temporaryEdits.size?'Unsaved edits are only available in this tab.':''
+ if($('#saveStatus').textContent!==note)$('#saveStatus').textContent=note
+}
 function change(o,record=true){
  if(record)prev=s
  s={...s,...o}
@@ -99,10 +115,13 @@ function render(){
  $('#count').after(orders)
  orders.onclick=()=>change({familiar:!s.familiar})
  const matches=(s.familiar?familiar:list).filter(x=>x.extra<=s.max&&(!s.only||x.status.startsWith('Verified')))
+ // Resize events redraw the map between interactions. Keep the exact
+ // ranked selection in sync with the cards, including the My orders filter.
+ mapStops=matches
  leaders=matches.slice(0,3)
  current=list.find(x=>x.id===s.id)
  if(!current)s={...s,id:null}
- save(storageAddress,JSON.stringify(s))
+ if(storageAddress!==null)save(storageAddress,JSON.stringify(s))
  $('#count').textContent=matches.length+' of '+list.length+' within limit & filters · drive only'
  for(const [id,max] of [['#five',300],['#forty',40]])$(id).setAttribute('aria-pressed',s.max===max)
  const next=(s.familiar?familiar:list).find(x=>x.extra>s.max&&x.extra<=900&&(!s.only||x.status.startsWith('Verified')))
@@ -163,7 +182,7 @@ function openShop(x){
   if(pic){
    const img=new Image();img.src=pic;img.alt='Saved drink'
    const remove=document.createElement('button');remove.textContent='Remove photo'
-   remove.onclick=()=>{try{notebook.removeItem(k+'img');show()}catch{$('#error').textContent='Photo could not be removed.'}}
+   remove.onclick=()=>{try{notebook.removeItem(k+'img');$('#error').textContent='';show()}catch{$('#error').textContent='Photo could not be removed.'}}
    $('#preview').append(img,remove)
   }
  }
@@ -177,7 +196,11 @@ function openShop(x){
    const c=document.createElement('canvas'),scale=Math.min(1,520/Math.max(img.width,img.height))
    c.width=img.width*scale;c.height=img.height*scale
    c.getContext('2d').drawImage(img,0,0,c.width,c.height)
-   save(k+'img',c.toDataURL('image/jpeg',.76));show()
+   const photo=c.toDataURL('image/jpeg',.76)
+   try{notebook.setItem(k+'img',photo)}
+   catch{$('#error').textContent='Photo not saved. Keep the original and try again later.';return}
+   $('#error').textContent=''
+   show()
   }catch{$('#error').textContent='Could not read that image.'}finally{URL.revokeObjectURL(img.src)}
  }
 }
@@ -185,7 +208,10 @@ function draw(){
  const c=$('canvas'),w=c.clientWidth,h=c.clientHeight,r=devicePixelRatio,g=c.getContext('2d')
  c.width=w*r;c.height=h*r;g.scale(r,r)
  const {a,b}=s,line=(a,b)=>d.lines[a+'-'+b],direct=line(a,b),i=current?.i,alt=i?[...line(a,i),...line(i,b)]:[]
- const points=[...direct,...alt,...(i?[]:leaders.map(x=>d.snap[x.i][1]))],xs=points.map(p=>p[0]),ys=points.map(p=>p[1]),min=Math.min(...xs),max=Math.max(...xs),lo=Math.min(...ys),hi=Math.max(...ys)
+ c.setAttribute('aria-label',current
+  ?'Raleigh route via '+current.name+' · '+current.address
+  :'Raleigh route · '+mapStops.length+(mapStops.length===1?' matching stop':' matching stops')+(leaders.length?' · '+leaders.map((x,n)=>(n+1)+' '+x.name).join(', '):''))
+ const points=[...direct,...alt,...(i?[]:mapStops.map(x=>d.snap[x.i][1]))],xs=points.map(p=>p[0]),ys=points.map(p=>p[1]),min=Math.min(...xs),max=Math.max(...xs),lo=Math.min(...ys),hi=Math.max(...ys)
  const k=Math.min((w-78)/(max-min),(h-80)*.81/(hi-lo)),xy=([x,y])=>[w/2+k*(x-(max+min)/2),h/2-k*(y-(lo+hi)/2)/.81]
  g.lineCap='round';g.lineJoin='round'
  function trace(path){
@@ -203,8 +229,7 @@ function draw(){
   g.fillStyle='#62786c';g.fillText(name,...xy([x,y]))
  }
  if(!i){
-  for(const x of d.shops){
-   if(delta(x.i)>s.max||s.only&&!x.status.startsWith('Verified'))continue
+  for(const x of mapStops){
    const [px,py]=xy(d.snap[x.i][1])
    g.beginPath();g.arc(px,py,5,0,Math.PI*2);g.fillStyle='#a23e22';g.fill();stroke('white',1.5)
   }

@@ -39,15 +39,43 @@ function storageNote(){
  if(document.getElementById('noStore'))return
  const note=document.createElement('p')
  note.id='noStore';note.role='status'
- note.textContent='Device storage unavailable. Changes may last only for this visit.'
+ note.textContent='Could not save on this device. Changes may last only for this visit.'
  note.style='background:#fff1ca;color:#42270f;padding:12px;margin:6px 0;font:15px/1.4 system-ui'
  document.querySelector('header').after(note)
 }
+// Keep an unreadable save intact. Edits use a separate slot with the same cross-tab checks.
+const recoveryKeys=new Map()
+function saveAddress(key){
+ const id=recoveryKeys.get(key)
+ if(id===false)throw Error('Recovery unavailable')
+ return id||key
+}
+function readLocal(key,get,legacy){
+ const raw=get(key)
+ if(raw===null)return JSON.parse(legacy())
+ try{return JSON.parse(raw)}catch{}
+ const alt=key+'.recovered'
+ recoveryKeys.set(key,false)
+ let el=document.getElementById('saveRecovery')
+ if(!el){
+  el=document.createElement('p')
+  el.id='saveRecovery';el.setAttribute('role','status')
+  el.style.cssText='padding:10px 14px;background:#fff3d5;color:#442812;font:15px/1.45 system-ui'
+  document.querySelector('header').after(el)
+ }
+ el.textContent='An older save could not be read. It is untouched. New edits use a separate save.'
+ try{
+  const value=JSON.parse(get(alt))
+  recoveryKeys.set(key,alt)
+  return value
+ }catch{
+  el.textContent='Both saves are unreadable. Neither was replaced. Keep this tab open to retain edits.'
+  throw Error('Recovery unavailable')
+ }
+}
 function restoreItem(k,d){
  try{
-  const raw=notebook.getItem(prefix+k)??notebook.getItem(k)
-  if(raw===null)return d
-  const v=JSON.parse(raw)
+  const v=readLocal(prefix+k,notebook.getItem,()=>notebook.getItem(k))
   if(v==null)return d
   const valid=k==='view'?/^PMC[0-9]+$/.test(v.id):
   k==='saved'?Array.isArray(v)&&v.every(r=>r?.repo&&r?.id):
@@ -57,7 +85,7 @@ function restoreItem(k,d){
  }catch{storageNote();return d}
 }
 function recordItem(k,v){
- try{notebook.setItem(prefix+k,JSON.stringify(v));return true}
+ try{notebook.setItem(saveAddress(prefix+k),JSON.stringify(v));return true}
  catch{storageNote();return false}
 }
 const get=restoreItem,set=recordItem
@@ -65,7 +93,10 @@ let data=[],state=get('view',{}),saved=get('saved',[]),watch=get('watch',{}),epo
 const date=x=>x?.slice(0,10)||'unavailable', stale=x=>Date.now()-Date.parse(x)>86400000
 const active=()=>data.find(p=>p.id===state.id)||data.find(p=>p.id==='PMC13250752'&&p.links.length)||data.find(p=>p.links.length)||data[0]
 const confirmed=a=>!!a.meta?.data
-const diff=p=>watch[p.id]?p.links.filter(a=>!watch[p.id].includes(a.repo)):[]
+// Compare repository identities independently of the spelling preserved
+// in the exact article quotation.
+const sameRepo=(a,b)=>typeof a==='string'&&typeof b==='string'&&a.toLowerCase()===b.toLowerCase()
+const diff=p=>watch[p.id]?p.links.filter(a=>!watch[p.id].some(repo=>sameRepo(a.repo,repo))):[]
 function persist(){
  set('view',state);set('saved',saved);set('watch',watch)
  if(!embedded)history.replaceState({...state,y:scrollY},'')
@@ -99,16 +130,17 @@ function render(){
  $('title').innerHTML=`<h1 tabindex="0">${enc(p.title)}</h1><div class=bar><a target="_blank" rel=noopener href="https://pmc.ncbi.nlm.nih.gov/articles/${p.id}/">${p.id} ↗</a><small>${enc(p.credit)}</small><button class=push id=watch aria-pressed="${!!watch[p.id]}">${watch[p.id]?'Watching ✓':'Watch links'}</button></div>`
  $('watch').onclick=()=>{if(watch[p.id])delete watch[p.id];else watch[p.id]=p.links.map(a=>a.repo);render();$('watch').focus()}
  const links=p.links.filter(a=>state.all||confirmed(a)),hidden=p.links.filter(a=>!confirmed(a)).length
- const a=links.find(a=>a.repo===state.repo)||links[0]
- const missing=state.repo&&state.repo!==a?.repo
+ const a=links.find(a=>sameRepo(a.repo,state.repo))||links[0]
+ const missing=state.repo&&!sameRepo(state.repo,a?.repo)
  if(missing)$('msg').textContent+=' Previous link unavailable in this view.'
  state.repo=a?.repo
  $('count').textContent=links.length+' repository links · '+p.links.filter(confirmed).length+' resolved'
- $('graph').innerHTML=links.map((b,i)=>`<button class=node aria-pressed="${a===b}">${a===b?'✓ ':''}${state.hold?.repo===b.repo?'Held · ':''}${enc(b.repo.split('/')[1])}<span>${enc((a===b&&b.passages.find(r=>r.text===state.text)||b.passages[0]).role)}${confirmed(b)?'':' · Unconfirmed'}${diff(p).includes(b)?' · NEW':''}</span></button>`).join('')
+ $('graph').innerHTML=links.map((b,i)=>`<button class=node aria-pressed="${a===b}">${a===b?'✓ ':''}${sameRepo(state.hold?.repo,b.repo)?'Held · ':''}${enc(b.repo.split('/')[1])}<span>${enc((a===b&&b.passages.find(r=>r.text===state.text)||b.passages[0]).role)}${confirmed(b)?'':' · Unconfirmed'}${diff(p).includes(b)?' · NEW':''}</span></button>`).join('')
  document.querySelectorAll('.node').forEach((el,i)=>el.onclick=()=>{let t=$('graph').scrollTop;move({id:p.id,all:state.all,repo:links[i].repo},scrollY);$('graph').scrollTop=t;document.querySelectorAll('.node')[i].focus({preventScroll:true})})
  draw()
- $('filters').innerHTML=(hidden?`<label><input type=checkbox id=all ${state.all?'checked':''}>Show ${hidden} unconfirmed</label>`:'')+`<small>${enc(p.source)} ${p.capture?'capture':'index'} · ${date(p.date)} ${p.error?' · Refresh failed':''}${stale(p.date)?' · Stale':''} · ${enc(p.license)}</small>`+(diff(p).length?`<p><button id=seen>Mark ${diff(p).length} new links seen</button></p>`:'')
- if($('seen'))$('seen').onclick=()=>{watch[p.id]=p.links.map(a=>a.repo);render()}
+ const additions=diff(p).length
+ $('filters').innerHTML=(hidden?`<label><input type=checkbox id=all ${state.all?'checked':''}>Show ${hidden} unconfirmed</label>`:'')+`<small>${enc(p.source)} ${p.capture?'capture':'index'} · ${date(p.date)} ${p.error?' · Refresh failed':''}${stale(p.date)?' · Stale':''} · ${enc(p.license)}</small>`+(additions?`<p><button id=seen>Mark ${additions} new ${additions===1?'link':'links'} seen</button></p>`:'')
+ if($('seen'))$('seen').onclick=()=>{watch[p.id]=p.links.map(a=>a.repo);render();$('watch').focus()}
  if($('all'))$('all').onchange=e=>move({id:p.id,all:e.target.checked},scrollY)
  if(!a)$('detail').textContent=!p.date?'Full text unavailable. Retry with Refresh current.':hidden?'No resolved links. Inspect unconfirmed references above.':'No explicit GitHub links in this text. Name matches are excluded.'
  else {
@@ -158,7 +190,7 @@ function evidence(p,a){
    if(!citation.hidden){citation.focus();citation.select()}
  }
  citation.onkeydown=e=>{if(e.key==='Escape'){excerpt.click();excerpt.focus()}}
- const old=p.links.find(x=>x.repo===state.hold?.repo)
+ const old=p.links.find(x=>sameRepo(x.repo,state.hold?.repo))
  const quote=old?.passages.find(x=>x.text===state.hold.text)
  const same=old===a&&quote===r
  const panel=document.createElement('div')
@@ -204,7 +236,8 @@ function library(){
    a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
  }
 
- $('summary').textContent=`Saved passages (${saved.length}) · Watching ${Object.keys(watch).length} papers`
+ const watching=Object.keys(watch).length
+ $('summary').textContent=`Saved passages (${saved.length}) · Watching ${watching} ${watching===1?'paper':'papers'}`
  $('items').innerHTML=''
  for(let s of [...saved,...Object.keys(watch).map(id=>({id}))]){
  let b=document.createElement('button');b.textContent=s.id+' · '+(s.repo?s.repo+' / '+s.role+' — '+s.text:'Watching · '+diff(data.find(p=>p.id===s.id)||{links:[]}).length+' new')

@@ -16,6 +16,62 @@ const current=()=>s.recipes.find(x=>x.id===s.id)
 const missing=r=>parse(r.parts).filter(i=>!s.pantry.includes(i.key))
 const picture=r=>'<img alt="" src="'+(r.photo||'bowl.svg')+'" onerror="this.onerror=null;this.src=\'bowl.svg\'">'
 const tell=e=>{$('error').textContent=e.message||String(e);$('error').scrollIntoView()}
+// Only text belongs in a tab draft. Files never enter session storage.
+const draftKey='my-korean-kitchen:draft:1'
+const draftFields=['title','parts','steps','url']
+const draftHint=document.createElement('p')
+draftHint.setAttribute('role','status')
+draftHint.hidden=true
+$('heading').after(draftHint)
+function dirty(){
+ return !$('editor').hidden&&(
+  draftFields.some(k=>$(k).value!==(editing?.[k==='title'?'name':k]||''))||
+  !!$('photo').files.length||$('clearPhoto').checked)
+}
+function clearDraft(){
+ try{sessionStorage.removeItem(draftKey)}catch{}
+ draftHint.hidden=true
+}
+function rememberDraft(){
+ if($('editor').hidden)return
+ $('cancel').hidden=!current()&&!dirty()
+ if(!dirty()){clearDraft();return}
+ draftHint.hidden=false
+ try{
+  sessionStorage.setItem(draftKey,JSON.stringify({
+   id:editing?.id,saved:s.saved,
+   fields:draftFields.map(k=>$(k).value),
+   photo:!!$('photo').files.length||$('clearPhoto').checked
+  }))
+  draftHint.textContent='Text draft kept in this tab. Photo changes need Save dish.'
+ }catch{
+  clearDraft()
+  draftHint.hidden=false
+  draftHint.textContent='Draft storage unavailable. Save before leaving.'
+ }
+}
+function resumeDraft(){
+ let d
+ try{d=JSON.parse(sessionStorage.getItem(draftKey))}catch{}
+ if(!d||!Array.isArray(d.fields)||d.fields.length!==4||!d.fields.every(t=>typeof t==='string')){
+  if(!current())edit()
+  return
+ }
+ // A newer recipe box may contain edits from another tab. Never overwrite them.
+ const original=d.saved===s.saved&&s.recipes.find(r=>r.id===d.id)
+ edit(original||null)
+ draftFields.forEach((k,n)=>$(k).value=d.fields[n])
+ $('extras').open=!!(d.fields[2]||d.fields[3]||d.photo)
+ preview()
+ $('cancel').hidden=false
+ draftHint.hidden=false
+ draftHint.textContent=(d.id&&!original?'Box changed. Restored as a new dish.':'Text draft restored in this tab.')+
+   (d.photo?' Check photo changes again before saving.':'')
+}
+function leaveDraft(){
+ return !dirty()||confirm('Discard the unsaved dish edits?')
+}
+$('editor').addEventListener('input',rememberDraft)
 function temporary(){
  db=null
  const note=document.createElement('p')
@@ -23,7 +79,7 @@ function temporary(){
  note.textContent='Recipe storage unavailable. Use Backup to keep a copy before you leave. This session is temporary.'
  $('error').before(note)
  $('kitchen').hidden=false
- render();edit()
+ render();resumeDraft()
 }
 function openBox(){
 try{
@@ -43,7 +99,7 @@ openDB.onsuccess=()=>{
      s=box
     }
    }catch{return temporary()}
-   render();$('kitchen').hidden=false;if(!current())edit()
+   render();$('kitchen').hidden=false;resumeDraft()
  }
 }
 }catch{temporary()}
@@ -63,7 +119,10 @@ async function change(fn,note,undoable=true,close=false){
    tx.oncomplete=ok;tx.onabort=()=>no(Error('Save failed. Check storage or reload if another tab made changes.'))
   })
   if(undoable){historyStack.push(before);if(historyStack.length>15)historyStack.shift()}
-  if(close){$('editor').hidden=true;editing=null}
+  if(close){clearDraft();$('editor').hidden=true;editing=null;$('editor').reset()}
+  // Pantry edits in this tab advance the box timestamp as well. Keep the
+  // draft tied to its original dish only after that transaction succeeds.
+  if(!close&&dirty())rememberDraft()
   message=db?note:'Updated for this visit.';render();if(close)$('dish').scrollIntoView({block:'nearest'})
  }catch(e){s=before;render();tell(e)}
  finally{busy=false}
@@ -110,7 +169,7 @@ function render(){
  $('collection').hidden=!r
  $('cards').classList.toggle('empty',!r)
  $('cards').innerHTML=sorted.map(x=>'<button class=card id="'+x.id+'" aria-pressed="'+(r===x)+'">'+picture(x)+'<span>'+esc(x.name)+'<small>'+(r===x?'✓ ':'')+missing(x).length+' missing</small></span></button>').join('')
- for(const x of sorted)$(x.id).onclick=()=>change(()=>s.id=x.id,'',false,true)
+ for(const x of sorted)$(x.id).onclick=()=>{if(leaveDraft())change(()=>s.id=x.id,'',false,true)}
  $('inventory').innerHTML=s.pantry.map((key,n)=>row({key,name:key,amount:'In pantry',translation:''},'stock'+n)).join('')||'<p>Check items in a dish to add them here.</p>'
  $('impact').hidden=!r||!$('editor').hidden
  if(!$('impact').hidden)impact(sorted)
@@ -193,7 +252,7 @@ for(const [id,text] of [['separator',' | '],['newLine','\n']]){
  $(id).onclick=()=>{
   const area=$('parts')
   area.focus()
-  area.setRangeText(text,area.selectionEnd,area.selectionEnd,'end')
+  area.setRangeText(text,area.selectionEnd,area.selectionEnd,'end');rememberDraft()
   preview()
  }
 }
@@ -204,11 +263,18 @@ $('example').onclick=()=>{
  $('parts').value='밥 | 1공기 | cooked rice\n달걀 | 1개 | egg\n간장 | 1작은술 | soy sauce\n참기름 | 조금 | sesame oil'
  $('steps').value='Fry the egg.\nTop the rice with the egg, soy sauce and sesame oil.'
  $('extras').open=true
- preview()
+ preview();rememberDraft()
  $('save').focus()
 }
 $('add').onclick=()=>edit()
-$('cancel').onclick=()=>{$('editor').hidden=true;render()}
+$('cancel').onclick=()=>{
+ if(!leaveDraft())return
+ clearDraft()
+ $('editor').reset()
+ editing=null
+ if(!current()){edit();$('title').focus();return}
+ $('editor').hidden=true;render()
+}
 async function photo(file){
  const img=await createImageBitmap(file),canvas=document.createElement('canvas'),scale=Math.min(1,1200/Math.max(img.width,img.height))
  canvas.width=Math.max(1,img.width*scale);canvas.height=Math.max(1,img.height*scale)
@@ -246,7 +312,7 @@ $('restore').onchange=async e=>{
   if(!b.recipes.find(r=>r.id===b.id)||new Set(b.recipes.map(r=>r.id)).size!==b.recipes.length||!Array.isArray(b.pantry)||!b.pantry.every(x=>typeof x==='string'))throw Error()
   const step={}
   for(const r of b.recipes){const n=b.step?.[r.id];step[r.id]=Number.isInteger(n)&&n>=0&&n<lines(r.steps).length?n:0}
-  if(confirm('Replace the current box and pantry with this backup?'))await change(()=>s={recipes:b.recipes,id:b.id,pantry:[...new Set(b.pantry)],step,revision:s.revision+1},'Backup restored.',true,true)
+  if(leaveDraft()&&confirm('Replace the current box and pantry with this backup?'))await change(()=>s={recipes:b.recipes,id:b.id,pantry:[...new Set(b.pantry)],step,revision:s.revision+1},'Backup restored.',true,true)
  }catch{tell('Choose a valid kitchen backup. Your box is unchanged.')}finally{e.target.value=''}
 }
 

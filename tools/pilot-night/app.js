@@ -66,11 +66,40 @@ const deviceSave=(()=>{
 
 const trackedKeys=['view', 'undo']
 /* end bindings: tab guard */
+// Keep an unreadable save intact. Edits use a separate slot with the same cross-tab checks.
+const recoveryKeys=new Map()
+function saveAddress(key){
+ const id=recoveryKeys.get(key)
+ if(id===false)throw Error('Recovery unavailable')
+ return id||key
+}
+function readLocal(key,get,legacy){
+ const raw=get(key)
+ if(raw===null)return JSON.parse(legacy())
+ try{return JSON.parse(raw)}catch{}
+ const alt=key+'.recovered'
+ recoveryKeys.set(key,false)
+ let el=document.getElementById('saveRecovery')
+ if(!el){
+  el=document.createElement('p')
+  el.id='saveRecovery';el.setAttribute('role','status')
+  el.style.cssText='padding:10px 14px;background:#fff3d5;color:#442812;font:15px/1.45 system-ui'
+  document.querySelector('header').after(el)
+ }
+ el.textContent='An older save could not be read. It is untouched. New edits use a separate save.'
+ try{
+  const value=JSON.parse(get(alt))
+  recoveryKeys.set(key,alt)
+  return value
+ }catch{
+  el.textContent='Both saves are unreadable. Neither was replaced. Keep this tab open to retain edits.'
+  throw Error('Recovery unavailable')
+ }
+}
 function restoreItem(k,d){
  try{
-  const raw=(trackedKeys.includes(k)?deviceSave.read(prefix+k):localStorage.getItem(prefix+k))??localStorage.getItem(k)
-  if(raw===null)return d
-  const v=JSON.parse(raw)
+  const v=trackedKeys.includes(k)?readLocal(prefix+k,deviceSave.read,()=>localStorage.getItem(k)):
+   JSON.parse(localStorage.getItem(prefix+k)??localStorage.getItem(k))
   if(v==null)return d
   const valid=k==='view'?Array.isArray(v.tried)&&Array.isArray(v.genres)&&Number.isFinite(v.minutes)&&(v.ids===null||Array.isArray(v.ids)):
    k==='undo'?Array.isArray(v.state?.tried)&&Array.isArray(v.state?.genres):
@@ -80,7 +109,7 @@ function restoreItem(k,d){
  }catch{storageNote();return d}
 }
 function recordItem(k,v){
- try{if(trackedKeys.includes(k))return deviceSave.write(prefix+k,JSON.stringify(v));localStorage.setItem(prefix+k,JSON.stringify(v));return true}
+ try{if(trackedKeys.includes(k))return deviceSave.write(saveAddress(prefix+k),JSON.stringify(v));localStorage.setItem(prefix+k,JSON.stringify(v));return true}
  catch{storageNote();return false}
 }
 const read=restoreItem,write=recordItem
@@ -311,12 +340,39 @@ function comparison(r){
  return `<button id="pair">Pilot only −</button><div id="comparison" aria-live="polite">${detail}</div>`
 }
 let shelf=[]
+// TVmaze results live outside the bundled catalogue. Keep the few rows a
+// returning viewer needs alongside the view and its existing undo snapshot.
+let bundled=new Set()
+function retainedPilots(s){
+ const wanted=new Set([...s.tried,...(s.ids||[]),s.active?.show,s.first,s.secondPilot])
+ return rows.filter(r=>!bundled.has(r.id)&&wanted.has(r.id)).map(({id,name,premiered,genres,pic,ep,checked})=>({
+  id,name,premiered,genres,pic,checked,
+  ep:{id:ep.id,name:ep.name,runtime:ep.runtime,url:ep.url,summary:ep.summary?.slice(0,2400)}
+ }))
+}
+function mergePilots(catalog){
+ const merged=new Map(catalog.map(r=>[r.id,r]))
+ for(const view of [state,prior?.state]){
+  if(!Array.isArray(view?.pilots))continue
+  for(const r of view.pilots){
+   if(!Number.isSafeInteger(r?.id)||merged.has(r.id)||typeof r.name!=='string'||
+      !Number.isSafeInteger(r.ep?.id)||!Number.isFinite(r.ep.runtime)||r.ep.runtime<=0||
+      !Number.isFinite(r.checked)||!Array.isArray(r.genres)||!r.genres.every(x=>typeof x==='string')||
+      (r.premiered!=null&&typeof r.premiered!=='string')||
+      (r.ep.summary!=null&&typeof r.ep.summary!=='string'))continue
+   merged.set(r.id,{...r,pic:/^https:\/\/[a-z0-9.-]+\.tvmaze\.com\//i.test(r.pic)?r.pic:null,
+    ep:{...r.ep,url:/^https:\/\/(?:www\.)?tvmaze\.com\//i.test(r.ep.url)?r.ep.url:'https://www.tvmaze.com/episodes/'+r.ep.id}})
+  }
+ }
+ return [...merged.values()]
+}
 const active=()=>rows.find(r=>r.id===state.active?.show)
 function render(){
  const focus=document.activeElement.id
  if(active()?.id!==comparing)comparing=null
  const s=state
  if(s.first&&active()&&active().id!==s.first)s.secondPilot=active().id
+ if(bundled.size)s.pilots=retainedPilots(s)
  write('view',s)
  $('undo').disabled=!prior
  $('query').value=s.term
@@ -479,7 +535,8 @@ async function reload(){
  loading=true
  try{
   const d=await get('/catalog')
-  rows=d.rows
+  if(!bundled.size)bundled=new Set(d.rows.map(r=>r.id))
+  rows=mergePilots(d.rows)
   const times=rows.map(r=>r.checked)
   const stale=times.filter(t=>Date.now()/1000-t>604800).length
   $('date').textContent=(rows.length?rows.length+' openers · Latest check '+new Date(Math.max(...times)*1000).toLocaleDateString():'No local records')+(stale?' · '+stale+' stale':'')+(d.busy?' · Updating…':'')

@@ -281,6 +281,28 @@ const num=(k,label,d,min=0,max=9999)=>`<label>${label}<input id="${k}" type=numb
 function set(k,v){s[k]=v;render()}
 function toggle(k,x){let a=s[k]||[];set(k,a.includes(x)?a.filter(y=>y!==x):[...a,x])}
 const empty='<article>No matches. Widen a filter or change your starting point.</article>'
+// Rankings can change as soon as the user marks or reserves an item.
+// Keep the same result in view instead of putting another title under the tap.
+app.addEventListener('click',event=>{
+ const source=event.target.closest('article button[onclick]')
+ if(!source)return
+ const action=source.getAttribute('onclick')
+ if(!/^(advance\(|set\('book|toggle\('(shelf|built)'|reserveSet\()/.test(action))return
+ const title=source.closest('article').querySelector('h2')?.textContent
+ if(!title)return
+ const pos=source.getBoundingClientRect().top
+ const wasFocused=source===document.activeElement
+ window.addEventListener('click',()=>{
+  if(source.isConnected)return
+  const row=[...app.querySelectorAll('article')].find(a=>a.querySelector('h2')?.textContent===title)
+  if(!row)return
+  const button=[...row.querySelectorAll('button')].find(b=>b.getAttribute('onclick')===action)||row.querySelector('button')
+  if(!button)return
+  if(wasFocused)button.focus({preventScroll:true})
+  const delta=button.getBoundingClientRect().top-pos
+  if(pos>=0&&pos<=innerHeight&&Math.abs(delta)>1)window.scrollBy({top:delta,behavior:'instant'})
+ },{once:true})
+},true)
 function show(controls,result){
  let openPanels=new Set(Array.from(app.querySelectorAll('details[open]'),d=>(d.closest('article')?.querySelector('h2')?.textContent||'')+d.querySelector('summary').textContent))
  let el=document.activeElement,id=el.id,t=el.getAttribute('onclick')

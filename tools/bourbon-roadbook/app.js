@@ -19,6 +19,17 @@ const notebook=(()=>{
        prompt.innerHTML='<h2 id="conflictTitle">Another window saved changes</h2><p>This window still has your version. New edits here won’t replace the other copy. Keep this window open to copy your edits or reload to open the newer save.</p><form method="dialog"><button>Keep this view</button> <button type="button">Reload newer save</button></form>'
        document.body.append(prompt)
        prompt.querySelector('button[type=button]').onclick=()=>location.reload()
+       const retry=document.createElement('button')
+       retry.type='button'
+       retry.textContent='Temporary view · Reload newer save…'
+       retry.hidden=true
+       retry.style.cssText='display:none;max-width:100%;white-space:normal;min-height:42px;line-height:1.3'
+       retry.onclick=()=>{if(!prompt.open)prompt.showModal()}
+       prompt.onclose=()=>{
+         retry.hidden=false
+         retry.style.removeProperty('display')
+       }
+       document.querySelector('header').after(retry)
        prompt.showModal()
      }
      throw new Error('Save changed in another window')
@@ -74,8 +85,13 @@ state=restored
 function persist(){
  try{notebook.setItem(storageAddress,JSON.stringify(state))}catch{put('warning','Unable to save on this device.')}
 }
+function checkpoint(){
+ undo.push(JSON.stringify(state))
+ if(undo.length>50)undo.shift()
+ $('undo').disabled=false
+}
 function change(fn){
- undo.push(JSON.stringify(state)); if(undo.length>50)undo.shift()
+ checkpoint()
  fn();render()
 }
 const inputs=[...$('cost').querySelectorAll('input')]
@@ -189,6 +205,15 @@ function render(){
  }
  note('This browser keeps your quotes. Reset keeps history. Other cities use map search only.')
  persist()
+}
+// One focused edit is one correction. Undoing a new price must not
+// silently remove yesterday's or today's saved receipt.
+for(const field of [$('price'),...inputs]){
+ let recording=false
+ field.addEventListener('input',()=>{
+  if(!recording){checkpoint();recording=true}
+ })
+ field.addEventListener('blur',()=>recording=false)
 }
 $('price').onfocus=()=>$('price').select()
 $('clearPrice').onclick=()=>{change(()=>state.quote='');$('price').focus()}

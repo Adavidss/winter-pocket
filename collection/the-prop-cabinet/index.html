@@ -646,7 +646,8 @@ $('k').textContent=cfg.k;$('lead').textContent="Follow a maker from one film to 
 setup(input('q','Maker, film or department')+select('kind','Object',['Production','Replica','Both']),()=>{
 const visible=rows.filter(r=>val('kind')==='Both'||val('kind')===r[3])
 const results=visible.filter(r=>match([r[0],r[1],r[4],r[5]].join(' '),val('q')))
-if(!results.length)return ''
+if(!results.length)return '<aside>'+p('No matching objects. Try another maker or object type.')+
+  (state.history?.length?btn('backtrack','← Previous view'):'')+btn('all','All makers')+'</aside>'
 return '<aside>'+(state.history?.length?btn('backtrack','← Previous view'):'')+btn('all','All makers')+' '+[...new Set(visible.map(r=>r[5]))].map(x=>btn('dept:'+x,x)).join(' ')+'</aside>'+list(results,r=>{
  const credits=visible.filter(x=>x[4]===r[4])
  const path='<div class=credit>'+esc(r[5])+'<h3>'+esc(r[4])+'</h3>'+btn('maker:'+r[4],'Trace '+r[4])+p(credits.length===1?'One object in this view':credits.length+' works by this maker')+(credits.length>1?'<details><summary>Other work by this maker</summary>'+list(credits.filter(c=>c!==r),c=>btn('piece:'+c[0],c[0]))+'</details>':'')+'</div>'
@@ -666,6 +667,19 @@ action=a=>{
 }
 
 
+function renderNotice(){
+ $('notice').innerHTML=(navigator.onLine?'':'Offline · originals require a connection. ')+esc(storageWarning+' '+error)+' '+(Date.now()-(Math.min(state.importTime||Infinity,Date.parse(state.observed||cfg.observed)))>604800000?'Verify · ':'')+(state.records?'Imported '+esc(state.importDate||new Date(state.importTime).toLocaleDateString())+(state.observed?' · source '+esc(state.observed):' · source date unverified'):esc(cfg.observed)+' · snapshot')+(state.saved.length?' · '+state.saved.length+' followed ':' ')+btn('copy','Copy results')+(state.saved.length?'<div>'+state.saved.map(x=>btn('jump:'+x,'Recall '+x)+btn('remove:'+x,'Forget '+x)).join('')+'</div>':'')
+}
+function syncFollows(){
+ for(const b of document.querySelectorAll('button[data-action^="save:"]')){
+  const key=b.dataset.action.slice(5)
+  const yes=state.saved.includes(key)
+  b.classList.toggle('selected',yes)
+  b.setAttribute('aria-pressed',String(yes))
+  const label=(yes?'★ Following ':'☆ Follow ')+key
+  if(b.textContent!==label)b.textContent=label
+ }
+}
 function draw(){
  $('clearQuery').hidden=!val('q')
  $('quick').hidden=!choicesVisible()
@@ -678,12 +692,9 @@ let html=view();$('undo').hidden=!state.rollback
 if(document.title==='A Seat at the Table')$('out').setAttribute('aria-live','polite')
  $('out').innerHTML=html||'<article>No matches. Clear the search or broaden the filters.</article>'
  summary=[...document.querySelectorAll('section input,section select')].filter(x=>x.value&&x.labels?.length).map(x=>x.labels[0].firstChild.textContent+' · '+x.value).join('\n')+'\n'+$('out').innerText.replace(/(?:☆ Follow |★ Following |Cancel stop|Mark phrase).*$/gm,'')+'\n'+[...$('out').querySelectorAll('a')].filter(a=>!a.download&&!a.getAttribute('href').startsWith('#')&&a.getClientRects().length).map(a=>a.href).join('\n')
- $('notice').innerHTML=(navigator.onLine?'':'Offline · originals require a connection. ')+esc(storageWarning+' '+error)+' '+(Date.now()-(Math.min(state.importTime||Infinity,Date.parse(state.observed||cfg.observed)))>604800000?'Verify · ':'')+(state.records?'Imported '+esc(state.importDate||new Date(state.importTime).toLocaleDateString())+(state.observed?' · source '+esc(state.observed):' · source date unverified'):esc(cfg.observed)+' · snapshot')+(state.saved.length?' · '+state.saved.length+' followed ':' ')+btn('copy','Copy results')+(state.saved.length?'<div>'+state.saved.map(x=>btn('jump:'+x,'Recall '+x)+btn('remove:'+x,'Forget '+x)).join('')+'</div>':'')
+ renderNotice()
  after()
- for(const b of document.querySelectorAll('button[data-action^="save:"]')){
- const yes=state.saved.includes(b.dataset.action.slice(5));b.classList.toggle('selected',yes)
- b.setAttribute('aria-pressed',String(yes))
-}
+ syncFollows()
 }
 $('controls').oninput=e=>{state.position=0;state[e.target.id]=e.target.value;persist();draw()}
 document.addEventListener('click',async e=>{
@@ -693,6 +704,8 @@ document.addEventListener('click',async e=>{
  if(a==='copy'){try{await navigator.clipboard.writeText(summary);e.target.textContent='Copied'}catch{prompt('Copy results',summary)}return}
  if(a.startsWith('save:')){
 state.queries['@'+x]=Object.fromEntries([...document.querySelectorAll('#controls input,#controls select,#controls textarea')].map(el=>[el.id,el.value]))
+const viewed=e.target.closest('article')?.querySelector('h2')?.textContent
+if(viewed&&viewed!==x)state.queries['@'+x].articleTitle=viewed
 if(document.title==='A Seat at the Table')state.queries['@'+x].position=state.position||0;state.saved=state.saved.includes(x)?state.saved.filter(y=>y!==x):[...state.saved,x];if(!state.saved.includes(x))delete state.queries['@'+x]
  }else if(a.startsWith('jump:')){
 toggleForm(true)
@@ -706,7 +719,30 @@ for(let [id,value] of Object.entries(state.queries['@'+x]||{q:x})){if(id==="posi
  const occurrence=follow?matching().indexOf(source):0
  const center=el=>{const r=el.getBoundingClientRect();return r.top+r.height/2}
  const anchor=follow?center(source):null
- persist();draw()
+ persist()
+ if(follow||a.startsWith('remove:')){
+  // Keep open details, keyboard position and any playing media intact.
+  renderNotice()
+  syncFollows()
+  $('changes').innerHTML=state.unread?reviewChanges():''
+ }else draw()
+ if(a.startsWith('jump:')){
+  const title=state.queries['@'+x]?.articleTitle
+  const matches=[...$('out').querySelectorAll('article')].filter(el=>
+   [...el.querySelectorAll('[data-action]')].some(b=>b.dataset.action==='save:'+x))
+  const card=matches.find(el=>el.querySelector('h2')?.textContent===title)||matches[0]
+  if(card){
+   for(let el=card.parentElement;el;el=el.parentElement)if(el.tagName==='DETAILS')el.open=true
+   const heading=card.querySelector('h2')||card
+   heading.tabIndex=-1
+   heading.focus({preventScroll:true})
+   card.scrollIntoView({block:'start',behavior:'instant'})
+  }else{
+   $('out').focus({preventScroll:true})
+   $('out').scrollIntoView({block:'start',behavior:'instant'})
+  }
+  return
+ }
  const active=matching()[occurrence]
  active?.focus({preventScroll:true})
  if(follow&&active?.getClientRects().length&&anchor>=0&&anchor<=innerHeight){
@@ -813,7 +849,7 @@ if(!state.records){
  state.lastBuilt=rows;persist()
 }
 
-$('jumpResults').onclick=()=>{$('out').focus({preventScroll:true});$('out').scrollIntoView({block:'start'})}
+
 if(blocked){
  for(const id of ['upload','restore','refresh','undo'])$(id).disabled=true
  $('updateResult').textContent=storageWarning
@@ -832,8 +868,12 @@ function toggleForm(open){
 }
 changer.onclick=()=>toggleForm(!expandState())
 function expandState(){return $('controls').classList.contains('expanded')}
-$('jumpResults').addEventListener('click',()=>{toggleForm(false);changer.scrollIntoView({block:'start'})})
+$('jumpResults').onclick=()=>{
+ toggleForm(false)
+ $('out').focus({preventScroll:true})
+ $('out').scrollIntoView({block:'start',behavior:'instant'})
+}
 if(val('q'))toggleForm(true)
 
-window.onoffline=window.ononline=draw;draw()
+window.onoffline=window.ononline=renderNotice;draw()
 </script></body></html>

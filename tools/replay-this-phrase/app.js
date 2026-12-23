@@ -33,6 +33,36 @@ const notebook=(()=>{
 })()
 
 const $=id=>document.getElementById(id)
+// Keep an unreadable save intact. Edits use a separate slot with the same cross-tab checks.
+const recoveryKeys=new Map()
+function saveAddress(key){
+ const id=recoveryKeys.get(key)
+ if(id===false)throw Error('Recovery unavailable')
+ return id||key
+}
+function readLocal(key,get){
+ const raw=get(key)
+ if(raw===null)return null
+ try{return JSON.parse(raw)}catch{}
+ const alt=key+'.recovered'
+ recoveryKeys.set(key,false)
+ let el=document.getElementById('saveRecovery')
+ if(!el){
+  el=document.createElement('p')
+  el.id='saveRecovery';el.setAttribute('role','status')
+  el.style.cssText='padding:10px 14px;background:#fff3d5;color:#442812;font:15px/1.45 system-ui'
+  document.querySelector('header').after(el)
+ }
+ el.textContent='An older save could not be read. It is untouched. New edits use a separate save.'
+ try{
+  const value=JSON.parse(get(alt))
+  recoveryKeys.set(key,alt)
+  return value
+ }catch{
+  el.textContent='Both saves are unreadable. Neither was replaced. Keep this tab open to retain edits.'
+  throw Error('Recovery unavailable')
+ }
+}
 const key='phrase.radio.v1'
 let list=[],episode,audio,rows=[],start=0,end=0,history=[],origin=null,looping=false,seq=0,saved=null,compatible=false,cycles=0
 const segmenter=Intl.Segmenter && new Intl.Segmenter('ja',{granularity:'word'})
@@ -40,8 +70,12 @@ const stamp=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
 function note(s){$('notice').textContent=s}
 function save(){
  if(!compatible)return
- saved={guid:episode.guid,source:episode.source,version:episode.version,start,end,a:rows[start][0],b:rows[end][1],origin,looping,time:audio.currentTime}
- try{notebook.setItem(key,JSON.stringify(saved))}catch{note('Browser storage unavailable. Positions will expire.')}
+ saved={guid:episode.guid,source:episode.source,version:episode.version,start,end,a:rows[start][0],b:rows[end][1],origin,looping,time:audio.currentTime,
+  rate:$('rate').value,rounds:$('rounds').value,blind:$('phrase').hidden}
+ let message=''
+ try{notebook.setItem(saveAddress(key),JSON.stringify(saved))}
+ catch{message='Practice position is temporary in this tab.'}
+ if($('saveStatus').textContent!==message)$('saveStatus').textContent=message
 }
 function stop(){
  seq++;looping=false;compatible=false
@@ -69,7 +103,13 @@ async function library(){
  list=Object.values(data).flatMap(x=>x.items)
  $('dates').textContent=Object.entries(data).map(([k,x])=>k+' · '+x.items.filter(e=>e.sub).length+'/'+x.items.length+' timed · '+(x.date?new Date(x.date*1000).toLocaleDateString():'unavailable')+(x.failed || Date.now()/1000-x.date>=86400?' (stale)':'')).join('   /   ')
  if(!list.length)throw Error()
- try{saved=JSON.parse(notebook.getItem(key))}catch{}
+ try{saved=readLocal(key,notebook.getItem)}catch{}
+ // Earlier saves contain positions alone. Keep the original defaults
+ // for those and ignore a setting if it no longer exists in the menu.
+ for(const k of ['rate','rounds']){
+  if([...$(k).options].some(o=>o.value===saved?.[k]))$(k).value=saved[k]
+ }
+ setBlind(saved?.blind===true)
  $('kind').disabled=false
  populate(true)
  }catch{if(id===seq)note('Library unavailable. Reconnect and reload.')}finally{if(id===seq||episode)section.hidden=false}
@@ -133,7 +173,7 @@ function choose(){
  $('cover').removeAttribute('src')
  if(episode.image)$('cover').src=episode.image
  const same=saved?.guid===episode.guid && saved.source===episode.source
- if(same && saved.version!==episode.version){saved=null;try{notebook.removeItem(key)}catch{};note('Recording changed. Saved positions cleared.')}
+ if(same && saved.version!==episode.version){saved=null;try{notebook.removeItem(saveAddress(key))}catch{};note('Recording changed. Saved positions cleared.')}
  else note(!episode.sub?'Audio only · No timed attachment.':same?'Check this episode to restore your phrase.':'Timing and seeking have not been checked yet.')
  $('check').textContent=episode.sub?'Check timing & audio':'Open audio'
  $('check').disabled=false
@@ -151,17 +191,23 @@ function play(){
  const id=seq
  audio.play().catch(e=>{if(id===seq && e.name!=='AbortError'){looping=false;note('Playback blocked. Press Play or reload.');render()}})
 }
-async function openEpisode(){
+async function openEpisode(event){
+ // Disabling Check drops keyboard focus. If a listener has already moved
+ // elsewhere while the track loaded, leave the new focus alone.
+ const viaKeyboard=event?.detail===0
+ function focusNext(target){
+   if(viaKeyboard&&(document.activeElement===document.body||document.activeElement===$('check')))target.focus()
+ }
  stop()
  const id=seq,e=episode
- const timeout=setTimeout(()=>{if(id===seq&&!compatible){stop();note('Audio took too long. Try again.');$('check').disabled=false}},50000)
+ const timeout=setTimeout(()=>{if(id===seq&&!compatible){stop();note('Audio took too long. Try again.');$('check').disabled=false;focusNext($('check'))}},50000)
  $('check').disabled=true
  note('Checking audio…')
  const a=audio=document.createElement('audio')
  $('dial').hidden=true
  a.controls=true;a.preload='metadata';a.src=e.url
- a.onerror=()=>{if(seq===id){stop();note('Audio unavailable. Retry or choose another episode.');$('check').disabled=false}}
- if(!e.sub){clearTimeout(timeout);$('player').append(a);$('check').hidden=true;return note('Audio only · No timed attachment.')}
+ a.onerror=()=>{if(seq===id){stop();note('Audio unavailable. Retry or choose another episode.');$('check').disabled=false;focusNext($('check'))}}
+ if(!e.sub){clearTimeout(timeout);$('player').append(a);$('check').hidden=true;focusNext(a);return note('Audio only · No timed attachment.')}
  try{
  const res=await fetch('/check',{method:'POST',headers:{'X-Local':'phrase'},body:JSON.stringify(e)})
  if(!res.ok)throw Error()
@@ -191,20 +237,24 @@ async function openEpisode(){
  a.ontimeupdate=()=>{if(seq===id){tick();save()}}
  a.onended=()=>{if(seq===id&&looping)repeat(true)}
  a.onplay=()=>{if(seq===id&&!looping)follow()}
- render();save()
- }catch{if(id===seq){stop();note('Timed cues or seeking unavailable. Reload or try another episode.');$('check').disabled=false}}
+ render();save();focusNext($('rate'))
+ }catch{if(id===seq){stop();note('Timed cues or seeking unavailable. Reload or try another episode.');$('check').disabled=false;focusNext($('check'))}}
 }
 function follow(){
  const idx=Math.max(0,rows.findLastIndex(r=>r[0]<=audio.currentTime))
  if(idx>=0&&idx!==start){start=end=idx;render()}
 }
-$('rate').onchange=()=>{if(audio)audio.playbackRate=+$('rate').value}
-$('rounds').onchange=()=>{cycles=0}
+$('rate').onchange=()=>{if(audio)audio.playbackRate=+$('rate').value;save()}
+$('rounds').onchange=()=>{cycles=0;save()}
+function setBlind(hidden){
+ $('phrase').hidden=hidden
+ $('blind').setAttribute('aria-pressed',String(hidden))
+ $('blind').textContent=hidden?'Show text':'Hide text'
+}
 $('blind').onclick=()=>{
- const muted=$('blind').getAttribute('aria-pressed')!=='true'
- $('phrase').hidden=muted
- $('blind').setAttribute('aria-pressed',String(muted))
- $('blind').textContent=muted?'Show text':'Hide text'
+ setBlind(!$('phrase').hidden)
+ render()
+ save()
 }
 function repeat(ended){
  cycles++
@@ -274,8 +324,12 @@ function render(){
  const first=Math.max(0,Math.min(last-4,start-2))
  for(let i=first;i<=Math.min(last,first+4);i++){
  let b=document.createElement('button')
- b.dataset.cue=i;b.textContent=i+1;const t=document.createElement('small');t.textContent=stamp(rows[i][0]);b.append(t);b.title=rows[i][2]
- b.setAttribute('aria-label','Cue '+(i+1)+' '+rows[i][2])
+ b.dataset.cue=i;b.textContent=i+1;const t=document.createElement('small');t.textContent=stamp(rows[i][0]);b.append(t)
+ // In listening practice, keep cue numbers and times without revealing
+ // the transcript on hover, long press or a screen reader.
+ const blind=$('phrase').hidden
+ if(!blind)b.title=rows[i][2]
+ b.setAttribute('aria-label','Cue '+(i+1)+' · '+t.textContent+(blind?'':' · '+rows[i][2]))
  b.setAttribute('aria-pressed',i>=start&&i<=end)
  b.onclick=()=>select(i)
  $('blocks').append(b)

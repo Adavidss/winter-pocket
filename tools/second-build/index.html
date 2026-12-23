@@ -284,17 +284,77 @@ const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll
 const btn=(label,code,on=false)=>`<button aria-pressed="${on}" onclick="${code}">${label}</button>`
 const link=(label,url)=>`<a target="_blank" rel="noopener noreferrer" href="${esc(url)}">${esc(label)} ↗</a>`
 const pick=(k,label,items)=>`<label>${label}<select id="${k}" onchange="set('${k}',this.value)">${items.map(x=>`<option ${s[k]==x?'selected':''}>${esc(x)}</option>`).join('')}</select></label>`
-const num=(k,label,d,min=0,max=9999)=>`<label>${label}<input id="${k}" type=number min=${min} max=${max} value="${esc(s[k]??=d)}" onchange="set('${k}',Math.max(${min},Math.min(${max},Math.round(+this.value))))"></label>`
+const num=(k,label,d,min=0,max=9999)=>`<label>${label}<input id="${k}" type=number min=${min} max=${max} value="${esc(s[k]??=d)}" oninput="editAmount(this)" onchange="editAmount(this,true)" onblur="editAmount(this,true)"></label>`
 function set(k,v){s[k]=v;render()}
 function toggle(k,x){if(k==='built')s.bundle=s.bundle.filter(v=>v!==x);let a=s[k]||[];set(k,a.includes(x)?a.filter(y=>y!==x):[...a,x])}
 const empty='<article>No matches. Widen a filter or change your starting point.</article>'
+// A change-on-blur redraw used to remove the button or field under the next tap.
+// Update calculations as numbers are typed, without replacing the active input.
+let editing=null
+function editAmount(field,commit=false){
+ if(!field.isConnected)return
+ const id=field.id
+ const value=field.valueAsNumber
+ const amount=Number.isFinite(value)?Math.max(+field.min,Math.min(+field.max,Math.round(value))):s[id]
+ if(commit)field.value=amount
+ if(s[id]===amount)return
+ const before=field.getBoundingClientRect().top
+ s[id]=amount
+ editing=field
+ try{render()}finally{editing=null}
+ if(field.isConnected&&document.activeElement===field){
+  const offset=field.getBoundingClientRect().top-before
+  if(Math.abs(offset)>1)window.scrollBy({top:offset,behavior:'instant'})
+ }
+}
+function replaceResults(html){
+ if(!editing){app.innerHTML=html;return}
+ const next=document.createElement('template')
+ next.innerHTML=html
+ let current=editing,replacement=next.content.getElementById(editing.id)
+ if(!replacement){app.innerHTML=html;return}
+ // The numeric field and its containing row stay attached. Only derived
+ // content around that path changes, even when a result moves in a ranking.
+ while(current!==app){
+  const siblings=[...replacement.parentNode.childNodes],at=siblings.indexOf(replacement)
+  while(current.previousSibling)current.previousSibling.remove()
+  while(current.nextSibling)current.nextSibling.remove()
+  current.before(...siblings.slice(0,at))
+  current.after(...siblings.slice(at+1))
+  current=current.parentNode
+  replacement=replacement.parentNode
+ }
+}
+// Rankings can change as soon as the user marks or reserves an item.
+// Keep the same result in view instead of putting another title under the tap.
+app.addEventListener('click',event=>{
+ const source=event.target.closest('article button[onclick]')
+ if(!source)return
+ const action=source.getAttribute('onclick')
+ if(!/^(advance\(|set\('book|toggle\('(shelf|built)'|reserveSet\()/.test(action))return
+ const title=source.closest('article').querySelector('h2')?.textContent
+ if(!title)return
+ const pos=source.getBoundingClientRect().top
+ const wasFocused=source===document.activeElement
+ window.addEventListener('click',()=>{
+  if(source.isConnected)return
+  const row=[...app.querySelectorAll('article')].find(a=>a.querySelector('h2')?.textContent===title)
+  if(!row)return
+  const button=[...row.querySelectorAll('button')].find(b=>b.getAttribute('onclick')===action)||row.querySelector('button')
+  if(!button)return
+  if(wasFocused)button.focus({preventScroll:true})
+  const delta=button.getBoundingClientRect().top-pos
+  if(pos>=0&&pos<=innerHeight&&Math.abs(delta)>1)window.scrollBy({top:delta,behavior:'instant'})
+ },{once:true})
+},true)
 function show(controls,result){
  let openPanels=new Set(Array.from(app.querySelectorAll('details[open]'),d=>(d.closest('article')?.querySelector('h2')?.textContent||'')+d.querySelector('summary').textContent))
  let el=document.activeElement,id=el.id,t=el.getAttribute('onclick')
- app.innerHTML='<section>'+controls+'</section><div class=results>'+ (result||empty)+'</div>'
+ replaceResults('<section>'+controls+'</section><div class=results>'+ (result||empty)+'</div>')
  for(let d of app.querySelectorAll('details'))if(openPanels.has((d.closest('article')?.querySelector('h2')?.textContent||'')+d.querySelector('summary').textContent))d.open=true
  let next=id?$(id):t&&Array.from(app.querySelectorAll('button')).find(b=>b.getAttribute('onclick')===t)
- next?.focus({preventScroll:true});save()
+ if(!editing)next?.focus({preventScroll:true})
+ save()
 }
 async function copyDraft(field){
  const el=$(field)

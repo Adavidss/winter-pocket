@@ -64,7 +64,7 @@ body{--bg:#17131d;--ink:#ffedca;--pop:#342239}header{border-block:2px solid #f4b
 .a1 button{border:1px solid #ffbc55;border-radius:3px}
 .a1 button[onclick^=listen]{background:#ffbc55;color:#261320}
 @media(max-width:740px){.a1 section{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px}.a1 section label{flex:1 1 8rem}.a1 section p{display:none}.a1 section a{font-size:13px}.a1 section a:last-child{display:none}}
-#player{position:sticky;bottom:0;background:#221928;box-shadow:0 -8px 30px #0005;padding:.7rem;border:1px solid #c28668;color:#ffefcf;z-index:3}#player[hidden]{display:none}
+#player{position:sticky;bottom:0;background:#221928;box-shadow:0 -8px 30px #0005;padding:.7rem;border:1px solid #c28668;color:#ffefcf;z-index:3}#player[hidden],#player .deck #nextTrack[hidden]{display:none}
  #player iframe{display:block;border:0;width:100%;height:120px;margin-top:.4rem}
  #player .deck{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
  #player button{flex:none}
@@ -185,7 +185,7 @@ body.a1{--ring:#9cede3;--amber:#ffc467;--rose:#ff8474;--stroke:#75556e;--paper:#
 .a1 #player .deck{gap:9px}
 .a1 #player .deck>div{margin-right:auto;line-height:1.24;color:#fff0d8}
 .a1 #player small{color:#ffbe79;font-size:.76rem;margin-bottom:.25rem}
-.a1 #player button[onclick^=listen]{background:#ffc363;color:#201222}
+.a1 #player #nextTrack{background:#ffc363;color:#201222}
 .a1 #player button[onclick^=close]{border-color:#aa8398}
 .a1 #player iframe{margin-top:12px;background:#fff;border-radius:4px}
 .a1 #player iframe:focus{outline:3px solid var(--ring);outline-offset:2px}
@@ -228,7 +228,7 @@ body.a1{--ring:#9cede3;--amber:#ffc467;--rose:#ff8474;--stroke:#75556e;--paper:#
 }
 @media(hover:hover){
  .a1 #app :is(article,section) button:hover,.a1 #player button:hover{border-color:#fff2cb;background:#532940;color:#ffe1ae}
- .a1 #app article [onclick^=listen]:hover,.a1 #player .deck button[onclick^=listen]:hover{background:#ffd188;color:#271525}
+ .a1 #app article [onclick^=listen]:hover,.a1 #player .deck #nextTrack:hover{background:#ffd188;color:#271525}
 }
 @media(min-width:1024px){
  .a1 #app{grid-template-columns:minmax(clamp(262px,14.8rem,36%),24%) minmax(0,1fr);gap:20px}
@@ -376,6 +376,16 @@ let queued=null;function render(){
  return [score,'<article data-track="'+track+'" class="'+(queued===track?'tuned':'')+'"><span class=record aria-hidden=true style="--record:'+['#ff7069','#8bc8d8','#d9a8f3','#ffc655'][artists.findIndex(a=>a[0]===id)]+'"></span><small>Black Cat • '+city+' / '+(upcoming?'Coming up':'Archive')+'</small><h2>'+name+'</h2>'+'<p>'+note+'</p><div class=tracks>'+btn(follow?'Following':'Follow',"toggle('follow','"+id+"')",follow)+btn('Listen • '+title,'listen('+track+')')+'</div><div id=p'+track+'></div>'+link('Artist recording','https://'+id+'.bandcamp.com/track/'+path)+'<details><summary>Show history · '+hits.length+'</summary>'+hits.map(([head,date,k])=>link(date+' · supporting '+head,venue(k))).join('')+(poster.support.includes(id)&&hits.some(b=>b[4]===poster.head)?'<p>Poster and venue agree • DC record release.</p>'+link('Poster',poster.url)+link('Date listing','https://happeningnext.com/event/the-fuss-record-release-party-w-eastern-standard-time-andamp-palmardy-eid3a0ecvar21'):'')+(id==='lightbeams'?link('Release show','https://www.viewcy.com/event/light_beams__we_got'):id==='badmoves'?link('Farewell',venue('bad-moves')):'')+'</details></article>']
  }).filter(Boolean).sort((a,b)=>b[0]-a[0])
  show(pick('band','Who do you love?',['All headliners',...Object.keys(aliases),...bills.slice(1).map(b=>b[0])])+(aliases[s.band]?link('Check headliner','https://'+aliases[s.band]+'.bandcamp.com/'):'')+pick('area','Home base',['DC + region','DC only'])+btn('Following only',"set('only',!s.only)",s.only)+'<details><summary>Dates &amp; sources</summary><p>Selected DC bills, past and announced. Confirm dates before heading out.</p>'+link('Live venue calendar','https://www.blackcatdc.com/schedule.html')+link('2024 show report','https://parklifedc.com/2024/11/27/live-review-velocity-girl-w-bad-moves-and-outer-world-black-cat-11-23-24/')+'</details>',rows.map(r=>r[1]).join('')||(s.only?'<article>Follow a band to keep it here, or show the full bill. '+btn('Show all artists',"s.only=false;s.band='All headliners';set('area','DC + region')")+'</article>':!selected.length?'<article>The Des Moines band has no verified opening bill in this DC selection. '+btn('See DC headliners',"set('band','All headliners')")+'</article>':''))
+ syncDeck()
+}
+// Filtering must update the queue without reloading the currently playing iframe.
+function syncDeck(){
+ const next=$('nextTrack')
+ if(!next)return
+ const allowed=[...document.querySelectorAll('article[data-track]')].map(el=>Number(el.dataset.track))
+ const id=allowed[(allowed.indexOf(queued)+1)%allowed.length]
+ next.hidden=!id||id===queued
+ next.onclick=next.hidden?null:()=>listen(id)
 }
 function tune(track){
  queued=track
@@ -390,11 +400,10 @@ function listen(track){
  if(idx<0)return
  const [id,name,city,title]=artists[idx]
  tune(track)
- const allowed=[...document.querySelectorAll('article[data-track]')].map(el=>Number(el.dataset.track))
- const next=allowed[(allowed.indexOf(track)+1)%allowed.length]
  $('player').hidden=false
- $('player').innerHTML='<div class=deck><div><small>'+name+'</small>'+title+'</div>'+(next&&next!==track?btn('Next', 'listen('+next+')'):'')+btn('Close','closeDeck()')+'</div><iframe title="Bandcamp player" src="https://bandcamp.com/EmbeddedPlayer/track='+track+'/size=large/bgcol=ffffff/linkcol=0687f5/tracklist=false/artwork=small/transparent=true/"></iframe>'
- $('player').querySelector('button').focus({preventScroll:true})
+ $('player').innerHTML='<div class=deck><div><small>'+name+'</small>'+title+'</div><button id=nextTrack>Next</button>'+btn('Close','closeDeck()')+'</div><iframe title="Bandcamp player" src="https://bandcamp.com/EmbeddedPlayer/track='+track+'/size=large/bgcol=ffffff/linkcol=0687f5/tracklist=false/artwork=small/transparent=true/"></iframe>'
+ syncDeck()
+ $('player').querySelector('button:not([hidden])').focus({preventScroll:true})
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('player').hidden)closeDeck()})
  render();check()</script></body></html>

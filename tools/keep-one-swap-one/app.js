@@ -63,14 +63,51 @@ const link=(u,t)=>'<a target="_blank" rel="noopener" href="'+u+'">'+t+' ↗</a>'
 const today=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'America/New_York'})
 const initial=()=>({base:'Newport, RI',date:today(),party:'Two adults',a:0,b:16})
 let s,prev,data,places,groups
-const read=()=>{try{return JSON.parse(notebook.getItem('pair1'))||{}}catch{return {}}}
+// Keep an unreadable save intact. Edits use a separate slot with the same cross-tab checks.
+const recoveryKeys=new Map()
+function saveAddress(key){
+ const id=recoveryKeys.get(key)
+ if(id===false)throw Error('Recovery unavailable')
+ return id||key
+}
+function readLocal(key,get){
+ const raw=get(key)
+ if(raw===null)return null
+ try{return JSON.parse(raw)}catch{}
+ const alt=key+'.recovered'
+ recoveryKeys.set(key,false)
+ let el=document.getElementById('saveRecovery')
+ if(!el){
+  el=document.createElement('p')
+  el.id='saveRecovery';el.setAttribute('role','status')
+  el.style.cssText='padding:10px 14px;background:#fff3d5;color:#442812;font:15px/1.45 system-ui'
+  document.querySelector('header').after(el)
+ }
+ el.textContent='An older save could not be read. It is untouched. New edits use a separate save.'
+ try{
+  const value=JSON.parse(get(alt))
+  recoveryKeys.set(key,alt)
+  return value
+ }catch{
+  el.textContent='Both saves are unreadable. Neither was replaced. Keep this tab open to retain edits.'
+  throw Error('Recovery unavailable')
+ }
+}
+const read=()=>{try{return readLocal('pair1',notebook.getItem)||{}}catch{return {}}}
 const options=(arr,fn)=>arr.map(v=>'<option value="'+v+'">'+fn(v)+'</option>').join('')
 function apply(change){
  prev=s;s={...s,...change};draw()
 }
 function draw(){
  const {a,b,base,date,party}=s;refreshWeather()
- try{notebook.setItem('pair1',JSON.stringify({s,prev}))}catch{el('notes').textContent='Storage unavailable. Trip changes are temporary.'}
+ try{notebook.setItem(saveAddress('pair1'),JSON.stringify({s,prev}))}catch{
+   if(!el('noStore')){
+    const note=document.createElement('p')
+    note.id='noStore';note.setAttribute('role','status')
+    note.textContent='Could not save. This trip is temporary.'
+    el('warning').after(note)
+   }
+  }
  const ids=groups[base],road=i=>[a,i].includes(14)?null:data.roads[a+'-'+i],mins=i=>road(i)?(road(i).sec/60).toFixed(1)+' min':'Unknown'
  const status=i=>hours(i,date),pending=i=>/closed|^Check|Seasonal|Outside/i.test(status(i))
  el('base').value=base;el('date').value=date;el('party').value=party
@@ -84,7 +121,6 @@ function draw(){
    node.innerHTML='<figure><img alt="'+p.name+'" src="'+i+'.jpg"><span class=tag>'+label+'</span></figure><div><h2>'+p.name+'</h2><small>'+p.kind+' · '+p.address+'</small><div></div>'+link(p.sources[0],'Visitor info')+'</div>'
    node.dataset.id=i
   }
-  if(node.querySelector("img").alt==="Photo unavailable")el("warning").textContent="Photo unavailable • preview only. Reload to retry."
   let h=node.querySelector(':scope > div > div')
   h.className=pending(i)?'bad':''
   h.textContent=(pending(i)||[0,1,9,15,16].includes(i)||[4,8,10].includes(i)&&date.startsWith('2026-12-24')?'':'Usual ')+status(i)
@@ -93,7 +129,7 @@ function draw(){
  const switchOrder=el('reverseStops')||document.createElement('button')
  switchOrder.id='reverseStops';switchOrder.textContent='Reverse stops'
  switchOrder.onclick=()=>apply({a:b,b:a})
- el('pair').after(switchOrder)
+ if(!switchOrder.isConnected)el('pair').after(switchOrder)
  const path=road(b)?.line
  let map='↓'
  if(path){
@@ -136,7 +172,15 @@ function draw(){
 document.addEventListener('error',e=>{
  if(e.target.tagName==='IMG'){
  e.target.alt='Photo unavailable'
- el('warning').textContent='Photo unavailable • preview only. Reload to retry.'
+ // A missing thumbnail should never hide access or holiday warnings.
+ const figure=e.target.closest('figure')
+ if(figure){
+   e.target.hidden=true
+   figure.classList.add('missingPhoto')
+   const label=document.createElement('small')
+   label.textContent='Photo unavailable'
+   figure.append(label)
+ }
  e.target.closest('button')?.classList.add('missingPhoto')
  }
 },true)

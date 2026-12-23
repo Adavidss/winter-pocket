@@ -159,3 +159,6 @@ body footer a{display:inline-block;vertical-align:top;max-width:100%;overflow-wr
 /* Keep both plotted marks on paper even in the selected column. */
 body #plot button[aria-pressed=true]{background:#ffedbf;color:#32203e;box-shadow:inset 0 0 0 2px #67476c,inset 0 -5px #67476c}
 body #plot button i :is(span,b){text-shadow:0 0 2px #fffaf0}
+
+body #variants #list section button:last-child{width:auto;margin:4px 0 0 auto;min-height:44px;padding:6px 10px;color:#76353b;background:transparent;border:1px solid #ae8578;border-radius:6px;font-size:.9rem}
+body #variants #list section button:last-child:hover{background:#f5ded1}

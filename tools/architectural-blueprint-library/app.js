@@ -4,12 +4,13 @@
 const notebook=(()=>{
  const seen=new Map()
  let prompt
- function getItem(k){
+ function getItem(k){if(!k)return null
    const raw=localStorage.getItem(k)
    if(!seen.has(k))seen.set(k,raw)
    return raw
  }
  function write(k,value){
+   if(!k)throw Error('No safe save slot')
    const now=localStorage.getItem(k)
    if(now!==value&&seen.has(k)&&now!==seen.get(k)){
      if(!prompt){
@@ -19,6 +20,17 @@ const notebook=(()=>{
        prompt.innerHTML='<h2 id="conflictTitle">Another window saved changes</h2><p>This window still has your version. New edits here won’t replace the other copy. Keep this window open to copy your edits or reload to open the newer save.</p><form method="dialog"><button>Keep this view</button> <button type="button">Reload newer save</button></form>'
        document.body.append(prompt)
        prompt.querySelector('button[type=button]').onclick=()=>location.reload()
+       const retry=document.createElement('button')
+       retry.type='button'
+       retry.textContent='Temporary view · Reload newer save…'
+       retry.hidden=true
+       retry.style.cssText='display:none;max-width:100%;white-space:normal;min-height:42px;line-height:1.3'
+       retry.onclick=()=>{if(!prompt.open)prompt.showModal()}
+       prompt.onclose=()=>{
+         retry.hidden=false
+         retry.style.removeProperty('display')
+       }
+       document.querySelector('header').after(retry)
        prompt.showModal()
      }
      throw new Error('Save changed in another window')
@@ -31,8 +43,44 @@ const notebook=(()=>{
  }
  return {getItem,setItem:(k,v)=>write(k,String(v)),removeItem:k=>write(k,null)}
 })()
+function validCrop(c){
+ return c&&typeof c.id==='string'&&c.id.length>0&&c.rev!=null&&
+  [c.x,c.y,c.z].every(Number.isFinite)&&c.x>=0&&c.x<=1&&c.y>=0&&c.y<=1&&
+  c.z>=1&&c.z<=16&&[0,90,180,270].includes(c.r)
+}
+function validShape(view){
+ if(!Array.isArray(view?.pair)||![1,2].includes(view.pair.length)||!view.pair.every(validCrop))return false
+ if(!Number.isInteger(view.active)||!view.pair[view.active])return false
+ // Leaving a comparison restores the first crop exactly as it was pinned.
+ if(view.pair.length===2&&(!validCrop(view.original)||view.original.id!==view.pair[0].id||view.original.rev!==view.pair[0].rev))return false
+ return view.crops&&typeof view.crops==='object'&&!Array.isArray(view.crops)&&
+  Object.entries(view.crops).every(([id,c])=>validCrop(c)&&c.id===id)
+}
+// Keep the unreadable original intact. Read and write one scoped slot
+// throughout this visit, including conflict checks and explicit removal.
+function selectSaveSlot(primary,valid){
+ for(let n=0;n<4;n++){
+  const name=n?primary+'.recovered'+(n===1?'':n):primary
+  let raw
+  try{raw=notebook.getItem(name)}catch{return primary}
+  if(raw!==null){
+   try{if(!valid(JSON.parse(raw)))continue}catch{continue}
+  }
+  if(n){
+   const note=document.createElement('p')
+   note.setAttribute('role','status')
+   note.style.cssText='margin:0;padding:5px 12px;font-size:14px;line-height:1.3;text-align:center'
+   note.textContent='Unreadable save preserved. Using a separate save.'
+   document.querySelector('header').after(note)
+  }
+  return name
+ }
+ // Four damaged versions are unusual. Stop rather than overwriting one.
+ return null
+}
+const saveSlot=selectSaveSlot('measured.v1',v=>v&&validShape(v.state)&&(!v.saved||validShape(v.saved)))
 
-const $=s=>document.querySelector(s), stage=$('#canvas'), nav=$('nav'), key='measured.v1', copy=o=>JSON.parse(JSON.stringify(o))
+const $=s=>document.querySelector(s), stage=$('#canvas'), nav=$('nav'), key=saveSlot, copy=o=>JSON.parse(JSON.stringify(o))
 const desktop=matchMedia('(min-width:1000px)')
 let sheets=[], state, saved, undo=[], image, peek=false, start, timer
 const sheet=id=>sheets.find(r=>r.id===id), side=()=>peek?1-state.active:state.active
@@ -48,7 +96,7 @@ function store(){
  catch{tell('Storage unavailable. Keep this tab open.')}
 }
 function valid(s){
- return s?.pair?.length && s.pair.every(c=>sheet(c.id)?.rev===c.rev)
+ return validShape(s) && s.pair.every(c=>sheet(c.id)?.rev===c.rev)
 }
 async function init(){
  // Do not let a tap capture an undo entry before the index and saved crop exist.
@@ -60,7 +108,7 @@ async function init(){
  }
  lock(true)
  try{
- const response=await fetch('data/index.json')
+ const response=await fetch('data/index.json',{signal:AbortSignal.timeout(10000)})
  if(!response.ok)throw Error()
  const data=await response.json()
  if(!data.sheets?.length)throw Error()
@@ -118,7 +166,7 @@ function select(r){
  state.pair[i]=old?.rev===r.rev?copy(old):fresh(r)
  render()
 }
-function render(){
+function render(retrying=false){
  const r=record(), pair=state.pair, comparing=pair.length===2
  $('#name').textContent=r.name
  $('#survey').textContent=r.survey+' / '+r.number+' · '+r.view
@@ -164,14 +212,22 @@ function render(){
  next.dataset.id=r.id;next.alt=r.name+' · '+r.view
  $('#error').hidden=true;$('#loading').hidden=false
  $('#fallback').href=r.url
+ // Keep the preview and offer Retry even when the scan never responds.
+ // A late completion may replace its own preview, never a newer sheet.
+ const pending=setTimeout(()=>{
+   if(next!==image)return
+   $('#loading').hidden=true
+   $('#error').hidden=false
+ },12000)
  next.onload=next.onerror=async()=>{
  if(next.naturalWidth)try{await next.decode()}catch{}
+ clearTimeout(pending)
  if(next!==image)return
  $('#loading').hidden=true;$('#error').hidden=!!next.naturalWidth
  next.hidden=!next.naturalWidth
  if(next.naturalWidth){next.style.visibility='';preview.remove()}
  }
- $('#paper').replaceChildren(next,preview);next.src='data/'+r.file
+ $('#paper').replaceChildren(next,preview);next.src='data/'+r.file+(retrying?'?retry='+Date.now():'')
  }
  draw()
  if(!peek)store()
@@ -200,13 +256,13 @@ function draw(){
  if(preview){preview.width=w;preview.height=h;preview.style.transform=image.style.transform}
  $('#minus').disabled=c.z<=1;$('#plus').disabled=c.z>=16
  const dx=(swap?stage.clientHeight:stage.clientWidth)/(2*k*w),dy=(swap?stage.clientWidth:stage.clientHeight)/(2*k*h)
- c.bounds=[Math.max(0,c.x-dx),Math.max(0,c.y-dy),Math.min(1,c.x+dx),Math.min(1,c.y+dy)]
+ const bounds=[Math.max(0,c.x-dx),Math.max(0,c.y-dy),Math.min(1,c.x+dx),Math.min(1,c.y+dy)]
  const locator=$('#locator'),thumb=$('#locator img')
  locator.hidden=c.z<=1||peek
  if(!locator.hidden){
    const src='data/s'+record().file
    if(thumb.getAttribute('src')!==src)thumb.src=src
-   const [left,top,right,bottom]=c.bounds
+   const [left,top,right,bottom]=bounds
    $('#locator i').style.cssText='left:'+100*left+'%;top:'+100*top+'%;width:'+100*(right-left)+'%;height:'+100*(bottom-top)+'%'
  }
  return [w*k,h*k]
@@ -237,7 +293,7 @@ $('#plus').onclick=()=>zoom(1.5)
 $('#minus').onclick=()=>zoom(1/1.5)
 $('#fit').onclick=()=>{remember();Object.assign(current(),fresh(record()));render()}
 $('#rotate').onclick=()=>{remember();current().r=(current().r+90)%360;render()}
-$('#retry').onclick=()=>{image=null;render();stage.focus({preventScroll:true})}
+$('#retry').onclick=()=>{image?.removeAttribute('src');image=null;render(true);stage.focus({preventScroll:true})}
 $('#undo').onclick=()=>{state=undo.pop();tell('');render()}
 $('#pin').onclick=()=>{
  remember()
@@ -303,7 +359,7 @@ $('#about').onclick=()=>{
  $('#rights').textContent=r.rights.split('http')[0]
  $('#item').href=r.source;$('#original').href=r.url;$('dialog').showModal()
 }
-new ResizeObserver(()=>{if(image){draw();store()}}).observe(stage)
+new ResizeObserver(()=>{if(image)draw()}).observe(stage)
 init()
 
 // A comparison print preserves visible drawing extents, including rotation.
@@ -317,6 +373,8 @@ plateDialog.addEventListener('close',()=>{
 })
 $('#plate').onclick=async()=>{
  if(!image||!state)return
+ // Freeze both crops before opening the dialog or decoding the first scan.
+ const width=stage.clientWidth,heightAtTap=stage.clientHeight
  const request=++plateRequest
  $('#plateDownload').hidden=$('#plateImage').hidden=true
  $('#plateStatus').textContent='Preparing your drawing…'
@@ -341,14 +399,21 @@ $('#plate').onclick=async()=>{
   const height=pair.length===2?838:1055
   for(const [i,c] of pair.entries()){
    const r=sheet(c.id),img=new Image()
-   img.src='data/'+r.file;await img.decode()
+   // A missing high-resolution scan must not leave the print sheet spinning.
+   let timeout
+   try{
+    img.src='data/'+r.file
+    await Promise.race([img.decode(),new Promise((_,reject)=>{
+     timeout=setTimeout(()=>{img.removeAttribute('src');reject(Error('Scan timed out'))},12000)
+    })])
+   }finally{clearTimeout(timeout)}
    if(request!==plateRequest)return
    const top=115+i*(height+144)
    paint(55,top,1490,height,paper)
    const [w,h]=r.size,swap=c.r%180!==0
    // Fit the same crop in the plate without exposing adjacent details.
-   const m=c.z*Math.min((stage.clientWidth-12)/(swap?h:w),(stage.clientHeight-12)/(swap?w:h))
-   const dx=stage.clientWidth/m,dy=stage.clientHeight/m
+   const m=c.z*Math.min((width-12)/(swap?h:w),(heightAtTap-12)/(swap?w:h))
+   const dx=width/m,dy=heightAtTap/m
    const k=Math.min(1490/dx,height/dy)
    ctx.save()
    ctx.translate(800,top+height/2)
@@ -371,5 +436,5 @@ $('#plate').onclick=async()=>{
   $('#plateDownload').download='study-'+pair.map(s=>s.id).join('-')+'.png'
   $('#plateDownload').hidden=$('#plateImage').hidden=false
   $('#plateStatus').textContent='Press and hold the image or save a PNG. Check source notes before sharing.'
- }catch{if(request===plateRequest)$('#plateStatus').textContent='Could not prepare this print. Close and reload the sheet to retry.'}
+ }catch{if(request===plateRequest)$('#plateStatus').textContent='A scan could not be prepared. Close and choose Make print to retry. Your view is unchanged.'}
 }

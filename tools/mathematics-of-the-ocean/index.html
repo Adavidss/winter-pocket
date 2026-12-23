@@ -18,7 +18,7 @@ section{background:#0b293a;border-radius:16px;padding:18px;margin:12px 0}
 #actions button{flex:auto}
 details{margin:12px 0}summary{font-weight:600}
 label{display:inline-flex;align-items:center;padding-right:14px}input[type=checkbox]{width:21px;margin-right:7px}
-#warning{color:#ffd385}#saved button{margin:4px 4px 0 0}
+#warning{color:#ffd385}#saved button{margin:4px 4px 0 0;max-width:100%;white-space:normal;line-height:1.35}
 [hidden]{display:none!important}
 @media(max-width:600px){body{padding:18px 12px}section{padding:12px 10px}.grid{gap:4%;justify-content:space-between}.grid div{font-size:17px}small,p{font-size:13px}button,input,select{font-size:15px;padding:8px}.row{gap:5px}#chart{height:245px}}
 #movement{font-size:15px;color:#ecf5ef;border-left:3px solid #73efce;padding:6px 10px;margin:8px 0;background:#113446}
@@ -162,7 +162,8 @@ function saves(){
  const clock=i=>String(Math.floor(i/10)).padStart(2,'0')+':'+String(i%10*6).padStart(2,'0')
  windows.forEach(w=>{
    const b=document.createElement('button')
-   b.textContent=w.day+' · '+clock(w.p)+(w.i===w.p?'':' → '+clock(w.i))
+   const comparison=/^([01]\d|2[0-3]):[0-5]\d$/.test(w.h)?' · vs '+w.h:''
+   b.textContent=w.day+' · '+clock(w.p)+(w.i===w.p?'':' → '+clock(w.i))+comparison+' UTC'
    b.onclick=()=>data?change(w):(state=w,load())
    $('saved').append(b)
  })
@@ -178,7 +179,7 @@ $('save').onclick=()=>{
     $('storage').textContent='Other saved windows could not be read. This window stays in the tab.'
    }
  }
- windows=[state,...windows.filter(w=>w.day!==state.day||w.i!==state.i||w.p!==state.p)].slice(0,12)
+ windows=[state,...windows.filter(w=>w.day!==state.day||w.i!==state.i||w.p!==state.p||(w.h||'')!==(state.h||''))].slice(0,12)
  saves()
  if(!canStore){$('save').textContent='In this tab';return}
  try{localStorage.setItem('newport1',JSON.stringify(windows));$('save').textContent='Saved ✓'}

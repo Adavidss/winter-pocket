@@ -55,15 +55,20 @@ function openSession(){
  }
  if(raw===null){notice('Storage blocked. Changes last for this visit.');return [key,fallback]}
  try{
-   const v=JSON.parse(notebook.getItem(alt))
+   const alternate=notebook.getItem(alt)
+   if(alternate===null){
+     notice('An older save could not be read. It has been left untouched. New changes use a separate save.')
+     return [alt,fallback]
+   }
+   const v=JSON.parse(alternate)
    if(accept(v))return [alt,v]
  }catch{}
- notice('An older save could not be read. It has been left untouched. New changes use a separate save.')
- return [alt,fallback]
+ notice('Both saves are unreadable. Neither was replaced. Keep this tab open to retain your selection.')
+ return [null,fallback]
 }
 const [storageAddress,restored]=openSession()
 state=restored
-const save=()=>{try{notebook.setItem(storageAddress,JSON.stringify(state))}catch{$('#notice').textContent='Device storage unavailable. Match selection is temporary.'}}
+const save=()=>{if(storageAddress===null)return;try{notebook.setItem(storageAddress,JSON.stringify(state))}catch{$('#notice').textContent='Could not save. Match selection is temporary.'}}
 function button(text,fn,pressed){
  const b=document.createElement('button')
  b.textContent=text;b.onclick=fn

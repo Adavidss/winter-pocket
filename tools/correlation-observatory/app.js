@@ -4,12 +4,13 @@
 const notebook=(()=>{
  const seen=new Map()
  let prompt
- function getItem(k){
+ function getItem(k){if(!k)return null
    const raw=localStorage.getItem(k)
    if(!seen.has(k))seen.set(k,raw)
    return raw
  }
  function write(k,value){
+   if(!k)throw Error('No safe save slot')
    const now=localStorage.getItem(k)
    if(now!==value&&seen.has(k)&&now!==seen.get(k)){
      if(!prompt){
@@ -19,6 +20,17 @@ const notebook=(()=>{
        prompt.innerHTML='<h2 id="conflictTitle">Another window saved changes</h2><p>This window still has your version. New edits here won’t replace the other copy. Keep this window open to copy your edits or reload to open the newer save.</p><form method="dialog"><button>Keep this view</button> <button type="button">Reload newer save</button></form>'
        document.body.append(prompt)
        prompt.querySelector('button[type=button]').onclick=()=>location.reload()
+       const retry=document.createElement('button')
+       retry.type='button'
+       retry.textContent='Temporary view · Reload newer save…'
+       retry.hidden=true
+       retry.style.cssText='display:none;max-width:100%;white-space:normal;min-height:42px;line-height:1.3'
+       retry.onclick=()=>{if(!prompt.open)prompt.showModal()}
+       prompt.onclose=()=>{
+         retry.hidden=false
+         retry.style.removeProperty('display')
+       }
+       document.querySelector('header').after(retry)
        prompt.showModal()
      }
      throw new Error('Save changed in another window')
@@ -31,6 +43,29 @@ const notebook=(()=>{
  }
  return {getItem,setItem:(k,v)=>write(k,String(v)),removeItem:k=>write(k,null)}
 })()
+// Keep the unreadable original intact. Read and write one scoped slot
+// throughout this visit, including conflict checks and explicit removal.
+function selectSaveSlot(primary,valid){
+ for(let n=0;n<4;n++){
+  const name=n?primary+'.recovered'+(n===1?'':n):primary
+  let raw
+  try{raw=notebook.getItem(name)}catch{return primary}
+  if(raw!==null){
+   try{if(!valid(JSON.parse(raw)))continue}catch{continue}
+  }
+  if(n){
+   const note=document.createElement('p')
+   note.setAttribute('role','status')
+   note.style.cssText='margin:0;padding:5px 12px;font-size:14px;line-height:1.3;text-align:center'
+   note.textContent='Unreadable save preserved. Using a separate save.'
+   document.querySelector('header').after(note)
+  }
+  return name
+ }
+ // Four damaged versions are unusual. Stop rather than overwriting one.
+ return null
+}
+const saveSlot=selectSaveSlot('observatory1',v=>v&&v.s&&Number.isInteger(v.s.p)&&Array.isArray(v.rows)&&typeof v.checked==='string')
 
 const $=id=>document.getElementById(id), pairs=[['annual',0,1],['annual',0,2],['annual',1,2],['monthly',0,1]]
 const num=v=>v==null?'—':v.toLocaleString('en-US',{maximumFractionDigits:4})
@@ -216,8 +251,11 @@ $('contrast').onclick=()=>change({diff:!s.diff,omit:s.omit})
 $('level').onclick=()=>change({diff:false})
 $('diff').onclick=()=>change({diff:true})
 $('method').onchange=e=>change({ranks:!!e.target.selectedIndex})
+let sliding=false
+for(const event of ['change','blur','pointercancel','pointerdown'])
+ $('lag').addEventListener(event,()=>sliding=false)
 $('lag').oninput=e=>{
- historyStack.push({s,base})
+ if(!sliding){historyStack.push({s,base});sliding=true}
  const recalc=s.omit!=null; s={...s,k:+e.target.value,omit:null};anchor=null;render(recalc)
 }
 $('lo').onchange=e=>change({lo:+e.target.value,hi:Math.max(s.hi,+e.target.value)})
@@ -230,7 +268,7 @@ $('reset').onclick=()=>{historyStack.push({s,base});s=initial(s.p);base=null;anc
 $('save').onclick=()=>{
  try{
    const value=snapshot()
-   notebook.setItem('observatory1',JSON.stringify(value));saved=value
+   notebook.setItem(saveSlot,JSON.stringify(value));saved=value
    $('replay').disabled=false;$('note').textContent='Saved here. Replay to compare with this pin.'
  }catch{$('note').textContent='Browser storage unavailable.'}
 }
@@ -313,7 +351,7 @@ async function load(){
    db=await res.json();db.countries={USA:db.annual,...db.countries};indexLocations()
    if(!db.annual?.dates?.length||!db.monthly?.dates?.length)throw Error()
    try{
-    const value=JSON.parse(notebook.getItem('observatory1')),v=value?.s,p=pairs[v?.p]
+    const value=JSON.parse(notebook.getItem(saveSlot)),v=value?.s,p=pairs[v?.p]
     if(p&&Number.isInteger(v.p)&&Object.hasOwn(db.countries,v.country||'USA')&&Array.isArray(value.rows)&&value.rows.every(t=>Number.isInteger(t?.i))&&p[1]===v.a&&p[2]===v.b&&Number.isInteger(v.lo)&&Number.isInteger(v.hi)&&v.lo>=0&&v.hi>=v.lo&&v.hi<db[p[0]].dates.length&&Number.isInteger(v.k)&&Math.abs(v.k)<=(v.p===3?12:5)&&typeof value.checked==='string'&&(value.r==null||Number.isFinite(value.r)))saved=value
    }catch{}
    $('pair').innerHTML=pairs.map(([group,a,b],i)=>{
