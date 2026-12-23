@@ -133,3 +133,5 @@ body :is(header,#controls) :is(button,input,select):focus-visible,body #controls
 }
 body .shops>details a{display:inline-block;vertical-align:baseline;max-width:100%;overflow-wrap:anywhere;text-underline-offset:3px;line-height:1.7}
 @media(max-height:450px){body .shops textarea{height:62px;line-height:1.3;resize:vertical}}
+/* A touch browser may retain hover after the Reset sheet closes. */
+body header>button:enabled:hover{background:#2f584c;color:#fff8e4}

@@ -809,7 +809,20 @@ toggleForm(true)
 for(let [id,value] of Object.entries(state.queries['@'+x]||{q:x})){if(id==="position")state.position=value;else if($(id)&&$('controls').contains($(id))&&$(id).matches('input,select,textarea'))$(id).value=state[id]=value}
 }else if(a.startsWith('remove:')){state.saved=state.saved.filter(y=>y!==a.slice(7));delete state.queries['@'+a.slice(7)]}
  else action(a)
- persist();draw();[...document.querySelectorAll('button')].find(b=>b.dataset.action===a)?.focus({preventScroll:true})
+ // A new row in the followed list must not push the selected control away.
+ const source=e.target.closest('button[data-action]')
+ const follow=a.startsWith('save:')&&source?.isConnected
+ const matching=()=>[...document.querySelectorAll('button[data-action]')].filter(b=>b.dataset.action===a)
+ const occurrence=follow?matching().indexOf(source):0
+ const center=el=>{const r=el.getBoundingClientRect();return r.top+r.height/2}
+ const anchor=follow?center(source):null
+ persist();draw()
+ const active=matching()[occurrence]
+ active?.focus({preventScroll:true})
+ if(follow&&active?.getClientRects().length&&anchor>=0&&anchor<=innerHeight){
+  const shift=center(active)-anchor
+  if(Math.abs(shift)>=1)window.scrollBy({top:shift,behavior:'instant'})
+ }
 })
 $('download').onclick=()=>{let a=document.createElement('a');a.download=document.title+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(rows,null,2)]));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b)

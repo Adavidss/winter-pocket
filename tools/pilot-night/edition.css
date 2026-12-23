@@ -170,3 +170,5 @@ body #toFilters{display:none}
  body:has(#query:not(:placeholder-shown)) main:has(#grid>.tile:nth-child(9))>.line{position:static}
 }
 body footer a{display:inline-block;max-width:100%;vertical-align:top;text-underline-offset:3px}
+/* Keep the ticket stub legible when touch synthesizes a hover. */
+body #suggest:hover .take{background:transparent;color:#fff6dd}
