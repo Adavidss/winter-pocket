@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#121225">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="apple-touch-icon" sizes="180x180" href="./touch.png"><link rel="icon" type="image/png" href="./icon-192.png"><link rel="manifest" href="./app.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mat Night"><meta name="mobile-web-app-capable" content="yes"><meta name="robots" content="noindex,nofollow"><meta property="og:title" content="For Christopher · Merry Christmas"><meta property="og:description" content="A little Christmas present from Atli. Tap to unwrap."><meta property="og:image" content="https://www.kidsdc.org/winter-pocket/g-1440a13e1cd0/card.png"><meta name="referrer" content="no-referrer"><title>Mat Night</title>
+<style>
+:root{--base:#121225;--fg:#fff5d9;--ice:#7de6ff;--hot:#ff9984;--gold:#ffcc6f;--muted:#c2bfd1;--line:#494561;--panel:#22213c;--mono:ui-monospace,'SFMono-Regular',Consolas,monospace;color-scheme:dark;font:16px/1.4 system-ui,sans-serif;background:var(--base);color:var(--fg);-webkit-text-size-adjust:100%}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% 15%,#342644 0%,#15162d 52%,#10101e 100%);padding:max(7px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
+button{font:inherit;font-weight:700;color:inherit;cursor:pointer;background:var(--panel);border:1px solid var(--line);border-bottom:3px solid #0c0b1c;border-radius:9px;min-height:44px;padding:6px 11px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:active:not(:disabled){transform:translateY(2px)}button:focus-visible{outline:3px solid var(--ice);outline-offset:2px}
+button:disabled{opacity:.6;cursor:default}h1,h2,h3,p{margin:0}
+[hidden]{display:none!important}
+main{max-width:495px;margin:auto}
+header,.line,.actions,.score,.row,.deck{display:flex;align-items:center;gap:7px;justify-content:space-between}
+header{margin-bottom:6px}
+h1{font:italic 1000 clamp(23px,6.5vw,30px)/1.1 system-ui;letter-spacing:-1px;text-shadow:2px 3px #8a3748;white-space:nowrap}
+h1 span{color:var(--gold);margin-left:.09em}
+#map{margin-left:auto;font-size:14px}#help{width:44px;padding:0;font:800 22px var(--mono)}
+small,.label,.score,#banner,#readout,.tag{font:bold 12px/1.35 var(--mono);text-transform:uppercase;letter-spacing:.04em}
+.tag,.muted,small{color:var(--muted)}.gold,#msg{color:var(--gold)}.cool{color:var(--ice)}.warm{color:var(--hot)}
+#banner{margin:7px 2px 4px;color:var(--gold)}
+#banner span:last-child{color:var(--muted)}
+.bowl{background:#121126;border:1px solid #564565;border-radius:12px;overflow:hidden;box-shadow:0 5px 18px #03020b4d}
+.score{background:linear-gradient(95deg,#25456b,#15152c 40% 60%,#692939);padding:5px 10px;font-size:15px}
+.score>span{flex:1;display:flex;align-items:center;gap:7px}
+.score .warm{justify-content:flex-end}
+.score b{font:900 24px/1 var(--mono);color:var(--fg)}
+#count{font-size:12px;color:var(--fg);letter-spacing:0;text-align:center}
+canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
+.rail{display:flex;align-items:center;gap:10px;margin:6px 10px 7px}
+.rail span{font:bold 11px var(--mono)}
+#track{display:flex;flex:1;gap:3px}
+#track i{background:#45435f;height:9px;flex:1;border-radius:2px}
+#track i:first-child{box-shadow:inset 0 0 0 1px var(--hot)}#track i:last-child{box-shadow:inset 0 0 0 1px var(--ice)}
+#track i:nth-child(4){background:#7d7396}
+#track i.lead{background:var(--ice)}#track i.trail{background:var(--hot)}
+#track i.active{background:var(--fg);transform:scaleY(1.5);box-shadow:0 0 7px #ffdf7f66}
+#readout{text-align:center;margin-top:8px;min-height:18px}
+#msg{font-size:14px;font-weight:600;line-height:1.27;text-align:center;min-height:2.6em;display:grid;align-items:center;padding:3px 0}
+.deck{background:#24213c;border:1px solid var(--line);margin:3px 0 7px;border-radius:9px;padding:8px 11px}
+.deck .now{flex:1}.deck small{display:block;margin-bottom:2px;font-size:11px}
+.deck strong{font-size:20px;line-height:1.05}
+.deck .next{flex:1;border-left:1px solid var(--line);padding-left:10px;color:var(--muted)}
+.deck .next strong{font-size:16px}
+#scout{padding:6px 8px;font-size:14px;background:#383550}
+#moves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.move{padding:9px 2px 8px;background:linear-gradient(#353350,#292742);line-height:1.15;min-height:100px}
+.move strong{display:block;font-size:clamp(16px,4.9vw,20px);font-weight:780}
+.move .match{font:600 11px/1.5 var(--mono);display:block;color:#d2cde1}
+.grip{height:8px;margin:6px auto;width:66%;display:flex;gap:3px}
+.grip i{flex:1;height:100%;background:#161527;border:1px solid #68627c;transform:skew(-15deg)}
+.grip i.lit{background:var(--gold);border-color:#ffe1a2}
+.pred{font:bold 14px var(--mono);display:block;margin-top:7px;text-transform:uppercase}
+.pred.cool{color:var(--ice)}.pred.warm{color:var(--hot)}
+#wind{width:100%;margin-top:6px;display:flex;align-items:center;justify-content:center;gap:6px;color:var(--gold);background:#342a3b;border:1px solid #6a4e44}
+#wind span{font-size:13px;font-weight:500;color:var(--fg)}
+#wind[aria-pressed=true]{color:#22162a;background:var(--gold)}
+#wind[aria-pressed=true] span{color:inherit}
+#wind:disabled{opacity:1;color:var(--muted);background:#15152a;border-color:#333149}
+#hint{font-size:13px;line-height:1.4;color:var(--muted);text-align:center;padding:7px 1px 0}
+footer{display:flex;justify-content:center;gap:9px;margin-top:4px}
+footer button{background:transparent;border:0;text-decoration:underline;text-underline-offset:3px;font-size:14px;font-weight:500;color:var(--muted)}
+#save{text-align:center;font-size:13px;color:var(--hot)}
+dialog{width:min(95vw,460px);max-height:90svh;border:1px solid #615978;padding:0 16px 16px;background:#1b1a30;color:var(--fg);border-radius:16px;overscroll-behavior:contain}
+dialog::backdrop{background:#060617c9}
+dialog header{position:sticky;z-index:2;top:0;background:#1b1a30;padding:12px 0 8px;border-bottom:1px solid var(--line)}
+dialog h2{font-size:22px}dialog h3{font-size:16px;margin:15px 0 3px;color:var(--gold)}
+dialog p{margin:7px 0;font-size:15px;color:#e7e4f4}dialog #close{font-size:24px;width:44px;padding:0}
+dialog .row{border-top:1px solid var(--line);padding:9px 0;font-size:15px}
+dialog .row strong{font-variant-numeric:tabular-nums}
+dialog .row b{font:700 12px var(--mono)}
+dialog .row.selected{color:var(--gold)}
+dialog button.wide{width:100%;margin:6px 0}
+dialog button.line{width:100%;margin:5px 0;text-align:left}
+dialog button.current{border:2px solid var(--gold)}
+.actions{margin:10px 0}
+.actions button{flex:1}
+.primary{color:#24172c;background:var(--gold);border:1px solid #ffe3a6;border-bottom:3px solid #a25f39}
+#result{padding:12px 12px 5px;text-align:center;background:var(--panel);border-radius:10px}
+#result h2{font-size:27px}#result p{font-size:14px;padding:5px 0}#medal{color:var(--gold);font-weight:700}
+@media (max-width:355px){
+ body{padding-inline:8px}#map{padding-inline:7px}#banner{font-size:11px}
+ .deck{padding:7px 6px}.deck strong{font-size:17px}.deck .next{padding-left:6px}.deck .next strong{font-size:14px}#scout{padding:3px 6px}
+ .move .match{font-size:10px}#wind{font-size:14px}.pred{font-size:12px}
+}
+@media (max-height:680px){
+ header{margin-bottom:2px}#banner{margin-top:2px}#readout{margin-top:5px;font-size:11px}#msg{font-size:13px}
+ .move{padding-block:5px;min-height:87px}.deck{padding-block:4px}#hint{padding-top:5px}
+}
+@media (min-width:800px){
+ body{display:grid;align-content:center}main{display:grid;max-width:990px;width:100%;grid-template-columns:1.14fr 1fr;column-gap:26px;align-items:start}header,.footer{grid-column:1/-1}#banner{margin:9px 0}#msg{font-size:16px}.deck{margin-top:8px}.move{min-height:124px}#hint{font-size:15px}header{border-bottom:1px solid var(--line);padding-bottom:12px}
+}
+@media (max-height:600px) and (max-width:799px){
+#hint{font-size:12px}footer{margin-top:0}footer button{padding-inline:6px}
+}
+@media (max-height:590px) and (min-width:540px){
+main{display:grid;max-width:990px;grid-template-columns:1fr 1fr;column-gap:15px}
+header,.footer{grid-column:1/-1}.deck{margin-top:4px}#banner{margin:4px 0}
+}
+@media (max-height:580px) and (max-width:539px){main{padding-bottom:3px}.rail{margin-block:5px}.score b{font-size:21px}#msg{min-height:2.2em;padding:1px 0}.move{min-height:82px}.pred{margin-top:4px}.deck{margin-bottom:5px}#hint{padding-top:3px}#wind{margin-top:4px}header{margin-bottom:0}footer button{font-size:13px}}
+</style></head>
+<body><main>
+<header><h1>MAT <span>NIGHT</span></h1><button id="map">Tour</button><button id="help" aria-label="How to play">?</button></header>
+<section aria-label="Mat">
+<div class="line" id="banner"><span id="venue"></span><span id="bout"></span></div>
+<div class="bowl"><div class="score"><span class="cool">You <b id="ours">0</b></span><small id="count"></small><span class="warm"><b id="rivals">0</b><em id="rival"></em></span></div>
+<canvas id="ring" width="256" height="100" aria-hidden="true"></canvas>
+<div class="rail" aria-hidden="true"><span class="warm">−3</span><div id="track"></div><span class="cool">+3</span></div></div>
+<div aria-live="polite" aria-atomic="true"><div id="readout"></div><div id="msg"></div></div>
+</section>
+<section aria-label="Controls">
+<div id="live">
+<div class="deck"><div class="now"><small id="tell" class="warm">Rival</small><strong id="attack"></strong></div><div class="next"><small>Next</small><strong id="next"></strong></div><button id="scout">Scout</button></div>
+<div id="moves"></div>
+<button id="wind" aria-pressed="false"></button>
+<p id="hint"></p>
+</div>
+<div id="result" hidden><h2 id="verdict" tabindex="-1"></h2><p id="medal"></p><p id="summary"></p><div class="actions"><button id="again">Rematch</button><button class="primary" id="advance">Next bout</button></div></div>
+</section>
+<div class="footer"><footer><button id="log">Scorecard</button><button id="coach">Corner advice</button><button id="restart">Restart</button></footer><p id="save" role="status"></p></div>
+</main>
+<dialog id="sheet" aria-labelledby="heading"><header><h2 id="heading"></h2><button id="close" aria-label="Close">×</button></header><div id="content"></div></dialog>
+<script>
+const $=id=>document.getElementById(id)
+'use strict'
+const techniques=['Shoot','Sprawl','Snap']
+const neutral=()=>({round:0,grip:[3,3,3],edge:0,mine:0,theirs:0,wind:1})
+function preview(state,rival,pick,boost=false){
+ const [attack,force]=rival,base=boost?3:state.grip[pick],bonus=(pick-attack+3)%3===1?2:pick===attack?0:-2
+ const margin=base+bonus-force,step=Math.sign(margin)*Math.min(2,Math.abs(margin))
+ const limit=state.edge+step,point=limit>=3?1:limit<=-3?-1:0
+ return {attack,force,pick,base,bonus,margin,step,point,boost,edge:point?0:limit}
+}
+function take(state,p){
+ const grip=state.grip.map((g,i)=>i===p.pick?0:p.boost?3:Math.min(3,g+1))
+ return {round:state.round+1,grip,edge:p.edge,mine:state.mine+(p.point===1?1:0),theirs:state.theirs+(p.point===-1?1:0),wind:state.wind-Number(p.boost)}
+}
+function result(state,deck){
+ if(state.mine===2||state.theirs===2||state.round===deck.length)return Math.sign(state.mine-state.theirs||state.edge)
+ return null
+}
+function play(deck,history){
+ let state=neutral(),last
+ for(let code of history){
+  if(!Number.isInteger(code)||code<0||code>=6||result(state,deck)!==null||(code>=3&&!state.wind))throw Error('bad history')
+  last=preview(state,deck[state.round],code%3,code>=3);state=take(state,last)
+ }
+ return {state,last,outcome:result(state,deck)}
+}
+// The first and return cards use different reads. No hidden dice rolls.
+const roster=[
+ ['Reed','Anchor','A2B2C2A2B3C3A3A3B4','B4B5A4A5C3C2A3C4C4','Counter the shot with a sprawl. Reach +3 to score.'],
+ ['Flynn','Double shot','A2A2B2B3C1B2B4C2C4','C3B2C5A3C5C4C4B3C4','He leads with two shots. Try a mirror before the counter.'],
+ ['Gale','The switch','B3C3A3B4C2B4C2A2A2','B4C3B2B4B4B5A4A3A3','Turn his sprawl into a snap. Watch which attack comes back.'],
+ ['Wells','Low line','B4C1C1A4B4A3A3A5A3','A3A5A4B5B4B2C3A4C4','A light snap can be beaten with another snap.'],
+ ['Pike','Heavy hands','C2C3A4A3C2C4C3C4C2','B3C4C5C4C4C2C3A5A4','A counter with no grip left is only worth two.'],
+ ['Vale','Slipstream','A3C5A2C2B5B3A4B4B4','A2A4A2A4C4C3B3A5A4','His biggest snap is worth five. A full shot can hold it.'],
+ ['Holt','Cutback','B2B2B2B4B3B5A5A3A1','C3C3C3C4C3A4A4A3C3','A sprawl can still gain ground against a weak sprawl.'],
+ ['West','Turntable','C2C3A4B4B3A5A5C4C4','C2A3A5B3B4C5B5C2C4','A tie here can save the grip you’ll need later.'],
+ ['Rowan','Quick change','B2B3B3A5C2C4B3B3B5','A3A3A4A3A3C5C4A2B5','A small retreat can buy time for a stronger reply.'],
+ ['Brooks','High press','A2A3A4C5C4A4A3A4A2','B3A4A5A3C4C5C4A3A4','Three shots in a row. Save your sprawl for the third.'],
+ ['Fox','Endurance','C4C5B3B5B4A3A2A2A4','B3C5B4B4A4B5B5B4C3','Second wind restores all three grips. Time it around the repeated moves.'],
+ ['Knox','Last call','B3B2B3B3B4B4A3A4A5','A3B3A4A5A3A4A2A4B5','Guard your snap until the right sprawl. Take the lead into the bell.']
+]
+const venues=['Union Gym','Pier Hall','Cedar Dome','Summit Arena']
+function getDeck(index){
+ const code=roster[index%12][index>=12?3:2]
+ return code.match(/../g).map(pair=>['ABC'.indexOf(pair[0]),Number(pair[1])])
+}
+const targets=[4,4,4,4,4,6,9,5,5,7,7,7,8,8,8,8,7,7,9,8,8,8,9,6]
+function grade(state,deck,index){
+ return result(state,deck)===1?Math.max(1,3-(state.round-targets[index])):0
+}
+// Exact search for the earliest win; preserve second wind on equal routes.
+function analyze(deck,start=neutral()){
+ const memo=new Map()
+ function search(state){
+  const end=result(state,deck)
+  if(end!==null)return {score:100*end-state.round*3+state.wind,route:[],outcome:end}
+  const key=[state.round,...state.grip,state.wind,state.edge+3,state.mine,state.theirs].join('')
+  if(memo.has(key))return memo.get(key)
+  let best={score:-Infinity}
+  for(let i=0;i<(state.wind?6:3);i++){
+   const a=preview(state,deck[state.round],i%3,i>=3)
+   const next=search(take(state,a))
+   if(next.score>best.score)best={score:next.score,route:[i,...next.route],outcome:next.outcome}
+  }
+  memo.set(key,best)
+  return best
+ }
+ return search(start)
+}
+// Give every generated opponent a checked winning line. Cache the actual deck
+// with the bout so that a later update cannot change an interrupted match.
+function spar(seed){
+ let spin=seed>>>0
+ const rand=n=>{spin=(Math.imul(spin,1664525)+1013904223)>>>0;return Math.floor(spin*n/4294967296)}
+ let candidate
+ for(let attempt=0;attempt<9;attempt++){
+  let who=rand(12),move=rand(3)
+  const deck=Array.from({length:9},()=>{
+   if(rand(10)<5)move=(move+1+rand(2))%3
+   return [move,[2,2,3,3,3,4,4,4,4,5,5][rand(11)]]
+  })
+  const best=analyze(deck)
+  if(best.outcome!==1)continue
+  candidate={seed,deck,index:who,target:best.route.length,history:[]}
+  if(candidate.target>=6)break
+ }
+ if(!candidate){
+  const index=rand(12)+12,offset=1+rand(2)
+  candidate={seed,deck:getDeck(index).map(([move,n])=>[(move+offset)%3,n]),index:index%12,target:targets[index],history:[]}
+ }
+ return candidate
+}
+
+// Pixel theatre. All coordinates use the arena's integer grid.
+const canvas=$('ring'),motion=matchMedia('(prefers-reduced-motion: reduce)')
+const brush=canvas.getContext('2d',{alpha:false}),shadow='#100e28',gold='#ffcf67',ivory='#fff2c5'
+const night=[
+ ['#262146','#84505e','#ef825c','#e5a05c','#284c65','#5693a5'],
+ ['#171c45','#7855a6','#ed7294','#ffb28f','#394490','#5667b4'],
+ ['#0e283f','#166773','#38a899','#b8dea4','#235361','#328579'],
+ ['#261633','#914447','#ef7163','#ffc767','#542d52','#994567']
+]
+let pen=brush
+function box(x,y,w,h,c){pen.fillStyle=c;pen.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
+function oval(x,y,w,h,c){for(let j=-h;j<=h;j++){let a=Math.round(w*Math.sqrt(1-(j/(h+.25))**2));box(x-a,y+j,a*2+1,1,c)}}
+function line(x,y,X,Y,size,c){
+ let len=Math.max(1,Math.ceil(Math.max(Math.abs(x-X),Math.abs(y-Y))))
+ for(let j=0;j<=len;j++)box(x+(X-x)*j/len-size/2,y+(Y-y)*j/len-size/2,size,size,c)
+}
+const stage=document.createElement('canvas')
+stage.width=256;stage.height=100
+let built=-1,sparks=[]
+function scenery(index){
+ built=index;pen=stage.getContext('2d')
+ const area=Math.floor(index/3)%4,set=night[area]
+ let seed=index%12+5,r=n=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return Math.floor(seed*n/4294967296)}
+ for(let y=0;y<49;y++)box(0,y,256,1,set[Math.floor(y/14)])
+ for(let i=0;i<92;i++)box(r(256),r(30),1,1,ivory)
+ oval(166,19,10,10,ivory)
+ for(let j=0;j<7;j++)box(150+r(14),23+r(10),7+r(17),1,set[2])
+ // Northern ridges, harbour cranes and changing city skyline.
+ if(area===2||area===3)for(let x=0;x<256;x++){
+  let y=Math.round(28+5*Math.cos(x*.04)+3*Math.cos(x*.18)+Math.sin(x*.65))
+  box(x,y,1,48-y,set[1]);if(area===3)box(x,y,1,Math.max(0,27-y),ivory)
+ }
+ for(let x=0;x<256;x+=7){
+  let h=r(area===2?7:19)+3
+  if(area===2){for(let i=0;i<5;i++)box(x-i,45-h+2*i,1+i*2,3,shadow);continue}
+  box(x,45-h,8,h,shadow);box(x+1,44-h,4,1,shadow)
+  if(r(3)===1)box(x+3,40-h,1,6,shadow)
+  for(let y=47-h;y<44;y+=3)for(let a=0;a<2;a++)if(r(3))box(x+1+a*3,y,2,1,r(2)?gold:set[1])
+ }
+ if(area===1)for(let x of [68,184]){box(x,15,2,28,shadow);line(x-8,21,x+19,16,2,shadow);line(x+16,17,x+16,27,1,shadow)}
+ if(area===3)for(let x=0;x<256;x+=4)box(x,43-r(12),3,14,shadow)
+ box(0,41,256,29,shadow)
+ // Roof, hanging banners and arena rig.
+ box(0,0,256,4,shadow)
+ for(let x=0;x<256;x+=16){line(x,3,x+7,9,2,shadow);line(x+7,9,x+15,3,2,shadow)}
+ box(0,9,256,2,shadow)
+ for(let x of [12,42,210,240]){
+  box(x-3,6,10,8,shadow);box(x-2,9,8,4,gold);box(x-1,10,6,3,ivory)
+  for(let j=0;j<33;j++)box(x-1+(x<100?1:-1)*j-j*.32,14+j,6+j*.64,1,'#fffac824')
+ }
+ for(const x of [23,67,177,221]){
+  let col=x<100?'#3887ba':'#d14341'
+  box(x-1,10,13,23,shadow);box(x,10,11,21,col);box(x+1,12,9,2,ivory);box(x+1,27,9,2,ivory)
+  for(let i=0;i<3;i++)box(x+2+i*3,18,2,i===1?6:4,gold)
+ }
+ for(let j=0;j<3;j++){
+  let y=41+8*j;box(0,y+5,256,2,set[0])
+  for(let i=0;i<34;i++){
+   let x=i*8+r(4)-5
+   box(x,y,5,6,[set[1],set[0],'#424268',shadow][r(4)])
+   box(x+1,y-2,3,3,[set[2],set[1],'#e3a478','#966454'][r(4)])
+   box(x+1,y-3,3,1,shadow)
+   if(r(4)===0)box(x+5,y-3,1,6,set[r(2)+1])
+  }
+ }
+ box(0,62,256,3,shadow);box(0,63,256,1,ivory)
+ for(let x=0;x<256;x+=8)box(x,65,4,1,gold)
+ box(0,66,256,35,set[4])
+ oval(128,87,129,20,shadow);oval(128,87,122,19,set[5]);oval(128,87,110,17,ivory);oval(128,87,107,16,set[4])
+ oval(128,85,37,8,ivory);oval(128,85,34,7,set[5])
+ for(let x=0;x<256;x+=12)box(x,98,7,1,'#ffffff3a')
+ sparks=Array.from({length:19},()=>[r(255),r(21)+39])
+ pen=brush
+}
+function wrestler(px,dir,skin,kit,hair,stance,lean,kneel,reach,fall){
+ pen.save();pen.translate(Math.round(px),85);pen.scale(dir,1)
+ const [base,mid,hi]=skin,[dark,cloth,rim]=kit
+ function limb(x,y,X,Y,w,c,light){
+  line(x,y,X,Y,w+2,shadow);line(x,y,X,Y,w,c);line(x,y-1,X,Y-1,Math.max(1,w-3),light)
+ }
+ function leg(x,y,k,l,f,dy,far){
+  limb(x,y,k,l,7,far?base:mid,far?mid:hi)
+  limb(k,l,f,dy-3,5,far?base:mid,mid)
+  box(k-4,l-3,8,6,shadow);box(k-3,l-3,6,2,cloth)
+  box(f-3,dy-6,7,7,shadow);box(f,dy-3,7,4,shadow)
+  box(f-2,dy-6,5,2,rim);box(f-2,dy-1,8,1,ivory)
+ }
+ let hipY=-20+kneel+fall*13,shoulderX=7+lean-fall*24,shoulderY=hipY-15+stance+fall*14
+ if(fall>.1)shoulderY=Math.min(-6,shoulderY)
+ const front=14+lean*.4
+ leg(2,hipY,front-2,-13+kneel*.35,front-1,-1,true)
+ limb(shoulderX+1,shoulderY,shoulderX+12,shoulderY+3,5,base,mid)
+ limb(shoulderX+12,shoulderY+3,shoulderX+13+reach*.3,shoulderY-5+reach*.5,5,base,mid)
+ limb(0,hipY,shoulderX,shoulderY,13,dark,cloth)
+ limb(2,hipY-1,shoulderX+3,shoulderY+3,8,cloth,rim)
+ line(-4,hipY-4,4,hipY-2,3,ivory)
+ leg(-3,hipY,-4-kneel*.8,-11+kneel,-16-lean*.7,1,false)
+ limb(-3,hipY-1,-3,hipY+4,10,dark,cloth)
+ line(-7,hipY,-7,hipY+5,2,rim)
+ let x=Math.round(shoulderX+5),y=Math.round(shoulderY-11)
+ box(x-7,y-4,12,12,shadow);box(x-5,y-6,12,15,shadow);box(x+4,y-1,5,7,shadow)
+ box(x-5,y-4,10,10,mid);box(x+1,y-2,5,9,hi);box(x+4,y+2,4,2,hi)
+ box(x-5,y-5,11,4,shadow);box(x-4,y-6,8,2,shadow)
+ if(hair%3===0){box(x-5,y-9,8,5,shadow);box(x-6,y-8,7,2,base)}
+ if(hair%3===1){box(x-7,y-3,4,9,shadow);box(x-9,y+1,3,7,shadow)}
+ if(hair%3===2){box(x-6,y-5,11,3,base);box(x-5,y-6,9,1,mid)}
+ box(x+2,y,5,1,shadow);box(x+3,y+1,3,2,ivory);box(x+5,y+1,1,2,shadow)
+ box(x+4,y+5,2,1,base)
+ box(x-5,y-1,5,6,dark);box(x-4,y,3,3,rim)
+ box(x-4,y-6,2,6,cloth);line(x-3,y+3,x+1,y+7,2,cloth)
+ limb(shoulderX-2,shoulderY,shoulderX+2,shoulderY+11,7,mid,hi)
+ limb(shoulderX+2,shoulderY+11,shoulderX+12+reach*.45,shoulderY+2+reach*.8,6,mid,hi)
+ box(shoulderX+7+reach*.45,shoulderY+2+reach*.8,3,6,ivory)
+ pen.restore()
+}
+const skins=[['#903f30','#da7252','#ffb576'],['#6b352f','#a84c39','#dc8051'],['#8d4745','#e28e76','#ffcf98'],['#45212b','#814232','#c97a54']]
+const gear=[['#8b1e44','#f3444b','#ff9977'],['#8a274b','#e04369','#ffbf81'],['#872537','#fa612a','#ffbe55']]
+let animation=null,frame=0
+function draw(now){
+ const idx=game.index
+ if(built!==idx)scenery(idx)
+ brush.drawImage(stage,0,0)
+ const time=motion.matches?0:now/1000
+ if(!motion.matches)for(let i=0;i<sparks.length;i++){
+  if(Math.sin(time*4.2+i*13.1)>.955){let [x,y]=sparks[i];box(x-1,y,3,1,'#fff');box(x,y-1,1,3,'#fff8')}
+ }
+ let pulse=0,edge=game.state.edge,winner=0,down=0,attack=-1,impact=0
+ if(animation){
+  const t=Math.min(1,(now-animation.at)/590)
+  pulse=Math.sin(Math.PI*t)
+  winner=Math.sign(animation.p.step)
+  down=animation.p.point
+  attack=animation.p.pick
+  impact=t>.25&&t<.6?1:0
+  edge=animation.edge+(down?down*3-animation.edge:animation.p.step)*Math.max(0,Math.min(1,(t-.22)*2.4))
+  if(down&&t>.73)edge*=1-(t-.73)/.27
+  if(t>=1)animation=null
+ }
+ if(!animation&&game.outcome===1){belt(now);return}
+ const x=128+edge*20,d=25-pulse*10
+ for(let side of [1,-1]){
+  let X=x-side*d
+  oval(Math.round(X),86,22,4,'#11102494')
+  let move=side===1?attack:animation?.p.attack
+  const level=move===0?1:move===1?.4:.1
+  wrestler(X,side,side===1?skins[0]:skins[(idx%12+1)%4],side===1?['#10436e','#1582dc','#65ecff']:gear[idx%3],side===1?2:idx%12,
+   Math.sin(time*3+side)*1.1+pulse*level*8,Math.max(0,pulse*(side===winner?9:3)),pulse*level*8,pulse*(move===0?12:move===2?-6:1),down===-side?pulse:0)
+ }
+ if(impact&&winner)for(let j=0;j<7;j++){let a=j*1.3;line(x+Math.cos(a)*11,54+Math.sin(a)*9,x+Math.cos(a)*18,54+Math.sin(a)*15,2,gold)}
+}
+let timer
+function refresh(){
+ clearTimeout(timer);cancelAnimationFrame(frame)
+ if(document.hidden)return
+ if(motion.matches)animation=null
+ draw(performance.now())
+ if(animation)frame=requestAnimationFrame(refresh)
+ else if(!motion.matches)timer=setTimeout(refresh,135)
+}
+document.addEventListener('visibilitychange',refresh);motion.addEventListener('change',refresh)
+// The local circuit belt gains a stripe at each venue and a crown in the final.
+function belt(now){
+ const i=game.index,top=!profile.friendly&&i%12===11,after=!profile.friendly&&i>=12
+ const metal=after?'#ddfcff':gold,base=after?'#79a6cd':'#cb702e',lift=motion.matches?0:Math.round(Math.sin(now/380)*1.5)
+ box(0,0,256,100,'#0c0d2b66')
+ for(let j=0;j<44;j++){
+  const y=motion.matches?(j*43)%100:((j*43)+now/(28+j%16))%110-7
+  box((j*59+31*Math.sin(y/14))%256,y,2,j%4===0?4:2,[ivory,gold,'#71ddfe','#fa714f'][j%4])
+ }
+ oval(128,83,66,6,'#10122699')
+ pen.save();pen.translate(0,lift)
+ for(let x=0;x<148;x++){
+  const y=Math.round(6*Math.cos(x/23))
+  box(54+x,34+y,1,27,shadow);box(54+x,36+y,1,23,'#713143');box(54+x,37+y,1,21,'#321d39')
+ }
+ for(let x of [64,78,178,192]){
+  let y=Math.round(6*Math.cos((x-54)/23))
+  oval(x,47+y,5,8,base);oval(x,47+y,4,7,metal);oval(x,47+y,3,5,'#712e37');box(x-1,46+y,3,3,ivory)
+ }
+ for(let x of [95,161]){
+  box(x-8,33,17,25,shadow);box(x-7,34,15,23,base);box(x-5,35,11,20,metal)
+  box(x-4,37,9,16,'#16345e')
+  for(let j=0;j<1+Math.floor(i%12/3);j++)box(x-3,50-4*j,7,2,ivory)
+ }
+ for(let [a,b,col] of [[30,28,shadow],[28,26,base],[26,24,metal],[23,21,'#713345'],[22,20,shadow],[19,17,'#254671']])oval(128,43,a,b,col)
+ for(let j=0;j<14;j++){
+  let a=j*Math.PI/7;box(127+Math.cos(a)*24,42+Math.sin(a)*22,2,2,ivory)
+ }
+ for(let [row,m] of ['.....x.....','....xxx....','....xxx....','xxxxxxxxxxx','.xxxxxxxxx.','..xxxxxxx..','...xxxxx...','..xxxxxxx..','..xx...xx..','.xx.....xx.'].entries()){
+  for(let [c,v] of Array.from(m).entries())if(v==='x'){
+   box(117+2*c,35+2*row,2,2,base)
+   box(117+2*c,33+2*row,2,2,row<5?ivory:metal)
+  }
+ }
+ if(top){
+  for(let y=0;y<10;y++)for(let x=0;x<25;x++)if(y>=Math.min(x,Math.abs(12-x),24-x))box(116+x,7+y,1,1,y<3?ivory:metal)
+  box(116,18,25,2,base);box(125,12,5,4,'#df4556')
+ }
+ pen.restore()
+}
+
+const key='winter.christopher.mat.v2'
+const pref=()=>({index:0,history:[],best:Array(24).fill(0),wins:0,losses:0,draws:0,friendly:false,open:null,practiceWins:0})
+let profile=pref(),storageOK=true,legacy=0,lastSave=null
+function restore(){
+ const str=localStorage.getItem(key)
+ if(!str)return pref()
+ const v=JSON.parse(str)
+ if(!Number.isInteger(v.index)||v.index<0||v.index>=24||!Array.isArray(v.best)||v.best.length!==24||v.best.some((x,i)=>!Number.isInteger(x)||x>9||x<0||(x>0&&x<targets[i]))||!Array.isArray(v.history)||![v.wins,v.draws,v.losses].every(x=>Number.isSafeInteger(x)&&x>=0))throw Error()
+ play(getDeck(v.index),v.history)
+ if(v.open){
+  const o=v.open
+  if(!Number.isInteger(o.index)||o.index<0||o.index>11||!Number.isSafeInteger(o.seed)||!Number.isInteger(o.target)||o.target<4||o.target>9||!Array.isArray(o.history)||!Array.isArray(o.deck)||o.deck.length!==9||o.deck.some(p=>!Array.isArray(p)||p.length!==2||![0,1,2].includes(p[0])||![1,2,3,4,5].includes(p[1])))throw Error()
+  play(o.deck,o.history)
+ }
+ if(v.friendly&&!v.open)throw Error()
+ if(!Number.isSafeInteger(v.practiceWins))v.practiceWins=0
+ lastSave=str
+ return v
+}
+function warn(){
+ storageOK=false
+ $('save').textContent='This match is in memory only. Saved data is unchanged.'
+}
+try{profile=restore()}catch{warn()}
+try{const entry=JSON.parse(localStorage.getItem('winter.christopher.1'));if(Number.isSafeInteger(entry?.best)&&entry.best>0)legacy=entry.best}catch{}
+function save(){
+ if(!storageOK)return
+ try{
+  if(localStorage.getItem(key)!==lastSave){warn();$('save').textContent='Another tab changed this tour. Reload to see it. This tab is no longer saving.';return}
+  const serialized=JSON.stringify(profile)
+  localStorage.setItem(key,serialized);lastSave=serialized
+ }catch{warn()}
+}
+let game,armed=false,unlock=0
+const active=()=>profile.friendly?profile.open:profile
+function load(){
+ if(profile.friendly){
+  const {index,deck,history,target}=profile.open
+  game={index,deck,target,...play(deck,history)}
+  return
+ }
+ const index=profile.index,deck=getDeck(index)
+ game={index,deck,target:targets[index],...play(deck,profile.history)}
+}
+const windUsed=code=>code>=3,signed=n=>n>0?'+'+n:n<0?'−'+Math.abs(n):'0'
+const tour=i=>i>=12?'Night tour':'City tour'
+const title=i=>roster[i%12][0],stars=(i,best=profile.best[i])=>best?Math.min(3,Math.max(1,3-(best-targets[i]))):0
+const medal=n=>'★'.repeat(n)+'☆'.repeat(3-n)
+const described=pair=>pair?techniques[pair[0]]+' '+pair[1]:'Bell'
+const verdict=p=>p.point===1?'Score!':p.point===-1?'Concede':p.step===0?'Hold':signed(p.step)+' ground'
+const reason=p=>techniques[p.pick]+' '+p.base+(p.bonus?' '+signed(p.bonus):'')+' vs '+techniques[p.attack]+' '+p.force
+const format=p=>p.point===1?'You scored':p.point===-1?title(game.index)+' scored':p.step===0?'Even':signed(p.step)+' ground'
+function resume(){
+ armed=false;unlock=0;animation=null
+ if($('sheet').open)$('sheet').close()
+ load();save();render();scrollTo(0,0)
+}
+function start(index){
+ if(!profile.friendly)profile.index=index
+ active().history=[]
+ resume()
+}
+function openMat(roll=false){
+ if(roll||!profile.open)profile.open=spar(100000+Math.floor(Math.random()*900000))
+ profile.friendly=true;resume()
+}
+function returnTour(){profile.friendly=false;resume()}
+function act(pick){
+ if(game.outcome!==null||performance.now()<unlock)return
+ const code=pick+(armed?3:0),old=game.state
+ active().history.push(code)
+ load();armed=false
+ const {index,state,last,outcome}=game
+ if(outcome!==null&&profile.friendly){if(outcome>0)profile.practiceWins++}
+ else if(outcome!==null){
+  if(outcome>0){profile.best[index]=Math.min(profile.best[index]||10,state.round);profile.wins++}
+  else if(outcome<0)profile.losses++
+  else profile.draws++
+ }
+ save()
+ unlock=performance.now()+(motion.matches?90:410)
+ if(!motion.matches)animation={p:last,at:performance.now(),edge:old.edge}
+ render()
+ if(outcome!==null)$('verdict').focus({preventScroll:true})
+}
+for(let i=0;i<7;i++)$('track').append(document.createElement('i'))
+for(let i=0;i<3;i++){
+ let b=document.createElement('button')
+ b.className='move';b.onclick=()=>act(i)
+ $('moves').append(b)
+}
+function render(){
+ const {index,state:s,last:p,deck,outcome}=game
+ const rival=title(index),[name,style,read,alt,tip]=roster[index%12]
+ $('map').textContent='Tour · '+profile.best.filter(Boolean).length+'/24'
+ $('venue').textContent=venues[Math.floor(index%12/3)]+(index>=12?' · Late':'')
+ $('bout').textContent=profile.friendly?'Open mat #'+profile.open.seed:'Bout '+(1+index%12)+'/12'
+ $('rival').textContent=rival
+ $('ours').textContent=s.mine;$('rivals').textContent=s.theirs
+ $('count').textContent=outcome===null?'Play '+(s.round+1)+'/9':'Final'
+ Array.from($('track').children).forEach((node,i)=>{
+  node.className=i-3===s.edge?'active':i>=3&&i-3<s.edge?'lead':i<=3&&i-3>s.edge?'trail':''
+ })
+ $('readout').textContent='Ground '+signed(s.edge)+'   ·   '+(s.mine===1||s.theirs===1?'First to 2 wins':'You +3 / rival −3')
+ $('readout').className=s.edge>0?'cool':s.edge<0?'warm':''
+ $('live').hidden=outcome!==null;$('result').hidden=outcome===null
+ $('log').disabled=!p
+ $('coach').hidden=outcome===1
+ $('restart').hidden=outcome!==null
+ $('msg').textContent=p?reason(p)+' · '+format(p):profile.friendly?'Practice bout · Your tour is paused.':index>=12?'Night tour · A new sequence for '+rival+'.':tip
+ if(outcome===null){
+  const [attack,power]=deck[s.round]
+  $('tell').textContent=rival+' plays'
+  $('attack').textContent=described(deck[s.round])
+  $('next').textContent=described(deck[s.round+1])
+  Array.from($('moves').children).forEach((b,i)=>{
+   const m=preview(s,deck[s.round],i,armed)
+   let label=verdict(m)
+   b.innerHTML='<strong>'+techniques[i]+'</strong><span class="match">beats '+techniques[(i+2)%3]+'</span><span class="grip" aria-hidden="true">'+[0,1,2].map(j=>'<i class="'+(j<m.base?'lit':'')+'"></i>').join('')+'</span><span class="pred '+(m.step>0?'cool':m.step<0?'warm':'')+'">'+label+'</span>'
+   b.setAttribute('aria-label',techniques[i]+', '+m.base+' grip, '+(m.bonus===2?'counter bonus two':m.bonus===-2?'penalty two':'mirror')+', '+(m.point===1?'score':m.point===-1?'opponent scores':m.step===0?'hold':(m.step>0?'gain ':'lose ')+Math.abs(m.step)+' ground'))
+  })
+  $('wind').disabled=!s.wind
+  $('wind').setAttribute('aria-pressed',String(armed))
+  $('wind').innerHTML=armed?'Second wind on <span>Tap to cancel</span>':s.wind?'Second wind <span>Refill grip · once</span>':'Second wind used'
+  $('hint').textContent=armed?'Your next move spends second wind. All three grips refill before you move.':s.round===8?'Last play. Points win, then ground. Even on both is a draw.':!p?'Tap a move for the result shown. First to two points wins.':s.wind?'Each unused move recovers one bar. Save a full grip for a heavy attack.':'Unused moves regain one bar. Scout the next attack before committing.'
+ }else{
+  const win=outcome===1,final=index===23&&!profile.friendly,stop=s.mine===2||s.theirs===2
+  $('verdict').textContent=win?(profile.friendly?'Spar won':final?'Champion!':index===11?'City champion!':'Bout won'):outcome<0?'Bout lost':'Draw'
+  $('medal').textContent=win?medal(Math.max(1,3-(s.round-game.target)))+' · '+s.round+' plays · Gold in '+game.target:'Final '+s.mine+' – '+s.theirs+' · Ground '+signed(s.edge)
+  $('summary').textContent=stop?(win?'You':'They')+' reached two first.':s.mine===s.theirs?s.edge===0?'Level on points and ground at the bell.':'Level on points. '+(win?'Your':rival+'’s')+' ground lead broke the tie.':(win?'You led':rival+' led')+' on points at the bell.'
+  $('again').textContent=win?'Rematch':'Try again'
+  $('again').className=win?'':'primary'
+  $('advance').className=win?'primary':''
+  if(!profile.friendly&&index===2&&win)$('summary').textContent+=' Open mat is unlocked in Tour.'
+  if(!profile.friendly&&win&&index===23)$('summary').textContent+=' You cleared both tours!'
+  $('advance').textContent=profile.friendly?(win?'New spar':'Tour'):win&&!final?(index===11?'Night tour':'Next bout'):'Tour'
+ }
+ refresh()
+}
+$('wind').onclick=()=>{if(game.state.wind&&game.outcome===null){armed=!armed;render()}}
+$('again').onclick=()=>start(game.index)
+$('advance').onclick=()=>profile.friendly?(game.outcome===1?openMat(true):showTour()):game.outcome===1&&game.index<23?start(game.index+1):showTour()
+function panel(name,content){
+ $('heading').textContent=name;$('content').innerHTML=content
+ if(!$('sheet').open)$('sheet').showModal()
+ $('sheet').scrollTop=0
+ $('close').focus({preventScroll:true})
+}
+function choice(title,fn,primary=false){
+ let b=document.createElement('button');b.className='wide'+(primary?' primary':'')
+ b.textContent=title;b.onclick=fn;$('content').append(b)
+}
+$('close').onclick=()=>$('sheet').close()
+$('help').onclick=()=>panel('How to wrestle',
+ '<h3>Take the mat</h3><p>You are blue. Tap one move per play. The bottom line on each button tells you exactly what will happen. Positive numbers move you right, negative numbers move you left.</p>'+
+ '<p>At +3 you score one point. At −3 your rival scores. The mat returns to center after each point. Two points win. After nine plays, points win first, then ground. An exact tie is a draw.</p>'+
+ '<h3>Read their move</h3><p>Sprawl stops a Shoot. Snap beats a Sprawl. Shoot gets under a Snap. Each counter adds 2 to your grip. A mirror uses your grip as is. Being countered costs 2.</p>'+
+ '<p>Compare that total with their printed strength. Move by the difference, at most two spaces. An equal total holds your ground.</p>'+
+ '<h3>Grip & second wind</h3><p>The move you play empties its bars. The others each recover one, up to three. Even an empty move is legal. Once per bout, tap Second wind to refill all moves just before your next play. Tap it again to cancel.</p>'+
+ '<h3>Scout ahead</h3><p>Each rival follows a fixed sequence. Scout shows all remaining plays. The fastest possible win earns three stars. One extra play earns two. Every other win earns one.</p>'+
+ '<p>Keyboard · 1 / 2 / 3 for moves, W for second wind, S to scout. Escape closes a panel.</p>')
+$('scout').onclick=()=>{
+ const {index,state,deck}=game
+ panel(title(index)+' · '+roster[index%12][1],'<p>Read the remaining plays. A full counter has strength 5. A full mirror has strength 3.</p>'+deck.map((p,i)=>i<state.round?'':'<div class="row '+(i===state.round?'selected':'')+'"><b>'+(i===state.round?'Now':'Play '+(i+1))+'</b><strong>'+described(p)+'</strong><span>'+techniques[(p[0]+1)%3]+' +2</span></div>').join('')+'<p>Gold target · Win in '+game.target+' plays.</p>')
+ choice('Back to the mat',()=>$('sheet').close(),true)
+}
+$('log').onclick=()=>{
+ const {deck,index}=game
+ let state=neutral()
+ let rows=active().history.map((code,i)=>{
+  const p=preview(state,deck[i],code%3,windUsed(code))
+  state=take(state,p)
+  return '<h3>Play '+(i+1)+(p.boost?' · Second wind':'')+'</h3><p>'+reason(p)+'<br>'+format(p)+' · Ground '+signed(state.edge)+' · '+state.mine+'–'+state.theirs+'</p>'
+ })
+ panel('Scorecard', '<p>You vs '+title(index)+' · Grip plus counter bonus against their strength.</p>'+rows.reverse().join(''))
+}
+$('coach').onclick=()=>{
+ const {index,deck,outcome,state}=game
+ let plan=outcome===null?analyze(deck,state):null
+ let text=''
+ if(!plan||plan.outcome!==1){
+  const h=active().history.slice()
+  do{h.pop();plan=analyze(deck,play(deck,h).state)}while(plan.outcome!==1&&h.length)
+  text='<h3>Review play '+(h.length+1)+'</h3><p>'+(outcome===null?'There’s no winning line from here. ':'')+'On the rematch, try changing your choice on play '+(h.length+1)+'.</p>'
+ }
+ let code=plan.route[0]
+ panel('In your corner',text+'<p>Scout the next two moves. A smaller gain now may leave a winning counter ready for later.</p>')
+ choice('Show one move',()=>panel('One winning move',text+'<h3>'+(code>=3?'Second wind + ':'')+techniques[code%3]+'</h3><p>This keeps a path to victory open. Count the bars you’ll need for the following move.</p>'))
+}
+function confirmStart(index){
+ if(!active().history.length||game.outcome!==null)return start(index)
+ panel(index===game.index?'Restart bout?':'Leave this bout?', '<p>Your current bout will start over. All tour wins and best results stay saved.</p>')
+ choice('Keep playing',()=>$('sheet').close(),true)
+ choice(index===game.index?'Restart':'Go to '+title(index),()=>start(index))
+}
+$('restart').onclick=()=>confirmStart(game.index)
+function showTour(){
+ panel('Your tour','<p>'+profile.wins+' wins · '+profile.losses+' losses · '+profile.draws+' draws</p><p>'+profile.best.reduce((sum,x,i)=>sum+stars(i),0)+' / 72 stars'+(legacy?' · Classic best '+legacy:'')+'</p>')
+ if(profile.best[2]){
+  $('content').insertAdjacentHTML('beforeend','<h3>Open mat · '+profile.practiceWins+' wins</h3><p>New opponents with fresh sequences. Your tour bout stays saved.</p>')
+  if(profile.friendly){
+   choice('Return to '+title(profile.index)+' · '+tour(profile.index),returnTour,true)
+   if(!profile.open.history.length||game.outcome!==null)choice('New practice bout',()=>openMat(true))
+  }else{
+   const over=profile.open&&play(profile.open.deck,profile.open.history).outcome!==null
+   choice(profile.open&&!over?'Continue practice':'Start a practice bout',()=>openMat(!!over),true)
+  }
+ }else $('content').insertAdjacentHTML('beforeend','<p>Win your first three bouts to unlock Open mat practice.</p>')
+ for(let i=0;i<24;i++){
+  if(!(i%3))$('content').insertAdjacentHTML('beforeend','<h3>'+tour(i)+' · '+venues[i%12/3]+'</h3>')
+  let b=document.createElement('button')
+  b.className='line'+(i===profile.index?' current':'')
+  b.disabled=!!i&&!profile.best[i-1]
+  b.innerHTML='<span>'+(1+i%12)+' · '+title(i)+'</span><span class="gold">'+(profile.best[i]?medal(stars(i))+' · '+profile.best[i]:i===profile.index?'Current':b.disabled?'Locked':'Ready')+'</span>'
+  b.onclick=()=>{
+   if(!profile.friendly)return i===game.index?$('sheet').close():confirmStart(i)
+   if(i===profile.index)return returnTour()
+   if(!profile.history.length||play(getDeck(profile.index),profile.history).outcome!==null){profile.index=i;profile.history=[];returnTour();return}
+   panel('Switch tour bouts?', '<p>You have a bout in progress with '+title(profile.index)+'. Starting another replaces it. Your spar will stay saved.</p>')
+   choice('Resume tour bout',returnTour,true)
+   choice('Go to '+title(i),()=>{profile.index=i;profile.history=[];returnTour()})
+  }
+  $('content').appendChild(b)
+ }
+ if(!profile.friendly)$('content').querySelector('.current').scrollIntoView({block:'nearest'})
+ else $('sheet').scrollTop=0
+}
+$('map').onclick=showTour
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey||e.repeat||$('sheet').open||game.outcome!==null)return
+ if(['1','2','3'].includes(e.key))act(+e.key-1)
+ if(e.key.toLowerCase()==='w')$('wind').click()
+ if(e.key.toLowerCase()==='s')$('scout').click()
+})
+load();render()
+
+</script></body></html>

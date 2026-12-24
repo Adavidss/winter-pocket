@@ -1,0 +1,738 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#2e192a"><link rel="apple-touch-icon" sizes="180x180" href="./touch.png"><link rel="icon" type="image/png" href="./icon-192.png"><link rel="manifest" href="./app.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Velvet Rummage"><meta name="mobile-web-app-capable" content="yes"><meta name="robots" content="noindex,nofollow"><meta property="og:title" content="For Rachel · Merry Christmas"><meta property="og:description" content="A little Christmas present from Atli. Tap to unwrap."><meta property="og:image" content="https://www.kidsdc.org/winter-pocket/g-0567ef5a663a/card.png"><meta name="referrer" content="no-referrer"><title>Velvet Rummage</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#231524;color:#fff1dd;font:15px/1.32 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;min-height:100svh;background-image:linear-gradient(160deg,#49273866 18%,transparent 70%),repeating-linear-gradient(90deg,#ffffff02 0 9px,transparent 9px 18px)}
+:root{--rose:#ffb09f;--gold:#ffdb8f;--line:#835363;--mint:#a4d8c0}
+[hidden]{display:none!important}button{font:inherit;cursor:pointer;color:inherit;font-weight:650;border:1px solid var(--line);background:#492b3e;min-height:44px;border-radius:10px;padding:8px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:disabled{cursor:default;opacity:.52}button:active:not(:disabled){transform:translateY(2px)}button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}h1,h2,p{margin:0}canvas{display:block;image-rendering:pixelated;pointer-events:none}
+main{max-width:470px;margin:auto;padding:max(8px,env(safe-area-inset-top)) 14px max(16px,env(safe-area-inset-bottom))}
+header,#line,#controls,nav,#wanted,#contents,.head{display:flex;align-items:center;justify-content:space-between;gap:6px}
+nav{justify-content:flex-end}nav button{padding:5px 10px;font-size:13px}#how{width:44px;font-size:20px}
+small,#line,#summary{color:var(--rose);font:700 12px/1.4 ui-monospace,monospace;letter-spacing:.035em}
+h1,h2{font:700 31px/1.08 Georgia,serif;letter-spacing:-1px}h1{margin:0 0 11px}
+#window{width:100%;border-radius:12px 12px 3px 3px;box-shadow:0 2px 0 #100e1d}
+#goal{font-size:12px;margin-top:2px;text-align:center;font-weight:650;color:#764037}#ticket{background:#ffeed2;color:#432639;border-bottom:3px solid #d59c87;margin-top:4px;border-radius:3px 3px 10px 10px;padding:6px 8px}
+#order{font-weight:750;text-align:center;display:block;font-size:15px}
+#wanted{justify-content:center;gap:12px;font-size:14px}#wanted span{display:flex;align-items:center;gap:3px}#wanted canvas{width:30px}#wanted .got{color:#306252;text-decoration:line-through}#wanted .got:before{content:'✓';font-size:12px}
+#line{padding:10px 0 8px;letter-spacing:0}#counter.low{background:#faad91;color:#391b34;padding-inline:4px}
+#tray{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:auto;max-width:396px}
+.tag{display:grid;place-items:center;min-width:0;min-height:0;aspect-ratio:1.25;width:100%;padding:0;position:relative;background:repeating-linear-gradient(135deg,#573347 0 3px,#533144 3px 6px);border:1px solid #82546a;box-shadow:0 3px #190f20,inset 0 2px #ffe3d610}
+.paper{display:grid;place-content:end center;padding-bottom:5px;width:43%;height:73%;background:linear-gradient(#fec49a,#eb8e85);color:#5b2e38;font:bold 15px/1 ui-monospace,monospace;clip-path:polygon(24% 0,76% 0,100% 21%,100% 100%,0 100%,0 21%);position:relative;transform:rotate(-6deg);pointer-events:none}
+.tag:nth-child(3n) .paper{transform:rotate(6deg)}.paper:before{content:'';position:absolute;top:17%;left:42%;width:16%;aspect-ratio:1;background:#522839;border-radius:50%;outline:1px solid #ffeab6}
+.seen:after{content:'';width:6px;height:6px;background:var(--gold);position:absolute;top:7px;right:7px;border-radius:50%}
+.tag canvas{height:85%;width:auto;max-width:95%;max-height:68px;aspect-ratio:1}
+.tag.shown{background:#ffe6b8;border-color:#fff2c9}.tag.packed{border:1px dashed #906076;background:#301e2f;opacity:.72;box-shadow:none}.tag.packed:before{content:'✓';position:absolute;top:0;right:4px;color:var(--mint)}
+#msg{text-align:center;font-size:14px;min-height:43px;display:grid;place-items:center;color:var(--gold);padding:5px 0}
+#controls button{flex:1;white-space:nowrap;font-size:14px}#controls #reset{flex:0 0 auto}#controls #aid{color:var(--gold)}
+.bright{background:var(--gold);color:#412034;border-color:#ffd593;box-shadow:0 3px #995543}
+dialog{width:min(94vw,410px);max-height:84svh;border:1px solid var(--line);border-radius:17px;background:#331d31;color:#ffeed2;padding:16px}dialog::backdrop{background:#150a1bca}dialog h2{font-size:26px}#close{width:44px}#copy,#resultText{font-size:15px;margin:10px 0 14px;color:#e6c8cb}#options{display:grid;gap:9px}#options p{margin:4px 0 12px}#options .stop{text-align:left;padding-left:12px}#result{text-align:center;padding:14px 5px}#contents{justify-content:center;flex-wrap:wrap;margin:10px auto}#contents canvas{width:42px}#rank{color:var(--gold);font-size:27px;letter-spacing:5px}#result button{width:100%;margin:4px 0}#result h2{margin:8px 0}#warning{font-size:14px;color:#ffce84;margin-top:10px}
+.collection{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.collection button{font-size:12px;display:flex;flex-direction:column;align-items:center;justify-content:center}.collection canvas{width:54px}.collection button:disabled canvas{filter:brightness(0)}
+@media(max-width:365px),(max-height:720px){main{padding-inline:10px}#controls button{padding:5px;font-size:13px}h1{font-size:26px;margin:0 0 6px}#order{font-size:14px}#wanted{font-size:13px;gap:6px}#wanted canvas{width:25px}#line{padding:7px 0}#ticket{padding:3px}#tray{gap:5px;max-width:min(350px,57svh)}#msg{font-size:13px;min-height:39px}#window{height:clamp(58px,13svh,104px);object-fit:cover}small{font-size:11px}nav button{font-size:12px;padding:4px 7px}}
+@media(max-height:610px){.tag{aspect-ratio:1.43}.paper{font-size:13px;padding-bottom:3px}#window{height:56px}#tray{max-width:300px}}
+@media(min-width:830px) and (min-height:560px){body{display:grid;place-items:center}main{max-width:990px;width:95%;display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}h1{font-size:clamp(36px,4vw,48px);margin:15px 0}#window{height:auto}#ticket{padding:14px;margin-top:6px}#wanted{font-size:17px}#wanted canvas{width:40px}#line,#controls{max-width:396px;margin:auto}}
+@media(prefers-reduced-motion:no-preference){.shown canvas{animation:turn .22s ease-out}@keyframes turn{from{transform:rotateY(78deg) scale(.84)}to{transform:none}}}
+</style>
+<main><div><header><small id=location></small><nav><button id=case>Album</button><button id=how aria-label="How to play">?</button></nav></header>
+<h1>Velvet Rummage</h1><canvas id=window width=240 height=72 role=img aria-label="A ginger tabby keeps watch over the market counter"></canvas>
+<div id=ticket><span id=order></span><div id=wanted></div><div id=goal></div></div><p id=warning hidden></p></div>
+<section><div id=line><span id=streak></span><span id=counter></span></div>
+<div id=tray aria-label="Market tags"></div>
+<div id=msg role=status></div>
+<section id=result hidden aria-live=polite><div id=rank></div><h2 id=resultTitle></h2><div id=contents></div><div id=summary></div><p id=resultText></p><button id=next class=bright></button><button id=again>Replay stall</button></section>
+<div id=controls><button id=map>Map</button><button id=aid>Cat token</button><button id=reset>Retry</button><button id=bank class=bright hidden>Bank</button></div>
+</section></main>
+<dialog id=dialog aria-labelledby=caption><div class=head><h2 id=caption></h2><button id=close aria-label="Close">✕</button></div><p id=copy></p><div id=options></div></dialog>
+<script>
+// Colour slots: outline, cream, highlight, body, shade, trim. All plates share a 16 unit tile.
+const plates=[
+['Tulip cup','Peach glaze, one tiny chip.','e98178 a04555 82b39b',`
+     1  1
+    1  1
+     1  1
+  0000000000
+ 0122222222100
+  033223330210
+  033553330 10
+  023553330410
+  02334333000
+   0333340
+    04440
+0011111111100
+ 00000000000`],
+['Tabby pin','A little brass bell that still rings.','f2aa62 b15a48 70b8ad',`
+ 00       00
+ 030     030
+ 02300000320
+ 03334443330
+ 03334243330
+0333333333330
+0320033300230
+0330011100330
+0331124211330
+ 03111411130
+  000555000
+    00500
+     00`],
+['Pocket camera','The shutter clicks like a typewriter.','71959d 43455b f7af58',`
+  000 00000
+  050 01110
+00000000000000
+01111111114510
+02222200002220
+04333011220340
+04330130032040
+04330130032040
+04333023303440
+04444400004440
+01111111111110
+00000000000000`],
+['Silk scarf','Tiny cherries along a rolled hem.','df5765 923956 ffe683',`
+  0000   0000
+ 022330 033220
+ 0333330333330
+ 0335550555330
+ 0333330333330
+  04432223440
+   004333400
+    0334330
+   035503330
+   033303550
+  03333033330
+  00330003300
+    00   00`],
+['Bean mill','A walnut drawer dusted with espresso.','bd7750 814446 f4c25b',`
+         000
+    00000050
+    050  000
+ 0000000000
+ 0555225550
+  05555550
+ 0000000000
+ 0233333340
+ 0344444340
+ 0342524340
+ 0344444340
+ 0433333440
+000000000000`],
+['Moon lamp','Leaves little gold moons on the wall.','f5bb5c e37b54 96bc94',`
+     00
+   000000
+   012230
+  01222330
+  01222330
+ 0122233330
+ 0122233330
+000000000000
+     04  0
+     04  2
+    0550
+   055550
+  00000000`],
+['Enamel pot','Dark green with a whistling spout.','5fa798 366776 f8b55e',`
+    00000
+   0     0
+  0  050  0
+  0 00000 0
+00 0111330
+03002233330
+033011333330
+ 03313333330
+  0333555330
+  0433353340
+   04444440
+    000000`],
+['Disco boots','Silver heels from the last dance.','a597ca 615388 f5ca82',`
+ 00000 00000
+ 02330 02330
+ 01330 01330
+ 02340 02340
+ 03340 03340
+ 03340 03340
+ 05550 05550
+ 023300023300
+ 0233300233300
+ 0333340333330
+ 0000000000000
+ 00    00`],
+['Rose tote','Soft leather and a stitched-in penny.','d6738a 85405c f5c369',`
+    00000
+   04   40
+   04   40
+  000000000
+  012333330
+  033333330
+ 03333333340
+ 04445544440
+ 04335533340
+ 04333333340
+ 04444444440
+ 00000000000`],
+['Vinyl single','A secret dedication on the label.','514b68 352c44 f3716b',`
+    00000
+  003333300
+ 03312333330
+ 03123344330
+0332333334330
+0333355534330
+0333351533330
+0334355533330
+0334333332330
+ 03344332130
+ 03333321330
+  003333300
+    00000`],
+['Paperback','Someone pressed a violet on page 42.','8e88cc 5c4d96 faae5a',`
+  000000000
+ 0433333330
+ 0422222230
+ 0433333330
+ 0433553330
+ 0435555330
+ 0433553330
+ 0433333330
+ 0444444440
+ 0111111110
+ 0111155110
+ 0000055000
+      5`],
+['Sundae glass','A tulip bowl with a strawberry spoon.','e77e8b ae4d73 78c8c6',`
+        55
+      00
+     0330
+   0004400
+  011112220
+ 01122222330
+0000000000000
+ 05551115550
+  055111550
+   0055500
+     050
+   0055500
+   0000000`],
+['Rain mac','Big pockets for small adventures.','f5be4d cc7547 825365',`
+    00000
+   0221330
+  033213330
+ 03331333330
+03333b3333330
+03333b0533330
+03433b0333430
+03433b0533430
+00034b0334000
+  033b05330
+  033b03330
+  000000000`.replaceAll('b','4')],
+['Succulent','One leaf is already sprouting roots.','73b28b 387575 e67955',`
+     00
+  0 0230 0
+ 0300330030
+ 0330330330
+  03333330
+00 044440 00
+033003300330
+ 0444444440
+ 0000000000
+  05255550
+  05255550
+   055550
+   000000`],
+['Mantel clock','It runs seven minutes fast.','b37654 865054 facb62',`
+     00
+    0550
+  00000000
+ 0333333330
+ 0301111030
+ 0311011130
+ 0311055130
+ 0311111130
+ 0301111030
+ 0430000340
+ 0443333440
+000000000000
+ 00      00`],
+['Bow brooch','A little velvet bow from a cinema usher.','ba4b67 853c5b f5c958',`
+00         00
+02300   00330
+0233300033330
+0333305503330
+ 04440550440
+  000333000
+   0330330
+  023300330
+ 03333003330
+ 00330  0330
+   00    00`],
+['Brass key','Nobody remembers which door it opens.','e8a44e a76149 76d6ba',`
+   00000
+  0122230
+  02   30
+  02   30
+  0333330
+   00400
+    0230
+    0230
+    023000
+    023330
+    02300
+    023330
+    000000`],
+['Diner sign','A pink glow from a corner booth.','f684ad 9b4469 89dbd5',`
+   000000
+  05555550
+ 0510000150
+ 0502333050
+ 0503033050
+ 0502333050
+ 0510000150
+  05555550
+   000000
+    0440
+   000000`],
+['Tiny radio','The tuning wheel is warm to the touch.','65afc6 3f6288 f29c67',`
+          00
+        00
+      00
+    00
+0000000000000
+0222222222330
+0111111111130
+0433333333340
+0430000335540
+0431110330040
+0430000335540
+0444444444440
+0000000000000`],
+['Pearl comb','Two pearls are actually sea glass.','dc8391 90415e 78bab7',`
+     000
+  000121000
+ 01511211510
+  033333330
+ 03344444330
+ 03400000430
+ 030 0 0 030
+ 030 0 0 030
+ 030 0 0 030
+  0  0 0  0`],
+['Snow globe','A whole winter in a teaspoon of water.','86c0df 4674ae 477464',`
+    00000
+  001233300
+ 01233333330
+ 01333533130
+0233355533330
+0233515553130
+0333355533330
+0313551553330
+ 03111111130
+  000000000
+  044444440
+ 00000000000`],
+['Wool mitten','The wool smells faintly of pine.','de6555 8e404f 679b84',`
+   00000
+  0123330
+  0133330
+  0333330 00
+  0333330030
+  0355530330
+  033333330
+  04433330
+   033330
+   011110
+   055550
+   000000`],
+['Toy train','A painted wooden engine, wheels intact.','cf534c 7c3e4d f8c663',`
+       00000
+ 000   02220
+ 050   01310
+ 050  001110
+ 00000003330
+ 02223333330
+ 03333333330
+0000000000000
+ 0550  05550
+ 0550  05550
+  00    000`],
+['Star pendant','A glass star on a braided cord.','f6b755 ce744a 85c8c1',`
+ 5         5
+  5       5
+   5     5
+    5   5
+     505
+     030
+ 00001110000
+  033112230
+   0322230
+   0322230
+  033303330
+  0330 0330
+  000   000`]
+].map(([name,story,colors,shape])=>({name,story,palette:['261a32','fff9db','ffdeac',...colors.split(' ')],shape:shape.split('\n').slice(1)}))
+function sprite(c,k,X=0,Y=0){
+ let {palette,shape}=plates[k],x=Math.floor((16-Math.max(...shape.map(s=>s.length)))/2),y=Math.floor((16-shape.length)/2)
+ shape.forEach((line,j)=>[...line].forEach((v,i)=>{if(v!==' '){c.fillStyle='#'+palette[+v];c.fillRect(X+x+i,Y+y+j,1,1)}}))
+}
+
+const seasons=[
+ ['Rose Lane','493955','f18383','fed192','f67c71','3a6154'],
+ ['Rain Arcade','2b344e','738eae','ffcb86','62899a','306167'],
+ ['Night bazaar','11182f','63508a','ff9489','b5456a','324d63'],
+ ['Snow market','26324e','918cba','f8caa1','bc4559','255159']]
+function market(season,finds,t){
+ const c=$('window').getContext('2d'),[,sky,haze,light,tent,leaf]=seasons[season]
+ let seed=34+season,rd=n=>{seed=seed*16807%2147483647;return seed%n}
+ const box=(x,y,w,h,k)=>{c.fillStyle='#'+k;c.fillRect(Math.floor(x),Math.floor(y),w,h)}
+ const dark='25192c',wood='774452',mid='b8685a',gold='ffca77',milk='fff4cf',ivory='fde1af'
+ function line(x,y,X,Y,k){let n=Math.max(Math.abs(X-x),Math.abs(Y-y),1);for(let i=0;i<=n;i++)box(Math.round(x+(X-x)*i/n),Math.round(y+(Y-y)*i/n),1,1,k)}
+ function dot(x,y,r,k){for(let j=-r;j<=r;j++){let a=Math.round(Math.sqrt(r*r-j*j));box(x-a,y+j,2*a+1,1,k)}}
+ function pot(x,y,h){
+ box(x-3,y,7,6,'a35342');box(x-4,y,9,2,'ffab69');box(x-2,y+2,2,3,'e47852')
+ for(let j=0;j<h;j++){
+ box(x,y-j,1,2,'829865')
+ if(j%2===0){let d=j%4?1:-1;box(x+(d===1?1:-4),y-j-2,4,2,leaf);box(x+3*d,y-j-3,2,2,'87ab6f')}
+ }}
+ function book(x,y,w,h,col){box(x,y-h,w,h,dark);box(x+1,y-h+1,w-1,h-1,col);box(x+1,y-h+3,w-1,1,gold);box(x+1,y-2,w-1,1,ivory)}
+ box(0,0,240,72,sky);box(0,15,240,40,haze);box(0,35,240,22,light)
+ dot(133,24,10,ivory);if(season===2)dot(129,21,9,haze)
+ for(let x=0;x<240;x+=13){
+ let h=rd(14)+12
+ box(x,54-h,14,h,sky);box(x+3,51-h,5,6,sky)
+ for(let y=56-h;y<51;y+=5)for(let i=1;i<11;i+=4)box(x+i,y,2,3,rd(3)?haze:gold)}
+ for(let x=0;x<240;x+=24){
+ let h=rd(12)+7
+ box(x,55-h,23,h,dark);box(x+3,53-h,6,2,dark)
+ for(let j=x;j<x+23;j+=6)box(j+2,58-h,3,5,rd(2)?haze:mid)}
+ if(season!==0)for(let i=0;i<85;i++){
+ let x=rd(240),y=rd(64),v=rd(5)+1
+ if(season===1)box(x,((y+t*(16+v))%62),1,4,'b2dbec')
+ if(season===2&&y<25)box(x,y,1,1,ivory)
+ if(season===3)box(x+Math.sin(t+i)*2,(y+t*v)%64,v>3?2:1,1,milk)}
+ // Street-facing mullions and the carved cabinet
+ for(let x of [13,72,155,224]){box(x,1,6,60,dark);box(x+1,1,2,58,wood)}
+ for(let x of [0,171]){
+ box(x,0,68,60,'412839')
+ for(let y of [14,34,54]){
+ box(x,y,69,3,dark);box(x+1,y,67,1,'ca795f')
+ for(let j=1;j<62;j+=5)book(x+j,y,5,rd(7)+8,[wood,tent,'618581','c29268','97586a'][rd(5)])}}
+ box(0,0,240,3,wood)
+ for(let i=0;i<24;i++){
+ let x=i*10,k=i%2?tent:ivory
+ box(x,0,10,7,k);box(x+1,7,8,1,k);box(x+2,8,6,1,k);box(x,3,1,4,wood)
+ }
+ for(let i=0;i<120;i++){
+ let y=9+Math.floor(Math.sin(i/120*Math.PI)*10)
+ box(58+i,y,1,1,dark)
+ if(i%12===0){box(58+i,y,1,3,dark);box(57+i,y+2,3,3,i%24?gold:milk)}
+ }
+ // vintage lamp and fluted counter
+ box(29,13,1,42,gold);box(23,52,14,2,dark)
+ for(let y=0;y<10;y++)box(24-Math.floor(y/2),17+y,11+Math.floor(y/2)*2,1,y===9?gold:light)
+ box(0,54,240,18,wood);box(0,54,240,3,'ffb67f')
+ for(let y of [58,64,69]){box(0,y,240,1,dark);for(let x=0;x<236;x+=7)box(x+rd(4),y+1,rd(5),1,mid)}
+ pot(10,48,24);pot(163,49,14);pot(234,49,19)
+ for(let x of [45,137,194]){
+ box(x-5,51,20,5,wood);box(x-4,51,19,2,gold);box(x-6,47,20,4,'61988e');box(x-4,48,17,1,ivory)}
+ finds.slice(-3).forEach((v,i)=>sprite(c,v,[42,132,189][i],32))
+ // The cat sits behind the counter, tail sweeping toward the cup
+ let tail=Math.round(2*Math.sin(t*2))
+ for(let i=0;i<20;i++){box(110+i,49-Math.floor(i*i/28)+tail,3,5,dark);box(110+i,50-Math.floor(i*i/28)+tail,2,3,i%6<3?'cc7659':'feae6a')}
+ dot(104,46,10,dark);dot(104,46,9,'ef975d');dot(104,49,6,ivory)
+ for(let j=0;j<9;j++){
+ box(92,22+j,j+1,1,dark);box(115-j,22+j,j+1,1,dark)
+ if(j>=3){box(93,22+j,j-2,1,'ea886c');box(115-j+2,22+j,j-2,1,'ea886c')}
+ }
+ box(94,28,20,15,dark);box(92,31,24,10,dark);box(96,43,16,2,dark)
+ box(93,31,22,10,'f6ad6e');box(95,29,18,14,'f6ad6e')
+ for(let x of [100,104,108])box(x,29,2,x===104?4:3,'b65b46')
+ box(96,38,16,4,milk);box(99,41,10,3,milk)
+ const blink=t%4.2>4.02
+ for(let x of [97,109]){box(x,blink?36:34,2,blink?1:3,dark);box(x+1,34,1,1,'ffdfaa')}
+ box(103,37,3,1,dark);box(104,38,1,2,dark);box(102,40,2,1,dark);box(105,40,2,1,dark)
+ for(let x of [89,113])for(let y of [38,40])box(x,y,6,1,milk)
+ box(97,45,14,2,'357561');box(103,46,3,3,gold)
+ for(let x of [95,107]){box(x,52,6,4,dark);box(x+1,52,5,3,milk)}
+ box(76,47,11,8,'f0957b');box(85,48,5,5,'f0957b');box(87,49,2,3,wood);box(76,47,11,2,ivory);box(77,47,9,1,dark)
+ for(let i=0;i<10;i++)box(81+Math.round(Math.sin(i*.55-t*3)),45-i,1,1,milk)
+ // A small ticket with the stall number
+ box(212,42,14,13,dark);box(213,43,12,11,ivory)
+ for(let j of [45,49])box(215,j,8,2,mid)
+}
+
+'use strict'
+const $=id=>document.getElementById(id)
+const key='velvet.market.v2',rev=2
+const catalog=[
+ [0,1,2,3,4,5,6,7],[8,9,10,11,12,13,14,15],
+ [16,17,18,19,20,21,22,23],[1,8,0,12,14,16,18,22]]
+const requests=[
+ ['A coffee for two','Mila collects the little things that make a kitchen feel like home.'],
+ ['A booth by the window','Sol wants a soft light and something for rainy days.'],
+ ['The photo walk','June needs a little glamour for a street portrait.'],
+ ['Back to the bookshop','Nell is dressing the shop window for opening night.'],
+ ['Faded velvet','Lou is hunting for the perfect theatre outfit.'],
+ ['Lazy Sunday','Max wants a slow morning surrounded by music and plants.'],
+ ['Winter train','Rae is making a toy village in the attic.'],
+ ['Late at the diner','Kit is collecting treasures for the overnight shift.'],
+ ['An evening out','Una loves anything that sparkles under a streetlamp.'],
+ ['A night of snow','Finn has a cat and a long wait for the train.'],
+ ['The morning rush','Mel is always running late for the café.'],
+ ['Last call','Ari is collecting pieces of this market to remember it by.']]
+const orders=[[0,4],[5,6],[2,3,7],[10,14],[8,15,12],[13,9,11],[20,22],[17,18,21],[23,19,16],[1,22,12],[0,14,18],[8,16,1]]
+const range=n=>Array.from({length:n},(_,i)=>i)
+function rng(seed){return n=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return Math.floor(seed/4294967296*n)}}
+function mixed(a,rand){let b=a.slice();for(let i=b.length-1;i>0;i--){let j=rand(i+1);[b[i],b[j]]=[b[j],b[i]]}return b}
+function dailyId(d=new Date()){return d.getFullYear()*10000+(1+d.getMonth())*100+d.getDate()}
+function layout(i,day){
+ const rand=rng(day?Math.imul(day,194627):81032+12347*i),season=day?rand(4):Math.floor(i/3)
+ const wanted=day?mixed(range(24),rand).slice(0,3):orders[i]
+ const stock=day?[...wanted,...mixed(range(24).filter(x=>!wanted.includes(x)),rand).slice(0,5)]:catalog[season]
+ const deck=mixed(stock.concat(stock),rand)
+ const limit=day?7:[12,10,10,9,9,8,8,8,7,7,7,6][i]
+ return {wanted,stock,deck,limit,season}
+}
+function deal(i,day=0){return {i,day,found:[],up:[],seen:[],miss:0,help:'',status:'play',combo:0,top:0}}
+let state={rev,stars:{},album:[],run:deal(0),market:null,daily:null,help:false}
+let stored=null,storage=true,msg='',stale=false
+function valid(r){
+ if(!r||!Number.isInteger(r.i)||r.i<0||r.i>=12||!Number.isSafeInteger(r.day)||r.day<0)return false
+ const {stock,limit,deck}=layout(r.i,r.day)
+ const list=(v,test)=>Array.isArray(v)&&v.every(test)&&new Set(v).size===v.length
+ const pos=x=>Number.isInteger(x)&&x>=0&&x<16
+ return list(r.found,v=>stock.includes(v))&&list(r.seen,pos)&&list(r.up,pos)&&r.up.length<=2&&r.up.every(v=>r.seen.includes(v)&&!r.found.includes(deck[v]))&&(r.up.length!==2||deck[r.up[0]]!==deck[r.up[1]])&&r.found.every(k=>deck.every((v,i)=>v!==k||r.seen.includes(i)))&&['play','sold','closed'].includes(r.status)&&(r.status!=='sold'||complete(r))&&(r.status!=='closed'||(!complete(r)&&r.miss===limit+(r.help==='refill'?2:0)))&&Number.isInteger(r.miss)&&r.miss>=0&&r.miss<=limit+(r.help==='refill'?2:0)&&(r.status!=='play'||r.miss<limit+(r.help==='refill'?2:0))&&['','refill','peek'].includes(r.help)&&[r.combo,r.top].every(x=>Number.isInteger(x)&&x>=0&&x<=8)
+}
+try{
+ stored=localStorage.getItem(key)
+ if(stored){
+ const v=JSON.parse(stored)
+ if(v.rev===rev&&v.stars&&typeof v.stars==='object'&&!Array.isArray(v.stars)&&Object.entries(v.stars).every(([i,a])=>/^(?:[0-9]|1[01])$/.test(i)&&[1,2,3].includes(a))&&valid(v.run)&&[v.market,v.daily].every(x=>x===null||valid(x))&&Array.isArray(v.album)&&v.album.every(x=>Number.isInteger(x)&&plates[x])&&new Set(v.album).size===v.album.length)state=v
+ else throw Error()
+ }
+}catch{storage=false}
+function persist(){
+ if(storage&&!stale)try{
+ if(localStorage.getItem(key)!==stored){stale=true}else{const t=JSON.stringify(state);localStorage.setItem(key,t);stored=t}
+ }catch{storage=false}
+ $('warning').hidden=storage&&!stale
+ $('warning').textContent=stale?'This market changed in another tab. Reload to continue that save.':storage?'':'Session only · This browser cannot save your finds.'
+}
+const active=()=>state.run,model=()=>layout(active().i,active().day)
+function complete(r=active()){return layout(r.i,r.day).wanted.every(v=>r.found.includes(v))}
+function left(){return model().limit-active().miss+(active().help==='refill'?2:0)}
+function challenge(r=active()){
+ const {wanted}=layout(r.i,r.day)
+ let rule=r.day?Math.floor(r.day%4):Math.floor(r.i/3)
+ let n=r.day?1:r.i%3
+ let numbered=r.found.filter(v=>wanted.includes(v))
+ const aligned=numbered.every((v,i)=>wanted[i]===v)
+ let tests=[
+ ['Chain '+(3+n)+' pairs',r.top>=3+n,true],
+ ['Pack the list left to right',aligned&&complete(r),aligned],
+ ['At most '+(5-n)+' misses',r.miss<=5-n,r.miss<=5-n],
+ ['Pack the list first, in order',aligned&&complete(r)&&r.found.slice(0,wanted.length).every(v=>wanted.includes(v)),aligned&&r.found.slice(0,wanted.length).every(v=>wanted.includes(v))]]
+ return tests[rule]
+}
+function awards(r=active()){return +complete(r)+ +(r.found.length===8)+ +(r.found.length===8&&challenge(r)[1]&&!r.help)}
+function total(){return range(12).reduce((n,i)=>n+(state.stars[i]||0),0)}
+function settle(){
+ const r=active()
+ if(r.status!=='play')return
+ if(!complete()){r.status='closed';msg='';return}
+ r.status='sold';r.up=[]
+ const rank=awards()
+ if(r.day){state.bestDay={day:r.day,rank:Math.max(rank,state.bestDay?.day===r.day?state.bestDay.rank:0)}}
+ else state.stars[r.i]=Math.max(rank,state.stars[r.i]||0)
+ state.album=[...new Set(state.album.concat(r.found))]
+ msg=''
+}
+function score(k){
+ const r=active()
+ r.found.push(k);r.combo++;r.top=Math.max(r.top,r.combo);r.up=[]
+ msg=plates[k].name+' packed'+(r.combo>1?' · streak '+r.combo:'.')
+ if(r.found.length===8)settle()
+ else if(complete())msg='Order ready! Bank it or stay for the full set.'
+}
+function turn(i){
+ const r=active()
+ if(r.status!=='play'||r.found.includes(model().deck[i]))return
+ if(r.up.length===2)r.up=[]
+ if(r.up.includes(i)){msg='Try a different tag for the pair.';paint();return}
+ if(!r.seen.includes(i))r.seen.push(i)
+ r.up.push(i)
+ let k=model().deck[i];msg=plates[k].name+' · Find its twin.'
+ if(r.up.length===2){
+ if(model().deck[r.up[0]]===k)score(k)
+ else{r.miss++;r.combo=0;msg='Different finds · tap another tag to continue.'
+ if(left()<=0)settle()}
+ }
+ paint()
+}
+function trade(kind){
+ let r=active()
+ if(r.status!=='play'||r.help)return
+ if(kind==='peek'){
+ if(r.up.length!==1)return
+ let pick=r.up[0],k=model().deck[pick]
+ let mate=model().deck.findIndex((v,i)=>v===k&&i!==pick)
+ r.help=kind;turn(mate)
+ }else if(kind==='refill'){r.help=kind;msg='Coffee break · Two extra misses.';paint()}
+}
+function switchTo(i,day=0){
+ let r=active()
+ if(day&&!r.day)state.market=r
+ if(!day&&r.day)state.daily=r
+ if(day)state.run=state.daily?.day===day?state.daily:deal(0,day)
+ else state.run=state.market?.i===i&&r.day?state.market:deal(i)
+ state[state.run.day?'daily':'market']=null
+ msg='';paint()
+}
+function retry(){
+ let r=active();state.run=deal(r.i,r.day);msg='Same layout. A fresh try.';paint()
+}
+function changeText(id,t){if($(id).textContent!==t)$(id).textContent=t}
+function item(k){
+ const icon=document.createElement('canvas');icon.width=icon.height=16;icon.setAttribute('aria-hidden','true');sprite(icon.getContext('2d'),k)
+ return icon
+}
+const tiles=range(16).map(i=>{
+ const b=document.createElement('button')
+ b.className='tag'
+ b.onclick=()=>turn(i)
+ $('tray').append(b)
+ return b
+})
+let lastArt='',lastTime=0,frame=0
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+function draw(t=0){
+ if(document.hidden||$('dialog').open||reduced.matches)return
+ if(t-lastTime>110){market(model().season,active().found,t/1000);lastTime=t}
+ frame=requestAnimationFrame(draw)
+}
+function animate(){cancelAnimationFrame(frame);market(model().season,active().found,0);draw()}
+document.addEventListener('visibilitychange',animate)
+reduced.addEventListener?.('change',animate)
+function paint(){
+ let r=active(),d=model(),ended=r.status!=='play',sold=r.status==='sold',ready=complete()
+ persist()
+ $('location').textContent=(r.day?'Daily hunt':seasons[d.season][0]+' · '+(r.i+1)+'/12')
+ $('case').textContent='Album '+state.album.length+'/24'
+ $('order').textContent=r.day?'Today’s list':requests[r.i][0]
+ $('wanted').replaceChildren()
+ for(const k of d.wanted){
+ let hit=r.found.includes(k),label=document.createElement('span')
+ label.className=hit?'got':''
+ label.append(item(k),plates[k].name.split(' ').at(-1))
+ label.setAttribute('aria-label',plates[k].name+(hit?', packed':', wanted'))
+ $('wanted').append(label)
+ }
+ const [rule,met,possible]=challenge()
+ $('goal').textContent=(r.help||!possible?'☆ Replay · ':met?'★ Met · ':'★ ')+rule
+ $('counter').textContent=left()+(left()===1?' miss left':' misses left')
+ $('counter').classList.toggle('low',left()<=2)
+ $('streak').textContent=r.found.length+'/8 pairs · '+r.combo+' streak'
+ if(lastArt!==[r.day,r.i,...r.found].join('/')){lastArt=[r.day,r.i,...r.found].join('/');animate()}
+ tiles.forEach((b,i)=>{
+ let k=d.deck[i],matched=r.found.includes(k),show=matched||r.up.includes(i)
+ let title='Tag '+(i+1)+', '+(show?plates[k].name+(matched?', packed':''):r.seen.includes(i)?'seen':'unseen')
+ if(b.getAttribute('aria-label')!==title){
+ b.setAttribute('aria-label',title)
+ b.replaceChildren()
+ if(show)b.append(item(k))
+ else{let paper=document.createElement('span');paper.className='paper';paper.textContent=String(i+1).padStart(2,'0');b.append(paper)}
+ }
+ b.className='tag '+(matched?'packed':show?'shown':r.seen.includes(i)?'seen':'')
+ b.disabled=ended||matched
+ })
+ $('aid').disabled=!!r.help
+ $('aid').textContent=r.help?'Token used':'Cat token'
+ $('bank').hidden=!ready
+ $('controls').hidden=ended
+ $('result').hidden=!ended
+ $('tray').hidden=ended
+ $('line').hidden=ended
+ $('msg').hidden=ended
+ changeText('msg',msg||(r.up.length===1?plates[d.deck[r.up[0]]].name+' · Find its twin.':ready?'List filled. Bank your finds or keep matching.':r.up.length?'Miss · turn another tag to continue.':'Match two tags to pack a pair. Find the list above.'))
+ if(ended){
+ let stars=awards()
+ $('resultTitle').textContent=sold?(r.day?'Daily delivery!':r.i===11?'The last delivery!':'Parcel packed!'):'Market closed'
+ $('rank').textContent=sold?'★'.repeat(stars)+'☆'.repeat(3-stars):'☾'
+ $('resultText').textContent=sold?(stars===1?'One star for the order. Match all eight pairs for two.':stars===2?'All eight pairs! For the third star, save your token and meet the challenge. '+rule+'.':'Full set, challenge met, no token. Perfect!'):'No misses left. Retry the same table and use your cat token before the last miss.'
+ $('contents').replaceChildren()
+ r.found.forEach(k=>$('contents').append(item(k)))
+ $('next').textContent=!sold?'Try again':r.day?'Back to market':r.i===11?'Market map':'Next stall →'
+ $('again').hidden=!sold
+ $('summary').textContent=sold?r.found.length+' pairs delivered · Best streak '+r.top:'Missing '+d.wanted.filter(k=>!r.found.includes(k)).map(k=>plates[k].name).join(', ')
+ }
+}
+
+function modal(title,body=''){
+ const sheet=$('dialog')
+ $('caption').textContent=title;$('copy').textContent=body
+ $('options').replaceChildren();if(!sheet.open)sheet.showModal()
+ sheet.scrollTop=0;animate()
+}
+function option(label,fn,cls=''){
+ let b=document.createElement('button');b.textContent=label;b.className=cls
+ b.onclick=()=>{$('dialog').close();fn()};$('options').append(b)
+ return b
+}
+function explain(){
+ const r=active()
+ modal('How to rummage',r.day?'One shared layout each day. Play at your own pace.':requests[r.i][1])
+ const p=document.createElement('div')
+ p.innerHTML='<b>1 · Flip any two tags.</b><p>Twins go in your bag. A miss costs one try. A small dot marks tags you’ve seen.</p><b>2 · Match the list.</b><p>Bank the order for one star. You can safely stay for more. At closing time a finished order banks itself.</p><b>3 · Chase a perfect set.</b><p>Clear the table for two stars. For three, keep the cat token and meet this stall’s challenge. A chain is consecutive matches without a miss.</p><b>★ '+challenge()[0]+'</b><p>Any pair counts towards a chain. A left-to-right order allows other finds in between. A list-first order does not.</p>'
+ $('options').append(p)
+ option('Back to the stall',()=>{},'bright')
+}
+function aid(){
+ const r=active()
+ modal('One favour per stall','Spend the token on coffee or let the cat finish one pair. You can still earn two stars.')
+ option('Coffee · two more misses',()=>trade('refill'),'bright')
+ option(r.up.length===1?'Find the other '+plates[model().deck[r.up[0]]].name:'Flip one tag first to ask for a match',()=>trade('peek')).disabled=r.up.length!==1
+}
+function map(){
+ const r=active(),day=dailyId()
+ modal('Market map',total()+' / 36 stars · Deliver each order to open the next stall.')
+ option(r.day&&day===r.day?'Today’s hunt · in play':state.daily?.day===day?'Continue today’s hunt':state.bestDay?.day===day?'Today’s hunt · '+'★'.repeat(state.bestDay.rank):'Play today’s hunt',()=>switchTo(0,day),'bright').disabled=r.day===day
+ for(let i=0;i<12;i++){
+ let a=state.stars[i]||0
+ const locked=i>0&&!state.stars[i-1],here=!r.day&&r.i===i,back=r.day&&state.market?.i===i
+ let b=option((i+1)+'. '+requests[i][0]+' '+(here?'· here':back?'· resume':locked?'· locked':'★'.repeat(a)),()=>{
+ if(!r.day&&r.status==='play'&&(r.up.length||r.seen.length)){
+ modal('Switch stalls?','Your stars and album stay. This table will start over.')
+ option('Switch stalls',()=>switchTo(i),'bright');option('Stay here',()=>{})
+ }else switchTo(i)
+ },'stop')
+ b.disabled=locked||here
+ }
+}
+function album(){
+ modal('Keepsakes',state.album.length+' of 24 · Items you take home after filling an order.')
+ const g=document.createElement('div');g.className='collection'
+ plates.forEach(({name,story},i)=>{
+ let b=document.createElement('button')
+ b.append(item(i))
+ let known=state.album.includes(i);b.disabled=!known
+ b.append(known?name:'?')
+ b.onclick=()=>{$('copy').textContent=story;$('dialog').scrollTop=0}
+ g.append(b)
+ })
+ $('options').append(g)
+}
+$('dialog').onclose=animate
+$('close').onclick=()=>$('dialog').close()
+$('bank').onclick=()=>{settle();paint()}
+$('reset').onclick=()=>{
+ if(!active().seen.length)return
+ modal('Retry this table?','All tags return to the same places. Keep your album and stars.')
+ option('Retry table',retry,'bright');option('Keep playing',()=>{})
+}
+$('again').onclick=retry
+$('next').onclick=()=>{
+ const r=active()
+ if(r.status==='closed')retry()
+ else if(r.day)switchTo(state.market?.i||0)
+ else if(r.i===11)map()
+ else switchTo(r.i+1)
+}
+$('aid').onclick=aid;$('case').onclick=album;$('how').onclick=explain;$('map').onclick=map
+window.addEventListener('storage',e=>{if(e.key===key&&e.newValue!==stored){stale=true;persist()}})
+paint()
+
+</script></html>

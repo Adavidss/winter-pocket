@@ -1,0 +1,997 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#092636"><meta name="robots" content="noindex,nofollow">
+<link rel="apple-touch-icon" sizes="180x180" href="./touch.png"><link rel="icon" type="image/png" href="./icon-192.png"><link rel="manifest" href="./app.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Harbour Tacks"><meta name="mobile-web-app-capable" content="yes"><meta name="robots" content="noindex,nofollow"><meta property="og:title" content="For Þorsteinn · Merry Christmas"><meta property="og:description" content="A little Christmas present from Atli. Tap to unwrap."><meta property="og:image" content="https://www.kidsdc.org/winter-pocket/g-c0f74286ed6a/card.png"><meta name="referrer" content="no-referrer"><title>Harbour Tacks</title>
+<style>:root{color-scheme:dark;--paper:#fff4d8;--gold:#ffd474;--mint:#83efd1;--blue:#a9dbe4;--ink:#092636;--border:#395d69;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}
+html{background:#071d2d}
+body{margin:0;min-height:100svh;color:var(--paper);font:16px/1.38 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 48% 23%,#184858 0,transparent 70%);-webkit-text-size-adjust:100%}
+main{width:min(100%,505px);margin:auto;padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
+[hidden]{display:none!important}
+h1,h2,h3,p{margin:0}
+h1,h2{font:700 26px/1.12 Georgia,serif;letter-spacing:-.8px}
+h1{font-size:clamp(22px,6.6vw,31px);margin-bottom:4px}
+button{appearance:none;display:inline-flex;gap:7px;align-items:center;justify-content:center;min-width:44px;min-height:46px;padding:8px 12px;border-radius:10px;background:#194252;border:1px solid #44717d;color:inherit;cursor:pointer;font:650 15px/1.18 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button.primary{background:var(--gold);color:#172d3e;border-color:#fff1b7}
+button:disabled{opacity:.44;cursor:default}
+button:not(:disabled):active{filter:brightness(1.22);transform:translateY(1px)}
+button:focus-visible,summary:focus-visible{outline:3px solid white;outline-offset:2px}
+header,.row,.dialogTop,#readout,#forecast{display:flex;align-items:center;gap:8px}
+header{padding:0 1px;margin-bottom:12px}
+.title{flex:1;min-width:0}
+#courses,#help,#close{font-size:14px;background:#09263595;border-color:#466673}
+#help,#close{font:bold 22px Georgia}
+#close{font-family:system-ui}
+.cap,#readout span,h3{font:700 11px/1.25 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--blue)}
+#series{font-size:clamp(9px,2.5vw,11px);letter-spacing:.045em}
+.race{border-radius:14px;overflow:hidden;background:#0c2e3f;box-shadow:0 0 0 1px #497381,0 8px 26px #04182254}
+canvas{display:block;width:100%;height:100%;image-rendering:pixelated}
+.art{position:relative;height:clamp(70px,11.7svh,117px)}
+#raceLabel{position:absolute;left:8px;top:8px;font:600 12px/1.3 var(--mono);border-radius:5px;background:#0b2637df;color:var(--paper);padding:4px 8px}
+#sea{position:relative;height:clamp(308px,45svh,426px);isolation:isolate;background:#174f64}
+#board{position:absolute;inset:0;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(7,1fr)}
+#board .cell{position:relative;display:flex;justify-content:center;align-items:center;pointer-events:none}
+#board button{border:0;padding:0;background:transparent;pointer-events:auto;position:absolute;inset:0;min-width:0;min-height:0;width:100%;height:100%;color:#092636;z-index:2}
+#board button:focus-visible{outline-offset:-2px}
+#board button span{display:flex;align-items:center;justify-content:center;min-height:63%;min-width:78%;border-radius:8px;border:2px solid #e4fff5;background:#99f6d9;box-shadow:0 3px 0 #0c3953,0 0 10px #69f1d44d;font:800 clamp(14px,4vw,19px)/1 var(--mono);letter-spacing:-.035em}
+#board button.feature{align-items:flex-end;padding-bottom:2px}
+#board button.feature span{min-height:43%;font-size:clamp(12px,3.5vw,16px);padding:1px}
+#board button.hinted span{background:var(--gold);border-color:#fff4bd;box-shadow:0 0 0 3px #ad6b19,0 0 15px #ffd474}
+#board .number{position:absolute;top:49%;left:50%;transform:translate(-50%,-50%);color:#152635;font:900 clamp(14px,4vw,18px)/1 var(--mono)}
+#board .near{top:26%;font-size:clamp(12px,3vw,15px)}
+#readout{padding:11px 4px;gap:0;align-items:stretch;border-top:1px solid #699dab}
+#readout div{flex:1;text-align:center;display:flex;flex-direction:column;justify-content:space-between;gap:3px;border-right:1px solid var(--border)}
+#readout div:last-child{border:0}
+#readout strong{font:750 19px/1.1 var(--mono)}
+#readout #gold{color:var(--gold)}
+#readout #target{font-size:15px;line-height:1.35;color:var(--mint)}
+#helm{margin-top:14px}
+#forecast{min-height:28px;gap:8px}
+#wind{list-style:none;flex:1;display:flex;gap:3px;margin:0;padding:0}
+#wind li{display:grid;place-items:center;border-radius:5px;background:#193d4c;color:#ccefe9;height:28px;min-width:0;flex:1;border:1px solid transparent}
+#wind svg{display:block;width:min(100%,22px);height:19px}
+#wind li.now{background:var(--mint);color:var(--ink)}
+#wind li.past{opacity:.42;background:#0b2c37}
+#status,#report{margin:10px 0 12px;min-height:2.68em;font-size:15px;line-height:1.34;color:#e0eff0;text-wrap:pretty}
+.row button{flex:1}
+#headline{font-size:24px;color:var(--gold);outline:none}
+#result.lost #headline{color:#ffb995}
+#saveNotice{margin-top:12px;color:#ffc591;font-size:14px}
+dialog{position:fixed;max-height:90vh;max-height:90dvh;width:min(96vw,490px);color:var(--paper);background:#0c2e3f;border:1px solid #56818b;padding:0;border-radius:18px;overscroll-behavior:contain}
+dialog::backdrop{background:#02101ad9}
+html:has(dialog[open]){overflow:hidden}
+.dialogTop{padding:13px 16px;position:sticky;top:0;background:#0c2e3ff7;z-index:4;border-bottom:1px solid var(--border);justify-content:space-between}
+.dialogTop h2{font-size:24px}
+#pane{padding:15px 16px max(20px,env(safe-area-inset-bottom))}
+#pane p,#pane li,#pane summary{font-size:15px}
+#pane p{margin-bottom:14px}
+#pane button.wide{width:100%;margin-bottom:10px}
+#pane .chart{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0 18px}
+#pane .course{display:flex;flex-direction:column;text-align:center;padding:9px 1px;gap:4px;font-size:14px;line-height:1.2;min-height:70px}
+#pane .course[aria-current]{box-shadow:inset 0 0 0 2px var(--mint)}
+#pane .course small{font:600 12px/1.2 var(--mono);color:var(--blue)}
+#pane .course .medal3{color:var(--gold)}
+#pane .course .medal2{color:#e3ecff}
+#pane .course .medal1{color:#ffb285}
+#pane h3{margin-top:12px;margin-bottom:6px}
+#pane ul{padding-left:1.2em;margin:4px 0 12px}
+#pane li{margin:7px 0}
+#pane summary{cursor:pointer;padding:9px 0;font-weight:700;color:var(--mint)}
+#pane .small{font-size:13px;color:var(--blue)}
+#pane .note{color:var(--gold);font-weight:bold}
+@media(max-width:366px){header{gap:5px}#courses{padding:6px 9px;gap:4px}#courses svg{display:none}.cap,#readout span{font-size:10px}#status,#report{font-size:14px}#target{font-size:14px}}
+@media(max-height:680px){main{padding-top:max(6px,env(safe-area-inset-top))}header{margin-bottom:7px}.art{height:68px}#helm{margin-top:8px}#readout{padding-block:7px}#status,#report{margin:6px 0 8px;font-size:14px}#wind li{height:24px}#readout strong{font-size:17px}}
+@media(min-width:825px) and (min-height:520px){
+ main{display:grid;grid-template-columns:minmax(440px,520px) minmax(258px,340px);column-gap:28px;justify-content:center;align-content:center;min-height:100svh;width:min(100%,960px);padding:28px}
+ header{grid-column:1/-1;margin-bottom:16px}
+ #helm{align-self:center;padding:20px;background:#0d2d3c;border:1px solid var(--border);border-radius:14px}
+ #forecast{align-items:start;flex-direction:column}
+ #wind{width:100%}
+ #status,#report{min-height:4em;margin:18px 0;font-size:16px}
+ .row{flex-wrap:wrap}.row button{padding:8px 5px}
+ #sea{height:clamp(340px,51svh,490px)}
+ .art{height:clamp(100px,13svh,145px)}
+}
+@media(prefers-reduced-motion:no-preference){#board .hinted span{animation:point .6s ease alternate 3}dialog[open]{animation:rise .2s ease-out}@keyframes point{to{transform:scale(1.09)}}@keyframes rise{from{opacity:0;transform:translateY(8px)}}}
+/* Keep a 44px target per chart row even on the shortest portrait screens. */
+@media(max-height:620px) and (max-width:500px){
+ main{padding-top:max(3px,env(safe-area-inset-top));padding-bottom:max(3px,env(safe-area-inset-bottom))}
+ header{margin-bottom:4px}
+ header button,.row button{min-height:44px}
+ .art{height:clamp(44px,calc(100svh - 520px),68px)}
+ #sky{object-fit:cover;object-position:50% 70%}
+ #raceLabel{font-size:11px;top:4px;left:6px;padding:2px 5px}
+ #readout{padding:4px 0}
+ #readout div{gap:1px}
+ #readout strong{font-size:16px}
+ #readout #target{font-size:13px}
+ #helm{margin-top:4px}
+ #forecast{min-height:20px}
+ #wind li{height:21px}
+ #status,#report{font-size:14px;line-height:1.2;min-height:2.4em;margin:4px 0}
+ #headline{font-size:20px;line-height:1.04}
+}
+.splits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-bottom:16px}
+.splits button{flex-direction:column;font:700 15px var(--mono);padding:7px 4px;gap:3px}
+.splits small{color:var(--mint);font-size:12px}
+.splits .slow small{color:var(--gold)}
+.splits button[aria-pressed=true]{background:#366477;box-shadow:inset 0 0 0 2px var(--paper)}
+#result .row button{padding:7px 3px;font-size:14px}
+.watch{width:100%;margin:0 0 12px;background:#245062;color:var(--paper)}
+.film{width:min(100%,330px,50svh);height:auto;margin:auto;border-radius:9px}
+.key,.seekBar{display:flex;align-items:center;justify-content:space-around;gap:10px;font:700 15px var(--mono)}
+.key{color:#ff906f;margin-bottom:10px}
+.key span+span{color:#83dfff}
+.seekBar{margin:7px 0}
+.seekBar input{min-width:0;height:44px;flex:1;accent-color:#94f6cd;cursor:pointer}
+.seekBar output{width:5.5ch;text-align:right}
+@media(max-height:620px){.film{width:min(100%,45svh)}.dialogTop{padding:6px 14px}#pane{padding:10px 12px}.key{margin-bottom:6px}.seekBar{margin:0}}
+#playing .calm{font:650 12px/1.3 var(--mono);color:var(--mint);border:1px solid #285761;background:#0d3545;padding:3px 8px;height:auto;display:flex;justify-content:center}
+#playing .calm svg{height:14px;width:14px;margin-right:7px}
+@media(max-width:359px){#playing .calm{font-size:11px}}
+@media(min-width:550px) and (max-height:519px) and (orientation:landscape){
+ main{display:grid;grid-template-columns:minmax(266px,1.1fr) minmax(250px,1fr);grid-template-rows:auto auto auto 1fr;gap:6px 12px;width:min(100%,910px);padding:6px max(8px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));align-content:center}
+ .race{display:contents}
+ header,.art,#readout,#helm{grid-column:2;margin:0}
+ header{grid-row:1;gap:5px}
+ #sea{grid-area:1/1/5/2;height:clamp(308px,calc(100svh - 15px - env(safe-area-inset-bottom)),430px);border-radius:8px;overflow:hidden;align-self:center}
+ .art{grid-row:2;height:clamp(44px,calc(100svh - 286px - env(safe-area-inset-bottom)),103px);overflow:hidden;border-radius:8px}
+ #readout{grid-row:3;border:0;background:#0f3645;padding:5px 0;border-radius:8px}
+ #helm{grid-row:4}
+ header button{min-height:44px}#courses{padding:6px}#courses svg{display:none}
+ h1{font-size:clamp(16px,2.8vw,24px);margin-bottom:1px}#series{font-size:9px}
+ #readout span{font-size:10px}#readout strong{font-size:16px}#readout #target{font-size:13px}
+ #status,#report{margin:6px 0;font-size:14px;min-height:2.6em}
+ #playing .calm{font-size:11px;text-align:center}
+ #forecast{gap:4px}#wind{gap:2px}
+ #wind li{height:22px}#wind svg{height:14px}#headline{font-size:20px}
+ .row button{font-size:14px;min-height:44px;padding:6px 3px}
+}
+@media(min-width:550px) and (max-width:675px) and (max-height:519px){
+ #series{display:none}#forecast .cap{font-size:9px}
+ #playing .calm{font-size:10px;padding-inline:1px}
+ #status,#report{font-size:13px}
+}
+@media(min-width:825px) and (min-height:520px) and (max-height:620px){
+ main{padding-block:10px}
+ header{margin-bottom:9px}
+ .art{height:clamp(67px,13svh,84px)}
+ #sea{height:308px}
+}
+</style></head><body>
+<main>
+<header>
+ <div class="title"><h1>Harbour Tacks</h1><div id="series" class="cap"></div></div>
+ <button id="courses" aria-label="Courses and records" aria-haspopup="dialog"><svg width="19" height="19" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 14V4L7 2l5 2 4-2v11l-4 2-5-2-5 2zM7 2v11M12 4v11" stroke="currentColor" fill="none" stroke-width="1.5" stroke-linejoin="round"/></svg>Courses</button>
+ <button id="help" aria-label="How to sail" aria-haspopup="dialog">?</button>
+</header>
+<section class="race" aria-label="Race chart">
+ <div class="art"><canvas width="288" height="72" id="sky" aria-hidden="true"></canvas><div id="raceLabel"></div></div>
+ <div id="sea">
+  <canvas width="288" height="280" id="water" aria-hidden="true"></canvas>
+  <div id="board" role="group" aria-label="Tap a time to sail to that square"></div>
+ </div>
+ <div id="readout">
+  <div><span>Time</span><strong id="time"></strong></div>
+  <div><span>Gold</span><strong id="gold"></strong></div>
+  <div><span>Legs left</span><strong id="left"></strong></div>
+  <div><span>Target</span><strong id="target"></strong></div>
+ </div>
+</section>
+<section id="helm" aria-label="Sailing controls">
+ <div id="playing">
+  <div id="forecast"><span class="cap">Lift</span><ol id="wind" aria-label="Fast diagonal on each leg"></ol></div>
+  <p id="status" aria-live="polite" aria-atomic="true"></p>
+  <div class="row">
+   <button id="undo">Undo</button><button id="hint">Hint</button><button id="reset">Restart</button>
+  </div>
+ </div>
+ <div id="result" aria-live="polite" aria-atomic="true" hidden>
+   <h2 tabindex="-1" id="headline"></h2><p id="report"></p>
+   <div class="row"><button id="again">Race again</button><button id="review">Review</button><button id="next" class="primary">Next race</button></div>
+ </div>
+ <p id="saveNotice" hidden role="status"></p>
+</section>
+<dialog id="sheet" aria-labelledby="sheetTitle"><div class="dialogTop"><h2 id="sheetTitle"></h2><button id="close" aria-label="Close dialog">×</button></div><div id="pane"></div></dialog>
+</main>
+<script>
+(()=>{'use strict'
+/* Exact route engine. y=0 is the finish side. A reach costs four seconds and
+   clears a tack. Lifts apply only upwind. All time values are integral. */
+const COLS=6, ROWS=7, col=i=>i%COLS, row=i=>Math.floor(i/COLS)
+function initial(c){return {at:c.start,time:0,turn:0,hand:0,mark:0}}
+function won(c,s){return s.mark===c.marks.length && c.line.includes(s.at)}
+function moves(c,s){
+ if(s.turn>=c.wind.length || won(c,s))return []
+ const from=s.at, x=col(from),w=c.wind[s.turn], out=[]
+ for(const delta of [-7,-5,-1,1]){
+  const to=from+delta,dir=col(to)-x
+  if(to<0 || Math.abs(dir)!==1 || c.rocks.includes(to))continue
+  const up=delta<-1
+  const base=!up||w===0?4:dir===w?3:6
+  const tack=up&&s.hand===-dir?1:0
+  const gust=up&&c.gusts.includes(to)?2:0
+  const cost=base+tack-gust
+  const next={at:to,turn:s.turn+1,hand:up?dir:0,time:s.time+cost,mark:s.mark+Number(c.marks[s.mark]===to)}
+  out.push({to,up,dir,base,tack,gust,cost,next})
+ }
+ return out
+}
+function solver(c){
+ const cache=new Map()
+ // Time already spent cannot alter future costs. Duplicated states at a given
+ // turn share the same suffix; the finite turn limit also bounds reach loops.
+ function solve(s){
+  if(won(c,s))return {time:0,path:[],count:1,best:1,worst:0}
+  if(s.turn+row(s.at)>c.wind.length || s.turn>=c.wind.length || (s.mark<c.marks.length && row(s.at)<row(c.marks[s.mark])))return null
+  let id=(((s.turn*42+s.at)*3+s.hand+1)*4+s.mark)
+  if(cache.has(id))return cache.get(id)
+  let result=null
+  for(const m of moves(c,s)){
+   const n=solve(m.next)
+   if(n===null)continue
+   const t=n.time+m.cost
+   if(!result)result={time:Infinity,path:[],count:0,best:0,worst:0}
+   result.count+=n.count
+   result.worst=Math.max(result.worst,n.worst+m.cost)
+   if(t<result.time){result.time=t;result.best=0;result.path=[m.to,...n.path]}
+   if(t===result.time)result.best+=n.best
+  }
+  cache.set(id,result)
+  return result
+ }
+ return solve
+}
+function follow(c,path){
+ let s=initial(c)
+ if(!Array.isArray(path)||path.length>c.wind.length)return null
+ for(const i of path){
+  const m=moves(c,s).find(a=>a.to===i)
+  if(!m)return null
+  s=m.next
+ }
+ return s
+}
+function proposed(seed,level){
+ function rand(k){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(k*seed/4294967296)}
+ const number=level<6?1:level<12?2:3, count=level<=2?8:level<6?8:level<12?9:10+Number(level>=16)
+ let left=rand(5)
+ const c={start:36+(level<4?2:1+rand(4)),line:[left,left+1],rocks:[],gusts:[],marks:[],wind:[]}
+ c.marks=(number===1?[3]:number===2?[4,2]:[5,3,1]).map(y=>y*6+(level<3?1+rand(4):rand(6)))
+ for(let i=0;i<count;i++)c.wind.push(level===1?0:level<4?(i%3===2?0:rand(2)*2-1):rand(5)===0?0:rand(2)*2-1)
+ const free=Array.from({length:30},(_,i)=>i+6).filter(i=>!c.marks.includes(i))
+ for(let n=0;n<Math.min(9,Math.floor(level*.5)+2);n++)c.rocks.push(...free.splice(rand(free.length),1))
+ if(level>=4)for(let n=0;n<Math.min(6,Math.ceil(level/3));n++)c.gusts.push(...free.splice(rand(free.length),1))
+ return c
+}
+function inspect(c){
+ const solve=solver(c),s=initial(c),b=solve(s)
+ if(!b)return null
+ let a=s,gust=0,reach=0,tack=0,greedy=0,viable=0,choice=0,dead=0
+ for(const i of b.path){
+  const opts=moves(c,a),m=opts.find(q=>q.to===i)
+  const alt=opts.filter(o=>o!==m&&solve(o.next))
+  if(!a.turn)viable=alt.length+1
+  if(alt.length)choice++
+  if(alt.some(o=>o.cost<m.cost))greedy++
+  if(opts.some(o=>!solve(o.next)))dead++
+  if(m.gust)gust++
+  if(!m.up)reach++
+  tack+=m.tack
+  a=m.next
+ }
+ return {...b,gust,reach,tack,greedy,viable,choice,dead}
+}
+function qualify(level,s){
+ if(!s || s.best!==1 || s.count<4 || s.viable<2)return false
+ if(level===1)return s.reach===0&&s.tack===1
+ if(level<=3)return s.reach<=1&&s.choice>=3
+ if(!s.gust)return false
+ if(level<6)return s.choice>=3&&s.greedy>=1
+ if(level<12)return s.choice>=3&&s.greedy>=1&&s.reach>=1
+ return s.choice>=4&&s.greedy>=1&&s.reach>=2&&s.dead>=3
+}
+
+const seeds=[2528090685, 3445472973, 3131182092, 921715071, 2910351997, 4083485589, 198989701, 1463629626, 3274246397, 804800849, 238585104, 1097040216, 1115831005, 3938775238, 1084500385, 2039089836, 36760192, 952611904]
+const titles=['First wake','Lifting breeze','Beam reach','Silver gust','Harbour mouth','Twin buoys','Round the point','Spring chop','Long light','Crosscurrent','The breakwater','Three lanterns','Windward shore','Puffin passage','Last ferry','Night watch','Northern lights','Ýmir Cup']
+const chapters=['Kópavogur · First light','Kársnes · Summer wind','Esja · Evening tide','Faxaflói · Winter night']
+function localDay(date=new Date()){
+ return [date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-')
+}
+function dailyCourse(day){
+ let seed=Number(day.replaceAll('-',''))>>>0
+ const level=6+seed%5
+ for(let i=0;i<200;i++){
+  seed=(Math.imul(seed,1664525)+1013904223)>>>0
+  const c=proposed(seed,level)
+  if(qualify(level,inspect(c)))return c
+ }
+ return proposed(seeds[level-1],level)
+}
+function course(id){
+ const daily=typeof id==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(id)
+ const c=daily?dailyCourse(id):proposed(seeds[id-1],id)
+ const solve=solver(c),gold=solve(initial(c)).time
+ return Object.assign(c,{daily,id,solve,gold,title:daily?'Daily crossing':titles[id-1],season:daily?Number(id.slice(-2))%4:id<=4?0:id<=9?1:id<=14?2:3})
+}
+
+/* Pixel diorama. The fixed coast is painted once; gulls, water and the boat
+   use a small second pass. The full chart remains playable without animation. */
+const themes=[
+ ['#68569e','#dc88a4','#ffd29c','#977d9a','#67537f','#383e64','#365e7a','#1e4362','#0e354d','#7fc0ba','#ffd696'],
+ ['#467ca8','#79c6d6','#fff1b7','#6595a5','#456680','#274863','#307e91','#1b617d','#12465f','#92dcd0','#ffefb5'],
+ ['#392f79','#d67388','#ffac64','#966076','#583d5f','#312c51','#625177','#3c4268','#122e4c','#a0b6ce','#ffc47b'],
+ ['#0d203d','#26375c','#44808f','#476184','#344562','#1d3050','#284767','#193d5e','#112a45','#65bbc8','#85efd4']
+]
+const canvasOf=(w,h)=>{const m=document.createElement('canvas');m.width=w;m.height=h;return m}
+const coast=canvasOf(288,72),bay=canvasOf(288,280)
+const ctxCoast=coast.getContext('2d'),ctxBay=bay.getContext('2d')
+function palette(g){
+ const rect=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),w,h)}
+ const line=(x0,y0,x1,y1,c)=>{
+  let d=Math.max(1,Math.abs(x1-x0),Math.abs(y1-y0))
+  for(let n=0;n<=d;n++)rect(x0+(x1-x0)*n/d,y0+(y1-y0)*n/d,1,1,c)
+ }
+ const disc=(x,y,r,c)=>{for(let a=-r;a<=r;a++){let b=Math.floor(Math.sqrt(r*r-a*a));rect(x-b,y+a,2*b+1,1,c)}}
+ return [rect,line,disc]
+}
+function randomArt(n){return k=>{n=(Math.imul(n,1664525)+1013904223)>>>0;return Math.floor(n*k/4294967296)}}
+function fade(g,w,h,colors){
+ const grad=g.createLinearGradient(0,0,0,h)
+ colors.forEach((co,i)=>grad.addColorStop(i/(colors.length-1),co));g.fillStyle=grad;g.fillRect(0,0,w,h)
+}
+function hill(g,points,color,next,snow,rng,shadow){
+ const [r,l]=palette(g)
+ for(let i=1;i<points.length;i++){
+  const [a,h]=points[i-1],[b,k]=points[i]
+  for(let x=a;x<b;x++){
+   let y=Math.round(h+(k-h)*(x-a)/(b-a))+rng(2)
+   let sun=h>k
+   r(x,y,1,70-y,sun?color:next)
+   if(rng(10)>6)l(x,y+3,x+(sun?-3:3),y+9,sun?next:shadow)
+   if(y<34&&snow){
+    let cap=Math.max(1,Math.floor((36-y)*.26))+(x%7===0?3:0)
+    r(x,y,1,cap,sun?snow:'#c7cbdd')
+    if(rng(4)===1)l(x,y,x+(sun?-3:3),y+cap+2,snow)
+   }
+  }
+ }
+}
+function paintCoast(c){
+ const g=ctxCoast,[r,l,d]=palette(g),P=themes[c.season]
+ const rng=randomArt(c.start*23+c.marks[0]*199+c.season),night=c.season===3
+ fade(g,288,52,[P[0],P[1],P[2]])
+ if(night){
+  for(let x=0;x<288;x++){
+   const w=5+Math.sin(.13*x)*2+rng(5),y=10+Math.sin(x*.028)*7+Math.sin(x*.062)*4
+   for(let j=0;j<w;j++){g.globalAlpha=(j/w)*.5;r(x,y+j,1,1,x>177?'#b6a9ff':'#6affa5')}
+  }
+  g.globalAlpha=1
+  for(let i=0;i<75;i++)r(rng(288),rng(28),1,1,['#93c2e5','#ffffbc','#f6fdff'][rng(3)])
+ }
+ const sx=night?194:165+rng(42),sy=night?10:c.season===1?14:25
+ g.globalAlpha=.14;d(sx,sy,14,P[10]);g.globalAlpha=.24;d(sx,sy,11,P[10]);g.globalAlpha=1
+ d(sx,sy,night?6:8,'#fff8c6')
+ if(night)d(sx-3,sy-2,5,P[0])
+ for(let i=0;i<19;i++){
+  const x=rng(288),y=7+rng(26)
+  g.globalAlpha=.19+rng(3)*.08
+  for(let j=0;j<4;j++)r(x+rng(18),y+rng(3),6+rng(21),1+rng(2),P[10])
+ }
+ g.globalAlpha=1
+ const ridges=[
+  [[0,26],[26,39],[61,25],[88,37],[136,10],[141,10],[158,29],[179,38],[205,29],[218,30],[244,12],[257,21],[288,25]],
+  [[0,16],[33,27],[54,22],[82,34],[126,27],[143,28],[171,44],[202,36],[231,20],[261,20],[288,38]],
+  [[0,18],[33,10],[48,11],[59,20],[113,15],[129,25],[156,39],[165,40],[199,33],[228,19],[257,13],[288,14]],
+  [[0,19],[31,34],[56,27],[99,29],[130,16],[145,29],[161,25],[174,34],[200,42],[221,32],[239,25],[265,30],[288,14]]
+ ]
+ hill(g,ridges[c.season],P[3],P[4],night?'#97bed6':'#ffe5cd',rng,P[5])
+ hill(g,[[0,27],[34,43],[86,25],[103,38],[137,34],[171,48],[195,40],[207,43],[234,26],[254,34],[288,32]],P[4],P[5],null,rng,P[5])
+ for(let x=0;x<288;x++)r(x,44+Math.sin(x*.048)*4+rng(3),1,24,P[5])
+ r(0,54,288,18,P[6]);r(0,54,288,1,P[9])
+ for(let i=0;i<235;i++){let x=rng(288),y=55+rng(17);r(x,y,1+rng(6),1,x>sx-12&&x<sx+10?P[10]:i%3?P[7]:P[9])}
+ function house(x,y,w,h,body,roof){
+  r(x,y-h,w,h,body);r(x+w-4,y-h,4,h,P[5]);r(x+1,y-h-4,2,5,P[5])
+  for(let j=0;j<5;j++)r(x-1+j,y-h-j,w+2-j*2,1,roof)
+  r(x-1,y-h,w+2,1,'#202f48');r(x+2,y-4,3,4,P[5])
+  for(let j=7;j<w-3;j+=4){r(x+j-1,y-5,3,4,P[5]);r(x+j,y-4,2,2,night?'#ffbe51':'#ffefb0')}
+ }
+ for(let x=0;x<106;x+=12)house(x,55,11+rng(4),4+rng(5),['#977d96','#d85e4a','#9db1bb','#fbcb95'][rng(4)],P[5])
+ // Fisherman's quay and red-roofed sheds
+ for(let x=0;x<94;x+=8)r(x,59,2,8,P[5])
+ r(0,61,95,3,'#182d40');r(0,60,95,1,'#d49365')
+ house(-4,60,24,10,'#845b53','#a84945');house(18,60,21,13,'#edd4a6','#c44644');house(38,60,19,9,'#458d90','#b34840')
+ if(night){
+  for(const [x,y,w] of [[-4,50,24],[18,47,21],[38,51,19]])for(let j=0;j<5;j++)r(x+j,y-j,w+1-j*2,1,j===0?'#b7d7de':'#e9ffff')
+  for(let i=0;i<33;i++)r(rng(96),60,3+rng(4),1,'#c6eaec')
+ }
+ if(c.season===1){
+  r(26,31,1,12,'#374e5a')
+  for(let k=0;k<28;k++){
+   const y=32+Math.floor(Math.sin(k/27*Math.PI)*6)
+   r(26+k,y,1,1,'#684651')
+   if(k%5===1)for(let j=0;j<3;j++)r(26+k+j,y+1,1,3-j,k%2?'#fff189':'#fb593b')
+  }
+  r(53,31,1,17,'#374e5a')
+ }
+ for(let i=0;i<10;i++){
+  const x=61+i*6,y=30+rng(14)
+  r(x,y,1,60-y,'#1a3448');l(x,y+3,x-5,57,'#8d8391');l(x,y+5,x+5,57,'#c8ac8f')
+  if(i%3===0)r(x+1,y,5,2,'#fa6744')
+ }
+ for(let x=61;x<143;x+=22){r(x,58,20,2,'#fff1ce');r(x+2,60,16,2,'#c5413f');r(x+6,56,9,2,'#3b4c67')}
+ // A second small boat under sail
+ const bx=[151,183,128,142][c.season]
+ r(bx,37,1,25,'#173d55')
+ for(let h=3;h<22;h++){let w=Math.floor(h*.5);r(bx-w-1,37+h,w,1,'#fff7d8');r(bx+2,37+h,Math.floor(h*.32),1,'#ee9573')}
+ r(bx-11,62,22,2,'#223853');r(bx-8,64,16,1,'#fff1b3')
+ // Navigation beacon on the mole
+ for(let x=212;x<288;x++){let y=61-(x-212)*.09+rng(3);r(x,y,1,5,P[5]);r(x,y,1,1,'#72959b')}
+ const x=249
+ r(x-7,37,15,23,'#2a384b');r(x-5,34,11,24,'#fbe5b4');r(x+2,34,4,24,'#bd8080')
+ for(let y of [38,49]){r(x-5,y,11,5,'#e55a42');r(x+2,y,4,5,'#953f45')}
+ r(x-1,53,3,5,'#2e334d');r(x-7,33,15,2,'#282c47')
+ r(x-4,26,9,7,'#262f43');r(x-3,27,7,5,'#ffbc51');r(x-2,27,4,5,'#fff3b1')
+ for(let j=0;j<5;j++)r(x-6+j,26-j,13-j*2,1,'#c3433c')
+ r(x,20,1,3,'#203744');r(x-1,42,3,3,'#162d47')
+ for(let i=0;i<17;i++)r(x-5+rng(11),64+rng(8),1+rng(3),1,i%2?'#eda176':'#ebe0b4')
+ r(0,71,288,1,P[6])
+}
+function paintBay(c){
+ const g=ctxBay,[r,l]=palette(g),P=themes[c.season],rng=randomArt(56+c.start+27*c.marks.length)
+ fade(g,288,280,[P[6],P[7],P[8]])
+ for(let i=0;i<1250;i++){
+  let x=rng(288),y=rng(280)
+  g.globalAlpha=.08+rng(5)*.035
+  r(x,y,rng(10)+1,1,i%4?'#062842':P[9])
+ }
+ for(let y=0;y<7;y++)for(let x=0;x<6;x++){
+  g.globalAlpha=.08
+  if((x+y)%2)r(x*48,y*40,48,40,'#163250')
+  g.globalAlpha=.25
+  r(x*48,y*40,1,40,P[9]);r(x*48,y*40,48,1,P[9])
+  g.globalAlpha=.55
+  r(x*48-1,y*40,3,1,P[9]);r(x*48,y*40-1,1,3,P[9])
+ }
+ g.globalAlpha=1
+ for(let i of c.rocks){
+  const x=24+48*col(i),y=20+40*row(i)
+  r(x-17,y+6,34,3,'#82e1df');r(x-14,y+9,27,1,'#368ea9')
+  for(let [ox,oy,w] of [[-14,1,8],[4,-3,11],[-9,-10,15]]){
+   for(let a=0;a<w;a++){
+    let h=Math.round(Math.min(a+2,w-a+2)*.92)+rng(3)
+    let top=y+oy+(w>>1)-h
+    r(x+ox+a,top,1,y+8-top,'#13273a')
+    if(a<w/2)r(x+ox+a,top,1,3+rng(4),'#5b7686')
+    if(a<w/2+2)r(x+ox+a,top,1,1,'#c4d5d3')
+   }
+  }
+  r(x-8,y+7,6,1,'#4eb3b7');r(x+10,y+8,4,1,'#deffff')
+ }
+}
+function sailboat(g,x,y,dir,other=false){
+ const [r,l]=palette(g)
+ g.save();g.translate(Math.round(x),Math.round(y));g.scale(dir||1,1)
+ r(-14,12,30,2,'#0c3746');r(-17,11,5,2,'#b5f8ff')
+ r(-1,-17,2,25,'#132338');r(0,-16,1,21,'#d7b892')
+ r(1,-16,8,2,(other?'#64f3f7':'#ee493f'));r(1,-14,5,1,(other?'#43bed5':'#f44746'))
+ for(let j=0;j<19;j++){
+  let w=Math.ceil(12*(j+1)/19)
+  r(-w-1,j-13,w,1,j===8||j===9?(other?'#00688d':'#ed5043'):(other?'#96edff':'#fff6da'))
+  r(-w-1,j-13,1,1,'#c5d4d6')
+  if(j>5)r(2,j-13,Math.ceil((j-5)*.69),1,(other?'#44d8ef':'#ffd278'))
+ }
+ r(-14,6,29,2,'#fff4dc');r(-13,8,26,2,(other?'#33b8ec':'#e44e38'));r(-11,10,21,2,(other?'#126897':'#b62d31'));r(-10,12,18,1,'#0d2544')
+ g.restore()
+}
+function mark(g,x,y,active,near){
+ const [r]=palette(g);let w=near?8:11,h=near?7:10
+ r(x-w-1,y-h+3,w*2+3,h*2-5,'#463544');r(x-w+2,y-h-1,w*2-3,h*2+2,'#4c3340')
+ r(x-1,y-h-5,2,5,'#45364c')
+ r(x-w+2,y-h,w*2-3,h*2,active?'#ffcf52':'#f7ede1')
+ r(x-w,y-h+3,w*2+1,h*2-6,active?'#ffcf52':'#f7ede1')
+ r(x-w+2,y-h,w*2-3,2,'#fff3cf')
+ r(x-w-2,y+h,w*2+5,2,'#26394e')
+ r(x-w,y+h,w*2+1,1,active?'#ff8732':'#d5926e')
+ r(x-w-3,y+h+3,w*2+7,1,'#81c3c6')
+}
+function scene(c,s,path,opts){
+ const sky=document.getElementById('sky').getContext('2d'),ocean=document.getElementById('water').getContext('2d')
+ const P=themes[c.season],t=opts.tick
+ sky.drawImage(coast,0,0)
+ const [r,l]=palette(sky)
+ if(c.season===3){
+  for(let i=0;i<31;i++){
+   const y=(i*17+t*.4)%70,x=(i*107+Math.sin(i+t/15)*3)%288
+   sky.globalAlpha=.5+.3*Math.sin(t/4+i)
+   r(x,y,1,1,'#fbfdfd')
+  }
+  sky.globalAlpha=1
+ }
+ if(won(c,s)){
+  // Finish signal: hoist a line of pennants over the quay.
+  for(let x=0;x<288;x++){
+   const y=6+Math.round(Math.sin(x/288*Math.PI)*12)
+   r(x,y,1,1,'#4f3846')
+   if(x%12===2)for(let a=0;a<7;a++){
+    let k=Math.floor(a/2)
+    r(x+k,y+1+a,7-k*2,1,['#ffc150','#ff6659','#66f7d4','#fff5d6'][Math.floor(x/12)%4])
+   }
+  }
+ }
+ for(let i=0;i<3;i++){
+  const x=Math.floor((t*.46+i*10+145)%343)-18,y=18+Math.round(Math.sin(.04*t+i)*2)+i%2*4,dy=Math.floor(Math.sin(.37*t+i)*1.2)
+  l(x-3,y-1+dy,x,y+1,'#1e304d');l(x,y+1,x+3,y-1+dy,'#1e304d')
+ }
+ sky.globalAlpha=.09+.12*(1+Math.cos(t/13))
+ const beam=Math.round(74*Math.cos(t/26))
+ for(let i=1;i<Math.abs(beam);i++)r(249+i*Math.sign(beam),28-Math.floor(i/11),1,2+2*Math.floor(i/11),'#ffe89e')
+ sky.globalAlpha=1
+ paintChart(ocean,c,s,path,opts)
+}
+function paintChart(ocean,c,s,path,opts){
+ const P=themes[c.season],t=opts.tick
+ ocean.drawImage(bay,0,0)
+ const [q,drawLine]=palette(ocean)
+ for(let i=0;i<96;i++){
+  const x=(i*157+Math.floor(t*.32))%288,y=(i*61)%280
+  ocean.globalAlpha=.14+.13*Math.cos(i+t/9);q(x,y,4+i%7,1,P[9])
+ }
+ ocean.globalAlpha=1
+ for(let i of c.line){
+  const x=48*col(i)
+  for(let a=0;a<12;a++)for(let b=0;b<2;b++)q(x+4*a,5+4*b,4,4,(a+b)%2?'#18293b':'#fff4d4')
+  const fx=x+(i===c.line[0]?2:44)
+  q(fx,4,2,13,'#f8e3aa');q(fx-1,14,4,4,'#ec5943')
+ }
+ for(let i of c.gusts){
+  const x=24+48*col(i),y=40*row(i)+(opts.near.has(i)?11:19)
+  for(let dx of [-5,3])for(let dy of [-1,0,1]){
+   drawLine(x+dx-2+dy,y+6,x+dx+4+dy,y,'#9ff7f3')
+   drawLine(x+dx-2+dy,y-6,x+dx+4+dy,y,'#9ff7f3')
+  }
+ }
+ function trail(nodes,color,offset){
+  let x=col(c.start)*48+24,y=260
+  for(const i of nodes){
+   const u=col(i)*48+24,v=row(i)*40+20
+   for(let j=1;j<8;j++)q(x+(u-x)*j/8+offset,y+(v-y)*j/8,2,2,color)
+   q(u-2+offset,v-2,5,5,color)
+   x=u;y=v
+  }
+ }
+ if(opts.ghost)trail(opts.ghost,opts.review?'#46bff1':'#db9c6c',3)
+ trail(path,'#97dbcf',-1)
+ for(const [j,i] of c.marks.entries()){
+  const x=24+48*col(i),y=40*row(i)+20,near=opts.near.has(i)
+  if(j>=s.mark)mark(ocean,x,near?y-10:y,j===s.mark,near)
+  else if(i!==s.at){drawLine(x-5,y,x-1,y+4,'#a5ebce');drawLine(x-1,y+4,x+6,y-4,'#a5ebce')}
+ }
+ if(opts.review)return
+ let x=24+48*col(s.at),y=40*row(s.at)+20
+ if(opts.prev!==null&&opts.progress<1){
+  const r=(1-opts.progress)**2
+  x+=(col(opts.prev)-col(s.at))*48*r;y+=(row(opts.prev)-row(s.at))*40*r
+ }
+ sailboat(ocean,x,y+Math.round(Math.sin(t/7)),s.hand)
+}
+
+const $=id=>document.getElementById(id)
+const storageKey='winter.thorsteinn.regatta.2',classicKey='winter.thorsteinn.1'
+const board=$('board'),sheet=$('sheet'),wind=$('wind'),motion=matchMedia('(prefers-reduced-motion: reduce)')
+const validDay=x=>typeof x==='string'&&/^20\d\d-\d\d-\d\d$/.test(x)
+const validId=x=>Number.isInteger(x)&&x>=1&&x<=18||validDay(x)
+const empty=()=>({path:[],best:null,aided:false,clean:false})
+const fresh=()=>({version:2,selected:1,races:{}})
+let db=fresh(),snapshot=null,blocked=false,legacy=null
+let c,s,record,end,hint=null,ghost=false,lastAction='',awarded='',prev=null,movedAt=-1,frameHandle=0
+let near=new Set()
+const names=['','Bronze','Silver','Gold'],rank=(q,time)=>time===q.gold?3:time<=q.gold+3?2:1
+function warn(reason){
+ blocked=true;$('saveNotice').hidden=false;$('saveNotice').textContent=reason+' This tab is now playing without saving.'
+}
+const deferred=new Set()
+function checked(id,entry){
+ const q=course(id),a=follow(q,entry.path)
+ if(!a)throw Error()
+ const best=entry.best?follow(q,entry.best):null
+ if(entry.best&&(!best||!won(q,best))||won(q,a)&&!best)throw Error()
+ const previous=entry.previous?follow(q,entry.previous):null
+ return {previous:previous&&won(q,previous)?entry.previous:null,path:entry.path,best:entry.best||null,aided:!!entry.aided,clean:!!entry.clean}
+}
+function accessible(id){
+ if(deferred.delete(id)){
+  try{db.races[id]=checked(id,db.races[id])}
+  catch{warn('This daily crossing could not be read.');db.races[id]=empty()}
+ }
+ return db.races[id]
+}
+function read(){
+ try{
+  const raw=localStorage.getItem(storageKey),d=raw===null?fresh():JSON.parse(raw)
+  if(!d||d.version!==2||!validId(d.selected)||!d.races||typeof d.races!=='object'||Array.isArray(d.races))throw Error()
+  const clean=fresh(),later=[]
+  const pathOK=x=>Array.isArray(x)&&x.length<=11&&x.every(k=>Number.isInteger(k)&&k>=0&&k<42)
+  for(const [key,entry] of Object.entries(d.races)){
+   const id=validDay(key)?key:Number(key)
+   if(!validId(id)||String(id)!==key||!entry||!pathOK(entry.path)||entry.best!=null&&!pathOK(entry.best))throw Error()
+   // Keep old day records intact. Generate and check their exact route only
+   // if a clock change or a menu visit brings that day back into play.
+   if(validDay(id)&&id!==d.selected){later.push(id);clean.races[id]=entry}
+   else clean.races[id]=checked(id,entry)
+  }
+  deferred.clear();for(const id of later)deferred.add(id)
+  clean.selected=d.selected
+  db=clean;snapshot=raw
+ }catch{warn('The previous save could not be read.')}
+ try{const v=JSON.parse(localStorage.getItem(classicKey));if(v?.s&&Number.isInteger(v.s.level)&&Number.isFinite(v.best))legacy=v}catch{}
+}
+function persist(){
+ if(blocked)return
+ try{
+  if(localStorage.getItem(storageKey)!==snapshot){warn('A newer save exists. Reload to use it.');return}
+  const raw=JSON.stringify(db)
+  localStorage.setItem(storageKey,raw);snapshot=raw
+ }catch{warn('Storage unavailable.')}
+}
+function high(q,r){return r?.best?follow(q,r.best).time:null}
+function getRank(id){
+ const r=accessible(id)
+ if(!r?.best)return 0
+ const q=course(id);return rank(q,high(q,r))
+}
+function unlocked(id){return id===1||!!db.races[id]?.best||!!db.races[id-1]?.best}
+function runCourse(id,save=true){
+ if(!validId(id)||!validDay(id)&&!unlocked(id))id=1
+ db.selected=id
+ record=accessible(id)??(db.races[id]=empty())
+ c=course(id);s=follow(c,record.path)
+ prev=null;hint=null;lastAction='';awarded='';ghost=false
+ paintCoast(c);paintBay(c)
+ if(save)persist()
+ render()
+}
+function el(tag,txt,cls){
+ const e=document.createElement(tag);e.textContent=txt;if(cls)e.className=cls;return e
+}
+function step(m){
+ if(end)return
+ const old=s.at
+ prev=old;movedAt=performance.now()
+ record.path.push(m.to);s=m.next;hint=null
+ if(won(c,s)){
+  const best=high(c,record)
+  awarded=best===null?'First crossing':s.time<best?'Personal best':s.time===best?'Best matched':'Best '+best+'s'
+  if(best===null||s.time<best){
+   record.previous=record.best
+   record.best=record.path.slice()
+  }else if(record.path.join()!==record.best.join())record.previous=record.path.slice()
+  if(!record.aided&&s.time===c.gold)record.clean=true
+ }
+ let last=m.dir===-1?'left':'right'
+ if(m.up)last='Sailed up '+last;else last='Reached '+last
+ lastAction=m.gust?m.cost+'s with the gust.':m.tack?m.cost+'s including a tack.':last+' · +'+m.cost+'s.'
+ if(c.marks.includes(s.at))lastAction='Buoy '+s.mark+' rounded · +'+m.cost+'s.'
+ persist();render()
+}
+function undo(){
+ if(!record.path.length||end==='win')return
+ prev=s.at;movedAt=performance.now();record.path.pop()
+ s=follow(c,record.path);hint=null;lastAction='Undone.'
+ persist();render()
+}
+function restart(){
+ prev=null;hint=null;awarded='';lastAction=''
+ record.path=[];record.aided=false
+ s=initial(c);persist();render()
+}
+function cellName(i){return 'ABCDEF'[col(i)]+(row(i)+1)}
+function nextTarget(){return c.marks[s.mark]===undefined?'finish on the checks':'round buoy '+(s.mark+1)}
+function feedback(){
+ if(hint!==null)return 'Assisted run · follow gold. Best possible time '+(s.time+c.solve(s).time)+'s.'
+ if(c.id===1&&s.turn===1)return s.hand?'Switching diagonal adds 1s. Sail to buoy 1.':'Sideways clears the tack penalty. Aim for buoy 1.'
+ if(!s.turn){
+  if(c.daily)return 'Today’s course. Visit 1 then 2. Finish on the checks.'
+  if(c.id===1)return 'Tap a time to sail. Visit buoy 1, then cross the checked line.'
+  if(c.id===2)return 'Lift arrows show the faster diagonal. Bright green is next.'
+  if(c.id===3)return 'A side reach costs 4s. It can set up a better wind shift.'
+  if(c.id===4)return 'Enter a double chevron diagonally to save 2 seconds.'
+  if(c.id===6||c.id===12)return 'Round the '+c.marks.length+' buoys in order. Sail sideways if needed.'
+  return 'Round each buoy in order. Reach the checks in '+c.wind.length+' legs or fewer.'
+ }
+ return lastAction+' '+(c.marks[s.mark]===undefined?'Cross the checks.':'Aim for buoy '+(s.mark+1)+'.')
+}
+function reason(){
+ if(c.marks[s.mark]!==undefined&&row(s.at)<row(c.marks[s.mark]))return 'You sailed past buoy '+(s.mark+1)+'. Undo and visit it before going higher.'
+ if(s.turn>=c.wind.length)return 'No legs left. Take fewer sideways reaches to finish.'
+ if(row(s.at)>c.wind.length-s.turn)return 'Not enough legs left to climb to the line. Save a reach.'
+ return 'Too few free lanes and legs to '+nextTarget()+'. Try another approach.'
+}
+function forecast(){
+ wind.replaceChildren()
+ if(c.id===1){
+  wind.append(el('li','Even wind · 4s per leg · +1s to tack','calm'))
+  return
+ }
+ for(let [j,w] of c.wind.entries()){
+  const item=el('li','',j===s.turn?'now':j<s.turn?'past':'')
+  if(j===s.turn)item.setAttribute('aria-current','step')
+  item.setAttribute('aria-label','Leg '+(j+1)+', '+(w===0?'even wind':w<0?'up left':'up right'))
+  item.innerHTML='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="'+(w===0?'M5 8h10M5 12h10':w<0?'M15 15 5 5h9M5 5v9':'M5 15 15 5H6M15 5v9')+'" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+  wind.append(item)
+ }
+}
+function showChart(){
+ const available=end?[]:moves(c,s)
+ near=new Set(available.map(m=>m.to))
+ const fragment=document.createDocumentFragment()
+ for(let i=0;i<42;i++){
+  const cell=el('div','','cell')
+  const m=available.find(m=>m.to===i),mark=c.marks.indexOf(i),active=mark>=s.mark
+  if(active){
+   const num=el('span',mark+1,'number'+(m?' near':''))
+   num.setAttribute('aria-hidden','true');cell.append(num)
+  }
+  if(m){
+   const detail=active?'buoy '+(mark+1):c.line.includes(i)?'finish':m.gust?'gust':''
+   const b=el('button','','sector'+(active||c.line.includes(i)||c.gusts.includes(i)?' feature':'')+(hint===i?' hinted':''))
+   b.dataset.sector=i
+   b.setAttribute('aria-label',[hint===i?'Hint':'',m.up?'Up':'Side',m.dir<0?'left':'right',cellName(i),detail,m.cost+(m.cost===1?' second':' seconds')].filter(Boolean).join(' '))
+   b.append(el('span',m.cost+'s'));b.onclick=e=>{step(m);if(!e.detail)focusHelm()};cell.append(b)
+  }
+  fragment.append(cell)
+ }
+ board.replaceChildren(fragment)
+}
+function focusHelm(){(end?$('headline'):board.querySelector('button.hinted')||board.querySelector('button'))?.focus({preventScroll:true})}
+function render(){
+ end=won(c,s)?'win':!c.solve(s)?'loss':''
+ $('series').textContent=chapters[c.season]
+ $('raceLabel').textContent=(c.daily?c.id.slice(5):String(c.id).padStart(2,'0'))+' · '+c.title
+ $('time').textContent=s.time+'s';$('gold').textContent=c.gold+'s';$('left').textContent=c.wind.length-s.turn
+ $('target').textContent=end==='win'?'Done':c.marks[s.mark]===undefined?'Finish':'Buoy '+(s.mark+1)
+ $('playing').hidden=!!end;$('result').hidden=!end
+ $('result').classList.toggle('lost',end==='loss')
+ if(!end){
+  $('undo').disabled=!record.path.length;$('reset').disabled=!record.path.length&&!record.aided
+  $('hint').textContent=hint===null?'Hint':'Hide hint'
+  $('status').textContent=feedback()
+  forecast()
+ }else{
+  const victory=end==='win',done=!c.daily&&c.id===18
+  $('headline').textContent=victory?names[rank(c,s.time)]+' · '+s.time+'s':'Route closed'
+  $('report').textContent=victory?((awarded||'Course best '+high(c,record)+'s')+'. '+(done?'All 18 races complete!':s.time>c.gold?(s.time-c.gold)+'s off gold.':record.aided?'Gold with a hint.':'Fastest possible route.')):reason()
+  $('again').textContent=victory?'Race again':'Restart'
+  $('next').textContent=victory?(done||c.daily?'Courses':'Next race'):'Undo leg'
+ }
+ showChart();animate()
+}
+function animate(){
+ cancelAnimationFrame(frameHandle)
+ const moving=!motion.matches
+ let lastTime=0
+ const draw=now=>{
+  const progress=prev===null||!moving?1:Math.min(1,Math.max(0,(now-movedAt)/205))
+  if(!lastTime||now-lastTime>=75||progress<1){
+   scene(c,s,record.path,{tick:moving?now/78:0,near,prev,progress,ghost:ghost&&record.best})
+   lastTime=now
+  }
+  if(moving&&!document.hidden&&!sheet.open)frameHandle=requestAnimationFrame(draw)
+ }
+ draw(performance.now())
+}
+function modal(title){
+ $('sheetTitle').textContent=title;$('pane').replaceChildren()
+ if(!sheet.open)sheet.showModal()
+ cancelAnimationFrame(frameHandle);sheet.scrollTop=0
+ return $('pane')
+}
+$('close').onclick=()=>sheet.close()
+sheet.onclose=()=>animate()
+function dialogButton(label,fn,cls='wide'){
+ let b=el('button',label,cls);b.onclick=fn;return b
+}
+function selectRace(id){
+ sheet.close()
+ if(id!==c.id)runCourse(id)
+ window.scrollTo(0,0)
+}
+function courses(){
+ const pane=modal('Race book')
+ const medals=seeds.map((_,i)=>getRank(i+1)),count=medals.filter(Boolean).length
+ const gold=medals.filter(n=>n===3).length
+ pane.append(el('p',count+' / 18 finished · '+gold+' gold · '+seeds.filter((_,i)=>db.races[i+1]?.clean).length+' clean gold','note'))
+ if(count){
+  let sum=0,optimal=0
+  medals.forEach((value,j)=>{
+   if(value){const q=course(j+1);sum+=high(q,db.races[j+1]);optimal+=q.gold}
+  })
+  const clock=Math.floor(sum/60)+'m '+String(sum%60).padStart(2,'0')+'s'
+  pane.append(el('p','Combined best '+clock+' · '+(sum>optimal?(sum-optimal)+'s to gain':'Perfect time')+' across completed courses.','small'))
+ }
+ const day=localDay(),dayRank=getRank(day)
+ pane.append(dialogButton('Daily crossing · '+(dayRank?names[dayRank]:day.slice(5)),()=>selectRace(day),'wide primary'))
+ if(c.daily&&c.id!==day)pane.append(dialogButton('Resume '+c.id,()=>selectRace(c.id)))
+ pane.append(el('p','Each course keeps its own place. Finish a race to unlock the next one.','small'))
+ for(let j=0;j<4;j++){
+  pane.append(el('h3',chapters[j]))
+  const grid=el('div','','chart')
+  for(let i=[1,5,10,15][j];i<=[4,9,14,18][j];i++){
+   const q=course(i),r=db.races[i],best=high(q,r),medal=medals[i-1]
+   const b=dialogButton(String(i).padStart(2,'0')+' · '+titles[i-1],()=>selectRace(i),'course')
+   if(i===c.id)b.setAttribute('aria-current','true')
+   b.disabled=!unlocked(i)
+   b.append(el('small',best?names[medal]+' '+best+'s':b.disabled?'Locked':r?.path?.length?'Resume':'Gold '+q.gold+'s','medal'+medal))
+   grid.append(b)
+  }
+  pane.append(grid)
+ }
+ if(legacy)pane.append(el('p','Classic · Round '+legacy.s.level+' · Best '+legacy.best+'. Your original save is untouched.','small'))
+ pane.append(el('p','Records stay in this browser.','small'))
+}
+function help(){
+ const pane=modal('How to sail')
+ pane.innerHTML='<p>Touch a time to move your boat one square. Visit the numbered buoys in order, then sail onto either checked square at the top.</p><h3>Reading the water</h3><ul><li>Each move uses a leg. Rocks block the way. You can go up diagonally or reach sideways, never straight up or back down.</li><li>The bright lift arrow shows the faster diagonal on this leg. The next arrows show the forecast. The = sign means equal wind on both sides.</li><li>Sail with the lift in 3s or against it in 6s. Even wind or a sideways reach costs 4s.</li><li>Changing diagonal direction adds 1s for a tack. A side reach clears that penalty.</li><li>Double chevrons are gusts. Enter diagonally to save 2s.</li></ul><p class="note">Times on the water include every adjustment.</p><h3>Racing the clock</h3><p>Any crossing earns bronze. Finish within 3 seconds of the perfect route for silver. Equal the fastest time for gold.</p><p>Undo to try another line. Hints outline the fastest next leg. They still earn medals, with separate credit for unassisted gold.</p>'
+ if(record.best)pane.append(dialogButton(ghost?'Hide best route':'Draw best route · '+high(c,record)+'s',()=>{ghost=!ghost;sheet.close();animate()}))
+ const d=el('details','')
+ d.append(el('summary','Chart and keyboard controls'))
+ d.append(el('p','Columns A–F run left to right. Row 1 is the top. The boat is on '+cellName(s.at)+'. Buoys in order: '+c.marks.map(cellName).join(', ')+'. Finish: '+c.line.map(cellName).join(' or ')+'. Reefs: '+c.rocks.map(cellName).join(', ')+'. Gusts: '+(c.gusts.map(cellName).join(', ')||'none')+'.'))
+ d.append(el('p','Use the left and right arrows to sail diagonally. Hold Shift to reach sideways. Press U for Undo or H for a hint.'))
+ pane.append(d)
+ pane.append(el('p','A fictional harbour puzzle with simplified sailing rules.','small'))
+}
+$('courses').onclick=courses;$('help').onclick=help
+$('undo').onclick=undo
+$('hint').onclick=()=>{
+ if(end)return
+ hint=hint===null?c.solve(s).path[0]:null
+ if(hint!==null){record.aided=true;persist()}
+ render()
+}
+$('reset').onclick=()=>{
+ const pane=modal('Restart this race?')
+ pane.append(el('p','This route will be cleared. Your record and other courses stay saved.'),dialogButton('Keep sailing',()=>sheet.close(),'wide primary'),dialogButton('Restart course',()=>{sheet.close();restart()}))
+}
+$('again').onclick=restart
+$('next').onclick=()=>{
+ if(end==='loss')undo()
+ else if(c.daily||c.id===18)courses()
+ else runCourse(c.id+1)
+}
+document.addEventListener('keydown',e=>{
+ if(sheet.open||e.ctrlKey||e.metaKey||e.altKey||e.repeat)return
+ if(e.key.toLowerCase()==='u'){undo();return}
+ if(end)return
+ if(e.key.toLowerCase()==='h'){$('hint').click();return}
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+  e.preventDefault()
+  const m=moves(c,s).find(q=>q.dir===(e.key==='ArrowLeft'?-1:1)&&q.up===!e.shiftKey)
+  if(m){step(m);focusHelm()}
+ }
+})
+document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(frameHandle);else animate()})
+motion.addEventListener('change',animate)
+window.addEventListener('storage',e=>{if(e.key===storageKey&&e.newValue!==snapshot)warn('Another tab changed the race. Reload to continue there.')})
+window.addEventListener('pageshow',e=>{if(e.persisted&&!blocked){read();runCourse(db.selected,false)}})
+read();runCourse(db.selected,false)
+
+/* A suffix's target time comes from the route solver. Positive splits are
+   actual opportunity cost, even if the selected leg was itself inexpensive. */
+function reviewRoute(){
+ let cursor=initial(c)
+ const legs=record.path.map((i,j)=>{
+  const before=cursor,m=moves(c,before).find(v=>v.to===i),after=m.next
+  const a=c.solve(before),b=c.solve(after)
+  const diff=b?m.cost+b.time-a.time:Infinity
+  cursor=after
+  return {before,after,m,diff}
+ })
+ let selected=legs.findIndex(l=>!Number.isFinite(l.diff))
+ if(selected<0)selected=legs.findIndex(l=>l.diff>0)
+ if(selected<0)selected=legs.length-1
+ const pane=modal('Race review')
+ pane.append(el('p',end==='loss'?'The last leg cut off the route. Choose a leg below to try another line.':s.time===c.gold?'A perfect line. Every leg kept the fastest finish within reach.':'Gold was '+(s.time-c.gold)+'s faster. Amber legs show where you gave up time.'))
+ const replay=dialogButton('Watch replay',watchRoute,'watch');pane.append(replay)
+ const ribbon=el('div','','splits'),summary=el('p','','note'),info=el('p',''),retry=dialogButton('Retry leg',()=>{
+   record.path=record.path.slice(0,selected)
+   s=legs[selected].before
+   hint=null;prev=null;awarded='';lastAction='Back at leg '+(selected+1)+'.'
+   sheet.close();persist();render()
+ })
+ function pick(index){
+  selected=index
+  const {m,diff,before,after}=legs[selected]
+  for(let [i,b] of [...ribbon.children].entries())b.setAttribute('aria-pressed',String(i===selected))
+  const dir=(m.up?'Up ':'Side ')+(m.dir<0?'left':'right')
+  const gust=m.gust?' − 2s gust':'',tack=m.tack?' + 1s tack':''
+  const detail=diff===Infinity?'No finish remained after this leg.':diff===0?'This kept your fastest available finish.':'The best possible finish went from '+(before.time+c.solve(before).time)+'s to '+(after.time+c.solve(after).time)+'s.'
+  summary.textContent='Leg '+(index+1)+' · '+dir+' · '+cellName(before.at)+' → '+cellName(after.at)
+  info.textContent=(tack||gust?m.base+'s'+tack+gust+' = ':'')+m.cost+'s. '+detail
+  retry.textContent='Retry from leg '+(selected+1)
+ }
+ for(const [j,l] of legs.entries()){
+  const b=dialogButton(String(j+1),()=>pick(j),l.diff?'slow':'')
+  b.append(el('small',l.diff===Infinity?'Out':l.diff?'+'+l.diff+'s':'Even'))
+  b.setAttribute('aria-label','Leg '+(j+1)+(l.diff===Infinity?', no route':l.diff?', lost '+l.diff+' seconds':', on target'))
+  ribbon.append(b)
+ }
+ const close=dialogButton('Back to result',()=>sheet.close())
+ pane.append(ribbon,summary,info,retry,el('p','Retry keeps your personal best. The current route will resume just before the selected move.','small'),close)
+ pick(selected);ribbon.children[selected].focus({preventScroll:true})
+}
+$('review').onclick=reviewRoute
+
+/* Time-axis replay. Reconstruct each leg from the stored path, making it
+   independent of frame rate and of the time the player spent thinking. */
+function watchRoute(){
+ const pane=modal('Wake replay')
+ const compare=record.best&&record.best.join()!==record.path.join()?record.best:record.previous
+ const stage=el('canvas','','film');stage.width=288;stage.height=280
+ stage.setAttribute('aria-label','Animated replay of the selected course')
+ const g=stage.getContext('2d')
+ const track=path=>{
+  let a=[initial(c)]
+  for(let to of path)a.push(moves(c,a.at(-1)).find(m=>m.to===to).next)
+  return a
+ }
+ const yours=track(record.path),ghostTrack=compare?track(compare):null
+ const until=Math.max(s.time,ghostTrack?.at(-1).time||0)
+ const frames=el('div','','seekBar'),clock=el('output',''),range=el('input','')
+ range.type='range';range.value=0;range.step=.1;range.min=0;range.max=until
+ range.setAttribute('aria-label','Replay time in seconds')
+ const play=dialogButton('Play ×3',toggle,'primary')
+ const back=dialogButton('To splits',()=>{stop();reviewRoute()},'')
+ const rowControls=el('div','','row')
+ const legend=el('div','','key')
+ legend.append(el('span','● Last '+s.time+'s'))
+ if(ghostTrack)legend.append(el('span','◆ '+(compare===record.best?'Best ':'Prior ')+ghostTrack.at(-1).time+'s'))
+ frames.append(range,clock);rowControls.append(play,back)
+ pane.append(legend,stage,frames,rowControls)
+ let t=0,id=null,stamp=null
+ function position(a){
+  let j=0
+  while(j+1<a.length&&a[j+1].time<=t)j++
+  const m=a[j],n=a[j+1]||m
+  const r=n===m?0:(t-m.time)/(n.time-m.time)
+  return {state:m,trail:a.slice(1,j+1).map(p=>p.at),
+    x:24+48*(col(m.at)+(col(n.at)-col(m.at))*r),
+    y:20+40*(row(m.at)+(row(n.at)-row(m.at))*r),
+    hand:n.hand||m.hand}
+ }
+ function draw(){
+  const a=position(yours),b=ghostTrack?position(ghostTrack):null
+  paintChart(g,c,a.state,a.trail,{tick:t*5,near:new Set(),ghost:b?.trail,review:true})
+  g.font='bold 16px monospace';g.textAlign='center';g.fillStyle='#142e3b'
+  c.marks.forEach((v,i)=>{if(i>=a.state.mark)g.fillText(String(i+1),24+48*col(v),26+40*row(v))})
+  if(b){
+   const overlap=Math.abs(a.x-b.x)<25&&Math.abs(a.y-b.y)<27
+   const dir=(a.x+b.x)/2>144?-1:1
+   sailboat(g,b.x+(overlap?dir*13:0),b.y,b.hand,true)
+   sailboat(g,a.x-(overlap?dir*6:0),a.y,a.hand)
+  }else sailboat(g,a.x,a.y,a.hand)
+  clock.textContent=t.toFixed(1)+'s'
+  range.value=t
+ }
+ function frame(now){
+  if(!sheet.open||!stage.isConnected||document.hidden){stop();return}
+  if(stamp===null)stamp=now
+  if(now-stamp>=40){
+   t=Math.min(until,t+(now-stamp)*.003);stamp=now;draw()
+  }
+  if(t>=until)stop();else id=requestAnimationFrame(frame)
+ }
+ function stop(){
+  if(id!==null)cancelAnimationFrame(id)
+  id=null;stamp=null;play.textContent=t>=until?'Replay ×3':'Play ×3'
+ }
+ function toggle(){
+  if(id!==null){stop();return}
+  if(t>=until){t=0;draw()}
+  play.textContent='Pause';id=requestAnimationFrame(frame)
+ }
+ range.oninput=()=>{t=Number(range.value);stop();draw()}
+ draw();play.focus({preventScroll:true})
+}
+
+})()
+</script></body></html>

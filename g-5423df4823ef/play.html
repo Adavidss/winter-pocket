@@ -1,0 +1,544 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name=viewport content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name=theme-color content="#102934"><link rel="apple-touch-icon" sizes="180x180" href="./touch.png"><link rel="icon" type="image/png" href="./icon-192.png"><link rel="manifest" href="./app.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Firefly Hollow"><meta name="mobile-web-app-capable" content="yes"><meta name="robots" content="noindex,nofollow"><meta property="og:title" content="For Sydney · Merry Christmas"><meta property="og:description" content="A little Christmas present from Atli. Tap to unwrap."><meta property="og:image" content="https://www.kidsdc.org/winter-pocket/g-5423df4823ef/card.png"><meta name="referrer" content="no-referrer"><title>Firefly Hollow</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{background:#091727;color:#fff5d4;font:16px/1.4 -apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+body{margin:0;--g:#1b4549;--s:#357376;--a:#cceba2;min-height:100svh;background:radial-gradient(ellipse at 50% 20%,var(--g),transparent 90%),#071524}
+body[data-area="1"]{--g:#332646;--s:#775d89;--a:#ffcfdf}
+body[data-area="2"]{--g:#392435;--s:#925756;--a:#ffd1aa}
+body[data-area="3"]{--g:#193458;--s:#436999;--a:#aee9ee}
+main{width:min(100%,475px);margin:auto;padding:max(env(safe-area-inset-top),12px) 15px max(16px,env(safe-area-inset-bottom))}
+h1,h2,h3,p{margin:0;text-wrap:balance}h1,h2{font:700 30px/1.06 Georgia,serif;letter-spacing:-1px}
+button{cursor:pointer;font:inherit;font-size:14px;line-height:1.2;font-weight:650;min-height:45px;min-width:44px;border-radius:10px;background:var(--g);border:1px solid var(--s);color:#fff3d7;padding:9px 12px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:disabled:not(.lamp){cursor:default;opacity:.52}
+button:active:not(:disabled){transform:translateY(1px)}
+button:focus-visible{outline:3px solid #fc9399;outline-offset:2px;z-index:2}
+header,.line,.bar{display:flex;align-items:center;justify-content:space-between;gap:6px}
+header{margin-bottom:12px}h1{flex:1}#help,#close{font-size:18px}
+#grove{width:100%;display:block;image-rendering:pixelated;border-radius:15px 15px 0 0}
+#ribbon{background:#0d1724c9;border-bottom:1px solid var(--s);padding:9px 11px;border-radius:0 0 12px 12px}
+#ribbon h2{font-size:23px;letter-spacing:-.4px}
+small,.line,#rules{font:700 12px/1.35 ui-monospace,monospace;color:var(--a)}
+#place{text-transform:uppercase;letter-spacing:.09em;display:block;margin-bottom:3px}
+#rules{margin-top:5px;white-space:pre-wrap;overflow-wrap:anywhere;color:#fff4da}
+.line{padding:13px 4px 11px}#left{color:#ffd685}
+#board{--side:clamp(47px,min(calc((100vw - 40px)/var(--cols)),calc(42svh/var(--rows))),94px);display:grid;justify-content:center;grid-template-columns:repeat(var(--cols),var(--side));grid-template-rows:repeat(var(--rows),var(--side));position:relative;isolation:isolate;align-items:stretch}
+#board:before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,#0d1b32,transparent 72%)}
+.lamp{position:relative;display:grid;place-items:center;min-width:0;min-height:0;margin:3px;padding:0;background:linear-gradient(150deg,#142632,#071724);border-radius:15%;border:1px solid #365469;box-shadow:0 2px #051320;container-type:inline-size}
+.lamp.awake{background:radial-gradient(ellipse,#efc26065,transparent 80%);border-color:#957d4d}
+.lamp:disabled{opacity:1;cursor:default}
+.glass{width:58%;height:62%;position:relative;display:grid;place-items:center;background:#23455c;border:2px solid #6591a0;border-radius:17%;box-shadow:inset 3px 0 #90bbce38,inset -3px 0 #0d203956;pointer-events:none}
+.glass:before,.glass:after{content:'';position:absolute;background:#789294;width:112%;height:12%;left:-6%;top:-12%;box-shadow:0 2px #061727;pointer-events:none}
+.glass:after{top:auto;bottom:-12%;height:10%;width:85%;left:7.5%}
+.glass span{font:bold clamp(18px,32cqw,34px)/1 ui-monospace,monospace;color:#b7d7de;pointer-events:none}
+.awake .glass{background:#ffdf77;border-color:#fffbbb;box-shadow:inset -4px 0 #ffa841,inset 4px 0 #ffbb43,0 0 17px #ffc72e55}
+.awake .glass:before,.awake .glass:after{background:#de8955}
+.awake .glass span{color:#572e19}
+.lamp[data-unit="X"] .glass,.lamp[data-unit="O"] .glass{border-radius:50%}
+.lamp[data-unit="X"] .glass:before,.lamp[data-unit="O"] .glass:before{width:50%;left:25%}
+.lamp[data-unit="X"] .glass:after,.lamp[data-unit="O"] .glass:after{width:50%;left:25%}
+.lamp.affected{outline:2px solid var(--a);outline-offset:-1px}
+.lamp.target,.lamp.guide{outline:3px solid #fe9384;outline-offset:-1px}
+.lamp.guide:after{content:'';position:absolute;top:0;right:1px;width:10px;height:10px;border:2px solid white;background:#fb876c;border-radius:50%}
+#feedback{font-size:15px;min-height:65px;display:grid;place-items:center;text-align:center;padding:8px 2px;color:#fff0cb}
+.bar button{flex:1;padding:9px 5px}#aim{flex:1.5}button[aria-pressed=true]:not(.lamp),.gold{background:var(--a);color:#13272d;border-color:transparent}
+#result{margin-top:12px;border:1px solid var(--s);background:#0a1423b3;border-radius:12px;padding:12px;text-align:center}#grade{font-size:22px;color:#ffcb68;font-weight:750}#message{font-size:15px;margin:5px auto 10px}
+dialog{background:#102333;border:1px solid var(--s);color:#fff5d4;width:min(94vw,410px);max-height:85svh;border-radius:16px;padding:17px}
+dialog::backdrop{background:#030912de}dialog p{margin:12px 0;color:#d6e5e7}#choices{display:grid;gap:7px}h3{margin-top:10px;font-size:16px;color:var(--a)}.route{text-align:left}.route[aria-current]{border-color:#ffd395}#save{color:#feaf92;font-size:14px;margin-top:10px}
+@media(max-width:359px),(max-height:695px){main{padding:7px 10px max(env(safe-area-inset-bottom),9px)}header{margin:0 0 6px}h1{font-size:25px}header button{padding-inline:8px}#grove{height:clamp(60px,14svh,98px);object-fit:cover}#ribbon{padding:6px 10px}#ribbon h2{font-size:20px}#rules,#place{font-size:11px}#rules{margin-top:3px}.line{padding:7px 0}#feedback{min-height:54px;font-size:14px}button{font-size:13px}#board{--side:clamp(50px,min(calc((100vw - 22px)/var(--cols)),calc(40svh/var(--rows))),86px)}#result{padding:5px;margin-top:6px}#message{margin:2px auto 5px;font-size:13px}#grade{font-size:18px}}
+@media(min-width:800px) and (min-height:540px){body{display:grid;place-items:center}main{max-width:990px;width:96%;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}#board{--side:min(100px,calc(42vw/var(--cols)),calc(58svh/var(--rows)))}h1{font-size:36px}#grove{height:auto}#ribbon{padding:15px}#ribbon h2{font-size:28px}#rules{font-size:14px}}
+@media(prefers-reduced-motion:no-preference){.lamp.guide:after{animation:glow 1.5s ease-in-out infinite alternate}@keyframes glow{to{transform:translateY(-5px);box-shadow:0 0 12px #ffda83}}}
+
+#board{--side:clamp(50px,min(calc((100vw - 36px)/var(--cols)),calc(40svh/var(--rows))),94px)}
+@media(max-height:740px) and (max-width:799px){#grove{height:min(110px,14svh);object-fit:cover;object-position:50% 58%}#rules{font-size:11px}#feedback{font-size:14px;min-height:55px}#ribbon{padding-block:6px}}
+@media(max-height:630px) and (max-width:799px){#grove{height:62px}#ribbon{padding:4px 8px}#ribbon h2{font-size:19px}#rules{font-size:11px;letter-spacing:-.4px}#board{--side:clamp(50px,min(calc((100vw - 24px)/var(--cols)),calc(37svh/var(--rows))),74px)}.lamp{margin:2px}#feedback{padding:3px;min-height:47px;font-size:13px}#result{margin-top:4px;padding:3px;border:0}#grade{font-size:16px;line-height:1.1}#message{font-size:12px;line-height:1.25}body[data-five="true"] #grove{height:44px}body[data-five="true"] #rules{margin:1px 0 0}body[data-five="true"] .line{padding-block:4px}}
+@media(min-width:800px) and (min-height:540px){#board{--side:min(100px,calc(42vw/var(--cols)),calc(58svh/var(--rows)))}}
+@media(orientation:landscape) and (min-width:550px) and (max-height:539px){main{padding:6px 12px;max-width:940px;width:100%;display:grid;grid-template-columns:4fr 5fr;gap:12px;align-items:center}#grove{height:20svh}#board{--side:clamp(48px,min(calc(49vw/var(--cols)),calc(56svh/var(--rows))),75px)}.lamp{margin:2px}h1{font-size:21px}header{gap:2px}#feedback{padding:3px;min-height:40px;font-size:13px}.line{padding:3px}#result{margin:2px;padding:3px}.bar button{font-size:12px;padding:4px}#ribbon h2{font-size:17px}}
+</style><main><div><header><h1>Firefly Hollow</h1><button id=map>Trail</button><button id=help aria-label="Lantern guide">?</button></header>
+<canvas id=grove width=252 height=82 aria-label="Lanterns outside a forest village" role=img></canvas>
+<div id=ribbon><small id=place></small><h2 id=level></h2><p id=rules></p></div></div>
+<section><div class=line><span id=stats></span><span id=par></span><span id=left></span></div>
+<div id=board role=group aria-label="Lantern puzzle"></div>
+<p id=feedback role=status></p>
+<div class=bar id=controls><button id=undo>Undo</button><button id=hint>Hint</button><button id=aim>Preview off</button><button id=restart>Restart</button></div>
+<section id=result hidden><div aria-live=polite><div id=grade></div><p id=message></p></div><div class=bar><button id=retry>Retry</button><button class=gold id=next>Next →</button></div></section>
+<p id=save hidden></p>
+</section></main>
+<dialog id=sheet aria-labelledby=heading><header><h2 id=heading></h2><button id=close aria-label="Close">×</button></header><p id=note></p><div id=choices></div></dialog>
+<script>// Templates: rows of hanging lanterns. . is open water. Every move is reversible.
+// + is an ordinary lantern, X a moth, | a vertical reed, - a string and O a paired arch.
+const paths=[
+ ['Reed Bank','First glow','+++/+++/+++',1,18],
+ ['','Twin pools','+++/+++/+++',2,27],
+ ['','Smooth stones','+++/+++/+++',3,191],
+ ['','Moss crossing','+++/++++/+++.',3,44],
+ ['','Sunken path','++++/++++/++++',4,64],
+ ['','The boat house','++++/++++/++++/++++',5,727],
+ ['Moon Garden','Moth wings','+++/+X+/+++',2,103],
+ ['','Clover','++++/+XX+/++++',3,1112],
+ ['','Wisteria','X++X/++++/++++/X++X',4,608],
+ ['','Dragonfly','.X+X./+++++/.+X+./.+++.',5,671],
+ ['','Star moss','++X++/.+++./+X+X+/.+++.',6,307],
+ ['','The conservatory','+X+X+/+++++/+X+X+/+++++',7,986],
+ ['Paper Woods','Column of light','+++/+|+/+++',3,307],
+ ['','Thread a needle','++-+/+++|/++++',4,846],
+ ['','Wood smoke','|++|/+--+/++++/|++|',5,6666],
+ ['','The canopy','++|++/+---+/.+++./.X+X.',6,720],
+ ['','Woodpecker','+X+X+/-+++-/++|++/.|+|.',7,145],
+ ['','Paper bridge','|+++|/+---+/+X+X+/|+++|',8,121],
+ ['Glass Falls','The gateway','O++/+++/++O',3,712],
+ ['','Twin bells','O+X+/++++/+X+O',4,816],
+ ['','Orchard gate','.+O+./+X+X+/+---+/.+O+.',5,101],
+ ['','Fox prints','O++O/+||+/++++/X++X',6,303],
+ ['','Deep water','++O++/|++ +|/++X++/.+-+./..O..'.replace(' ',''),7,832],
+ ['','One last light','O+X+O/+---+/|+++|/+X+X+',9,979]]
+const direction={
+ '+':[[0,1],[0,-1],[1,0],[-1,0]],
+ X:[[1,1],[-1,1],[-1,-1],[1,-1]],
+ '-':[[0,1],[0,-1]],'|':[[1,0],[-1,0]],O:[[0,1],[0,-1],[1,0],[-1,0]]}
+function pattern(spec){
+ const rows=spec.split('/'),w=Math.max(...rows.map(r=>r.length)),h=rows.length,tiles=[]
+ rows.forEach((row,y)=>[...row].forEach((type,x)=>{if(type!=='.')tiles.push({x,y,type})}))
+ const moves=tiles.map(({x,y,type},i)=>tiles.reduce((set,t,j)=>i===j||(type==='O'&&t.type==='O')||direction[type].some(([a,b])=>y+a===t.y&&x+b===t.x)?set|(1<<j):set,0))
+ const n=tiles.length
+ if(n>20)throw Error('More than 20 tiles')
+ // For a repeated toggle, only the parity matters. Enumerating the two small
+ // halves records a shortest route for each reachable remainder.
+ const mid=Math.floor(n/2)
+ function half(lo,hi){
+ let choices=new Map([[0,[]]])
+ for(let j=lo;j<hi;j++)for(let [d,route] of Array.from(choices)){
+ const k=d^moves[j]
+ if(!choices.has(k)||choices.get(k).length>route.length+1)choices.set(k,[...route,j])
+ }
+ return choices
+ }
+ const a=half(0,mid),b=half(mid,n)
+ function route(dark){
+ let best=null
+ for(const [d,left] of a){
+ if(best&&left.length>=best.length)continue
+ const right=b.get(dark^d)
+ if(right&&(!best||best.length>right.length+left.length))best=left.concat(right)
+ }
+ return best
+ }
+ return {w,h,tiles,moves,route,n}
+}
+function randomSource(seed){let x=seed>>>0;return max=>{x=(Math.imul(x,1664525)+1013904223)>>>0;return Math.floor(x/4294967296*max)}}
+function make(i,day=0){
+ const [,name,shape,depth,id]=paths[i],p=pattern(shape),rnd=randomSource(day?Math.imul(day,194627):id)
+ let state=null,best=-1
+ // Select a solvable arrangement of exact difficulty. Introduce new rules by
+ // ensuring the preview move actually uses the special tile.
+ const special=[6,12,18].includes(i)?'X|O'[i/6-1]:''
+ let goal=depth
+ if(!day&&i===0)return {...p,name,par:1,initial:p.moves[4],start:4}
+ for(let trial=0;trial<140;trial++){
+ let choices=p.tiles.map((_,j)=>j),dark=0
+ for(let k=0;k<depth;k++){
+ const j=choices.splice(rnd(choices.length),1)[0]
+ dark^=p.moves[j]
+ }
+ const result=p.route(dark)
+ if(!result||!result.length)continue
+ if(result.length>best&&(!special||result.some(j=>p.tiles[j].type===special))){
+ best=result.length
+ state={...p,name,par:best,initial:dark,start:(special?result.find(j=>p.tiles[j].type===special):result[0])}
+ if(best===goal)break
+ }
+ }
+ if(!state)throw Error('No start '+i)
+ return state
+}
+
+const dusk=[
+ ['0d1e34','23516a','55a594','8fc396','113a48','0c2935','071a2c','27575a','75b69a','f5e788'],
+ ['201d42','6b4d87','b1729a','fbb295','372c59','281f45','12192e','554179','c082aa','fff1ae'],
+ ['2c1e39','744063','ce6467','fab766','63364a','3a2037','1e182b','95525a','f4ab5d','ffe387'],
+ ['111c44','2a427c','7579bf','b6c5ea','172e58','11253e','0a1933','356c8a','6cbed0','eaffcf']]
+const forest=document.getElementById('grove'),fw=forest.width,fh=forest.height,staticLayer=document.createElement('canvas')
+staticLayer.width=fw;staticLayer.height=fh
+let g=staticLayer.getContext('2d'),palette=dusk[0],sparks=[],settings='',tick=0
+function ink(x,y,w,h,col){
+ g.fillStyle='#'+(typeof col==='number'?palette[col]:col)
+ g.fillRect(Math.round(x),Math.round(y),w,h)
+}
+function streak(x,y,u,v,c,w=1){
+ const span=Math.max(Math.abs(u-x),Math.abs(v-y),1)
+ for(let i=0;i<=span;i++)ink(x+(u-x)*i/span,y+(v-y)*i/span,w,w,c)
+}
+function oval(x,y,w,h,t){
+ for(let j=-h;j<=h;j++){
+ let d=Math.round(w*Math.sqrt(1-j*j/(h*h)))
+ ink(x-d,y+j,2*d+1,1,t)
+ }
+}
+function scenery(region,part){
+ const R=randomSource(891+region*275)
+ palette=dusk[region];g=staticLayer.getContext('2d')
+ for(let i=0;i<5;i++){
+ ink(0,i*13,fw,14,Math.min(3,i))
+ for(let j=0;j<90;j++)ink(R(fw),13*i+9+R(5),R(11),1,Math.min(3,i+1))
+ }
+ for(let i=0;i<55;i++){
+ const x=R(fw),y=R(30);ink(x,y,1,1,R(3)===1?'fcf7b4':3)
+ if(i%12===0){ink(x-1,y,3,1,3);ink(x,y-1,1,3,9)}
+ }
+ oval(165,23,14,14,3);oval(165,23,12,12,9);oval(165,23,10,10,'fff5c3')
+ if(region===1)oval(159,18,11,11,1)
+ for(let i=0;i<22;i++)ink(126+R(71),24+R(11),3+R(15),1,R(2)+2)
+ // Far shoreline, two depth planes of spruce and a reflected path.
+ for(let i=0;i<fw;i++){
+ let h=34+Math.round(6*Math.sin(i/20)-3*Math.cos(i/8))+R(3)
+ ink(i,h,1,27,7)
+ }
+ function pine(x,y,h,c){
+ ink(x,y-h,1,h,c)
+ for(let i=1;i<h-2;i++){
+ let r=Math.floor(i*.19)+(i%6===0?1:0)
+ ink(x-r,y-h+i,2*r+1,1,c)
+ }}
+ for(let x=0;x<fw;x+=3)pine(x,55,(x>121&&x<178?8:12)+R(22),4)
+ for(let x=0;x<fw;x+=6)pine(x,61,8+R(18),5)
+ ink(0,56,fw,32,4)
+ for(let j=0;j<31;j++){
+ let a=3+j/2
+ ink(165+R(9)-a,56+j,2*a,1,j%3?7:2)
+ if(j%2===0)ink(161+R(10)-a/2,56+j,a,1,j<10?9:8)
+ for(let k=0;k<10;k++)ink(R(fw),56+j,2+R(10),1,R(2)?7:5)
+ }
+ // Wooden houses, dormers and glowing individual panes
+ function hut(x,y,w,h,lit){
+ ink(x-2,y-h-1,w+4,h+4,6)
+ for(let j=0;j<h;j++)ink(x,y-j,w,1,j%3===1?5:7)
+ ink(x+w-3,y-h,3,h,5)
+ for(let j=0;j<=w/2+2;j++){
+ ink(x-3+j,y-h-j,w+6-2*j,1,6)
+ if(j>2)ink(x+j,y-h-j,w+2-2*j,1,j%2?5:4)
+ ink(x-2+j,y-h-j-1,3,1,8)
+ }
+ ink(x+w-5,y-h-12,3,10,5)
+ ink(x+w-6,y-h-13,5,2,6)
+ for(let j=0;j<3;j++)ink(x+w-5+j*2,y-h-15-j*3,3,1,7)
+ for(let i=3;i<w-4;i+=8){
+ ink(x+i-1,y-h+2,7,9,6)
+ ink(x+i,y-h+3,5,6,lit?9:4);ink(x+i+2,y-h+3,1,6,6);ink(x+i,y-h+5,5,1,6)
+ ink(x+i-1,y-h+10,7,1,8)
+ }
+ if(lit)ink(x+1,y+4,w,1,8)
+ }
+ hut(54,54,19,13,part>=1);hut(78,55,26,17,true);hut(110,54,15,12,part>=3)
+ for(let x=47;x<139;x+=8){
+ ink(x,55,2,9,6);ink(x+1,55,1,6,7)
+ }
+ ink(42,55,98,2,6);ink(42,54,98,1,8)
+ // Arching tree boughs with hanging lights
+ for(const side of [1,-1]){
+ const xx=x=>side===1?x:fw-x
+ for(let y=0;y<79;y++){
+ const x=Math.round(19+6*Math.sin(y/12)),w=8+Math.floor(.0016*(y-12)**2)
+ ink(xx(x)-w,y,w*2,1,6)
+ if(R(4))ink(xx(x+w-3),y,2,1,5)
+ }
+ for(let j=0;j<6;j++){
+ const x=16+R(35),y=R(23)
+ streak(xx(18),40,xx(x),y,6,3)
+ streak(xx(x),y,xx(x+30),y-12,6,2)
+ }
+ for(let i=0;i<95;i++){
+ let x=R(118),y=R(25)-Math.floor(x*.21)
+ oval(xx(x),y,R(8)+3,R(5)+2,R(2)?6:5)
+ if(i%3===0)ink(xx(x),y+4,4,2,7)
+ }
+ for(let i=0;i<10;i++){
+ let x=xx(10+R(76)),h=7+R(24)
+ streak(x,0,x,h,5)
+ for(let j=5;j<h;j+=3)ink(x+R(4)-2,j,3,2,7)
+ }
+ // reeds & cattails
+ for(let i=0;i<62;i++){
+ const x=R(62),h=R(18)+14-Math.floor(x/4)
+ streak(xx(x),80,xx(x+R(9)-4),80-h,6)
+ if(i%5===1)ink(xx(x),80-h,2,5,8)
+ }
+ }
+ for(let i=0;i<6;i++){
+ const x=[43,60,78,175,191,213][i],y=[29,23,15,12,18,28][i]
+ ink(x,0,1,y,6);ink(x-3,y-1,7,2,6);ink(x-2,y+1,5,6,i<=part?9:7)
+ ink(x-2,y+7,5,1,6);ink(x,y+8,1,2,8)
+ }
+ for(let i=0;i<26;i++){
+ const x=R(fw),y=65+R(17)
+ oval(x,y,3+R(6),1,5);ink(x-3,y-1,4,1,7)
+ if(i%6===1){ink(x,y-3,3,2,9);ink(x+1,y-4,1,1,8)}
+ }
+ // Little guardian, horns, cape and lamp
+ const shape=['..a.......a..','..ab.....ba..','..abaaaaaba..','..abbbbbcba..','.abbbcccccba.','.abadccdacab.','.abaaaccaaba.','.abceeeeccba.','..abbbcbbba..','...aaaaaaa...','..afffffffa..','..afggeggfa..','.afgfgfgfgfa.','.afgfgfgfgfa.','affffffffaffa','aaaahhaahhaaa']
+ const colors={a:6,b:8,c:'d6d2a1',d:'fffece',e:'faab60',f:5,g:7,h:'e9b675'}
+ const bx=114
+ oval(bx+12,81,30,2,6);oval(bx+12,79,21,1,7)
+ shape.forEach((r,y)=>[...r].forEach((k,x)=>{if(colors[k]!==undefined)ink(bx+2*x,48+2*y,2,2,colors[k])}))
+ ink(142,68,9,2,6);ink(149,67,2,4,6);ink(147,71,6,1,6);ink(148,72,4,5,9);ink(147,77,6,1,6)
+ sparks=Array.from({length:15},()=>[R(fw),9+R(62),R(58),R(11)])
+}
+function compose(t){
+ g=forest.getContext('2d');g.drawImage(staticLayer,0,0)
+ for(const [x,y,s,v] of sparks){
+ const u=x+Math.sin(s+t*.76)*5,z=y+Math.cos(v+t*.47)*4
+ if(Math.sin(v+t*1.3)>.75){
+ g.globalAlpha=.16;oval(u,z,4,4,9);g.globalAlpha=1
+ ink(u-1,z,3,1,9);ink(u,z-1,1,3,9)
+ }else ink(u,z,1,1,8)
+ }
+ if(t%6>5.76){ink(118,58,6,4,6);ink(130,58,6,4,6)}
+ for(let i=0;i<9;i++)ink(169+Math.sin(t+i)*12,59+i*2,3+Math.sin(i)*2,1,3)
+}
+let frame=0
+function loop(t=0){
+ if(document.hidden||by('sheet').open||still.matches)return
+ if(t-tick>95){compose(t/1000);tick=t}
+ frame=requestAnimationFrame(loop)
+}
+function backdrop(region,part){
+ if(settings!==region+'-'+part){
+ scenery(region,part);settings=region+'-'+part
+ }
+ cancelAnimationFrame(frame);compose(0);loop()
+}
+
+'use strict'
+const by=id=>document.getElementById(id)
+const still=matchMedia('(prefers-reduced-motion: reduce)'),key='hollow.lantern.2'
+const stamp=()=>{const d=new Date();return d.getFullYear()*10000+100*(1+d.getMonth())+d.getDate()}
+const dailyIndex=d=>[5,7,8,10,13,14,15,19,20,21][(Math.floor(Date.UTC(Math.floor(d/10000),Math.floor(d/100)%100-1,d%100)/86400000)*7)%10]
+let save={version:2,current:'0',runs:{},record:{},aim:false}
+let old=null,storage=true,conflict=false,game,run,lights,index,currentId,area,buttons=[],preview=-1,tip=-1,day=0
+function checkedId(id){
+ if(/^(?:[0-9]|1[0-9]|2[0-3])$/.test(id))return true
+ if(!/^D20\d{6}$/.test(id))return false
+ let x=id.slice(1)
+ return new Date(Date.UTC(+x.slice(0,4),+x.slice(4,6)-1,+x.slice(6))).toISOString().slice(0,10).replaceAll('-','')===x
+}
+function isStored(v){
+ if(!v||v.version!==2||typeof v.current!=='string'||!checkedId(v.current)||![v.record,v.runs].every(m=>m&&typeof m==='object'&&!Array.isArray(m))||typeof v.aim!=='boolean')return false
+ if(!Object.entries(v.record).every(([id,r])=>checkedId(id)&&Number.isInteger(r.stars)&&r.stars>=1&&r.stars<=3&&Number.isInteger(r.length)&&r.length>0))return false
+ return Object.entries(v.runs).every(([id,r])=>checkedId(id)&&r&&typeof r.used==='boolean'&&Array.isArray(r.moves)&&r.moves.length<=16&&r.moves.every(x=>Number.isInteger(x)&&x>=0&&x<20))
+}
+try{
+ old=localStorage.getItem(key)
+ if(old!==null){
+ const v=JSON.parse(old);if(!isStored(v))throw Error('save')
+ save=v
+ }
+}catch{storage=false}
+function store(){
+ try{
+ if(storage&&!conflict&&localStorage.getItem(key)!==old)conflict=true
+ if(storage&&!conflict){
+ const text=JSON.stringify(save)
+ if(old!==text){localStorage.setItem(key,text);old=text}
+ }
+ }catch{storage=false}
+ by('save').hidden=storage&&!conflict
+ by('save').textContent=conflict?'Changed in another tab. Reload to use the newer path.':storage?'':'Session only · progress can’t be saved in this browser.'
+}
+const limit=()=>game.par+(day?3:[4,4,3,3][area])
+const out=()=>lights!==0&&run.moves.length>=limit()
+const done=()=>!lights
+const stars=()=>run.used?1:run.moves.length===game.par?3:2
+const kinds={'+':['Cross','itself and adjacent lanterns in a cross'],X:['Moth','itself and the four diagonals'],'|':['Reed','itself, above and below'],'-':['Thread','itself, left and right'],O:['Arch','a cross and the other arch']}
+const glyph={'+':'+',X:'×','|':'↕','-':'↔',O:'◎'}
+function load(id){
+ save.current=currentId=String(id)
+ day=currentId.startsWith('D')?Number(currentId.slice(1)):0
+ index=day?dailyIndex(day):Number(id)
+ area=Math.floor(index/6)
+ game=make(index,day)
+ run=save.runs[currentId]??={moves:[],used:false}
+ // Replay before rendering. A trailing tap after a solved board is invalid even
+ // if the move indices and the serialized shape are otherwise correct.
+ lights=game.initial
+ let plausible=run.moves.length<=limit()
+ for(const i of run.moves){
+  if(!lights||i>=game.n){plausible=false;break}
+  lights^=game.moves[i]
+ }
+ if(!plausible||(!lights&&!save.record[currentId])){
+  storage=false;run=save.runs[currentId]={moves:[],used:false};lights=game.initial
+ }
+ tip=-1;preview=-1
+ const root=by('board')
+ root.replaceChildren()
+ root.style.setProperty('--cols',game.w)
+ root.style.setProperty('--rows',game.h)
+ const fragment=document.createDocumentFragment()
+ buttons=game.tiles.map(({x,y,type},j)=>{
+ let b=document.createElement('button')
+ b.className='lamp';b.style.gridArea=(y+1)+'/'+(x+1)
+ b.innerHTML='<span class="glass" aria-hidden="true"><span>'+glyph[type]+'</span></span>'
+ b.dataset.unit=type
+ b.onclick=()=>select(j)
+ b.onpointerenter=e=>{if(e.pointerType==='mouse'&&!save.aim&&!done()&&!out()&&tip<0)highlight(j)}
+ b.onpointerleave=()=>{if(!save.aim&&tip<0)highlight(-1)}
+ b.onfocus=()=>{if(!save.aim&&b.matches(':focus-visible')&&!done()&&!out()&&tip<0)highlight(j)}
+ b.onblur=()=>{if(!save.aim&&tip<0)highlight(-1)}
+ b.onkeydown=e=>{
+ const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key]
+ if(d){
+ e.preventDefault()
+ for(let k=1;k<6;k++){
+ const t=game.tiles.findIndex(p=>p.x===x+k*d[0]&&p.y===y+k*d[1])
+ if(t>-1){buttons[t].focus();break}
+ }
+ }
+ }
+ fragment.append(b);return b
+ })
+ root.append(fragment)
+ document.body.dataset.area=area;document.body.dataset.five=game.h===5
+ by('place').textContent=day?'Nightly walk':paths[area*6][0]+' · '+(index+1)+'/24'
+ by('level').textContent=day?'Midnight bloom':game.name
+ by('rules').textContent=[...new Set(game.tiles.map(t=>t.type))].map(k=>glyph[k]+' '+kinds[k][0]).join('  ')
+ paint()
+}
+function describe(i){let t=game.tiles[i];return String.fromCharCode(65+t.y)+(t.x+1)}
+function highlight(i){
+ buttons.forEach((b,j)=>{
+ b.classList.toggle('affected',i>=0&&!!(game.moves[i]&(1<<j)))
+ b.classList.toggle('target',i===j)
+ })
+}
+function advise(){
+ if(done()||out())return
+ const route=game.route(lights)
+ let margin=limit()-run.moves.length
+ if(route.length>margin){
+ tip=-1;preview=-1;highlight(-1)
+ by('feedback').textContent='The light is out of reach. Undo a move and ask again.'
+ return
+ }
+ tip=route[0];preview=save.aim?tip:-1;run.used=true
+ paint('Try '+describe(tip)+' · '+kinds[game.tiles[tip].type][0]+' · '+route.length+' left on this path.')
+}
+function select(i){
+ if(done()||out())return
+ if(save.aim&&preview!==i){
+ preview=i;tip=-1
+ let n=game.tiles.filter((t,k)=>(game.moves[i]^lights)&(1<<k)).length
+ paint(describe(i)+' · '+(n===0?'All lit!':n+' dark after this move.')+' Tap again to play.')
+ return
+ }
+ run.moves.push(i);lights^=game.moves[i]
+ preview=tip=-1
+ if(!still.matches)buttons.forEach((b,j)=>{
+ if((game.moves[i]&(1<<j))&&b.animate)b.animate([{transform:'scale(.88)'},{transform:'translateY(-2px)'},{transform:'none'}],{duration:235,easing:'ease-out'})
+ })
+ if(done()){
+ const n=stars(),prev=save.record[currentId]
+ save.record[currentId]={stars:Math.max(n,prev?.stars||0),length:Math.min(run.moves.length,prev?.length||Infinity)}
+ }
+ paint()
+}
+function undo(){
+ if(done()||!run.moves.length)return
+ preview=tip=-1
+ lights^=game.moves[run.moves.pop()]
+ paint('Move undone · '+(limit()-run.moves.length)+' taps left.')
+}
+function intro(){
+ if(!day&&!run.moves.length){
+ if(index===0)return 'Light every lantern. Tap the centre to flip the dark cross.'
+ if(index===1)return 'Two crosses can overlap. A second flip turns a light back.'
+ if(index===6)return 'Moths × flip themselves and diagonal neighbours.'
+ if(index===12)return 'Reeds ↕ flip a lantern and its neighbours above and below.'
+ if(index===13)return 'Threads ↔ flip a lantern and its left and right neighbours.'
+ if(index===18)return 'An arch ◎ flips its cross and the distant arch.'
+ }
+ if(save.aim)return 'Preview on · Tap to see the effect, tap again to play.'
+ return 'Light every lantern. '+(game.tiles.every(x=>x.type==='+')?'Each tap flips a cross.':'The symbol shows which neighbours flip.')
+}
+function paint(message=''){
+ store()
+ const closed=done()||out()
+ const dark=game.tiles.filter((_,j)=>lights&(1<<j)).length
+ by('aim').setAttribute('aria-pressed',save.aim)
+ by('aim').textContent='Preview '+(save.aim?'on':'off')
+ by('hint').disabled=closed
+ by('undo').disabled=done()||!run.moves.length
+ by('restart').disabled=!run.moves.length&&!run.used
+ by('aim').disabled=closed
+ by('controls').hidden=closed
+ by('stats').textContent=(game.n-dark)+' / '+game.n+' lit'
+ by('left').textContent=(limit()-run.moves.length)+(limit()-run.moves.length===1?' tap left':' taps left')
+ by('par').textContent='Par '+game.par
+ by('feedback').textContent=closed?'':message||intro()
+ by('feedback').hidden=closed
+ buttons.forEach((b,i)=>{
+ const lit=!(lights&(1<<i))
+ b.classList.toggle('awake',lit)
+ b.disabled=closed
+ b.setAttribute('aria-label',describe(i)+' · '+kinds[game.tiles[i].type][0]+(lit?', lit':', dark'))
+ b.setAttribute('aria-pressed',lit)
+ })
+ highlight(preview>=0?preview:tip)
+ const initial=!day&&index===0&&!run.moves.length&&preview<0&&tip<0
+ buttons.forEach((b,i)=>b.classList.toggle('guide',(initial&&i===4)||tip===i))
+ by('result').hidden=!closed
+ if(closed){
+ by('grade').textContent=out()?'Dusk fell':('★'.repeat(stars())+'☆'.repeat(3-stars()))
+ by('message').textContent=out()?dark+' still dark. Undo your last tap or restart.':(!day&&index===23?'The whole hollow glows! ':day?'Tonight’s path is lit! ':'All lit! ')+run.moves.length+(run.moves.length===1?' tap · ':' taps · ')+(run.used?'Guided walk':stars()===3?'Perfect path':'Par '+game.par)
+ by('next').textContent=out()?'Undo':day?'Trail map':index===23?'See the trail':'Next →'
+ }
+ const earned=Array.from({length:6},(_,j)=>save.record[area*6+j]).filter(Boolean).length
+ backdrop(area,earned)
+}
+function reset(){save.runs[currentId]={moves:[],used:false};load(currentId)}
+function dialog(name,copy){
+ by('heading').textContent=name;by('note').textContent=copy;by('choices').replaceChildren()
+ by('sheet').showModal();by('sheet').scrollTop=0;cancelAnimationFrame(frame)
+}
+function choice(text,fn){
+ let b=document.createElement('button');b.textContent=text;b.onclick=()=>{by('sheet').close();fn()};by('choices').append(b);return b
+}
+function retry(){
+ if(out()||done())return reset()
+ dialog('Restart this path?','Play the same puzzle from the beginning. Your best stars stay on the trail.')
+ choice('Restart',reset);choice('Keep playing',()=>{})
+}
+function map(){
+ const ids=paths.map((_,i)=>String(i)),n=ids.reduce((s,k)=>s+(save.record[k]?.stars||0),0)
+ dialog('Trail map',n+' / 72 stars · Your moves are saved on every path. Finish a puzzle to open the next.')
+ let daily='D'+stamp()
+ choice('Nightly walk · '+(save.record[daily]?'★'.repeat(save.record[daily].stars):save.runs[daily]?.moves.length?'Resume':'A new puzzle each day'),()=>load(daily)).className='gold'
+ ids.forEach((id,i)=>{
+ if(!(i%6)){let h=document.createElement('h3');h.textContent=paths[i][0];by('choices').append(h)}
+ const locked=i>0&&!save.record[i-1],rank=save.record[id]?.stars
+ const b=choice(i+1+'. '+paths[i][1]+' '+(locked?'· locked':rank?'★'.repeat(rank):save.runs[id]?.moves.length?'· resume':''),()=>load(id))
+ b.className='route';b.disabled=locked
+ if(id===currentId)b.setAttribute('aria-current','step')
+ })
+}
+function help(){
+ dialog('Lantern guide','Light every lantern before your taps run out. Flip any lantern as often as you like. A second tap reverses the first.')
+ const guide=document.createElement('section')
+ for(const k of new Set(game.tiles.map(t=>t.type))){
+ const p=document.createElement('p');p.textContent=glyph[k]+' '+kinds[k][0]+' flips '+kinds[k][1]+'.';guide.append(p)
+ }
+ for(let t of ['Preview shows affected tiles. Tap twice to commit. Undo costs nothing.','★ Finish with a hint.  ★★ Finish alone.  ★★★ Finish alone at par, the fewest taps possible.','A hint offers one step toward a short solution. Restart to try for all three stars.']){
+ const p=document.createElement('p');p.textContent=t;guide.append(p)
+ }
+ by('choices').append(guide);choice('Back to the hollow',()=>{})
+}
+by('sheet').onclose=()=>{cancelAnimationFrame(frame);loop()}
+by('close').onclick=()=>by('sheet').close()
+by('aim').onclick=()=>{save.aim=!save.aim;tip=preview=-1;paint(save.aim?'Preview on · Tap a lantern twice to play.':'Single tap · Each touch plays a move.')}
+by('restart').onclick=by('retry').onclick=retry
+by('next').onclick=()=>out()?undo():day||index===23?map():load(index+1)
+by('map').onclick=map;by('help').onclick=help
+by('undo').onclick=undo;by('hint').onclick=advise
+function changed(){if(document.hidden)cancelAnimationFrame(frame);else{cancelAnimationFrame(frame);compose(0);loop()}}
+document.addEventListener('visibilitychange',changed);still.addEventListener?.('change',changed)
+addEventListener('storage',e=>{if(e.key===key&&e.newValue!==old){conflict=true;store()}})
+load(save.current)
+</script></html>
