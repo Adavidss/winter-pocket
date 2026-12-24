@@ -1,0 +1,196 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="same-origin"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><link rel="apple-touch-icon" href="../../touch.png"><title>The Ganache Bench</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#421f2c;color:#ffedce;font:16px/1.4 system-ui,sans-serif;padding:10px 14px max(env(safe-area-inset-bottom),20px)}main{width:min(100%,590px);margin:auto}header,.row{display:flex;align-items:center;gap:7px}header{justify-content:space-between;padding:6px 0 12px}h1{font:normal clamp(23px,6.3vw,36px)/1.12 Georgia;margin:0;letter-spacing:-.025em}small{font:bold 11px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.06em;color:#f1b77d;text-align:right;max-width:42%}canvas{display:block;width:100%;image-rendering:pixelated;border-radius:10px;background:#171319;touch-action:pan-y}#msg{margin:10px 0;min-height:2.8em}button,select,input{font:inherit;color:inherit;min-width:0;min-height:44px;accent-color:#f1b77d}button,select{cursor:pointer;border:1px solid #fff5;border-radius:10px;background:#ffffff09;padding:8px;font-size:15px;font-weight:600}button[aria-pressed=true],button.go{background:#f1b77d;border-color:transparent;color:#421f2c}button:active{transform:translateY(1px)}button:disabled{opacity:.55}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid white;outline-offset:2px}.row{margin:7px 0;align-items:stretch}.row>*{flex:1}summary{padding:13px 0;cursor:pointer;color:#f1b77d}details{margin-top:12px;border-top:1px solid #ffffff36}p{margin:6px 0}#save{font-size:14px}#ui label{display:flex;align-items:center;gap:9px}input{flex:1}output{font-variant-numeric:tabular-nums}#extra{font-size:15px}button{touch-action:manipulation} @media(max-height:570px) and (min-width:640px){main{width:min(100%,930px);display:grid;grid-template-columns:1fr 1fr;gap:0 18px}header{grid-column:1/-1}}
+#ui button{overflow-wrap:anywhere}
+#ui #g0,#ui #g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,72px),1fr))!important}
+#ui #g1{grid-template-columns:repeat(auto-fit,minmax(min(100%,85px),1fr))!important}
+#ui [id^="opt"]{padding-inline:4px}
+@media(max-width:350px){#ui #g0,#ui #g2{grid-template-columns:repeat(2,minmax(0,1fr))!important}#ui button{padding-inline:5px}}
+</style>
+<main><header><h1>The Ganache Bench</h1><small id="tag"></small></header><canvas id="view" role=img width=320 height=224></canvas><section><p id="msg" role=status></p><div id=ui></div><div id=extra></div><div role=alert id=save></div></section></main>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),v=$('view'),c=v.getContext('2d'),ui=$('ui'),reduced=matchMedia('(prefers-reduced-motion:reduce)'),key='winter:confection:1'
+const {round:R,cos:C,sin:S,PI,min,max,abs,floor:F,hypot:H}=Math
+let raw=null,s,blocked=false
+function load(initial,valid){try{raw=localStorage.getItem(key);if(raw===null)return initial;let z=JSON.parse(raw);if(valid(z))return z;throw Error()}catch{blocked=true;$('save').textContent='Save unavailable. Your previous copy is untouched. Playing in this tab.';return initial}}
+function save(){if(blocked)return;try{if(localStorage.getItem(key)!==raw)throw Error();let out=JSON.stringify(s);localStorage.setItem(key,out);raw=out}catch{blocked=true;$('save').textContent='Could not save changes. Keep this tab open.'}}
+function rect(x,y,w,h,col){c.fillStyle=col;c.fillRect(R(x),R(y),R(w),R(h))}
+function oval(x,y,w,h,col){c.fillStyle=col;c.beginPath();c.ellipse(x,y,w,h,0,0,PI*2);c.fill()}
+function poly(col,...pts){c.fillStyle=col;c.beginPath();for(let i=0;i<pts.length;i+=2)c.lineTo(R(pts[i]),R(pts[i+1]));c.closePath();c.fill()}
+function text(t,x,y,col='#fff4dd',size=12){c.font='bold '+size+'px monospace';c.textAlign='center';c.fillStyle=col;c.fillText(t,x,y)}
+function sky(y,h,...colors){let g=c.createLinearGradient(0,y,0,y+h);colors.forEach((a,i)=>g.addColorStop(i/(colors.length-1),a));rect(0,y,320,h,g)}
+function rand(i){let n=S(i*789.132)*38492;return n-F(n)}
+function say(txt){$('msg').textContent=txt}
+function btn(id,label,on=false){return '<button id="'+id+'" aria-pressed="'+on+'">'+label+'</button>'}
+function click(id,fn){$(id).onclick=fn}
+function tap(e){let b=v.getBoundingClientRect();return [(e.clientX-b.left)*320/b.width,(e.clientY-b.top)*v.height/b.height]}
+const shells=[['Dark','#6e3732','#291621'],['Milk','#b1653e','#51232a'],['Blond','#e9aa56','#924d2a'],['White','#fff0bf','#c28350']]
+const centres=[['Praline','#d09a56'],['Berry','#c7405b'],['Mint','#89cc94'],['Espresso','#382127'],['Orange','#f88332'],['Salted caramel','#df8b36']]
+const tops=[['Gold leaf','#ffcf50'],['Cocoa','#5d2527'],['Rose','#ff9ca7'],['Pistachio','#abd350']]
+const groups=[shells,centres,tops],valid=x=>Array.isArray(x)&&x.length===3&&x.every((n,i)=>Number.isInteger(n)&&groups[i][n])
+const goodLines=ls=>Array.isArray(ls)&&ls.length<=16&&ls.every(path=>Array.isArray(path)&&path.length>0&&path.length<=320&&path.every(v=>Array.isArray(v)&&v.length===2&&v.every(n=>Number.isFinite(n)&&abs(n)<=1)))
+s=load({draft:[0,0,0],box:[],slot:0},z=>goodLines(z.icing||[])&&Array.isArray(z.designs||[])&&(z.designs||[]).every(goodLines)&&valid(z.draft)&&Array.isArray(z.box)&&z.box.length<=6&&z.box.every(valid)&&Number.isInteger(z.slot)&&z.slot>=0&&z.slot<=min(5,z.box.length))
+let cut=!(s.icing?.length),packed=false
+function label(x){return x.map((j,i)=>groups[i][j][0]).join(' · ')}
+function bonbon(x,y,scale,[a,b,d],open,lines=[]){
+ let [,light,dark]=shells[a],fill=centres[b][1],accent=tops[d][1]
+ c.save();c.translate(x,y);c.scale(scale,scale)
+ oval(0,21,42,14,'#2c1121a6')
+ for(let i=0;i<30;i++){
+ let half=34-Math.pow(i/30,3)*10
+ oval(0,19-i,half,13,i<4?dark:light)
+ }
+ for(let j=0;j<12;j++){
+ let p=(j+.5)*PI/12
+ poly(j>7?'#fff3':'#2b10224d',C(p)*33,S(p)*12+19,C(p+.19)*33,S(p+.19)*12+19,C(p+.19)*26,S(p+.19)*10-8,C(p)*26,S(p)*10-8)
+ }
+ oval(0,-8,27,11,light)
+ oval(-6,-11,15,4,'#fff4')
+ if(open){
+ oval(0,3,31,19,dark);oval(0,3,26,15,fill)
+ for(let i=0;i<13;i++)rect(rand(i)*32-17,rand(i+9)*15-4,3+i%4,2,i%2?'#fff3':'#0002')
+ oval(0,1,14,6,'#fff1')
+ }else{
+ if(lines.length){c.save();c.translate(0,-6);c.scale(25,14);pipe(lines,a);c.restore()}else for(let i=0;i<4;i++)poly(fill,-19+i*7,-15,-16+i*7,-15,-6+i*7,0,-9+i*7,0)
+ }
+ for(let j=0;j<14;j++){
+ let u=rand(j+31*d)*26-14,w=rand(j+d*2)*6-17
+ poly(accent,u,w,u+3+j%4,w-2,u+4,w+3)
+ }
+ c.restore()
+}
+function paint(){
+ sky(0,224,'#642f31','#280f1d')
+ for(let j=0;j<90;j++)rect(rand(j)*320,rand(j+4)*224,rand(j+17)*54,1,'#df81551f')
+ if(!packed){
+ oval(87,121,75,49,'#24121d');oval(85,116,73,47,'#dba065');oval(85,115,69,44,'#ffedbe')
+ oval(85,114,60,37,'#dab580');oval(85,113,57,35,'#ffe9ba')
+ bonbon(85,104,1.5,s.draft,cut,strokes)
+ text(cut?'CUTAWAY':'FINISHED',85,192,'#f5c388',11)
+ }
+ c.save()
+ if(packed){c.translate(11,6);c.scale(1.575,1.575)}
+ let ox=packed?0:171,oy=packed?0:14
+ let columns=packed?3:2
+ rect(ox,oy,columns*57+18,6/columns*58+18,'#e1a559')
+ rect(ox+3,oy+3,columns*57+12,6/columns*58+12,'#621e2c')
+ for(let i=0;i<6;i++){
+ let x=ox+37+i%columns*57,y=oy+37+F(i/columns)*58
+ if(s.slot===i&&!packed)rect(x-27,y-27,54,54,'#fff1ac')
+ rect(x-25,y-25,50,50,'#311525')
+ for(let j=0;j<20;j++)oval(x+18*C(j*.314),y+18*S(j*.314),4,4,'#875237')
+ if(s.box[i])bonbon(x,y,.65,s.box[i],false,saved[i])
+ else text(i+1,x,y+4,'#c5855a')
+ }
+ c.restore()
+ v.setAttribute('aria-label',packed?s.box.map(label).join('; '):label(s.draft)+' · Slot '+(s.slot+1))
+}
+ui.innerHTML=groups.map((list,i)=>'<div id=g'+i+' style="display:grid;grid-template-columns:repeat('+(i===1?3:4)+',1fr);gap:5px;margin:6px 0">'+list.map(([n],j)=>btn('opt'+i+j,n)).join('')+'</div>').join('')+'<div class=row><button id=inspect>Turn over</button><button id=place class=go>Box it</button></div><div class=row><button id=show>View box</button><button id=export>Save picture</button></div>'
+$('extra').innerHTML='<div id=pieces></div><p id=help>Tap a boxed chocolate to edit it. Choosing a new filling keeps your shell and finish.</p>'
+function pipe(lines,cocoa){
+ c.save();c.beginPath();c.ellipse(0,0,1,1,0,0,PI*2);c.clip()
+ c.lineCap='round';c.lineJoin='round'
+ for(let path of lines){
+  for(let k=0;k<2;k++){
+   c.beginPath();c.strokeStyle=k?(cocoa===3?'#562131':'#fff4c0'):'#42101c9c';c.lineWidth=k?.079:.12
+   for(let [x,y] of path)c.lineTo(x,y+k*-.03)
+   c.lineTo(path.at(-1)[0]+.005,path.at(-1)[1]);c.stroke()
+  }
+ }
+ c.restore()
+}
+let piping=false,pointer=null
+let strokes=structuredClone(s.icing||[]),saved=structuredClone(s.designs||[])
+function editor(){
+ sky(0,224,'#371728','#682935')
+ c.save();c.translate(160,111)
+ for(let j=0;j<24;j++){let a=j*PI/12;oval(C(a)*101,S(a)*101,7,7,'#d49953')}
+ oval(0,0,103,103,'#e0ad6d');oval(0,0,99,99,'#421329')
+ oval(0,0,95,95,shells[s.draft[0]][2])
+ oval(0,-2,88,88,shells[s.draft[0]][1])
+ oval(-23,-49,41,17,'#ffffff23')
+ c.scale(85,85);pipe(strokes,s.draft[0]);c.restore()
+}
+const pipeBar=document.createElement('div');pipeBar.className='row';pipeBar.innerHTML='<button id=loop>Swirl</button><button id=heart>Heart</button><button id=undo>Undo</button><button id=finish class=go>Done</button>'
+ui.prepend(pipeBar)
+const create=document.createElement('button');create.id='ice';create.textContent='Pipe a design';create.style.cssText='display:block;width:100%;margin:6px 0'
+$('inspect').parentElement.before(create)
+function resume(){
+ if(!piping)return
+ pointer=null;s.icing=structuredClone(strokes);save();editor()
+ $('undo').disabled=!strokes.length
+ $('loop').disabled=$('heart').disabled=strokes.length>=16
+ say(strokes.length===16?'Full. Undo a stroke to draw another.':'Draw inside the chocolate or tap a pattern. '+strokes.length+' / 16 strokes.')
+}
+function switchMode(open){
+ if(piping)resume()
+ piping=open
+ v.style.touchAction=piping?'none':'pan-y'
+ for(let z of ui.children)z.style.display=open?'none':''
+ pipeBar.style.display=open?'flex':'none'
+ $('extra').hidden=open;create.hidden=open||packed
+ if(open){v.setAttribute('aria-label','Draw icing on the top of the chocolate. Two patterns are available below.');resume()}
+ else{cut=false;render()}
+}
+click('ice',()=>switchMode(true))
+click('finish',()=>switchMode(false))
+click('loop',()=>{strokes.push(Array.from({length:84},(_,i)=>[C(i*.26)*i/96,S(i*.26)*i/96]));resume()})
+click('heart',()=>{strokes.push(Array.from({length:85},(_,i)=>{let a=i*PI/42;return [.78*S(a)**3,.67*(-13*C(a)+5*C(2*a)+2*C(3*a)+C(4*a))/16]}));resume()})
+click('undo',()=>{strokes.pop();resume()})
+const coord=e=>{let [x,y]=tap(e);return [R((x-160)/85*1000)/1000,R((y-111)/85*1000)/1000]}
+v.onpointerdown=e=>{
+ if(!piping||!e.isPrimary||pointer!==null||strokes.length>=16)return
+ let xy=coord(e);if(H(...xy)>1)return
+ v.setPointerCapture(e.pointerId);pointer=e.pointerId;strokes.push([xy]);s.icing=strokes;save();editor()
+}
+v.onpointermove=e=>{
+ if(!piping||pointer!==e.pointerId)return
+ const xy=coord(e),path=strokes.at(-1)
+ const [x,y]=path.at(-1)
+ if(path.length>=320||H(...xy)>1||H(x-xy[0],y-xy[1])<.023)return
+ path.push(xy);editor()
+}
+v.onlostpointercapture=v.onpointercancel=v.onpointerup=e=>{if(pointer===e.pointerId)resume()}
+window.addEventListener('pagehide',resume)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)resume()})
+pipeBar.style.display='none'
+
+function render(t){
+ create.style.display=packed?'none':'block'
+ create.hidden=packed
+ create.textContent=strokes.length?'Edit piping · '+strokes.length:'Pipe a design' 
+ $('tag').textContent=s.box.length+' / 6 packed'
+ for(let i=0;i<3;i++){
+ $('g'+i).style.display=packed?'none':'grid'
+ groups[i].forEach((_,j)=>$('opt'+i+j).setAttribute('aria-pressed',s.draft[i]===j))
+ }
+ $('place').parentElement.style.display=packed?'none':'flex'
+ $('inspect').textContent=cut?'See finish':'Cut open'
+ $('place').textContent=s.slot<s.box.length?'Replace #'+(s.slot+1):'Box it'
+ $('show').textContent=packed?'Back to bench':'View box'
+ $('show').disabled=!s.box.length;$('export').disabled=!s.box.length
+ $('pieces').replaceChildren()
+ s.box.forEach((x,i)=>{let b=document.createElement('button');b.textContent=(i+1)+' · '+label(x);b.style.cssText='width:100%;text-align:left;margin-top:5px';b.onclick=()=>edit(i);$('pieces').append(b)})
+ say(t||(packed?'Choose a chocolate to change its recipe.':label(s.draft)))
+ save();paint()
+}
+function edit(i){strokes=structuredClone(saved[i]||[]);s.icing=strokes;packed=false;s.slot=i;s.draft=s.box[i].slice();cut=true;render()}
+groups.forEach((g,i)=>g.forEach((_,j)=>click('opt'+i+j,()=>{s.draft[i]=j;cut=i===1;render()})))
+click('place',()=>{let n=s.slot;while(saved.length<s.box.length)saved.push([]);saved[n]=structuredClone(strokes);s.designs=saved;s.box[n]=s.draft.slice();s.slot=min(s.box.length,5);packed=s.box.length===6;render(packed?'Your box is full. Tap a piece to change it.':'Packed #'+(n+1)+'. Choose a recipe for #'+(s.slot+1)+'.')})
+click('inspect',()=>{cut=!cut;render()})
+click('show',()=>{packed=!packed;render()})
+v.onclick=e=>{if(piping)return;let [x,y]=tap(e);if(!packed&&x<163){cut=!cut;paint();$('inspect').textContent=cut?'See finish':'Cut open';return}
+ let a=F((packed?(x-11)/1.575-9:x-180)/57),b=F((packed?(y-6)/1.575-9:y-23)/58),n=packed?3:2
+ if(a>=0&&a<n&&b>=0&&s.box[a+b*n])edit(a+b*n)}
+click('export',()=>{
+ const prev=packed;packed=true;paint()
+ const out=document.createElement('canvas');out.width=960;out.height=1194;let g=out.getContext('2d');g.scale(3,3);g.imageSmoothingEnabled=false;g.fillStyle='#421f2c';g.fillRect(0,0,320,398);g.drawImage(v,0,0)
+ g.fillStyle='#ffe1a5';g.font='italic 21px Georgia';g.fillText('The Ganache Bench',16,251);g.font='13px Georgia'
+ s.box.forEach((a,i)=>g.fillText((i+1)+'   '+label(a),16,274+i*20))
+ packed=prev;paint()
+ const a=document.createElement('a');a.download='bonbons.png';a.href=out.toDataURL();a.click()
+})
+render()
+
+</script></html>

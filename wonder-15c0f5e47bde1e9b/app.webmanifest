@@ -1,0 +1,1 @@
+{"name": "Blue Hour, Site Seven", "short_name": "Blue Hour, Site Seven", "scope": "./", "start_url": "./", "display": "standalone", "theme_color": "#101820", "background_color": "#101820", "icons": [{"src": "touch.png", "type": "image/png", "sizes": "180x180"}]}

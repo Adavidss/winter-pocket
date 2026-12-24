@@ -1,0 +1,138 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="same-origin"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><link rel="apple-touch-icon" href="../../touch.png"><title>The Bird Blind</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#203631;color:#f4e9c9;font:16px/1.4 system-ui,sans-serif;padding:10px 14px max(env(safe-area-inset-bottom),20px)}main{width:min(100%,590px);margin:auto}header,.row{display:flex;align-items:center;gap:7px}header{justify-content:space-between;padding:6px 0 12px}h1{font:normal clamp(23px,6.3vw,36px)/1.12 Georgia;margin:0;letter-spacing:-.025em}small{font:bold 11px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.06em;color:#f7c585;text-align:right;max-width:42%}canvas{display:block;width:100%;image-rendering:pixelated;border-radius:10px;background:#171319;touch-action:pan-y}#msg{margin:10px 0;min-height:2.8em}button,select,input{font:inherit;color:inherit;min-width:0;min-height:44px;accent-color:#f7c585}button,select{cursor:pointer;border:1px solid #fff5;border-radius:10px;background:#ffffff09;padding:8px;font-size:15px;font-weight:600}button[aria-pressed=true],button.go{background:#f7c585;border-color:transparent;color:#203631}button:active{transform:translateY(1px)}button:disabled{opacity:.55}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid white;outline-offset:2px}.row{margin:7px 0;align-items:stretch}.row>*{flex:1}summary{padding:13px 0;cursor:pointer;color:#f7c585}details{margin-top:12px;border-top:1px solid #ffffff36}p{margin:6px 0}#save{font-size:14px}#ui label{display:flex;align-items:center;gap:9px}input{flex:1}output{font-variant-numeric:tabular-nums}#extra{font-size:15px}button{touch-action:manipulation} @media(max-height:570px) and (min-width:640px){main{width:min(100%,930px);display:grid;grid-template-columns:1fr 1fr;gap:0 18px}header{grid-column:1/-1}}
+#ui button{overflow-wrap:anywhere}
+#ui #g0,#ui #g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,72px),1fr))!important}
+#ui #g1{grid-template-columns:repeat(auto-fit,minmax(min(100%,85px),1fr))!important}
+#ui [id^="opt"]{padding-inline:4px}
+@media(max-width:350px){#ui #g0,#ui #g2{grid-template-columns:repeat(2,minmax(0,1fr))!important}#ui button{padding-inline:5px}}
+</style>
+<main><header><h1>The Bird Blind</h1><small id="tag"></small></header><canvas id="view" role=img width=320 height=224></canvas><section><p id="msg" role=status></p><div id=ui></div><div id=extra></div><div role=alert id=save></div></section></main>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),v=$('view'),c=v.getContext('2d'),ui=$('ui'),reduced=matchMedia('(prefers-reduced-motion:reduce)'),key='winter:hide:1'
+const {round:R,cos:C,sin:S,PI,min,max,abs,floor:F,hypot:H}=Math
+let raw=null,s,blocked=false
+function load(initial,valid){try{raw=localStorage.getItem(key);if(raw===null)return initial;let z=JSON.parse(raw);if(valid(z))return z;throw Error()}catch{blocked=true;$('save').textContent='Save unavailable. Your previous copy is untouched. Playing in this tab.';return initial}}
+function save(){if(blocked)return;try{if(localStorage.getItem(key)!==raw)throw Error();let out=JSON.stringify(s);localStorage.setItem(key,out);raw=out}catch{blocked=true;$('save').textContent='Could not save changes. Keep this tab open.'}}
+function rect(x,y,w,h,col){c.fillStyle=col;c.fillRect(R(x),R(y),R(w),R(h))}
+function oval(x,y,w,h,col){c.fillStyle=col;c.beginPath();c.ellipse(x,y,w,h,0,0,PI*2);c.fill()}
+function poly(col,...pts){c.fillStyle=col;c.beginPath();for(let i=0;i<pts.length;i+=2)c.lineTo(R(pts[i]),R(pts[i+1]));c.closePath();c.fill()}
+function text(t,x,y,col='#fff4dd',size=12){c.font='bold '+size+'px monospace';c.textAlign='center';c.fillStyle=col;c.fillText(t,x,y)}
+function sky(y,h,...colors){let g=c.createLinearGradient(0,y,0,y+h);colors.forEach((a,i)=>g.addColorStop(i/(colors.length-1),a));rect(0,y,320,h,g)}
+function rand(i){let n=S(i*789.132)*38492;return n-F(n)}
+function say(txt){$('msg').textContent=txt}
+function btn(id,label,on=false){return '<button id="'+id+'" aria-pressed="'+on+'">'+label+'</button>'}
+function click(id,fn){$(id).onclick=fn}
+function tap(e){let b=v.getBoundingClientRect();return [(e.clientX-b.left)*320/b.width,(e.clientY-b.top)*v.height/b.height]}
+const birds=[
+ ['Chickadee','#7d8790','#d9b393','#171925','#fff5dc','A black cap and bib frame a bright cheek.'],
+ ['Cardinal','#b22824','#ed4a28','#d82c27','#361f23','A pointed crest above a dark mask.'],
+ ['Blue jay','#35569d','#c3d2dc','#4772ba','#e7e8e0','A blue crest and a dark necklace.'],
+ ['Goldfinch','#34313c','#f5bf27','#242029','#f4cb33','Yellow body, black cap and dark wings.'],
+ ['Nuthatch','#687892','#e5e6dc','#242632','#fff5de','Long bill and a white face without a bib.'],
+ ['Robin','#584948','#cd642e','#443d40','#493f3d','A rusty breast and pale eye ring.']
+]
+const spots=['Apple bough','Alder snag','Wild seed heads','Window feeder']
+s=load({visit:0,site:0,logs:[],seen:[],zoom:0},z=>Number.isInteger(z.visit)&&z.visit>=0&&spots[z.site]&&Array.isArray(z.logs)&&z.logs.every(x=>birds[x.id]&&spots[x.site])&&Array.isArray(z.seen)&&[0,1].includes(z.zoom))
+const species=()=>[0,4,3,1,5,2][(s.site+s.visit*2)%6]
+let moment=0,found=false
+function bird(x,y,i,k,other=false){
+ let [,wing,body,cap,face]=birds[i]
+ c.save();c.translate(R(x),R(y));c.scale(other?-k:k,k)
+ const nod=reduced.matches?0:moment%5>4?2:0
+ for(let a of [-4,1]){rect(a,-4,1,5,'#36212a');rect(a,0,3,1,'#36212a')}
+ poly(wing,-4,-9,-21,-3,-22,-1,-4,-4)
+ oval(0,-8,10,7,body);oval(2,-6,6,4,body)
+ poly(wing,-14,-5,-7,-13,0,-14,4,-10,-2,-6)
+ for(let j=0;j<3;j++)rect(-9+j*2,-8-j,5,1,i===2?'#add6ec':'#ffffff4f')
+ c.translate(0,nod)
+ oval(6,-14,6,6,cap)
+ if(i===1||i===2)poly(cap,1,-14,0,-24,9,-18)
+ oval(7,-12,5,3,face)
+ if(i===0||i===2)rect(5,-10,5,2,'#1c2130')
+ poly(i===4?'#39272a':'#ffab45',11,-15,i===4?21:16,-13,11,-11)
+ if(i===5)oval(8,-15,2,2,'#fff6de')
+ rect(7,-16,3,3,'#191825');rect(8,-16,1,1,'#fff')
+ c.restore()
+}
+function render(){
+ let x=[102,191,134,180][s.site],y=[143,113,164,142][s.site],id=species()
+ c.save()
+ if(s.zoom){c.translate(160,112);c.scale(1.94,1.94);c.translate(-x,-y+15)}
+ sky(0,135,'#6a87a2','#ffd59e','#dd8766')
+ oval(215,72,24,24,'#ffe9bd')
+ for(let j=0;j<3;j++)for(let i=0;i<320;i++){
+ let b=74+14*j+10*S((i+40*j)*.043)+rand(i)*10
+ rect(i,b,1,129-b,['#ae7266','#7c5753','#43444a'][j])
+ }
+ sky(120,104,'#f7b97b','#598184','#284456')
+ for(let i=0;i<245;i++){
+ let a=rand(i*3)*320,b=121+rand(i+8)*102
+ rect(a+S(i+moment)*2,b,2+rand(i)*16,1,abs(a-216)<22?'#ffe2a0':'#fce19a4d')
+ }
+ for(let j of [0,1]){
+ c.save();c.translate(j*320,0);c.scale(j?-1:1,1)
+ poly('#36272b',0,0,30,0,16,65,35,224,0,224)
+ poly('#543138',0,80,63,16,154,4,61,27,0,94)
+ for(let i=0;i<410;i++){
+ let a=rand(i+j*900)*169,b=rand(i+57)*61-a*.21
+ rect(a,b,rand(i+94)*10,2+rand(i+80)*4,['#403538','#845337','#b57339','#e89d48','#ffc867'][i%5])
+ }
+ c.restore()
+ }
+ for(let i=0;i<103;i++){
+ let a=rand(i+4)*320,h=rand(i)*41
+ poly(i%2?'#5e613c':'#9b803e',a,224,a+S(i+moment)*4,224-h,a+3,224)
+ }
+ if(s.site===3){
+ rect(x-51,y,102,6,'#73392d');rect(x-49,y,99,2,'#efb173');rect(x+33,0,2,y,'#603637')
+ for(let i=0;i<40;i++)rect(x+rand(i)*32-25,y-rand(i+8)*4,2,2,i%2?'#ffd681':'#302734')
+ }else{
+ poly('#452a30',0,y+41,x-43,y+2,x+67,y-3,x+48,y+2,x-39,y+10,0,y+64)
+ poly('#9e583b',0,y+44,x-43,y+2,x+58,y-3,x-43,y+5)
+ for(let i=0;i<19;i++)oval(x-43-rand(i)*50,y+rand(i+33)*32,3,2,i%2?'#d47835':'#a14124')
+ }
+ bird(x,y,id,1.5)
+ if(s.visit%2===1&&s.site===3)bird(x+34,y,id,1.1,true)
+ c.restore()
+ if(s.zoom){
+ c.save();c.beginPath();c.rect(0,0,320,224);c.moveTo(300,112);c.ellipse(160,112,140,108,0,0,PI*2);c.fillStyle='#091c22de';c.fill('evenodd');c.restore()
+ }
+ rect(7,6,114,17,'#162827df');text(spots[s.site],64,18,'#fff0cb',10)
+}
+ui.innerHTML='<div class=row><button id=prev>‹ Perch</button><button id=lens>Focus</button><button id=next>Perch ›</button></div><div id=ids style="display:grid;grid-template-columns:repeat(2,1fr);gap:6px">'+birds.map((a,i)=>'<button id=b'+i+'>'+a[0]+'</button>').join('')+'</div><div class=row><button id=hint>Field mark</button><button class=go id=day>Next visit</button></div>'
+$('extra').innerHTML='<details><summary id=count></summary><div id=book></div></details>'
+function update(){
+ let id=species();found=s.seen.includes(s.site)
+ $('tag').textContent='Visit '+(s.visit+1)+' · '+s.seen.length+'/4'
+ $('lens').textContent=s.zoom?'Wide view':'Focus'
+ $('lens').setAttribute('aria-pressed',!!s.zoom)
+ v.setAttribute('aria-label',spots[s.site]+'. '+birds[id][5])
+ $('ids').style.display=found?'none':'grid'
+ $('hint').hidden=found
+ $('day').disabled=!s.seen.length
+ $('day').textContent=s.seen.length===4?'All four logged · Next visit':'Next visit'
+ say(found?birds[id][0]+' logged here. '+birds[id][5]:'Look at the bird on the '+spots[s.site].toLowerCase()+'. Tap to focus, then name it.')
+ $('count').textContent='Field journal · '+new Set(s.logs.map(x=>x.id)).size+' / 6 species'
+ $('book').replaceChildren()
+ for(let row of s.logs.slice().reverse()){
+ let p=document.createElement('p');p.textContent=birds[row.id][0]+' · '+spots[row.site]+' · '+row.date;$('book').append(p)
+ }
+ render();save()
+}
+for(let i=0;i<6;i++)click('b'+i,()=>{
+ if(found)return
+ if(i!==species()){say('Look again. '+birds[species()][5]);s.zoom=1;render();$('lens').textContent='Wide view';$('lens').setAttribute('aria-pressed','true');save();return}
+ s.seen.push(s.site);s.logs.push({id:i,site:s.site,date:new Date().toLocaleDateString()});s.logs=s.logs.slice(-64);update()
+})
+function move(d){s.site=(s.site+d+4)%4;s.zoom=0;update()}
+click('prev',()=>move(-1));click('next',()=>move(1));click('hint',()=>say(birds[species()][5]))
+click('day',()=>{s.visit++;s.seen=[];s.site=s.zoom=0;update()})
+v.onclick=$('lens').onclick=()=>{s.zoom=1-s.zoom;update()}
+update()
+let prevTime=0
+function tick(t){if(!reduced.matches&&t-prevTime>120){moment=t/1000;render();prevTime=t}requestAnimationFrame(tick)}
+requestAnimationFrame(tick)
+
+</script></html>

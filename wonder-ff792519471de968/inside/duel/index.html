@@ -1,0 +1,147 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="same-origin"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><link rel="apple-touch-icon" href="../../touch.png"><title>The Seal Duel</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#211d39;color:#fff2ce;font:16px/1.4 system-ui,sans-serif;padding:10px 14px max(env(safe-area-inset-bottom),20px)}main{width:min(100%,590px);margin:auto}header,.row{display:flex;align-items:center;gap:7px}header{justify-content:space-between;padding:6px 0 12px}h1{font:normal clamp(23px,6.3vw,36px)/1.12 Georgia;margin:0;letter-spacing:-.025em}small{font:bold 11px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.06em;color:#ffc46d;text-align:right;max-width:42%}canvas{display:block;width:100%;image-rendering:pixelated;border-radius:10px;background:#171319;touch-action:pan-y}#msg{margin:10px 0;min-height:2.8em}button,select,input{font:inherit;color:inherit;min-width:0;min-height:44px;accent-color:#ffc46d}button,select{cursor:pointer;border:1px solid #fff5;border-radius:10px;background:#ffffff09;padding:8px;font-size:15px;font-weight:600}button[aria-pressed=true],button.go{background:#ffc46d;border-color:transparent;color:#211d39}button:active{transform:translateY(1px)}button:disabled{opacity:.55}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid white;outline-offset:2px}.row{margin:7px 0;align-items:stretch}.row>*{flex:1}summary{padding:13px 0;cursor:pointer;color:#ffc46d}details{margin-top:12px;border-top:1px solid #ffffff36}p{margin:6px 0}#save{font-size:14px}#ui label{display:flex;align-items:center;gap:9px}input{flex:1}output{font-variant-numeric:tabular-nums}#extra{font-size:15px}button{touch-action:manipulation} @media(max-height:570px) and (min-width:640px){main{width:min(100%,930px);display:grid;grid-template-columns:1fr 1fr;gap:0 18px}header{grid-column:1/-1}}
+#ui button{overflow-wrap:anywhere}
+#ui #g0,#ui #g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,72px),1fr))!important}
+#ui #g1{grid-template-columns:repeat(auto-fit,minmax(min(100%,85px),1fr))!important}
+#ui [id^="opt"]{padding-inline:4px}
+@media(max-width:350px){#ui #g0,#ui #g2{grid-template-columns:repeat(2,minmax(0,1fr))!important}#ui button{padding-inline:5px}}
+</style>
+<main><header><h1>The Seal Duel</h1><small id="tag"></small></header><canvas id="view" role=img width=320 height=224></canvas><section><p id="msg" role=status></p><div id=ui></div><div id=extra></div><div role=alert id=save></div></section></main>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),v=$('view'),c=v.getContext('2d'),ui=$('ui'),reduced=matchMedia('(prefers-reduced-motion:reduce)'),key='winter:duel:1'
+const {round:R,cos:C,sin:S,PI,min,max,abs,floor:F,hypot:H}=Math
+let raw=null,s,blocked=false
+function load(initial,valid){try{raw=localStorage.getItem(key);if(raw===null)return initial;let z=JSON.parse(raw);if(valid(z))return z;throw Error()}catch{blocked=true;$('save').textContent='Save unavailable. Your previous copy is untouched. Playing in this tab.';return initial}}
+function save(){if(blocked)return;try{if(localStorage.getItem(key)!==raw)throw Error();let out=JSON.stringify(s);localStorage.setItem(key,out);raw=out}catch{blocked=true;$('save').textContent='Could not save changes. Keep this tab open.'}}
+function rect(x,y,w,h,col){c.fillStyle=col;c.fillRect(R(x),R(y),R(w),R(h))}
+function oval(x,y,w,h,col){c.fillStyle=col;c.beginPath();c.ellipse(x,y,w,h,0,0,PI*2);c.fill()}
+function poly(col,...pts){c.fillStyle=col;c.beginPath();for(let i=0;i<pts.length;i+=2)c.lineTo(R(pts[i]),R(pts[i+1]));c.closePath();c.fill()}
+function text(t,x,y,col='#fff4dd',size=12){c.font='bold '+size+'px monospace';c.textAlign='center';c.fillStyle=col;c.fillText(t,x,y)}
+function sky(y,h,...colors){let g=c.createLinearGradient(0,y,0,y+h);colors.forEach((a,i)=>g.addColorStop(i/(colors.length-1),a));rect(0,y,320,h,g)}
+function rand(i){let n=S(i*789.132)*38492;return n-F(n)}
+function say(txt){$('msg').textContent=txt}
+function btn(id,label,on=false){return '<button id="'+id+'" aria-pressed="'+on+'">'+label+'</button>'}
+function click(id,fn){$(id).onclick=fn}
+function tap(e){let b=v.getBoundingClientRect();return [(e.clientX-b.left)*320/b.width,(e.clientY-b.top)*v.height/b.height]}
+const cast=['Moth','Wyrm','Lynx','Rook','Scarab'],base=[2,3,4,5,6],rivals=['Veil','Oracle','Crown','Warden','Sphinx'],colors=['#1b938c','#c84435','#9a60bd','#3e69bb','#ae8038']
+const guards=[
+ [4,6,5,8,9],
+ [5,6,4,7,9],
+ [3,6,7,6,9],
+ [5,4,7,8,6],
+ [5,6,5,8,7],
+ [4,4,7,8,9]
+]
+let targets
+function deal(){
+ let cards=[0,1,2,3,4]
+ for(let i=4;i>0;i--){let j=F(Math.random()*(i+1));[cards[i],cards[j]]=[cards[j],cards[i]]}
+ return cards
+}
+s=load({arena:0,foes:deal(),rounds:[],wins:0,streak:0},z=>(z.collected===undefined||(Array.isArray(z.collected)&&z.collected.every(i=>Number.isInteger(i)&&guards[i])))&&Number.isInteger(z.arena)&&!!guards[z.arena]&&Array.isArray(z.foes)&&z.foes.length===5&&new Set(z.foes).size===5&&z.foes.every(n=>rivals[n])&&Array.isArray(z.rounds)&&z.rounds.length<=5&&z.rounds.every(r=>cast[r.card])&&Number.isInteger(z.wins))
+targets=guards[s.arena||0]
+let selected=null,boost=false
+const wins=()=>s.rounds.filter(r=>r.won).length,loss=()=>s.rounds.length-wins(),end=()=>wins()===3||loss()===3,available=()=>!s.rounds.some(r=>r.boost),used=i=>s.rounds.some(x=>x.card===i)
+function power(i,j,b){return base[i]+(i===j?2:0)+(b?3:0)}
+function card(x,y,id,power,foe,scale){
+ c.save();c.translate(x,y);c.scale(scale,scale)
+ rect(-43,-56,90,119,'#100f21');rect(-44,-58,88,116,'#f4b854');rect(-42,-56,84,112,'#553139')
+ rect(-39,-54,78,108,'#ffd891');rect(-37,-52,74,104,'#221d34')
+ text((foe?rivals:cast)[id],0,-39,'#ffe8ac',12)
+ rect(-32,-32,64,62,colors[id]);oval(0,-3,27,27,'#191b3999')
+ for(let j=0;j<12;j++){
+ let t=j*PI/6;poly('#ffdf8177',0,0,29*C(t),29*S(t)-1,28*C(t+.10),28*S(t+.10)-1)
+ }
+ for(let dir of [-1,1]){
+ c.save();c.scale(dir,1)
+ if(id===0||id===3)for(let j=0;j<4;j++)poly(['#f7da87','#df8e4c','#db5938','#65daca'][j],3,-7,31-j*2,-26+j*10,26-j*3,-12+j*10,4,10)
+ if(id===4){oval(9,3,13,21,'#1d2445');oval(10,4,10,19,'#cba550');oval(9,5,8,16,'#1f9a82')}
+ if(id===1)for(let j=0;j<4;j++)poly('#dd822b',7,10-j*6,29-j*2,12-j*10,15,-5-j*6)
+ if(id===2)poly('#c491ef',0,15,22,8,24,-22,7,-11)
+ poly('#ffcd72',0,-9,19,-25,13,-5,18,1,5,15,0,24)
+ poly('#49274a',0,-3,15,-11,11,4,1,14)
+ poly('#7bfff2',3,0,12,-4,9,2,4,4)
+ poly('#fbf1bd',0,-21,5,-10,0,2)
+ c.restore()
+ }
+ text((foe?'DEF ':'ATK ')+power,0,46,'#ffdc92',13);c.restore()
+}
+function paint(){
+ let last=s.rounds.at(-1),j=end()?last.foe:s.foes[s.rounds.length]
+ sky(0,224,'#10152d','#38224a','#181933')
+ for(let i=0;i<32;i++){let t=i*PI/16;poly('#bda65820',160,112,160+238*C(t),112+207*S(t),160+238*C(t+.11),112+207*S(t+.11))}
+ for(let i=0;i<88;i++)rect(rand(i)*320,rand(i+22)*223,2,2,'#edc58377')
+ card(67,82,j,targets[j],true,1.18)
+ if(selected!==null||end()){
+ let k=end()?last.card:selected
+ card(253,82,k,end()?last.power:power(k,j,boost),false,1.18)
+ }else{text('Choose',252,78);text('a seal',252,94)}
+ text(end()?(wins()===3?'WON':'LOST'):'VS',160,89,'#f7b65a',17)
+ for(let i=0;i<5;i++){
+ let x=43+i*58,t=s.rounds[i],n=s.foes[i]
+ rect(x-26,166,52,46,t?t.won?'#116254':'#752d3c':i===s.rounds.length?'#805525':'#291d3c')
+ text(t?t.won?'WIN':'LOSS':rivals[n],x,184,'#ffd289',11)
+ text(t?cast[t.card]:targets[n],x,201,'#fff2da',11)
+ }
+}
+ui.innerHTML='<div style="display:flex;gap:4px">'+cast.map((name,i)=>'<button style="font-size:clamp(11px,3.4vw,15px);padding:8px 1px;flex:1" id=c'+i+'>'+name+'<br>'+base[i]+'</button>').join('')+'</div><div class=row><button id=charge>Charge +3</button><button class=go id=play>Commit</button></div>'
+$('extra').innerHTML='<details><summary>How seals work</summary>Beat or match DEF to claim a seal. Each creature can battle once. Match a crest for +2, or spend a single +3 charge. First to three wins. Read the whole enemy row before using a strong card. Some fights are worth losing. Each new table changes the defenders’ strengths.<p>'+cast.map((n,i)=>n+' matches '+rivals[i]).join(' · ')+'</p></details><p id=history></p>'
+const marks=cast.map((_,i)=>{
+ const icon=document.createElement('canvas')
+ icon.width=64;icon.height=62;icon.setAttribute('aria-hidden','true')
+ icon.style.cssText='display:block;width:calc(100% - 6px);max-width:82px;aspect-ratio:64/62;height:auto;margin:0 auto 6px;border-radius:5px;image-rendering:pixelated'
+ card(120,90,i,base[i],false,1)
+ icon.getContext('2d').drawImage(v,88,58,64,62,0,0,64,62)
+ return icon
+})
+const victories=document.createElement('div');victories.style.cssText='padding:12px 0 3px;display:flex;align-items:center;gap:5px'
+$('extra').append(victories)
+function update(){
+ let j=s.foes[s.rounds.length],prev=s.rounds.at(-1)
+ $('tag').textContent=wins()+' – '+loss()+' · '+s.wins+' victories'
+ for(let i=0;i<5;i++){
+ let a=$('c'+i);a.disabled=used(i)||end();a.setAttribute('aria-pressed',selected===i)
+ a.style.borderColor=i===j&&!end()&&!used(i)?'#ffdb96':''
+ a.innerHTML=cast[i]+'<br>'+(used(i)?'—':base[i]+(i===j&&!end()?' +2':''))
+ a.prepend(marks[i])
+ marks[i].style.filter=used(i)?'grayscale(1)':''
+ a.setAttribute('aria-label',cast[i]+(used(i)?', played':', attack '+(end()?base[i]:power(i,j,boost))+(i===j?', matching crest':'')))
+ }
+ victories.replaceChildren()
+ const progress=document.createElement('span')
+ progress.textContent='Table '+(s.arena+1)+' / 6';progress.style.cssText='margin-right:auto;font-weight:650;font-size:14px'
+ victories.append(progress)
+ for(let i=0;i<guards.length;i++){
+ const t=document.createElement('span'),won=(s.collected||[]).includes(i)
+ t.textContent=won?'✦':String(i+1)
+ t.setAttribute('aria-label','Table '+(i+1)+(won?' won':' not yet won'))
+ t.style.cssText='display:grid;place-items:center;width:23px;height:26px;border-radius:5px;font:600 13px monospace;border:1px solid '+(i===s.arena?'#ffca76':'#ffe5aa44')+';color:'+(won?'#251329':'#f8d292')+';background:'+(won?'#ffca76':'#17152b')
+ victories.append(t)
+ }
+ $('charge').disabled=!available()||end();$('charge').textContent=available()?'Charge +3':'Spent';$('charge').setAttribute('aria-pressed',boost)
+ $('play').disabled=!end()&&selected===null;$('play').textContent=end()?'Next table':'Commit'
+ $('history').textContent=prev?cast[prev.card]+' '+prev.power+' vs '+rivals[prev.foe]+' '+targets[prev.foe]+' · '+(prev.won?'Seal won':'Seal lost')+' · Streak '+s.streak:'Take three seals before the guardian. Each card plays once.'
+ if(end())say(wins()===3?(s.collected?.length===6?'All six tables sealed. The cabinet is yours.':'Three seals. Table '+(s.arena+1)+' is yours.'):'The guardian took three. Try saving the charge for a close battle.')
+ else{
+ let label=rivals[j]+' · DEF '+targets[j]+'. '
+ say(label+(selected===null?(used(j)?'No matching crest left.':cast[j]+' gets +2. '+(base[j]+2<targets[j]?'Needs help.':'Enough to win.')):'ATK '+power(selected,j,boost)+(power(selected,j,boost)>=targets[j]?' takes this seal.':' loses this seal.')))
+ }
+ v.setAttribute('aria-label',s.foes.map(i=>rivals[i]+' defense '+targets[i]).join('. '))
+ paint()
+}
+cast.forEach((_,i)=>click('c'+i,()=>{selected=i;update();if(!reduced.matches)marks[i].animate([{transform:'translateY(0)'},{transform:'translateY(-5px)'},{transform:'translateY(0)'}],{duration:210})}))
+click('charge',()=>{boost=!boost;update()})
+click('play',()=>{
+ if(end()){s.foes=deal();s.rounds=[];s.arena=(s.arena+1)%guards.length;targets=guards[s.arena]}
+ else{
+ let foe=s.foes[s.rounds.length],p=power(selected,foe,boost)
+ s.rounds.push({card:selected,foe,power:p,boost,won:p>=targets[foe]})
+ if(end()){if(wins()===3){s.wins++;s.streak++;s.collected=[...new Set([...(s.collected||[]),s.arena])]}else s.streak=0}
+ }
+ selected=null;boost=false;save();update()
+})
+update()
+
+</script></html>

@@ -1,0 +1,181 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="same-origin"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="apple-touch-icon" sizes="180x180" href="game.png"><title>Vowel Press</title><style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.4 system-ui,sans-serif;display:grid;place-items:center;min-height:100svh;padding:16px max(12px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom));color:var(--ink)}main{width:min(100%,460px);min-width:0}h1,p{margin:0}button,input,select{color:inherit;font:inherit;accent-color:currentColor}button{background:transparent;border:none;cursor:pointer;padding:8px;min-height:44px;touch-action:manipulation}button:active{transform:scale(.97)}button:disabled{opacity:.5;cursor:default}button:focus-visible,[tabindex]:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #f90;outline-offset:2px}canvas,svg{max-width:100%;display:block}.save-alert{position:fixed;top:4px;left:50%;transform:translateX(-50%);z-index:99;background:#321b19;color:#fff;padding:6px 10px;font-size:14px;border-radius:9px;width:min(94%,440px)}.save-alert:empty{display:none}.save-alert button{color:white;text-decoration:underline}dialog{max-width:min(94vw,460px);max-height:88svh;border:0;padding:18px;border-radius:14px;color:inherit}dialog::backdrop{background:#08091299}a{color:inherit}.row{display:flex;align-items:center;justify-content:space-between;gap:8px}.tiny{font:700 11px/1.35 system-ui;letter-spacing:.16em;text-transform:uppercase}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+body{--ink:#202052;background:#f5f0df}main{max-width:450px}h1{font:bold clamp(33px,9vw,47px)/1 Georgia;letter-spacing:-.05em}header{border-block:2px solid;padding:9px 0;margin-top:6px}#glyph{background:#202052;color:#fff4e0;font:italic bold 34px/1.4 Georgia;width:83px;text-align:center;border-radius:50%;transform:rotate(-8deg)}#tract{display:block;width:100%;touch-action:none;cursor:crosshair}#tract text{font:700 11px ui-monospace,monospace;letter-spacing:1px;fill:var(--ink)}#tract .shape{stroke:var(--ink);stroke-width:2;stroke-linejoin:round}#dot{cursor:grab}#rings{opacity:.24}#flow{opacity:.4}.playing #flow{animation:air .4s linear infinite;opacity:1}@keyframes air{to{stroke-dashoffset:-14}}#ghost{pointer-events:none}#stock{border-block:1px solid #20205230;padding:6px 0}.legend{font:bold 12px system-ui}.a{color:#862746}.b{color:#793914}#acts button:disabled{color:var(--ink);opacity:.55}#alt button{min-width:44px}#pair{min-width:72px}.playing #rings{opacity:1;animation:wave .4s linear infinite}@keyframes wave{50%{transform:translateX(3px)}}#presets{display:flex;gap:4px}button{font-weight:650}#presets button{padding:5px 0 6px;line-height:1.2;flex:1;border:1px solid #202052;font-size:13px;border-radius:22px}#presets strong{font:22px Georgia;display:block}#presets [aria-pressed=true]{background:#202052;color:white}#plot{background:#202052;margin-top:12px;color:#f8f4de;border-radius:6px;padding:10px 13px 8px}#plot .row{font:13px ui-monospace,monospace}#bars{width:100%}#speak{background:#ffc644;border:2px solid #202052;box-shadow:0 3px #202052;border-radius:30px;flex:1}#acts{margin:13px 0;flex-wrap:wrap}#acts button{font-size:14px}#note{min-height:30px;text-align:center;font-size:14px;margin-bottom:8px}.change button{border-radius:50%;width:44px;border:1px solid #aaa8aa;font-size:19px}#pair{border-bottom:2px solid}summary{padding:12px 0;font-size:14px;cursor:pointer}details p{font-size:14px;margin:12px 0}#warn{color:#922418}#alt{display:flex;justify-content:space-around;margin:10px auto}#alt button{font-size:14px;padding:5px}#stock{font:bold 13px ui-monospace,monospace;text-align:center}small{font-size:13px}@media(min-width:900px){main{max-width:none;width:min(96%,950px);display:grid;grid-template-columns:1fr 1fr;gap:0 36px;align-items:center}header{grid-column:1/3}#kicker{grid-column:1/3}details{grid-column:1/3}}header.row{display:flex;flex-wrap:nowrap;gap:6px}header.row h1{font-size:clamp(24px,8.8vw,42px);white-space:nowrap}
+#glyph{flex:0 0 2.65em;font-size:clamp(23px,7vw,34px);white-space:nowrap;line-height:1.65}
+#presets{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+#strip{padding:10px 0;border-bottom:1px solid;margin-bottom:10px}
+#strip button{min-height:44px;padding:6px 9px}#strip output{display:block;min-height:34px;font:italic bold 22px Georgia;letter-spacing:.1em;overflow-wrap:anywhere}
+#strip summary{min-height:44px;line-height:44px}#strip div{display:flex;gap:5px;flex-wrap:wrap}</style><body><main><div class="row tiny" id="kicker">An acoustic printshop <span>№ 01</span></div><header class="row"><h1>Vowel Press</h1><div id="glyph">/i/</div></header>
+<div>
+<svg id="tract" viewBox="0 0 360 246" aria-label="Side view of a speaking mouth. Move the yellow handle or use the vowel buttons." role="img">
+<defs><pattern id="grain" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#24205c" opacity=".32"/></pattern>
+<clipPath id="cut"><path d="M121 220C96 162 52 118 95 55Q146 5 229 37Q250 48 247 69L265 95Q270 102 249 104L254 116L239 119L242 148L230 154L217 180Q207 192 179 184L168 220Z"/></clipPath></defs>
+<g fill="none" stroke="#202052" opacity=".17"><circle cx="165" cy="129" r="113"/><circle cx="165" cy="129" r="103"/><path d="M12 118H349M167 8V226" stroke-dasharray="2 4"/></g>
+<g class="shape"><path fill="#ffae98" d="M121 220C96 162 52 118 95 55Q146 5 229 37Q250 48 247 69L265 95Q270 102 249 104L254 116L239 119L242 148L230 154L217 180Q207 192 179 184L168 220Z"/>
+<path fill="url(#grain)" d="M104 31L146 98L125 204H43V34Z" clip-path="url(#cut)" stroke="none"/>
+<path fill="#fff8dd" d="M116 215C127 163 95 121 143 86Q169 67 231 73L248 94C221 95 206 78 180 90L169 104Q186 86 221 103L236 115L233 142L167 179L156 215"/>
+<path fill="#272451" d="M127 213Q144 154 134 133Q134 101 174 100Q218 95 233 118L241 119L241 145Q162 168 147 207Z"/>
+<path fill="#fff8dd" d="M219 106L229 106L230 121L222 121Z"/>
+<path id="jaw" fill="#ffae98"/>
+<path id="tongue" fill="#ee4753"/><path id="muscle" stroke="#872539" stroke-dasharray="2 3" fill="none"/><path id="flow" stroke="#fff4ca" stroke-dasharray="2 5" fill="none" opacity=".85"/>
+<path id="lip" fill="#ee4753" d="M228 106Q246 101 255 115L252 120L230 119Z"/>
+<path fill="#ffbf36" d="M120 199L152 192L156 209L124 216Z"/>
+<path fill="#fff8dc" d="M215 58Q224 49 237 59Q224 67 215 58Z"/><circle cx="230" cy="58" r="3"/>
+</g>
+<g id="rings" stroke="#ea4d47" stroke-width="4" fill="none" stroke-linecap="round"><path d="M266 111q13 12 0 24M276 102q21 19 0 42M287 94q30 26 0 58"/></g>
+<path d="M85 222H203M131 138H70M209 84V44H303" stroke="#202052" fill="none" stroke-dasharray="3 2"/>
+<text x="24" y="134">BACK</text><text x="269" y="40">FRONT</text><text x="18" y="206">SOURCE</text><path d="M68 202H126" stroke="#202052"/>
+<circle id="ghost" r="7" fill="#e399aa" stroke="#812848" stroke-width="1.5"/><g id="dot"><circle r="16" fill="#ffca40" stroke="#202052" stroke-width="2"/><path d="M-8 0H8M0 -8V8M-5 -3L-8 0L-5 3M5 -3L8 0L5 3M-3 -5L0 -8L3 -5M-3 5L0 8L3 5" stroke="#202052" fill="none"/></g>
+<text id="shape" x="352" y="218" text-anchor="end"></text>
+</svg><p id="note">Move the yellow dot or tap a vowel to hear it.</p>
+</div>
+<section>
+<div id="presets"></div>
+<details id="strip"><summary>Make a vowel sequence</summary>
+Tap a vowel above, then add its shape. Up to eight are saved on this device. Try /i/ → /ɑ/ → /u/. These are approximate sounds, not spoken words.
+<output id="line"></output><div><button id="add">+ Add</button><button id="undo">Undo</button><button id="run">Play shapes</button></div></details>
+<div id="plot"><div class="row"><span id="f1"></span><span id="f2"></span><span id="f3"></span><span>Hz</span></div>
+<canvas width="640" height="142" id="bars" aria-label="Model harmonic spectrum from zero to four thousand hertz"></canvas>
+<div class="row"><small>0</small><small class="legend" style="color:#ffb9c8">A · marks</small><small class="legend" style="color:#ffda80">B · bars</small><small>4 kHz</small></div></div>
+<div id="acts" class="row"><button id="speak">▶ Hear it</button><button id="pin">Pin A</button><button id="pair">A → B</button></div>
+<p id="stock" aria-live="polite"></p><p id="warn" role="status"></p>
+<details><summary>Fine controls & how it works</summary>
+<div id="alt"><button data-d="-1,0">← Back</button><button data-d="0,-1">↑ Close</button><button data-d="0,1">↓ Open</button><button data-d="1,0">Front →</button></div>
+<p>Pin a sound to A. Change the mouth to set B, then compare. Both use the same 120 Hz pitch. The three resonances (formants) shape the spectrum. Move toward open to raise F1 or toward front to raise F2.</p>
+<p>Approximate American English targets from Peterson &amp; Barney (1952), adult male means. Other positions blend those targets. The mouth is schematic and the voice is synthetic. No microphone.</p></details></section></main><script>'use strict';const $=id=>document.getElementById(id), reduced=matchMedia('(prefers-reduced-motion: reduce)'), clamp=(x,a,b)=>Math.max(a,Math.min(b,x))
+function vault(name,init,valid){
+ let prior=null,key='miniature.'+name+'.v1',s=init,bad=false;
+ const box=document.createElement('div');box.className='save-alert';box.setAttribute('role','alert');document.body.append(box)
+ function warn(t,fn){box.replaceChildren(t);if(fn){let b=document.createElement('button');b.onclick=fn;b.textContent='Retry';box.append(b)}}
+ try{prior=localStorage.getItem(key);if(prior!==null){bad=true;let a=JSON.parse(prior);if(!valid(a))throw Error();s=a;bad=false}}
+ catch{warn(bad?'Unreadable save left untouched. Changes stay here.':'Storage unavailable. Changes stay here.',bad?null:save)}
+ function save(){if(bad)return;try{let cur=localStorage.getItem(key);if(cur!==prior){warn('Another save exists. Reload to open it. This tab stays separate.');return}let raw=JSON.stringify(s);localStorage.setItem(key,raw);prior=raw;box.replaceChildren()}catch{warn('Only in this tab. Free some space.',save)}}
+ return [s,save]
+}
+const int=(x,a,b)=>Number.isInteger(x)&&x>=a&&x<=b;
+
+let sounds=[['i','heed',100,0,270,2290,3010],['ɪ','hid',78,25,390,1990,2550],['ɛ','head',84,62,530,1840,2480],['æ','had',95,88,660,1720,2410],['ɑ','odd',15,100,730,1090,2440],['u','who',0,0,300,870,2240],['ʊ','hood',22,27,440,1020,2240],['ʌ','hut',43,71,640,1190,2390],['ɔ','law',5,65,570,840,2410],['ə','sofa',50,50,500,1500,2500]]
+let coord=a=>Array.isArray(a)&&a.length===2&&a.every(n=>int(n,0,100))
+let [s,save]=vault('voice',{b:[100,0],a:[15,100]},x=>x&&coord(x.a)&&coord(x.b))
+function nearest([x,y]){return sounds.map(z=>({z,d:(x-z[2])**2+(y-z[3])**2})).sort((a,b)=>a.d-b.d)}
+function label(p){let {d,z}=nearest(p)[0];return(d?'≈':'')+'/'+z[0]+'/'}
+function formants(p){let list=nearest(p);if(!list[0].d)return list[0].z.slice(4)
+let weights=list.map(o=>1/o.d),sum=weights.reduce((a,b)=>a+b)
+return [4,5,6].map(j=>Math.round(list.reduce((a,b,i)=>a+b.z[j]*weights[i],0)/sum))}
+function spectrum(f){let a=Array.from({length:33},(_,k)=>f.reduce((v,t,i)=>v+[1,.48,.21][i]/(1+((120*(k+1)-t)/[68,82,110][i])**2),0));return a.map(x=>x/Math.max(...a))}
+let cx=$('bars').getContext('2d')
+function draw(p,compare=false){
+let [x,y]=p,xx=149+63*x/100,yy=114+y*.51,lip=127+y*.21
+$('glyph').textContent=label(p);$('ghost').setAttribute('cx',149+s.a[0]*.63);$('ghost').setAttribute('cy',114+s.a[1]*.51);$('dot').setAttribute('transform','translate('+xx+' '+yy+')')
+let round=Math.max(0,(32-x)/32)*Math.max(0,1-y/80)
+$('lip').setAttribute('d','M228 106Q'+(246+11*round)+' 101 '+(255+6*round)+' 115L'+(252+7*round)+' 120L230 119Z')
+$('jaw').setAttribute('d','M230 '+lip+' Q'+(257+5*round)+' '+(lip-6)+' '+(253+9*round)+' '+(lip+6)+'L241 '+(lip+9)+'Q240 '+(lip+35)+' 212 '+(lip+35)+'L174 188L164 194L172 176Z')
+$('muscle').setAttribute('d','M154 190Q'+(xx-5)+' '+(yy+4)+' '+(xx+10)+' '+(yy+14))
+$('flow').setAttribute('d','M137 193 Q141 167 138 138Q136 105 170 106Q206 101 217 118L221 '+(lip-5)+'L260 '+((119+lip)/2))
+$('tongue').setAttribute('d','M149 204 Q127 '+yy+' '+xx+' '+yy+' Q'+((xx+225)/2)+' '+yy+' 229 '+(lip+5)+'Q205 181 173 182L157 206Z')
+$('shape').textContent=(y<35?'CLOSE':y>70?'OPEN':'MID')+' · '+(x<35?'BACK':x>65?'FRONT':'CENTRAL')
+let f=formants(p);f.forEach((v,i)=>$('f'+(i+1)).textContent='F'+(i+1)+' '+v)
+let bars=spectrum(f),ref=spectrum(formants(s.a))
+cx.clearRect(0,0,640,142);cx.fillStyle='#ffffff22';for(let x=0;x<640;x+=160)cx.fillRect(x,0,1,138);for(let y=16;y<139;y+=40)cx.fillRect(0,y,640,1)
+for(let i=0;i<33;i++){let left=(i+1)*19.2;cx.fillStyle='#ffcd4d';cx.fillRect(left-5,140-bars[i]*121,10,121*bars[i]);cx.fillStyle='#f598a4';cx.fillRect(left-6,136-ref[i]*121,12,4)}
+$('stock').textContent='A  '+label(s.a)+'   ·   B  '+label(s.b)
+$('pair').disabled=String(s.a)===String(s.b)
+if(!$('tract').classList.contains('playing'))$('note').textContent=$('pair').disabled?'A pinned. Choose a different B to compare.':'Move the yellow dot or tap a vowel to hear it.'
+$('bars').setAttribute('aria-label','Harmonics of '+label(p)+' with peaks near '+f.join(', ')+' hertz. Pink marks show '+label(s.a))
+
+for(const [i,b] of Array.from($('presets').children).entries())b.setAttribute('aria-pressed',String(sounds[i][2]===x&&sounds[i][3]===y))
+}
+let ac,osc=[],seq=0,tid
+function stop(){seq++;clearTimeout(tid);for(let o of osc)try{o.stop()}catch{}osc=[];$('tract').classList.remove('playing');draw(s.b)}
+function set(x,y){stop();s.b=[clamp(Math.round(x),0,100),clamp(Math.round(y),0,100)];draw(s.b);save()}
+function note(p,t){let o=ac.createOscillator(),gain=ac.createGain(),a=spectrum(formants(p))
+o.setPeriodicWave(ac.createPeriodicWave(new Float32Array(34),Float32Array.from([0,...a])));o.frequency.value=120
+gain.gain.setValueAtTime(0,t);gain.gain.linearRampToValueAtTime(.3,t+.06);gain.gain.setValueAtTime(.29,t+.6);gain.gain.linearRampToValueAtTime(0,t+.76)
+o.connect(gain).connect(ac.destination);o.start(t);o.stop(t+.8);osc.push(o)}
+async function audioReady(context){
+ if(context.state==='running')return
+ let timer,done
+ const timeout=new Promise((resolve,reject)=>{timer=setTimeout(()=>reject(Error('needs gesture')),1400)})
+ try{await Promise.race([context.resume(),timeout])}finally{clearTimeout(timer)}
+}
+const paintFirst=()=>new Promise(resolve=>requestAnimationFrame(()=>setTimeout(resolve,0)))
+
+async function play(pair){
+stop();let id=seq
+try{
+ if(!ac||ac.state==='closed'){$('note').textContent='Starting sound…'
+  if(navigator.userActivation?.isActive){await paintFirst();if(seq!==id)return}
+  const context=ac=new AudioContext()
+  context.addEventListener?.('statechange',()=>{
+   if(ac!==context||context.state==='running'||!osc.length)return
+   stop()
+   $('warn').textContent='Sound paused. Tap Hear it to play again.'
+  })
+ }
+ await audioReady(ac);if(seq!==id)return
+$('warn').textContent='';let t=ac.currentTime+.025
+$('tract').classList.add('playing');$('note').textContent='Playing '+label(s.b)
+if(pair){draw(s.a);$('note').textContent='Playing A · '+label(s.a);note(s.a,t);t+=.91;tid=setTimeout(()=>{if(seq===id){draw(s.b);$('note').textContent='Playing B · '+label(s.b)}},910)}
+note(s.b,t)
+setTimeout(()=>{if(id===seq)stop()},pair?1750:835)
+}catch{if(seq!==id)return;stop();$('warn').textContent=ac?.state==='suspended'?'Tap Hear it again to allow sound.':'Audio unavailable. Compare the yellow bars with the pink marks.'}}
+for(let [v,w,x,y] of sounds){let b=document.createElement('button');b.setAttribute('aria-label',w+' vowel '+v);b.innerHTML='<strong>'+v+'</strong>'+w;b.onclick=()=>{set(x,y);play(false)};$('presets').append(b)}
+$('speak').onclick=()=>play(false);$('pair').onclick=()=>play(true)
+$('pin').onclick=()=>{stop();s.a=[...s.b];save();draw(s.b);$('note').textContent='Pink marks keep A. Choose another sound for B.'}
+$('alt').onclick=e=>{if(e.target.dataset.d){let [dx,dy]=e.target.dataset.d.split(',').map(Number);set(s.b[0]+dx*5,s.b[1]+dy*5)}}
+let pad=$('tract'),preview=null,drag=null
+function pointer(e){
+ let r=pad.getBoundingClientRect()
+ const x=((e.clientX-r.left)*360/r.width-149)/.63
+ const y=((e.clientY-r.top)*246/r.height-114)/.51
+ preview=[clamp(Math.round(x),0,100),clamp(Math.round(y),0,100)]
+ draw(preview)
+}
+function cancelPointer(e){
+ if(drag===null||e?.pointerId!==undefined&&drag!==e.pointerId)return
+ drag=null;preview=null;draw(s.b)
+}
+pad.onpointerdown=e=>{
+ if(!e.isPrimary||e.button!==0||drag!==null)return
+ stop();drag=e.pointerId;pad.setPointerCapture(e.pointerId);pointer(e)
+}
+pad.onpointermove=e=>{if(drag===e.pointerId&&pad.hasPointerCapture(e.pointerId))pointer(e)}
+pad.onpointerup=e=>{
+ if(drag!==e.pointerId)return
+ pointer(e)
+ s.b=preview.slice();drag=null;preview=null;save();draw(s.b);play(false)
+}
+pad.onlostpointercapture=pad.onpointercancel=cancelPointer
+window.addEventListener('blur',cancelPointer)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelPointer()})
+window.addEventListener('pagehide',cancelPointer)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
+window.addEventListener('pagehide',stop)
+const shapes=Array.isArray(s.sequence)&&s.sequence.every(coord)?s.sequence.slice(0,8):[]
+function remember(){s.sequence=shapes.slice();save();stripUI()}
+function stripUI(){
+ $('line').textContent=shapes.map(label).join(' ')||'Empty'
+ $('undo').disabled=$('run').disabled=!shapes.length
+ $('add').disabled=shapes.length>=8
+}
+$('add').onclick=()=>{stop();if(shapes.length<8)shapes.push([...s.b]);remember()}
+$('undo').onclick=()=>{stop();shapes.pop();remember()}
+$('run').onclick=async()=>{
+ stop();const token=seq
+ try{
+ if(!ac)ac=new AudioContext()
+ await audioReady(ac)
+ if(seq!==token)return
+ $('warn').textContent=''
+ $('tract').classList.add('playing')
+ let start=ac.currentTime+.03
+ shapes.forEach((p,i)=>{
+ note(p,start+i*.81)
+ setTimeout(()=>{if(seq===token){draw(p);$('note').textContent='Shape '+(i+1)+' of '+shapes.length+' · '+label(p)}},30+i*810)
+ })
+ tid=setTimeout(()=>{if(seq===token)stop()},shapes.length*810+40)
+ }catch{if(seq===token){stop();$('warn').textContent='Tap again to enable playback.'}}
+}
+stripUI()
+draw(s.b)</script></body></html>

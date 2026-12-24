@@ -1,0 +1,164 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="same-origin"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="apple-touch-icon" sizes="180x180" href="game.png"><title>The Midnight Post</title><style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.4 system-ui,sans-serif;display:grid;place-items:center;min-height:100svh;padding:16px max(12px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom));color:var(--ink)}main{width:min(100%,460px);min-width:0}h1,p{margin:0}button,input,select{color:inherit;font:inherit;accent-color:currentColor}button{background:transparent;border:none;cursor:pointer;padding:8px;min-height:44px;touch-action:manipulation}button:active{transform:scale(.97)}button:disabled{opacity:.5;cursor:default}button:focus-visible,[tabindex]:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #f90;outline-offset:2px}canvas,svg{max-width:100%;display:block}.save-alert{position:fixed;top:4px;left:50%;transform:translateX(-50%);z-index:99;background:#321b19;color:#fff;padding:6px 10px;font-size:14px;border-radius:9px;width:min(94%,440px)}.save-alert:empty{display:none}.save-alert button{color:white;text-decoration:underline}dialog{max-width:min(94vw,460px);max-height:88svh;border:0;padding:18px;border-radius:14px;color:inherit}dialog::backdrop{background:#08091299}a{color:inherit}.row{display:flex;align-items:center;justify-content:space-between;gap:8px}.tiny{font:700 11px/1.35 system-ui;letter-spacing:.16em;text-transform:uppercase}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+#meter{font:14px Georgia;display:flex;align-items:center;justify-content:space-between;gap:6px;margin:10px 7px 0;color:#ffda9e}#meter b{font-weight:normal;min-width:120px;text-align:right}#meter span{font-style:italic;text-align:left}#stamps button.filled{position:relative;background:radial-gradient(circle at 25% 20%,#b65a48,#7e3434);border:2px dotted #ffc885;color:#fff9dc;border-radius:24px;box-shadow:inset 0 0 0 3px #6c2a28,0 3px 2px #2e121743}#stamps button.gold{background:radial-gradient(circle at 40% 30%,#ffe9a7,#cf7c26);color:#48262b;border-color:#ab672a;box-shadow:inset 0 0 0 2px #ffe394,0 2px 2px #2e12174a}#stamps button[aria-current=true]{outline:2px solid #6f4763;outline-offset:1px}
+#stamps small{display:block;font:11px system-ui}#stamps button{padding:5px 0}#replay{background:#41213c;color:#fff7d1;border-radius:12px;padding-inline:15px;margin:13px auto}#owl .eyes{transform-origin:60px 43px;animation:blink 6s infinite}@keyframes blink{0%,92%,97%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}#owl.happy{animation:happy .6s ease-out}@keyframes happy{40%{transform:translateY(-11px) rotate(-9deg)}75%{transform:rotate(5deg)}}
+#grid .shelf .glint{opacity:.4}#grid .shelf.active .glint{opacity:.8}.mailrun{animation:fly .3s ease-in-out infinite alternate}@keyframes fly{to{transform:translate(-50%,-58%) rotate(6deg) scale(1.06)}}#letter svg{background:none}#scene .shelf{outline-offset:-4px}#scene .shelf:focus-visible{outline-color:white}#foot #status{font:14px Georgia}button:disabled{cursor:default;opacity:.5}
+body{--ink:#ffe8b6;background:radial-gradient(ellipse at top,#34214d,#12112d 55%,#0b0c1b)}main{position:relative;isolation:isolate;text-align:center;max-width:430px}h1{font:italic clamp(30px,8.2vw,38px) Georgia;letter-spacing:-.035em}header{position:relative}#owl{width:89px;margin:auto}#sign{font-size:11px;letter-spacing:.28em;color:#efb969;margin-bottom:4px}#scene{position:relative;padding:11px;background:linear-gradient(100deg,#ab6a39,#67432d,#c18e50);border:2px solid #442334;outline:1px solid #e7b369;box-shadow:0 8px 0 #48252d,0 20px 45px #0008,inset 0 0 0 3px #602f28;border-radius:9px;margin:18px 4px 20px}#grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:#190e1f;position:relative;isolation:isolate}.shelf{padding:0;width:100%;position:relative;aspect-ratio:1;border:1px solid #562b36;transition:background .3s}.shelf:focus-visible{z-index:5}.shelf canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.shelf:disabled{opacity:1}.shelf svg{position:relative;width:100%;overflow:visible;pointer-events:none}.shelf .pipe{transition:transform .32s ease;transform-origin:50px 50px}.shelf.active .line{stroke:#ffdf72;filter:drop-shadow(0 0 4px #ffac4a)}.shelf.active .rungs{stroke:#bb622c}.shelf.hint{outline:3px solid #fc9;z-index:3;animation:shimmer 1.3s infinite alternate}.shelf.miss{outline:2px dashed #ff8961;outline-offset:-5px}.shelf.arrive{background:#684242}.end{position:absolute;top:37%;z-index:1;width:26%;aspect-ratio:1;line-height:1;background:#fac379;color:#422333;border-radius:20%;display:grid;place-items:center;font-weight:900;box-shadow:0 2px 5px #0009}.exit{right:-14%}.enter{left:-14%}#letter{position:absolute;left:0;top:0;width:9%;pointer-events:none;z-index:4;transform:translate(-50%,-50%) rotate(-9deg);filter:drop-shadow(0 3px 4px #0008);transition:left .2s linear,top .2s linear}#letter svg{width:100%}#msg{font:17px/1.35 Georgia;color:#fff1d9;min-height:48px}#act button{padding-inline:12px;font-weight:650;font-size:14px;border-radius:8px}#act{gap:2px}#post{background:linear-gradient(#ffd687,#d38a42);color:#401f2c;flex:1;box-shadow:0 4px #6d332c}#status{color:#e7b571;font:14px Georgia}#stamps{display:grid;grid-template-columns:repeat(6,minmax(38px,1fr));gap:6px}#stamps button{font:bold 15px Georgia;border:1px dashed #855637;border-radius:6px}#stamps .filled{background:#813c38;color:#fff0c5}dialog{background:#ffedc9;color:#422333}#undo:disabled{opacity:.55}#foot{margin-top:12px}#foot button{text-decoration:underline;font:15px Georgia}#stars{z-index:-1;position:fixed;mask-image:radial-gradient(ellipse 260px 460px at center,#0000 0%,#0000 64%,#000 100%);inset:0;pointer-events:none;overflow:hidden}#stars i{position:absolute;display:block;color:#e1af76;animation:shimmer 2.5s infinite alternate}@keyframes shimmer{from{opacity:.3}to{opacity:1}}@media(min-width:900px){main{display:grid;grid-template-columns:1fr 460px;max-width:none;width:min(96%,890px);gap:0 45px}#scene{grid-area:1/2/5/3;align-self:center}header{align-self:end}#owl{width:140px}#msg{align-self:end}#foot{align-self:start}}</style><body><main><div id="stars" aria-hidden="true"></div><header><svg viewBox="0 0 120 89" id="owl" aria-hidden="true">
+<path fill="#e9aa60" d="M27 74Q51 38 22 12Q49 17 60 30Q70 15 98 12Q74 35 94 74Z"/><path fill="#fff0c3" d="M60 39Q19 8 37 61Q60 89 83 61Q100 8 60 39Z"/>
+<g stroke="#40293e" stroke-width="4" fill="#ffbc5f"><circle cx="44" cy="43" r="14"/><circle cx="76" cy="43" r="14"/></g>
+<g class="eyes"><g fill="#361d31"><circle cx="44" cy="43" r="8"/><circle cx="76" cy="43" r="8"/><path d="M54 56L60 66L66 56Z"/></g><g fill="white"><circle cx="46" cy="40" r="3"/><circle cx="78" cy="40" r="3"/></g></g>
+<path stroke="#c78d52" d="M12 74H108M18 80H102M60 3V21M52 12H68"/><path fill="#f6c173" d="M60 3L63 10L68 12L63 14L60 21L57 14L52 12L57 10Z"/></svg>
+<p class="tiny" id="sign">Owl courier service</p><h1>The Midnight Post</h1><div id="meter"><span id="place"></span><b id="score"></b></div></header>
+<div id="scene"><div id="grid" role="group" aria-label="Rotating bookshelves"></div></div>
+<div id="msg" role="status"></div>
+<div id="act" class="row"><button id="undo">Undo</button><button id="post">Send letter</button><button id="hint">Hint</button><button id="again">Reset</button></div>
+<div class="row" id="foot"><button id="album">Stamp book</button><span id="status"></span></div>
+<dialog id="book"><h2>Letters delivered</h2><p id="progress"></p><div id="stamps"></div><button id="replay">Replay current route</button><button onclick="this.parentNode.close()">Close</button></dialog></main><script>'use strict';const $=id=>document.getElementById(id), reduced=matchMedia('(prefers-reduced-motion: reduce)'), clamp=(x,a,b)=>Math.max(a,Math.min(b,x))
+function vault(name,init,valid){
+ let prior=null,key='miniature.'+name+'.v1',s=init,bad=false;
+ const box=document.createElement('div');box.className='save-alert';box.setAttribute('role','alert');document.body.append(box)
+ function warn(t,fn){box.replaceChildren(t);if(fn){let b=document.createElement('button');b.onclick=fn;b.textContent='Retry';box.append(b)}}
+ try{prior=localStorage.getItem(key);if(prior!==null){bad=true;let a=JSON.parse(prior);if(!valid(a))throw Error();s=a;bad=false}}
+ catch{warn(bad?'Unreadable save left untouched. Changes stay here.':'Storage unavailable. Changes stay here.',bad?null:save)}
+ function save(){if(bad)return;try{let cur=localStorage.getItem(key);if(cur!==prior){warn('Another save exists. Reload to open it. This tab stays separate.');return}let raw=JSON.stringify(s);localStorage.setItem(key,raw);prior=raw;box.replaceChildren()}catch{warn('Only in this tab. Free some space.',save)}}
+ return [s,save]
+}
+const int=(x,a,b)=>Number.isInteger(x)&&x>=a&&x<=b;
+
+let rng=n=>()=>((n=Math.imul(n,1664525)+1013904223>>>0)/4294967296),rnd=rng(13)
+for(let j=0;j<65;j++)$('stars').insertAdjacentHTML('beforeend','<i style="top:'+rnd()*100+'%;left:'+rnd()*100+'%;animation-delay:-'+rnd()*4+'s;font-size:'+(5+12*rnd())+'px">✦</i>')
+let dirs=['north','east','south','west'],delta=[-4,1,4,-1],el=$('grid'),mail,tiles,sol,base,way,turns,lock=false,token=0
+function level(n){
+let random=rng(n*6543+78),lo=n===0?1:Math.floor(random()*4),hi=n===0?1:Math.floor(random()*4),target=hi*4+3
+let found,trace=[]
+function visit(i){
+trace.push(i)
+if(i===target){if(trace.length>=Math.min(4+Math.floor(n/2),11))found=trace.slice()}
+else{
+let cells=delta.map(v=>i+v).filter(j=>int(j,0,15)&&Math.abs(i%4-j%4)<=1&&!trace.includes(j)).map(j=>[j,random()]).sort((a,b)=>a[1]-b[1])
+for(let [j] of cells)if(!found)visit(j)
+}trace.pop()}
+if(n===0)found=[4,5,6,7];else visit(lo*4)
+way=found;sol=Array(16).fill(-1);base=Array(16);turns=Array(16).fill(0)
+for(let i=0;i<16;i++){
+let k=way.indexOf(i);base[i]=random()<.35?2:1
+if(k>=0){
+let a=k===0?3:delta.indexOf(way[k-1]-i),b=k===way.length-1?1:delta.indexOf(way[k+1]-i)
+base[i]=Math.abs(a-b)===2?2:1;sol[i]=base[i]===2?a%2:((a+1)%4===b?a:b)
+}
+turns[i]=n===0&&k>=0?(k===2?0:1):Math.floor(random()*4)
+}
+if(n>0)turns[way[1]]=(sol[way[1]]+1)%4
+}
+let arr=x=>Array.isArray(x)&&x.length===16&&x.every(v=>int(v,0,100000))
+let [s,save]=vault('attic',{n:0,m:null,h:[],won:[]},x=>x&&int(x.n,0,17)&&(x.m===null||arr(x.m))&&Array.isArray(x.h)&&x.h.every(arr)&&Array.isArray(x.won)&&x.won.every(i=>int(i,0,17))&&new Set(x.won).size===x.won.length&&(!('best' in x)||Array.isArray(x.best)&&x.best.length===18&&x.best.every(t=>t===null||int(t,0,1600000))))
+s.best??=Array(18).fill(null)
+let par
+function plan(){
+ let best=Infinity
+ function search(i,from,path,cost){
+  if(cost>=best||i<0||i>15||path.some(x=>x.i===i))return
+  for(let k=0;k<(base[i]===2?2:4);k++){
+    let a=(turns[i]+k)%4,b=(a+base[i])%4
+    if(a!==from&&b!==from)continue
+    let out=a===from?b:a,p=[...path,{i,k}],n=cost+k
+    if(i===way.at(-1)&&out===1){if(n<best){best=n}continue}
+    if(out===1&&i%4===3||out===3&&i%4===0)continue
+    search(i+delta[out],(out+2)%4,p,n)
+  }
+ }
+ search(way[0],3,[],0);par=best
+}
+function count(){return s.m.reduce((z,k,i)=>z+Math.max(0,k-turns[i]),0)}
+function meter(){
+ $('place').textContent=place[s.n];$('score').textContent=count()+(count()===1?' turn · gold ':' turns · gold ')+par
+ $('status').textContent=(s.n+1)+' / 18 · '+s.won.length+(s.won.length===1?' stamp':' stamps')
+}
+function freeze(state){
+ lock=state;for(let b of [...tiles,...document.querySelectorAll('#act button'),$('album')])b.disabled=state
+ $('undo').disabled=state||!s.h.length
+}
+
+const place=['The Reading Room','Brass Observatory','The Orchard','Moth Hall','The Tea House','Starlight Pier','Fogbound Station','The Conservatory','East Belfry','The Map Room','Paper Lantern Inn','The Sunken Stacks','Clockwork Alley','Marigold Manor','The Night Kitchen','Glass Aviary','The Last Tower','Moonrise Library']
+function ends(i){let a=s.m[i]%4;return [a,(a+base[i])%4]}
+function walk(){
+let current=way[0],d=3,out=[]
+while(true){let choices=ends(current)
+if(!choices.includes(d))return {out,bad:current}
+out.push(current);let exit=choices.find(j=>j!==d)
+if(current===way.at(-1)&&exit===1)return {out}
+let next=current+delta[exit]
+if(next<0||next>=16||out.includes(next)||Math.abs(next%4-current%4)>1)return {out,bad:current}
+current=next;d=(exit+2)%4}
+}
+function position(i){mail.style.left=((i%4+.5)*25)+'%';mail.style.top=((Math.floor(i/4)+.5)*25)+'%'}
+function draw(hint=-1){
+let route=walk()
+meter();$('owl').classList.remove('happy');tiles.forEach((b,i)=>{
+b.classList.toggle('active',route.out.includes(i));b.classList.toggle('hint',i===hint);b.classList.remove('miss')
+b.querySelector('g.pipe').style.transform='rotate('+90*s.m[i]+'deg)'
+b.setAttribute('aria-label','Shelf '+(i+1)+(i===way[0]?', letter start':'')+(i===way.at(-1)?', exit':'')+', '+ends(i).map(q=>dirs[q]).join(' and ')+(route.out.includes(i)?', connected':''))
+})
+$('undo').disabled=!s.h.length
+$('status').textContent=(s.n+1)+' / 18 · '+s.won.length+(s.won.length===1?' stamp':' stamps')
+$('post').textContent='Send letter'
+position(way[0]);mail.style.left='2%'
+$('msg').textContent=route.bad===undefined?'A clear path! Send to '+place[s.n]+'.':'Tap shelves to turn the stairs. Connect the letter to the gold arrow.'
+}
+function move(i){if(lock)return
+s.h=[...s.h.slice(-79),s.m.slice()];s.m[i]++;save();draw()}
+function build(){
+token++;lock=false;level(s.n);plan();if(!s.m)s.m=turns.slice()
+let g=rng(503+s.n),colors=['#a35252','#70538f','#d6954c','#2a7772','#b37046','#66467e','#3f6377']
+el.innerHTML='';tiles=base.map((kind,i)=>{
+let b=document.createElement('button');b.className='shelf';b.onclick=()=>move(i)
+const backing=document.createElement('canvas')
+backing.width=backing.height=240
+backing.setAttribute('aria-hidden','true')
+let c=backing.getContext('2d');c.scale(2.4,2.4)
+c.fillStyle='#2c1631';c.fillRect(0,0,100,100)
+for(let row=0;row<2;row++)for(let j=0;j<8;j++){
+ let x=2+j*12,y=44+row*50,z=18+Math.floor(g()*20)
+ c.fillStyle=colors[Math.floor(g()*7)]
+ c.fillRect(x,y-z,10,z)
+ c.fillStyle='#ffdaa187';for(let h of [y-z+4,y-z+8,y-4])c.fillRect(x+1,h,8,1)
+ c.fillStyle='#ffe5b366';c.fillRect(x+1,y-z+1,1,z-2)
+ c.fillStyle='#130c2550';c.fillRect(x+7,y-z,2,z)
+ if((i+j+row)%3===0){c.fillStyle='#ffcc795c';c.beginPath();c.arc(x+5,y-z+12,2,0,Math.PI*2);c.fill()}
+}
+c.fillStyle='#ac7240';for(let y of [44,94])c.fillRect(0,y,100,6)
+c.fillStyle='#e5a54d';for(let y of [44,94])c.fillRect(0,y,100,1.5)
+let path=kind===1?'M50 0V50H100':'M50 0V100'
+b.innerHTML='<svg viewBox="0 0 100 100" aria-hidden="true"><g class="pipe" fill="none" stroke-linejoin="round"><path stroke="#2b1a2d" stroke-width="26" d="'+path+'"/><path class="line" stroke="#dbc7ad" stroke-width="16" d="'+path+'"/><path class="rungs" stroke="#6d4b50" stroke-width="12" stroke-dasharray="2 7" d="'+path+'"/></g><circle cx="50" cy="50" r="8" fill="#bf772e" stroke="#432232" stroke-width="3"/><circle cx="50" cy="50" r="3" fill="#ffe9a8"/></svg>'
+b.prepend(backing)
+if(i===way.at(-1))b.insertAdjacentHTML('beforeend','<span class="end exit">→</span>')
+el.append(b);return b})
+mail=document.createElement('div');mail.id='letter';mail.setAttribute('aria-hidden','true');mail.innerHTML='<svg viewBox="0 0 38 28"><rect x="1" y="1" width="36" height="26" rx="3" fill="#fff6d9" stroke="#502537" stroke-width="2"/><path d="M1 2L19 17L37 2" fill="#f7d3a0" stroke="#934527"/><circle cx="19" cy="16" r="5" fill="#bc3240"/></svg>';el.append(mail)
+draw()
+}
+$('again').onclick=()=>{if(lock)return;s.h=[...s.h.slice(-79),s.m.slice()];s.m=turns.slice();draw();save()}
+$('undo').onclick=()=>{if(!lock&&s.h.length){s.m=s.h.pop();draw();save()}}
+$('hint').onclick=()=>{if(lock)return;let j=way.find(i=>s.m[i]%(base[i]===2?2:4)!==sol[i])
+if(walk().bad===undefined||j===undefined)return draw()
+draw(j);let n=(sol[j]-s.m[j]%4+4)%(base[j]===2?2:4)
+$('msg').textContent='Turn the marked shelf '+n+(n===1?' time.':' times.')}
+function jump(n){s.n=n;s.m=null;s.h=[];save();build()}
+$('post').onclick=async()=>{
+if(lock)return
+if($('post').textContent==='Next letter'){jump(Array.from({length:18},(_,i)=>(s.n+1+i)%18).find(n=>!s.won.includes(n))??(s.n+1)%18);return}
+let id=++token;draw();freeze(true);mail.classList.add('mailrun');$('msg').textContent='Following the stairs…'
+let {out,bad}=walk()
+for(let i of out){position(i);if(!reduced.matches)await new Promise(r=>setTimeout(r,220));if(id!==token)return}
+freeze(false);mail.classList.remove('mailrun')
+if(bad!==undefined){tiles[bad].classList.add('miss');$('msg').textContent='The stairs break at shelf '+(bad+1)+'. Turn the outlined shelf or its neighbor.';return}
+if(!s.won.includes(s.n))s.won.push(s.n)
+s.best[s.n]=Math.min(s.best[s.n]??Infinity,count());save()
+$('owl').classList.add('happy');mail.style.left='98%'
+$('status').textContent=(s.n+1)+' / 18 · '+s.won.length+(s.won.length===1?' stamp':' stamps')
+$('post').textContent='Next letter';$('msg').textContent=s.won.length===18?'All letters delivered! Replay any route in the stamp book.':'Delivered to '+place[s.n]+(count()===par?' ✦ Gold seal!':' · Best '+s.best[s.n]+'. Gold in '+par+(par===1?' turn.':' turns.'))
+}
+$('replay').onclick=()=>{$('book').close();$('again').click()}
+$('album').onclick=()=>{if(lock)return;$('progress').textContent=s.won.length+' of 18 delivered · '+s.best.filter(t=>t!==null).length+(s.best.filter(t=>t!==null).length===1?' record':' records')+'. Gold means the fewest turns. Switching letters restarts the puzzle.';$('stamps').replaceChildren();place.forEach((p,n)=>{let b=document.createElement('button');b.textContent=n+1;b.title=p;b.setAttribute('aria-current',String(n===s.n));if(s.best[n]!==null){let small=document.createElement('small');small.textContent=s.best[n]+'↻';b.append(small);if(s.best[n]===targets[n])b.classList.add('gold')};b.setAttribute('aria-label',p+(s.won.includes(n)?', delivered':'')+(s.best[n]!==null?', best '+s.best[n]+' turns':'')+', gold '+targets[n]+' turns');b.classList.toggle('filled',s.won.includes(n));b.onclick=()=>{if(n!==s.n){if(count()>0&&!s.won.includes(s.n)&&!confirm('Leave this puzzle? Its turns will reset.'))return;jump(n)}$('book').close()};$('stamps').append(b)});$('book').showModal()}
+const targets=Array.from({length:18},(_,n)=>{level(n);plan();return par})
+build()</script></body></html>

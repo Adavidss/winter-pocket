@@ -1,0 +1,161 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="same-origin"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><link rel="apple-touch-icon" href="../../touch.png"><title>Sunset Range</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#163a33;color:#fff0c8;font:16px/1.4 system-ui,sans-serif;padding:10px 14px max(env(safe-area-inset-bottom),20px)}main{width:min(100%,590px);margin:auto}header,.row{display:flex;align-items:center;gap:7px}header{justify-content:space-between;padding:6px 0 12px}h1{font:normal clamp(23px,6.3vw,36px)/1.12 Georgia;margin:0;letter-spacing:-.025em}small{font:bold 11px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.06em;color:#ffce77;text-align:right;max-width:42%}canvas{display:block;width:100%;image-rendering:pixelated;border-radius:10px;background:#171319;touch-action:pan-y}#msg{margin:10px 0;min-height:2.8em}button,select,input{font:inherit;color:inherit;min-width:0;min-height:44px;accent-color:#ffce77}button,select{cursor:pointer;border:1px solid #fff5;border-radius:10px;background:#ffffff09;padding:8px;font-size:15px;font-weight:600}button[aria-pressed=true],button.go{background:#ffce77;border-color:transparent;color:#163a33}button:active{transform:translateY(1px)}button:disabled{opacity:.55}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid white;outline-offset:2px}.row{margin:7px 0;align-items:stretch}.row>*{flex:1}summary{padding:13px 0;cursor:pointer;color:#ffce77}details{margin-top:12px;border-top:1px solid #ffffff36}p{margin:6px 0}#save{font-size:14px}#ui label{display:flex;align-items:center;gap:9px}input{flex:1}output{font-variant-numeric:tabular-nums}#extra{font-size:15px}button{touch-action:manipulation} @media(max-height:570px) and (min-width:640px){main{width:min(100%,930px);display:grid;grid-template-columns:1fr 1fr;gap:0 18px}header{grid-column:1/-1}}
+#ui button{overflow-wrap:anywhere}
+#ui #g0,#ui #g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,72px),1fr))!important}
+#ui #g1{grid-template-columns:repeat(auto-fit,minmax(min(100%,85px),1fr))!important}
+#ui [id^="opt"]{padding-inline:4px}
+@media(max-width:350px){#ui #g0,#ui #g2{grid-template-columns:repeat(2,minmax(0,1fr))!important}#ui button{padding-inline:5px}}
+</style>
+<main><header><h1>Sunset Range</h1><small id="tag"></small></header><canvas id="view" role=img width=320 height=224></canvas><section><p id="msg" role=status></p><div id=ui></div><div id=extra></div><div role=alert id=save></div></section></main>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),v=$('view'),c=v.getContext('2d'),ui=$('ui'),reduced=matchMedia('(prefers-reduced-motion:reduce)'),key='winter:range:1'
+const {round:R,cos:C,sin:S,PI,min,max,abs,floor:F,hypot:H}=Math
+let raw=null,s,blocked=false
+function load(initial,valid){try{raw=localStorage.getItem(key);if(raw===null)return initial;let z=JSON.parse(raw);if(valid(z))return z;throw Error()}catch{blocked=true;$('save').textContent='Save unavailable. Your previous copy is untouched. Playing in this tab.';return initial}}
+function save(){if(blocked)return;try{if(localStorage.getItem(key)!==raw)throw Error();let out=JSON.stringify(s);localStorage.setItem(key,out);raw=out}catch{blocked=true;$('save').textContent='Could not save changes. Keep this tab open.'}}
+function rect(x,y,w,h,col){c.fillStyle=col;c.fillRect(R(x),R(y),R(w),R(h))}
+function oval(x,y,w,h,col){c.fillStyle=col;c.beginPath();c.ellipse(x,y,w,h,0,0,PI*2);c.fill()}
+function poly(col,...pts){c.fillStyle=col;c.beginPath();for(let i=0;i<pts.length;i+=2)c.lineTo(R(pts[i]),R(pts[i+1]));c.closePath();c.fill()}
+function text(t,x,y,col='#fff4dd',size=12){c.font='bold '+size+'px monospace';c.textAlign='center';c.fillStyle=col;c.fillText(t,x,y)}
+function sky(y,h,...colors){let g=c.createLinearGradient(0,y,0,y+h);colors.forEach((a,i)=>g.addColorStop(i/(colors.length-1),a));rect(0,y,320,h,g)}
+function rand(i){let n=S(i*789.132)*38492;return n-F(n)}
+function say(txt){$('msg').textContent=txt}
+function btn(id,label,on=false){return '<button id="'+id+'" aria-pressed="'+on+'">'+label+'</button>'}
+function click(id,fn){$(id).onclick=fn}
+function tap(e){let b=v.getBoundingClientRect();return [(e.clientX-b.left)*320/b.width,(e.clientY-b.top)*v.height/b.height]}
+const clubs=[105,155,215],names=['Wedge','Iron','Driver'],holes=[[83,-16,7],[119,25,-9],[164,-29,12],[102,18,14],[191,32,-15]]
+const fresh=()=>({scores:[],shots:[],club:1,power:80,aim:0,best:0,round:0})
+s=load(fresh(),z=>Array.isArray(z.scores)&&z.scores.length<=5&&z.shots.length===z.scores.length&&Number.isFinite(z.power)&&clubs[z.club]&&Number.isFinite(z.aim)&&Number.isInteger(z.round)&&z.round>=0&&z.scores.every(t=>[0,10,30,60,100].includes(t))&&z.shots.every((a,i)=>a.i===i&&a.score===z.scores[i]&&typeof a.result==='string'&&Array.isArray(a.xy)&&a.xy.length===2&&a.xy.every(Number.isFinite)))
+const done=()=>s.scores.length===5,points=()=>s.scores.reduce((a,b)=>a+b,0)
+function hole(i=s.scores.length){let [y,x,w]=holes[(i+s.round)%5];return [x*(s.round%2?-1:1),y,w*(s.round%3===1?-1:1)]}
+function project(x,y,h=0){let k=1/(1+y*.014);return [160+x*3.7*k,47+149*k-h*k*2.4]}
+function target(x,y){
+ for(let [r,t] of [[18,'#1c3635'],[17,'#f8edd4'],[15,'#27757a'],[11,'#f9f3d3'],[9,'#a02c30'],[5,'#ffe9ad'],[3,'#ff6434']]){
+ let [a,b]=project(x,y);oval(a,b,r*3.7/(1+y*.014),r*1.95/(1+y*.014),t)
+ }
+ let [a,b]=project(x,y);rect(a,b-24,1,24,'#3b2626');poly('#e63427',a,b-24,a+13,b-20,a,b-16)
+}
+function shot(){
+ let [x,y,w]=hole(),d=clubs[s.club]*s.power/100,theta=s.aim*PI/180
+ return [d*S(theta)+w*d/150,d*C(theta)]
+}
+function draw(t=0,last=null){
+ let [x,y,w]=hole(last?last.i:undefined)
+ sky(0,80,'#664467','#f3976b','#ffeaaa')
+ oval(65,39,18,18,'#fff4b1')
+ for(let i=0;i<30;i++)rect(rand(i+30)*320,rand(i+10)*47,10+rand(i)*47,1,'#ffdd9c75')
+ for(let k=0;k<3;k++)for(let i=0;i<320;i++)rect(i,45+k*9+S(i*.044+k)*7+S(i*.13)*2,1,35,['#a05858','#6d4651','#323840'][k])
+ sky(69,155,'#7f873e','#bbba57','#779249')
+ for(let i=0;i<10;i++){let a=project(0,i*24)[1],b=project(0,i*24+12)[1];rect(0,b,320,a-b,'#3f773c40')}
+ for(let i=0;i<120;i++){
+ let j=i%2?1:-1,k=rand(i)*.9+.1,a=160+j*(90+95*k),b=66+k*70
+ rect(a,b-28*k,2,32*k,'#4a332a')
+ for(let h=0;h<3;h++)poly(['#2e4935','#466334','#728341'][h],a-14*k,b-(9+h*10)*k,a,b-(39+h*9)*k,a+14*k,b-(9+h*10)*k)
+ }
+ for(let y=25;y<230;y+=25){let [a,b]=project(0,y);rect(a-1,b,3,2,'#fff6ba99')}
+ target(x,y)
+ for(let j=0;j<6;j++){let a=12+j*61;rect(a,67,1,13,'#4c3a38');rect(a-3,64,7,4,'#fffac5')}
+ poly('#4b3426',0,183,320,183,320,224,0,224)
+ for(let j=0;j<6;j++)rect(0,186+j*7,320,5,'#845036')
+ poly('#204939',72,182,248,182,293,224,27,224)
+ poly('#39715a',79,184,241,184,278,224,42,224)
+ let [dx,dy]=last?last.xy:shot()
+ if(!last){
+ for(let q=.03;q<=.32;q+=.04){let [a,b]=project((dx-w*dy/150)*q,dy*q);oval(a,b,1.6,1.6,'#fff8c4')}
+ }
+ let [a,b]=project(dx*t-w*H(dx,dy)/150*t*(1-t),dy*t,145*t*(1-t)),[u,l]=project(dx*t,dy*t)
+ oval(u,l+1,5-3*t,2,'#171b2166')
+ oval(a,b-3,5-2*t,5-2*t,'#fffaf1')
+ if(last&&t===1){let m=last.score?'+'+last.score:'MISS';rect(a-21,b-23,42,15,'#212232');text(m,a,b-12)}
+ rect(171,9,140,31,'#202138dc');text(y+' yd  ·  '+abs(x)+' '+(x<0?'left':'right'),241,21,'#fff7ce',11)
+ text('Wind '+abs(w)+' '+(w<0?'←':'→')+' yd / 150',241,34,'#ffd584',10)
+}
+let flying=false
+ui.innerHTML='<div class=row>'+names.map((n,i)=>btn('club'+i,n+'<br>'+clubs[i]+' yd')).join('')+'</div><label>Aim <input aria-label="Aim in degrees" type=range min=-30 max=30 id=aim><output id=angle></output></label><label>Power <input aria-label="Power" id=power type=range min=20 max=100><output id=carry></output></label><div class=row><button class=go id=drive>Hit ball</button></div>'
+$('extra').innerHTML='<details><summary>Scoring & wind</summary>Five balls. The gold centre scores 100, then 60, 30 and 10 out to 17 yards. Aim against the wind. A 10-yard wind pushes a 75-yard shot 5 yards and a 150-yard shot 10. Tap grass to line up, then adjust with the sliders.</details><p id=card></p>'
+let review=null
+const cards=document.createElement('details')
+cards.id='roundCard'
+cards.innerHTML='<summary>Shot record</summary><div id=shotList></div>'
+$('extra').prepend(cards)
+function cardUI(){
+ const box=$('shotList')
+ box.replaceChildren()
+ cards.hidden=!s.shots.length
+ cards.querySelector('summary').textContent='Shot record · '+points()+' / 500'
+ s.shots.forEach((shot,i)=>{
+ const b=document.createElement('button')
+ const [x,y,w]=hole(i)
+ b.style.cssText='text-align:left;padding:9px;width:100%;display:block;margin:4px 0'
+ const title=document.createElement('strong'),details=document.createElement('span')
+ title.textContent='#'+(i+1)+' · '+y+' yd · '+shot.score+' pts'
+ details.style.cssText='display:block;font-size:14px;font-weight:400'
+ details.textContent=(shot.club!=null?names[shot.club]+' · '+shot.power+'% · '+shot.aim+'° · ':'')+shot.result
+ b.append(title,details);b.setAttribute('aria-pressed',String(review===i))
+ b.onclick=()=>{if(flying)return;review=review===i?null:i;render();v.scrollIntoView({block:'nearest',behavior:reduced.matches?'instant':'smooth'})}
+ box.append(b)
+ })
+}
+function plot(shot){
+ const {xy,i}=shot
+ const [x,y,wind]=hole(i)
+ draw(1,shot)
+ for(let j=1;j<29;j++){
+ const t=j/30,drift=wind*H(...xy)/150
+ const [a,b]=project(xy[0]*t-drift*t*(1-t),xy[1]*t,145*t*(1-t))
+ oval(a,b-3,1.35,1.35,'#fff5c6')
+ }
+ let [u,w]=project(x,y)
+ let [a,b]=project(...xy)
+ c.beginPath();c.moveTo(a,b);c.lineTo(u,w);c.strokeStyle='#122b30';c.lineWidth=1.4;c.stroke()
+ oval(a,b,3,3,'#fbf9dd');oval(u,w,2,2,'#211d29')
+}
+
+function render(){
+ cardUI()
+ if(review!==null){
+ const shot=s.shots[review]
+ $('tag').textContent='Shot '+(review+1)+' · '+shot.score+' pts'
+ for(let el of ui.querySelectorAll('label,.row:not(:last-child)'))el.style.display='none'
+ $('drive').textContent=done()?'Back to results':'Back to tee'
+ say((shot.club!=null?names[shot.club]+' · '+shot.power+'% · '+shot.aim+'° · ':'')+shot.result)
+ plot(shot)
+ v.setAttribute('aria-label','Shot '+(review+1)+'. '+$('msg').textContent)
+ return
+ }
+ let end=done()
+ $('tag').textContent=(end?'Final':'Ball '+(s.scores.length+1)+'/5')+' · '+points()+' pts'
+ $('card').textContent='Best '+s.best+' / 500   ·   '+s.scores.concat(Array(5-s.scores.length).fill('–')).join('  /  ')
+ $('drive').textContent=end?'Play a new wind pattern':'Hit ball'
+ for(let el of ui.querySelectorAll('label,.row:not(:last-child)'))el.style.display=end?'none':'flex'
+ for(let i=0;i<3;i++)$('club'+i).setAttribute('aria-pressed',s.club===i)
+ $('power').value=s.power;$('aim').value=s.aim
+ $('angle').textContent=s.aim+'°'
+ $('carry').textContent=R(clubs[s.club]*s.power/100)+' yd'
+ let [x,y,w]=hole(),desc=y+' yd out, '+abs(x)+' yd '+(x<0?'left':'right')+'. Wind '+abs(w)+' yd '+(w<0?'left':'right')+' per 150 yd.'
+ v.setAttribute('aria-label',end?'Finished round':desc)
+ if(end){draw(1,s.shots[4]);say('Five shots · '+points()+' / 500. '+s.shots[4].result)}
+ else {draw();say(s.shots.length?s.shots.at(-1).result+' Next · '+y+' yd.':desc)}
+}
+function adjust(){save();render();say(v.getAttribute('aria-label'))}
+names.forEach((_,i)=>click('club'+i,()=>{s.club=i;adjust()}))
+for(let k of ['aim','power'])$(k).oninput=()=>{s[k]=+$(k).value;adjust()}
+v.onclick=e=>{if(flying||done()||review!==null)return;let [a,b]=tap(e);s.aim=max(-30,min(30,R(Math.atan2(a-160,max(1,196-b)*1.77)*180/PI)));adjust()}
+click('drive',()=>{
+ if(flying)return
+ if(review!==null){review=null;render();return}
+ if(done()){s={...fresh(),best:s.best,round:s.round+1};adjust();return}
+ let [x,y]=hole(),xy=shot(),dx=xy[0]-x,dy=xy[1]-y,d=H(dx,dy)
+ let score=d<=3?100:d<=9?60:d<=15?30:d<=17?10:0
+ let last={club:s.club,power:s.power,aim:s.aim,i:s.scores.length,xy,score,result:score===100?'Bullseye! +100.':(score?'+'+score:'Miss')+' · '+R(abs(dx))+' yd '+(dx<0?'left':'right')+', '+R(abs(dy))+' yd '+(dy<0?'short':'long')+'.'}
+ cards.open=false;s.scores.push(score);s.shots.push(last);if(done())s.best=max(s.best,points());save()
+ flying=true;for(let el of ui.querySelectorAll('button,input'))el.disabled=true
+ let start=performance.now()
+ function fly(now){let t=reduced.matches?1:min(1,(now-start)/1050);draw(t,last);if(t<1)requestAnimationFrame(fly);else{say(last.result);setTimeout(()=>{flying=false;for(let el of ui.querySelectorAll('button,input'))el.disabled=false;render()},reduced.matches?0:690)}}
+ requestAnimationFrame(fly)
+})
+render()
+
+</script></html>

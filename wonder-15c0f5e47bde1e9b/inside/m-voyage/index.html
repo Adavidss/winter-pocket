@@ -1,0 +1,237 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="same-origin"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="apple-touch-icon" sizes="180x180" href="game.png"><title>Window Seat · The scenic route</title><style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.4 system-ui,sans-serif;display:grid;place-items:center;min-height:100svh;padding:16px max(12px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom));color:var(--ink)}main{width:min(100%,460px);min-width:0}h1,p{margin:0}button,input,select{color:inherit;font:inherit;accent-color:currentColor}button{background:transparent;border:none;cursor:pointer;padding:8px;min-height:44px;touch-action:manipulation}button:active{transform:scale(.97)}button:disabled{opacity:.5;cursor:default}button:focus-visible,[tabindex]:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #f90;outline-offset:2px}canvas,svg{max-width:100%;display:block}.save-alert{position:fixed;top:4px;left:50%;transform:translateX(-50%);z-index:99;background:#321b19;color:#fff;padding:6px 10px;font-size:14px;border-radius:9px;width:min(94%,440px)}.save-alert:empty{display:none}.save-alert button{color:white;text-decoration:underline}dialog{max-width:min(94vw,460px);max-height:88svh;border:0;padding:18px;border-radius:14px;color:inherit}dialog::backdrop{background:#08091299}a{color:inherit}.row{display:flex;align-items:center;justify-content:space-between;gap:8px}.tiny{font:700 11px/1.35 system-ui;letter-spacing:.16em;text-transform:uppercase}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+body{overflow-x:hidden;--ink:#2e433e;background:radial-gradient(ellipse at 50% 10%,#f9f5e8,#dfdac9)}h1{font:italic clamp(29px,8vw,38px) Georgia}header{margin:0 0 15px}button{font-weight:600}#album{white-space:nowrap;font-size:14px;border:1px solid #485a4f66;border-radius:30px;padding-inline:14px}#print{width:100%;cursor:pointer;box-shadow:0 18px 25px -15px #51321980,0 1px 2px #51422427}.flip{animation:drift .46s ease-out}@keyframes drift{0%{transform:translateX(var(--sign,8px)) scale(.95) rotate(1.5deg);filter:sepia(.28)}60%{transform:translateX(-2px) rotate(-.5deg)}}.keeper{animation:keeper .48s ease-out}@keyframes keeper{55%{transform:scale(.95) rotate(-2deg)}}#dial{width:92px;height:92px;border-radius:50%;position:relative;background:repeating-conic-gradient(#845926 0deg 2deg,#e4c079 2deg 6deg);box-shadow:0 4px 0 #7a5024,0 6px 12px #322a2066;touch-action:none}#dial:before{content:'';position:absolute;inset:4px;border-radius:50%;background:conic-gradient(#e7bd78,#fbebbc,#bf8c4a,#f4dfa6,#b58449,#e7bd78);border:2px solid #ffebbb}#needle{position:absolute;inset:9px}#needle:before{content:'';display:block;width:5px;height:9px;background:#803d26;margin:auto;border-radius:5px}#time{position:absolute;inset:0;display:grid;place-items:center;color:#4d3119;font:bold 14px Georgia}.controls{margin:20px 0 14px}.controls button{flex:1;font-size:14px}.controls button span{font-size:22px;font-weight:400;display:block}.save{background:#26473f;color:#fff9e5;border-radius:10px;flex:1}.actions{margin-top:14px}.actions button:last-child{border:1px solid #3a544d;border-radius:10px}dialog{background:#f6f1e3}#items>div{border-bottom:1px solid #ccc;padding:10px 0}#items canvas{width:60px}#items button{text-align:left;font-size:14px;overflow-wrap:anywhere}#items .drop{flex-shrink:0}#items canvas{flex-shrink:0}#items .drop{color:#883922}.hint{text-align:center;font:italic 15px Georgia}#msg{font-size:14px;text-align:center;margin-top:8px}#caption{width:100%;margin-top:14px;padding:9px 3px;background:transparent;border:none;border-bottom:1px solid #806f59;color:#29463f}@media(min-width:900px){main{display:grid;grid-template-columns:1.3fr 1fr;width:min(93vw,950px);gap:0 38px}#print{grid-area:1/1/3/2}header{align-self:end}section{grid-column:2}}</style><body><main><header class="row"><div><div class="tiny">The scenic route</div><h1>Window Seat</h1></div><button id="album">Album</button></header>
+<canvas id="print" width="1200" height="1260" aria-label="Travel postcard. Tap to set up camp." role="button" tabindex="0"></canvas>
+<section><div class="controls row"><button id="prev"><span>←</span>Previous</button><div id="dial" role="slider" tabindex="0" aria-label="Time of day" aria-valuemin="0" aria-valuemax="23"><div id="needle"></div><div id="time"></div></div><button id="next"><span>→</span>Next stop</button></div>
+<p class="hint">Turn the dial for light. <span id="home">Tap the RV to camp.</span></p>
+<input id="caption" maxlength="32" placeholder="Write a line for the family…" aria-label="Postcard caption">
+<div class="actions row"><button class="save" id="keep">Keep postcard</button><button id="send">Share or save ↗</button></div><div aria-live="polite" id="msg"></div></section>
+<dialog id="book"><div class="row"><h2>My postcards</h2><button onclick="this.closest('dialog').close()">Done</button></div><div id="items"></div></dialog></main><script>'use strict';const $=id=>document.getElementById(id), reduced=matchMedia('(prefers-reduced-motion: reduce)'), clamp=(x,a,b)=>Math.max(a,Math.min(b,x))
+function vault(name,init,valid){
+ let prior=null,key='miniature.'+name+'.v1',s=init,bad=false;
+ const box=document.createElement('div');box.className='save-alert';box.setAttribute('role','alert');document.body.append(box)
+ function warn(t,fn){box.replaceChildren(t);if(fn){let b=document.createElement('button');b.onclick=fn;b.textContent='Retry';box.append(b)}}
+ try{prior=localStorage.getItem(key);if(prior!==null){bad=true;let a=JSON.parse(prior);if(!valid(a))throw Error();s=a;bad=false}}
+ catch{warn(bad?'Unreadable save left untouched. Changes stay here.':'Storage unavailable. Changes stay here.',bad?null:save)}
+ function save(){if(bad)return;try{let cur=localStorage.getItem(key);if(cur!==prior){warn('Another save exists. Reload to open it. This tab stays separate.');return}let raw=JSON.stringify(s);localStorage.setItem(key,raw);prior=raw;box.replaceChildren()}catch{warn('Only in this tab. Free some space.',save)}}
+ return [s,save]
+}
+const int=(x,a,b)=>Number.isInteger(x)&&x>=a&&x<=b;
+
+const names=['Alpine Lake','Canyon Road','Pacific Bluffs','Blue Ridge','Dune Country','Painted Mesa']
+const valid=x=>x&&int(x.place,0,5)&&int(x.hr,0,23)&&typeof x.line==='string'&&x.line.length<=32&&(x.camp===undefined||typeof x.camp==="boolean")
+const [s,save]=vault('voyage',{place:0,hr:17,line:'',cards:[]},x=>valid(x)&&Array.isArray(x.cards)&&x.cards.length<=24&&x.cards.every(valid))
+function art(cv,{place:i,hr:h,line,camp=false},phase=0){
+let c=cv.getContext('2d'),seed=i+492,rand=()=>((seed=(seed*16807)%2147483647)/2147483647)
+c.setTransform(cv.width/400,0,0,cv.width/400,0,0)
+let mix=(a,b,k)=>'rgb('+[16,8,0].map(n=>Math.round((a>>n&255)*(1-k)+(b>>n&255)*k)).join(',')+')'
+let r=(x,y,w,z,f)=>{c.fillStyle=f;c.fillRect(x,y,w,z)},path=(d,f)=>{c.fillStyle=f;c.fill(new Path2D(d))},circle=(x,y,z,f)=>{c.fillStyle=f;c.beginPath();c.arc(x,y,z,0,7);c.fill()},text=(v,x,y,font,f)=>{c.fillStyle=f;c.font=font;c.fillText(v,x,y,360)}
+let sun=Math.sin((h-6)*Math.PI/12),day=clamp(.45+sun*1.7,0,1),hot=clamp(1-Math.abs(sun)*1.3,0,1)
+let sky=c.createLinearGradient(0,10,0,205)
+sky.addColorStop(0,mix(0x12223d,0x478ca0,day));sky.addColorStop(.62,mix(0x384772,hot>.4?0xf09b73:0xbdd8cf,day+.3*hot*(1-day)));sky.addColorStop(1,mix(0x967897,0xffdc98,day))
+r(0,0,400,420,'#fff8e6');c.save();c.beginPath();c.rect(12,12,376,339);c.clip();r(0,0,400,351,sky)
+for(let j=0;j<75;j++){let x=rand()*400,y=rand()*164,sz=rand()+.4;if(day<.45)circle(x,y,sz,'#fffadd')}
+let sx=62+((h+6)%12)*21, sy=126-Math.abs(sun)*73
+circle(sx,sy,day>.2?33:17,'#fff2c3')
+for(let j=0;j<11;j++){let x=(rand()*460+phase*32)%460-60,y=rand()*98+38;c.fillStyle='#fff2d22e';c.beginPath();c.ellipse(x,y,rand()*46+10,rand()*4+1,0,0,7);c.fill()}
+let desert=i%2&&i!==3,water=i===0||i===2,trees=i===0||i===3
+let dark=mix(0x101e30,desert?0x783929:0x244a42,day)
+for(let l=0;l<3;l++){
+ let col=mix([0x3d4664,0x303452,0x192f44][l],(desert?[0xefab6a,0xbf5842,0x933f31]:i===4?[0xf4cc87,0xd8a673,0xb37750]:[0x89a9ae,0x537f89,0x215665])[l],day)
+ let d='M0 300',base=149+l*33
+ for(let j=-1;j<10;j++){
+ let x=j*58,z=base-rand()*(i===2?28:68)+(i===4?27:0)
+ if(desert)d+=' L'+x+' '+(z+45)+' l12 -40 4 -6 18 0 5 32 13 14'
+ else if(i===0){d+=' L'+x+' '+z+' l23 33'}
+ else d+=' Q'+x+' '+z+' '+(x+36)+' '+base
+ }path(d+' L450 300Z',col)
+}
+
+let horizon=mix(0x223a55,0x42928d,day)
+function stroke(d,col,w=1){c.strokeStyle=col;c.lineWidth=w;c.stroke(new Path2D(d))}
+if(i===0){
+ for(let j=0;j<4;j++){let x=j*140-22,b=[116,82,92,120][j];
+ path('M'+(x-90)+' 216 L'+(x-43)+' '+(b+35)+' L'+x+' '+b+'l32 24 12 18 84 84Z',mix(0x26304b,0x6d9098,day))
+ path('M'+x+' '+b+'l32 24 12 18 84 84 -43 0Z',mix(0x21233c,0x456478,day))
+ path('M'+x+' '+b+'l32 24 -16 -5 11 15 -28 -19 -14 18 -1 -10 -25 12Z',mix(0x7d8bad,0xffefca,day))
+ }
+ path('M0 213L0 161L78 176L109 198L195 213L273 186L323 162L423 190V215Z',dark)
+}
+if(i===2){
+ path('M0 133Q147 173 275 140L400 156V235H0Z',horizon)
+ path('M0 137L62 150L71 186L107 194L97 202L147 213H0Z',dark)
+ path('M400 150L360 154L330 187L278 194L261 209H400Z',dark)
+ path('M246 189L250 165L263 165L268 184L271 187Z',dark)
+ c.save();c.translate(47,96)
+ path('M-13 55L-7 0H7L14 58Z',mix(0x887a83,0xffe7b3,day))
+ path('M-11 33L-9 20L10 26L11 38Z','#c55940')
+ r(-10,-11,20,12,'#372940');r(-7,-9,14,9,'#ffb743')
+ path('M-13 -10L0 -20L13 -10Z','#bb4f35');stroke('M0 -18v-9','#382a35',1.4)
+ if(day<.5)path('M4 -5L170 -19L177 22Z','#ffe4aa66')
+ c.restore()
+ for(let j=0;j<24;j++){let bx=93+rand()*250,by=162+rand()*41;stroke('M'+bx+' '+by+'l14 -1 4 2 18 -1','#fff7e965',1.4)}
+ let boat=164+h*2;path('M'+boat+' 171L'+(boat+1)+' 138l21 33Z',mix(0x9899a5,0xffeabe,day));path('M'+(boat-10)+' 173h38l-7 5h-21Z',dark)
+}
+if(i===1){
+ for(let j=0;j<4;j++){
+ let bx=[35,121,159,333][j],by=[115,92,127,73][j]
+ c.save();c.translate(bx,by)
+ path('M-22 132L-18 29L-12 18L-10 2L7 -2L10 5L15 6L15 29L27 59L39 123Z',mix(0x422844,0x993625,day))
+ path('M-22 132L-18 29L-12 18L-10 2L7 -2L-2 11L2 33L-3 42L-8 111Z',mix(0x713245,0xe57843,day))
+ stroke('M-14 22L6 21M-20 49L14 47M-21 54L20 55',mix(0x883f4c,0xfabd68,day),2)
+ c.restore()
+ }
+}
+if(i===3){
+ for(let j=0;j<3;j++){
+ let x=[84,122,278][j],y=[149,114,133][j]
+ c.save();c.translate(x,y)
+ let shell=mix(0x64384f,[0xe29855,0xad5344,0xe7b346][j],day)
+ circle(0,0,19,shell);path('M-19 3L-6 28H6L19 3Z',shell)
+ path('M0 -19Q-14 1 -3 28H3Q14 1 0 -19',mix(0xe78b55,0xffedac,day))
+ r(-4,30,8,6,'#633945')
+ stroke('M-18 1H18M-14 13H14','#71343488',1.5);c.restore()
+ }
+}
+if(i===4){
+ path('M-10 173Q80 164 137 113Q188 148 258 162Q315 171 415 130V248H0Z',mix(0x6d485c,0xeeac65,day))
+ path('M-7 182Q71 203 137 113Q122 143 184 163L245 219H0Z',mix(0x51354e,0xaf6942,day))
+ path('M-2 212Q126 202 183 182Q321 131 354 176Q284 161 233 208Q150 234 39 226Z',mix(0x785764,0xffdf90,day))
+ for(let j=0;j<13;j++)stroke('M'+(120+j*8)+' '+(162+j*3)+'q12 4 13 15','#ffe6a34d',1)
+}
+if(i===5){
+ c.save()
+ path('M-5 225L-7 129L46 104L94 105L139 137L191 96L278 86L294 98L356 100L408 85V225Z',mix(0x36263d,0xad5034,day))
+ for(let j=0;j<9;j++)path('M0 '+(138+j*9)+'L52 '+(119+j*9)+'L139 '+(144+j*9)+'L230 '+(112+j*9)+'L300 '+(123+j*9)+'L400 '+(104+j*9)+'v5l-100 18 -70 -10 -91 32 -87 -22 -52 17Z',mix(0x764054,[0xf68958,0xc8674b,0xf6c578][j%3],day))
+ c.restore()
+}
+if(day>.5&&i!==3)for(let j=0;j<3;j++){let x=[174,194,214][j],y=[62,53,65][j];stroke('M'+x+' '+y+'q4 -2 8 3 q2 -6 8 -5','#323844',1.7)}
+
+if(water){r(0,208,400,69,mix(0x254267,0x599995,day));for(let j=0;j<172;j++){let x=rand()*400;r(x,208+rand()*64,rand()*25+3,rand()*2,Math.abs(x-sx)<20?'#ffd498a8':'#fffbe343')}}
+path('M0 278Q110 244 240 270T400 251V360H0Z',dark)
+r(0,301,400,50,mix(0x293044,0xb37857,day))
+for(let k=0;k<18;k++){
+let x=k<9?rand()*95:311+rand()*90,size=rand()*(i===2?46:82)+18,y=290-rand()*22
+if(trees||i===2){r(x-2,y-size,4,size,dark);for(let b=0;b<4;b++){let yy=y-size+b*size/6;path('M'+x+' '+yy+'l'+(-size*.19)+' '+size*.41+'h'+size*.38+'Z',dark)}}
+else if(desert&&k%4===0){c.strokeStyle=dark;c.lineCap='round';c.lineWidth=7;c.stroke(new Path2D('M'+x+' '+y+'v-'+size+'m-13 14v19h25v-10'))}
+}
+for(let j=0;j<140;j++){let x=rand()*400,y=303+rand()*50;r(x,y,rand()*13,1,'#ffdb9b44')}
+c.save();c.translate(198,277);c.scale(1.18,1.18)
+c.fillStyle='#13192866';c.beginPath();c.ellipse(0,40,130,7,0,0,7);c.fill()
+let cream=mix(0x9293a4,0xffefc6,day),teal=mix(0x275064,0x288175,day)
+r(-67,-58,35,10,cream);r(-42,-55,86,6,'#b5936c')
+path('M-106 33V-33Q-106 -51 -87 -51H49Q68 -51 72 -37L87 -6 105 0Q111 2 111 12V33Z',cream)
+path('M-106 4H111V33H-106Z',teal)
+r(-106,-2,197,4,'#cc5131')
+let glass=day<.5?'#ffd276':'#375a64'
+for(let x of [-97,-63,9]){r(x,-39,29,29,'#7c7762');r(x+2,-37,25,25,glass);r(x+6,-37,2,25,cream);r(x+20,-37,4,25,'#e8a974')}
+path('M49 -39H64L78 -10H49Z',glass)
+r(-25,-41,28,69,'#775947');r(-24,-40,26,67,cream);r(-21,-35,20,27,glass);r(-20,1,6,2,'#624538')
+r(-106,26,217,5,'#b4a490');r(103,5,8,7,'#ffc857')
+for(let x of [-68,73]){circle(x,31,16,'#172b34');circle(x,31,9,'#e7d4a9');circle(x,31,5,'#726858')}
+
+for(let y=-48;y<24;y+=4){
+ if(y<-39)r(-98,y,150,1,'#4f34221b')
+ if(y>5)r(-105,y,213,1,'#0c494933')
+}
+let shine=c.createLinearGradient(0,-50,0,33)
+shine.addColorStop(0,'#fffbea50');shine.addColorStop(.4,'#fffbea10');shine.addColorStop(1,'#35133133')
+path('M-106 28V-33Q-106 -51 -87 -51H49Q68 -51 72 -37L87 -6 105 0Q111 2 111 12V25Z',shine)
+for(let x of [-97,-63,9]){
+ path('M'+(x+10)+' -37h5l-7 24h-3Z','#ffe6c03b')
+ r(x+2,-17,25,1,'#d9c09870')
+}
+r(-101,-51,84,2,'#892f26');r(-107,-49,135,4,'#aa4e32');r(-104,-44,128,1,'#e1a56d')
+for(let j=0;j<3;j++){let x=-104+j*56;stroke('M'+x+' -49v4','#ffdea5',1.6)}
+for(let x of [-68,73]){
+path('M'+(x-18)+' 26q18 -32 36 0h-3q-15 -24 -30 0Z',cream)
+for(let j=0;j<5;j++){let a=j*1.257;circle(x+Math.cos(a)*6,31+Math.sin(a)*6,1,'#584738')}
+}
+r(-47,8,14,14,'#edd294');for(let j=0;j<4;j++)r(-45,10+3*j,10,1,'#936145')
+stroke('M50 -32v57H44V5h2M-98 2v21h6M40 -4v26','#4a394944',1)
+r(53,-5,9,2,'#744f41')
+r(-110,3,5,10,'#ce3924');r(-110,20,5,6,'#deb676')
+r(98,17,14,3,'#374754');r(98,21,14,2,'#374754')
+r(-24,27,33,4,'#664d47');r(-21,31,30,2,'#ceb28e')
+path('M10 13l4 -6 6 6 5 -8 14 12h-29Z','#eebc72')
+circle(17,8,2,'#f59562')
+
+if(camp){
+ c.save()
+ r(-30,21,36,5,'#a4714d');r(-32,26,39,4,'#715340')
+ for(let j=0;j<4;j++)r(-30-j*2,30+j*4,39+j*4,4,j%2?'#d8b36e':'#a57255')
+ r(-20,-36,19,56,'#382735');r(-17,-21,10,39,'#ce7947');r(-17,-33,14,10,'#ffcf85')
+ path('M2 -39L25 -32V23L2 20Z',cream);path('M6 -35L21 -30V-10L6 -13Z',glass);r(19,1,3,2,'#65544c')
+ stroke('M-122 -25V39 M-14 -25V40','#573a34',2)
+ stroke('M-122 -25V39 M-14 -25V40','#e1c693',.85)
+ path('M-120 31L-39 32L-14 42L-120 42Z','#2b2a4855')
+ path('M-102 -47H2L-13 -25H-123Z','#e67649')
+ for(let j=0;j<10;j++){
+ let x=-102+j*10.4,xx=-123+j*11
+ if(j%2===0)path('M'+x+' -47h10.4L'+(xx+11)+' -25h-11Z','#fae6b2')
+ path('M'+xx+' -25h11v3q-5 5 -11 0Z',j%2===0?'#f3cf97':'#b64432')
+ }
+ stroke('M-122 -21Q-69 -4 -14 -21','#473541',1)
+ for(let j=0;j<11;j++){
+ let t=j/10,x=-122+108*t,y=-18+32*t*(1-t)
+ if(day<.6){let gl=c.createRadialGradient(x,y,0,x,y,8);gl.addColorStop(0,'#ffb848ce');gl.addColorStop(1,'#ffd44700');circle(x,y,8,gl)}
+ circle(x,y,1.9,day<.6?'#ffefad':'#e0bb74')
+ }
+ function chair(x,d){c.save();c.translate(x,42);c.scale(d,1)
+ stroke('M-12 0L0 -15L16 0M-13 -11L17 -11M-11 -26L-3 -11M-4 0L10 -12','#342b36',2)
+ path('M-15 -28L-2 -29L6 -14L-7 -13Z','#bf5138')
+ stroke('M-11 -25L0 -26M-9 -22L2 -23M-7 -19L3 -20','#f9cf88',1)
+ path('M-8 -14H12L17 -11H-6Z','#f49d5c');c.restore()}
+ chair(-111,1);chair(-30,-1)
+ c.restore()
+}
+
+if(!camp&&day<.5)path('M110 7l65 -4v35l-65 -26Z','#ffca6a44')
+
+c.restore()
+for(let j=0;j<55;j++){let x=rand()*400,y=355-rand()*24;path('M'+x+' 355l-3 -22 6 10 6 -24 -2 36Z',dark);if(j%3===0)circle(x,y,3,'#efb04b')}
+c.restore()
+text(names[i],16,383,'italic 29px Georgia','#214940')
+text(line||'Wish you were here.',17,405,'15px Georgia','#774531')
+c.textAlign='right';text('№ 0'+(i+1)+'   /   '+String(h).padStart(2,'0')+' H',382,378,'bold 12px system-ui','#965033');c.textAlign='left'
+}
+let cv=$('print')
+function show(view=s){art(cv,view);$('home').textContent=s.camp?'Tap the RV to pack up.':'Tap the RV to camp.';$('caption').value=s.line;$('needle').style.transform='rotate('+view.hr*15+'deg)';$('time').textContent=(view.hr%12||12)+(view.hr<12?' AM':' PM');$('dial').setAttribute('aria-valuenow',view.hr);$('dial').setAttribute('aria-valuetext',$('time').textContent);$('album').textContent='Album · '+s.cards.length;cv.setAttribute('aria-label',names[s.place]+', '+$('time').textContent+(s.camp?'. Pack up camp.':'. Set up camp.'))}
+function change(d){let flip=d.place!==undefined&&d.place!==s.place,prev=s.place;Object.assign(s,d);show();save();$('msg').textContent='';if(flip){cv.style.setProperty('--sign',(s.place-prev+6)%6===1?'8px':'-8px');pulse('flip')}}
+function pulse(n){cv.classList.remove('flip','keeper');void cv.offsetWidth;cv.classList.add(n)}
+$('prev').onclick=()=>change({place:(s.place+5)%6})
+cv.onclick=()=>{change({camp:!s.camp});pulse('keeper')}
+$('next').onclick=()=>change({place:(s.place+1)%6})
+cv.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();cv.click()}}
+let dial=$('dial'),previewHr=null,dragId=null
+function turn(e,first=false){
+ const a=dial.getBoundingClientRect(),x=e.clientX-a.left-a.width/2,y=e.clientY-a.top-a.height/2
+ const hr=Math.hypot(x,y)<14?(first?(s.hr+1)%24:previewHr):(Math.round(Math.atan2(x,-y)*12/Math.PI)+24)%24
+ if(hr!==previewHr){previewHr=hr;show({...s,hr})}
+}
+function cancelDial(e){
+ if(dragId===null||e?.pointerId!==undefined&&e.pointerId!==dragId)return
+ dragId=previewHr=null;show()
+}
+dial.onpointerdown=e=>{
+ if(!e.isPrimary||e.button!==0||dragId!==null)return
+ dragId=e.pointerId;previewHr=s.hr;dial.setPointerCapture(e.pointerId);turn(e,true)
+}
+dial.onpointercancel=dial.onlostpointercapture=cancelDial
+dial.onpointerup=e=>{
+ if(e.pointerId!==dragId)return
+ turn(e)
+ const hr=previewHr;dragId=previewHr=null;change({hr})
+}
+dial.onpointermove=e=>{if(e.pointerId===dragId&&dial.hasPointerCapture(e.pointerId))turn(e)}
+window.addEventListener('blur',cancelDial)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelDial()})
+window.addEventListener('pagehide',cancelDial)
+dial.onkeydown=e=>{if(e.key==='Home'||e.key==='End'){e.preventDefault();change({hr:e.key==='Home'?0:23})}else if(e.key.startsWith('Arrow')){e.preventDefault();change({hr:(s.hr+(/Right|Up/.test(e.key)?1:23))%24})}}
+$('caption').oninput=e=>{s.line=e.target.value;art(cv,s);save();$('msg').textContent=''}
+$('keep').onclick=()=>{let {place,hr,line,camp=false}=s;if(s.cards.some(c=>c.place===place&&c.hr===hr&&c.line===line&&!!c.camp===camp))return $('msg').textContent='Already in your album.';if(s.cards.length>=24)return $('msg').textContent='Album full. Remove a card first.';change({cards:[{place,hr,line,camp},...s.cards]});pulse('keeper');$('msg').textContent='Added to your album.'}
+$('album').onclick=()=>{let el=$('items');el.textContent=s.cards.length?'':'Keep a postcard to start your album.';s.cards.forEach((card,n)=>{let row=document.createElement('div');row.className='row';let img=document.createElement('canvas');img.width=240;img.height=252;art(img,card);let open=document.createElement('button');open.textContent=names[card.place]+' · '+card.hr+'h '+(card.camp?'· Camp ':'')+card.line;open.onclick=()=>{change({camp:false,...card});$('book').close()};let del=document.createElement('button');del.className='drop';del.textContent='Remove';del.onclick=()=>{if(confirm('Remove this postcard?')){s.cards.splice(n,1);change({});$('album').click()}};row.append(img,open,del);el.append(row)});if(!$('book').open)$('book').showModal()}
+$('send').onclick=()=>{let frozen=document.createElement('canvas');frozen.width=cv.width;frozen.height=cv.height;frozen.getContext('2d').drawImage(cv,0,0);frozen.toBlob(async b=>{if(!b)return $('msg').textContent='Image unavailable. Try again.';let f=new File([b],'window-seat.png',{type:'image/png'});try{if(navigator.canShare?.({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e.name==='AbortError')return;let b=document.createElement('button');b.textContent='Download postcard instead ↓';b.onclick=()=>download(f);$('msg').replaceChildren(b);return}download(f)})}
+function download(f){let a=document.createElement('a');a.download=f.name;a.href=URL.createObjectURL(f);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+show()</script></body></html>

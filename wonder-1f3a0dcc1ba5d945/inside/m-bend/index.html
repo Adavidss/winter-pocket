@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="en">
+  <head><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="same-origin">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <link rel="apple-touch-icon" sizes="180x180" href="game.png"><title>The Inlet</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f7f0dd;
+        color: #10374b;
+        font:
+          17px/1.36 system-ui,
+          sans-serif;
+      }
+      button,
+      canvas {
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+        cursor: pointer;
+      }
+      main {
+        margin: auto;
+        max-width: 535px;
+        padding: env(safe-area-inset-top) 14px max(18px, env(safe-area-inset-bottom));
+        text-align: center;
+      }
+      header {
+        padding: 16px 0 12px;
+      }
+      small {
+        font:
+          700 11px/1.4 ui-monospace,
+          monospace;
+        letter-spacing: 0.16em;
+        color: #b13f24;
+      }
+      h1 {
+        font:
+          normal clamp(32px, 9vw, 47px)/1.1 Georgia,
+          serif;
+        letter-spacing: -0.04em;
+        margin: 4px 0;
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        height: auto;
+        margin: auto;
+        max-width: min(100%, 49svh);
+        border-radius: 22px;
+      }
+      button {
+        color: #10374b;
+        background: none;
+        border: 1px solid color-mix(in srgb, #10374b 35%, transparent);
+        padding: 6px 11px;
+        min-height: 46px;
+        min-width: 44px;
+        font: 600 15px/1.15 system-ui;
+        border-radius: 15px;
+      }
+      button:active {
+        transform: translateY(1px);
+      }
+      button[aria-pressed="true"],
+      button.a {
+        color: #fff9ec;
+        background: #b13f24;
+        border-color: transparent;
+      }
+      button:disabled {
+        opacity: 0.6;
+      }
+      button:focus-visible {
+        outline: 3px dashed #b13f24;
+        outline-offset: 2px;
+      }
+      .row {
+        display: flex;
+        gap: 7px;
+        margin: 8px auto;
+        align-items: stretch;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      .row button {
+        flex: 1 1 auto;
+      }
+      p {
+        margin: 9px auto;
+      }
+      #warn {
+        background: #ffedca;
+        color: #531f13;
+        padding: 12px;
+        font-size: 16px;
+      }
+      #warn button {
+        background: #531f13;
+        color: white;
+        margin: 5px;
+      }
+      #warn:empty {
+        display: none;
+      }
+      #notice {
+        font-size: 14px;
+      }
+      #notice:empty {
+        display: none;
+      }
+      @media (min-width: 900px), (min-width: 620px) and (max-height: 545px) {
+        main {
+          display: grid;
+          max-width: 1080px;
+          grid-template-columns: min(53%, 72vh) 1fr;
+          grid-template-rows: 1fr auto 1fr;
+          gap: 0 40px;
+          min-height: 100svh;
+        }
+        canvas {
+          grid-row: 1/4;
+          grid-column: 1;
+          align-self: center;
+          max-width: min(100%, 72vh);
+        }
+        header {
+          grid-column: 2;
+          align-self: end;
+        }
+        section {
+          grid-column: 2;
+        }
+        h1 {
+          font-size: 58px;
+        }
+      }
+      @media (max-height: 545px) and (min-width: 620px) {
+        main {
+          gap: 0 18px;
+        }
+        header {
+          padding: 3px 0;
+        }
+        header h1 {
+          font-size: 34px;
+        }
+        .row {
+          gap: 4px;
+          margin: 5px auto;
+        }
+        #scene {
+          max-width: 100%;
+        }
+      }
+      @media (max-width: 370px) {
+        main {
+          padding-left: 10px;
+          padding-right: 10px;
+        }
+        .row {
+          gap: 5px;
+        }
+        .row button {
+          padding-inline: 8px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        button:active {
+          transform: none;
+        }
+      }
+      #scene {
+        border: 3px solid #123b4b;
+        border-radius: 6px;
+      }
+      button {
+        font: 700 18px system-ui;
+        border-radius: 6px;
+      }
+      h1 {
+        font-weight: bold;
+      }
+      #report {
+        font-size: 19px;
+        font-weight: 600;
+        min-height: 2.7em;
+      }
+      .helm button {
+        background: #10374b;
+        color: #fff7e5;
+        padding: 12px 3px;
+      }
+      .helm {
+        gap: 0;
+        border: 3px solid #123b4b;
+        border-radius: 9px;
+        background: #153348;
+        overflow: hidden;
+        box-shadow: 0 3px #aa9369;
+      }
+      .helm button {
+        background: linear-gradient(#234c60, #10384d);
+        font-size: 18px;
+        min-height: 53px;
+        border: 1px solid #cfc5a770;
+        border-radius: 0;
+      }
+      .helm button:focus-visible {
+        outline-color: #ffcd72;
+        outline-offset: -4px;
+      }
+      .helm button:active {
+        background: #982e10;
+      }
+      #logbook {
+        font: 18px Georgia;
+        margin: 12px 0;
+      }
+      #report {
+        min-height: 2.6em;
+        margin-bottom: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <small>NORTHBOUND / TIDAL CHART</small>
+        <h1>The Inlet</h1>
+      </header>
+      <canvas
+        id="scene"
+        width="720"
+        height="888"
+        role="img"
+        aria-label="The Inlet illustration. Controls are below."
+      ></canvas>
+      <section>
+        <div id="warn" role="alert"></div>
+        <p id="report" aria-live="polite"></p>
+        <div class="row helm">
+          <button onclick="steer(-1)">↖ Left</button><button onclick="steer(0)">↑ Ahead</button
+          ><button onclick="steer(1)">↗ Right</button>
+        </div>
+        <div class="row">
+          <button id="undo" onclick="back()">Undo leg</button
+          ><button id="next" onclick="next()">Next tide</button>
+        </div>
+        <p id="logbook"></p>
+        <div id="notice" role="status"></div>
+      </section>
+    </main>
+    <script>
+      "use strict";
+      const $ = (id) => document.getElementById(id),
+        C = $("scene"),
+        c = C.getContext("2d"),
+        pi = Math.PI,
+        { sin, cos, abs, max, min, round, floor, sqrt, hypot } = Math,
+        clamp = (x, a, b) => max(a, min(x, b)),
+        reduced = matchMedia("(prefers-reduced-motion: reduce)"),
+        key = "tiny.world.bend.v1";
+      c.scale(2, 2);
+      let seed = 1,
+        t = 0,
+        S,
+        prior = null,
+        failed = "",
+        test = false;
+      const random = () => (seed = (Math.imul(1664525, seed) + 1013904223) >>> 0) / 4294967296,
+        pick = (a) => a[floor(random() * a.length)],
+        R = (x, y, w, h, f) => {
+          c.fillStyle = f;
+          c.fillRect(x, y, w, h);
+        },
+        E = (x, y, w, h, f, r = 0) => {
+          c.beginPath();
+          c.ellipse(x, y, w, h, r, 0, pi * 2);
+          c.fillStyle = f;
+          c.fill();
+        },
+        P = (f, ...a) => {
+          c.beginPath();
+          for (let i = 0; i < a.length; i += 2) c.lineTo(a[i], a[i + 1]);
+          c.fillStyle = f;
+          c.fill();
+        },
+        L = (f, w, ...a) => {
+          c.beginPath();
+          for (let i = 0; i < a.length; i += 2) c.lineTo(a[i], a[i + 1]);
+          c.strokeStyle = f;
+          c.lineWidth = w;
+          c.lineCap = c.lineJoin = "round";
+          c.stroke();
+        },
+        T = (v, x, y, f, n = 14, font = "system-ui") => {
+          c.font = "bold " + n + "px " + font;
+          c.fillStyle = f;
+          c.textAlign = "center";
+          c.fillText(v, x, y);
+        },
+        G = (y, Y, ...colors) => {
+          let g = c.createLinearGradient(0, y, 0, Y);
+          colors.forEach((v, i) => g.addColorStop(i / (colors.length - 1), v));
+          return g;
+        },
+        at = (x, y, r, sz, fn) => {
+          c.save();
+          c.translate(x, y);
+          c.rotate(r);
+          c.scale(sz, sz);
+          fn();
+          c.restore();
+        },
+        txt = (i, v) => {
+          if ($(i).textContent !== v) $(i).textContent = v;
+        },
+        press = (i, v) => {
+          if ($(i).getAttribute("aria-pressed") !== String(v)) $(i).setAttribute("aria-pressed", v);
+        },
+        within = (x, y, q, r, d) => hypot(x - q, y - r) < d;
+      function issue(k) {
+        if (failed === k) return;
+        failed = k;
+        $("warn").innerHTML =
+          k === "invalid"
+            ? "Unreadable save kept safe. Changes last only here."
+            : k === "stale"
+              ? 'A newer save exists. This view is temporary. <button onclick="location.reload()">Load saved</button>'
+              : k
+                ? 'Changes last only here. <button onclick="save()">Retry save</button>'
+                : "";
+      }
+      function load() {
+        S = fresh();
+        try {
+          prior = localStorage.getItem(key);
+        } catch {
+          issue("denied");
+          return;
+        }
+        if (prior !== null)
+          try {
+            let data = JSON.parse(prior);
+            if (!data || Object.keys(data).some((k) => !Object.hasOwn(S, k)) || !valid(data))
+              throw Error();
+            S = data;
+          } catch {
+            issue("invalid");
+          }
+      }
+      function save() {
+        if (test || failed === "invalid") return;
+        try {
+          if (localStorage.getItem(key) !== prior) return issue("stale");
+          let next = JSON.stringify(S);
+          if (next !== prior) localStorage.setItem(key, next);
+          prior = next;
+          issue("");
+        } catch {
+          issue("denied");
+        }
+      }
+      function update() {
+        save();
+        redraw();
+      }
+      function redraw() {
+        seed = 42;
+        draw();
+        ui();
+      }
+      C.onclick = (e) => {
+        let b = C.getBoundingClientRect();
+        tap(((e.clientX - b.left) * 360) / b.width, ((e.clientY - b.top) * 444) / b.height);
+      };
+      const all = (a, n, f) => Array.isArray(a) && a.length === n && a.every(f),
+        num = (v, m = 1e7) => Number.isFinite(v) && v >= 0 && v <= m,
+        int = (v, m) => Number.isInteger(v) && num(v, m);
+      const fresh = () => ({ bay: 0, legs: [], leg: null, best: [-1, -1, -1], visited: 0 });
+      const intact = (p) =>
+          Array.isArray(p) &&
+          p.length === 3 &&
+          num(p[0], 360) &&
+          num(p[1], 422) &&
+          typeof p[2] === "boolean",
+        structural = (s) =>
+          int(s.bay, 2) &&
+          Array.isArray(s.legs) &&
+          s.legs.length <= 12 &&
+          s.legs.every((v, i) => Math.abs(v[1] - 374 + i * 28) < 0.001) &&
+          s.legs.every(intact) &&
+          (s.leg === null || (s.legs.length < 12 && int(s.leg.u, 19) && int(s.leg.dir + 1, 2))) &&
+          all(s.best, 3, (b) => int(b + 1, 15)) &&
+          int(s.visited, 7);
+      const names = ["Heron Creek", "Pelican Bay", "Newport Reach"],
+        aim = () => [154, 211, 190][S.bay],
+        mid = (y) => 180 + 42 * sin(y / 59 + S.bay) * sin((y * pi) / 430),
+        radius = (y) => 91 + 14 * sin(y / 45 + S.bay),
+        flow = (y) => sin(y / 85 + S.bay * 1.5) * 18;
+      const end = () => S.legs.length === 12,
+        point = () => S.legs.at(-1) || [180, 402, false],
+        miss = () => round(abs(point()[0] - aim())),
+        dock = () => end() && miss() <= 20;
+      function projected(d, p) {
+        let [x, y] = point(),
+          Y = y - 28 * p,
+          X = x + (d * 42 + flow(y)) * p,
+          z = clamp(X, mid(Y) - radius(Y) + 15, mid(Y) + radius(Y) - 15);
+        return [z, Y, z !== X];
+      }
+      function steer(dir) {
+        if (end() || S.leg) return;
+        S.leg = { dir, u: 0 };
+        if (reduced.matches) {
+          S.leg.u = 19;
+          step();
+        }
+        update();
+      }
+      function step() {
+        if (!S.leg) return false;
+        if (++S.leg.u === 20) {
+          S.legs.push(projected(S.leg.dir, 1));
+          S.leg = null;
+          if (end()) {
+            let j = S.bay,
+              m = S.legs.filter((x) => x[2]).length;
+            if (dock()) {
+              S.visited |= 1 << j;
+              if (S.best[j] < 0 || m < S.best[j]) S.best[j] = m;
+            }
+          }
+          save();
+        }
+        return true;
+      }
+      function back() {
+        if (S.leg) S.leg = null;
+        else S.legs.pop();
+        update();
+      }
+      function next() {
+        if (!end()) return;
+        if (dock()) S.bay = (S.bay + 1) % 3;
+        S.legs = [];
+        S.leg = null;
+        update();
+      }
+      function tap(x, y) {
+        if (y >= point()[1]) return;
+        const choices = [-1, 0, 1]
+          .map((dir) => {
+            let [u, v, hit] = projected(dir, 1);
+            return [dir, hypot(x - u, y - v) + (hit ? 1 : 0)];
+          })
+          .sort((a, b) => a[1] - b[1]);
+        steer(
+          choices[0][1] < 25 ? choices[0][0] : x < point()[0] - 16 ? -1 : x > point()[0] + 16 ? 1 : 0,
+        );
+      }
+      function ui() {
+        let drift = round(flow(point()[1]));
+        let hits = S.legs.filter((v) => v[2]).length;
+        txt(
+          "report",
+          end()
+            ? dock()
+              ? hits
+                ? "Moored with " + hits + " bank " + (hits === 1 ? "touch." : "touches.")
+                : "A clean landing!"
+              : "Missed to the " +
+                (point()[0] < aim() ? "left. Undo and aim right." : "right. Undo and aim left.")
+            : (point()[2] ? "Bank brushed. " : "Aim for the red pier. ") +
+                (abs(drift) < 3
+                  ? "Slack water."
+                  : drift > 0
+                    ? "Current pulls right."
+                    : "Current pulls left."),
+        );
+        C.setAttribute(
+          "aria-label",
+          names[S.bay] +
+            ". " +
+            (12 - S.legs.length) +
+            " moves to the pier. Boat " +
+            (abs(point()[0] - aim()) < 21
+              ? "lined up"
+              : round(abs(point()[0] - aim())) + " units " + (point()[0] < aim() ? "left" : "right")) +
+            ". Current pushes " +
+            abs(drift) +
+            " units " +
+            (drift < 0 ? "left" : "right") +
+            ". Left and right shift by 42 units.",
+        );
+        txt(
+          "logbook",
+          end() && dock()
+            ? "Fewest bank touches here · " +
+                S.best[S.bay] +
+                "     /     " +
+                S.best.filter((v) => v !== -1).length +
+                " of 3 inlets"
+            : "The dots show where each move ends.",
+        );
+        $("undo").disabled = !S.legs.length && !S.leg;
+        $("next").disabled = !end();
+        txt("next", dock() ? "Next inlet" : "Retry");
+        document.querySelectorAll(".helm button").forEach((b) => (b.disabled = !!S.leg || end()));
+      }
+      function landmark() {
+        let y = 118,
+          k = S.bay === 2 ? 1 : -1,
+          x = mid(y) + k * (radius(y) + 41);
+        if (S.bay === 2) {
+          at(x, y, 0, 1, () => {
+            P("#523c2a66", -9, 14, 10, 14, 39, 32, 28, 42);
+            P("#fff3cc", -7, -22, 7, -22, 12, 18, -12, 18);
+            P("#c44931", -9, -11, 9, -11, 11, 3, -11, 3);
+            R(-3, 6, 6, 12, "#642e29");
+            R(-12, -22, 24, 4, "#472b26");
+            R(-7, -33, 14, 11, "#412a24");
+            E(0, -27, 4, 5, "#fff79d");
+            E(0, -27, 10 + sin(t) * 2, 10 + sin(t) * 2, "#fffb8230");
+            P("#ad442e", -10, -33, 0, -41, 10, -33);
+          });
+        } else {
+          for (let i = 0; i < 9; i++) {
+            let lx = x + 15 + i * 1.9,
+              ly = y + 8 * sin(2 * i);
+            L("#978247", 2, lx, ly, lx + sin(i) * 4, ly - 11);
+            E(lx + sin(i) * 4, ly - 12, 1.6, 4, "#82522b");
+          }
+          let head = S.bay === 0 ? 25 : 16;
+          at(x, y, 0, 1, () => {
+            L("#f0bc67", 2, -3, 2, -5, 12, -2, 13);
+            L("#f0bc67", 2, 1, 1, 2, 9, 6, 10);
+            E(-4, -4, 10, 7, "#fff7db", -0.15);
+            E(-7, -4, 8, 5, "#8eacae", -0.15);
+            L("#fff7db", 4, 4, -4, 2, -head + 6, 5, -head);
+            E(6, -head, 5, 5, "#fff7db");
+            P("#eb8f33", 8, -head, 24, -head + 3, 8, -head + (S.bay === 0 ? 3 : 7));
+            E(7, -head - 1, 1, 1, "#182329");
+          });
+        }
+        if (S.bay === 1)
+          for (let i = 0; i < 7; i++) {
+            let y = 89 + i * 43,
+              k = i % 2 ? 1 : -1,
+              x = mid(y) + k * (radius(y) + 27);
+            L("#835d37", 4, x, y, x + k * 3, y - 19);
+            for (let j = 0; j < 7; j++) {
+              let r = (pi * j) / 3.5;
+              E(x + k * 3 + cos(r) * 8, y - 19 + sin(r) * 7, 11, 3, j % 2 ? "#1e6a38" : "#519037", r);
+            }
+          }
+      }
+
+      function draw() {
+        R(0, 0, 360, 444, ["#d9c78f", "#ebe19a", "#d9d0ae"][S.bay]);
+        seed = 112 + S.bay * 144;
+        for (let i = 0; i < 410; i++) {
+          let x = random() * 360,
+            y = random() * 444;
+          if (abs(x - mid(y)) < radius(y) + 19) continue;
+          E(x + 3, y + 4, 10, 11, "#21463555");
+          let f = pick(
+            [
+              ["#516b45", "#8c9e56", "#667f4a", "#a3ad60"],
+              ["#275f44", "#89a754", "#387f65", "#9dae47"],
+              ["#a3472e", "#cc6f43", "#d39837", "#7d8448"],
+            ][S.bay],
+          );
+          E(x, y, 10, 11, f);
+          E(x - 2, y - 3, 6, 7, "#efe49233");
+          E(x - 4, y - 7, 3, 2, "#fffca977");
+        }
+        for (let w of [14, 8, 0, -12, -25]) {
+          c.beginPath();
+          for (let k of [1, -1])
+            for (let i = 0; i <= 444; i += 2) {
+              let y = k === 1 ? i : 444 - i;
+              c.lineTo(mid(y) + k * (radius(y) + w), y);
+            }
+          c.fillStyle = {
+            14: "#938352",
+            8: "#ffdf99",
+            0: "#73ccc2",
+            "-12": "#4ba7ad",
+            "-25": ["#257e95", "#107c89", "#326783"][S.bay],
+          }[w];
+          c.fill();
+        }
+        for (let i = 0; i < 42; i++) {
+          let y = random() * 412 + 34,
+            x = mid(y) + (i % 2 ? 1 : -1) * (radius(y) - 6 - random() * 6);
+          E(x, y, 4, 2, "#dcffcd55", y * 0.01);
+        }
+        for (let i = 0; i < 85; i++) {
+          let y = 40 + random() * 396,
+            x = mid(y) + random() * 130 - 65 + sin(t + i) * 3;
+          L("#b4e4d557", 1.3, x - 4, y, x + 4, y);
+        }
+        for (let i = 0; i < 6; i++) {
+          let y = i * 54 + 91,
+            x = mid(y) + flow(y);
+          let f = flow(y);
+          L("#95d6ce", 2, x - f / 2, y, x + f / 2, y, x + f / 2 - Math.sign(f) * 4, y - 3);
+          if (abs(f) > 5) L("#95d6ce", 2, x + f / 2, y, x + f / 2 - Math.sign(f) * 4, y + 3);
+        }
+        for (let j = 0; j < 7; j++) {
+          let y = 60 + 54 * j,
+            k = j % 2 ? 1 : -1,
+            x = mid(y) + k * (radius(y) + 39);
+          if (S.bay === 2 && j === 1) continue;
+          if (j % 3) {
+            R(x - k * 22 - 3, y + 8, 7, 24, "#6f4d39");
+            for (let a = 0; a < 6; a++) R(x - k * 22 - 4, y + 8 + a * 4, 8, 3, "#e8c494");
+            if (j % 2 === 1) {
+              E(x - k * 29, y + 24, 4, 10, "#264145");
+              E(x - k * 29, y + 22, 3, 9, "#fff9dc");
+              R(x - k * 29 - 2, y + 17, 4, 8, "#c98238");
+            }
+          }
+          R(x - 14, y - 6, 32, 25, "#15241744");
+          R(x - 15, y - 10, 30, 20, "#fcf6d8");
+          R(x - 16, y - 13, 32, 15, "#cf6743");
+          R(x - 16, y - 6, 32, 9, "#963e26");
+          R(x - 6, y + 3, 6, 7, "#50352a");
+          R(x + 5, y + 4, 4, 4, "#3a5d61");
+          R(x + 7, y - 18, 4, 9, "#7c3827");
+          R(x + 6, y - 18, 6, 2, "#f1cb94");
+          for (let i = 0; i < 4; i++) L("#f4d09388", 1, x - 12 + i * 7, y - 13, x - 14 + i * 7, y - 6);
+          if (j === 5) {
+            E(x - 8, y - 26, 6, 3, "#fffbe690");
+            E(x - 6, y - 32, 8, 4, "#fffbe670");
+          }
+        }
+        landmark();
+        let a = aim();
+        R(a - 20, 60, 40, 13, "#ffc15199");
+        L("#ffea9b", 2, a - 20, 75, a - 20, 62, a + 20, 62, a + 20, 75);
+        for (let j = 0; j < 5; j++) {
+          R(a - 25, 42 + j * 4, 50, 3.5, "#cb4a29");
+        }
+        for (let x of [a - 22, a + 22]) {
+          E(x, 62, 5, 5, "#601f18");
+          E(x, 62, 3, 3, "white");
+        }
+        L("#4e3126", 2, a, 52, a, 32);
+        P("#f34c30", a, 33, a + 22, 38, a, 43);
+        let [x, y] = S.leg ? projected(S.leg.dir, (S.leg.u + acc / 50) / 20) : point();
+        c.setLineDash([3, 6]);
+        L("#fff5bd", 2, 180, 402, ...S.legs.flatMap((v) => v.slice(0, 2)), x, y);
+        c.setLineDash([]);
+        for (let v of S.legs) E(v[0], v[1], 3, 3, v[2] ? "#ff773a" : "#fff9cc");
+        if (!S.leg && !end())
+          for (let j of [-1, 1, 0]) {
+            let [u, v, hit] = projected(j, 1);
+            L("#f9ffe377", 2, x, y, u, v);
+            E(u, v, 8, 8, hit ? "#dc552b" : "#faffdf");
+            E(u, v, 4, 4, "#0d536b");
+          }
+        at(x, y, S.leg ? S.leg.dir * 0.77 : 0, 1, () => {
+          if (S.leg)
+            for (let i = 0; i < 12; i++) E((random() - 0.5) * 26, 11 + random() * 18, 3, 1, "#e9ffffcc");
+          P("#12465288", 4, -18, 14, 0, 12, 17, -6, 17, -10, -2);
+          P("#fff5d4", 0, -19, 10, -4, 9, 16, -9, 16, -10, -4);
+          R(-6, -5, 12, 14, "#ac442f");
+          R(-5, -3, 10, 5, "#254550");
+          R(-5, 3, 10, 6, "#df8051");
+        });
+        if (dock()) {
+          for (let j = 0; j < 4; j++) {
+            let r = 10 + ((j * 6 + 10 * t) % 25);
+            c.beginPath();
+            c.ellipse(point()[0], point()[1] + 10, r, r * 0.3, 0, 0, pi);
+            c.strokeStyle = "#fff7d588";
+            c.lineWidth = 1.5;
+            c.stroke();
+          }
+        }
+        for (let k = 0; k < 2; k++) {
+          let x = 70 + sin(t * 0.32 + k * 0.4) * 20 + k * 17,
+            y = 110 + cos(t * 0.21 + k) * 16 + k * 10;
+          let flutter = 2 + sin(t * 3 + k) * 2;
+          L("#195b6999", 2, x - 8, y + 3 - flutter, x, y + 4, x + 8, y + 3 - flutter);
+          L("#fff9e4", 2, x - 8, y - 1 - flutter, x, y, x + 8, y - 1 - flutter);
+        }
+        R(0, 0, 360, 32, "#123b4b");
+        T(
+          names[S.bay] + "   ·   Leg " + min(12, S.legs.length + 1) + " of 12",
+          180,
+          22,
+          "#fff4d8",
+          17,
+          "Georgia",
+        );
+      }
+
+      // Validate that a wake is actually reachable from this inlet's launch.
+      function valid(s) {
+        if (!structural(s)) return false;
+        return s.legs.every(([x, y, hit], j) => {
+          const ox = j ? s.legs[j - 1][0] : 180;
+          const center = 180 + 42 * sin(y / 59 + s.bay) * sin((y * pi) / 430),
+            limit = radius(y) - 15;
+          return [-1, 0, 1].some((d) => {
+            let projectedX = ox + d * 42 + sin((y + 28) / 85 + s.bay * 1.5) * 18;
+            let finalX = clamp(projectedX, center - limit, center + limit);
+            return (
+              abs(x - finalX) < 1e-6 &&
+              (hit === (projectedX !== finalX) || abs(abs(projectedX - center) - limit) < 1e-7)
+            );
+          });
+        });
+      }
+
+      let prev = 0,
+        acc = 0,
+        dirty = false,
+        lastSaved = 0;
+      function frame(now) {
+        requestAnimationFrame(frame);
+        if (document.hidden) {
+          prev = 0;
+          return;
+        }
+        if (!prev) prev = now;
+        if (now - prev < 12) return;
+        let dt = min(100, now - prev);
+        prev = now;
+        if (!reduced.matches) t += dt / 1000;
+        acc += dt;
+        let changed = false;
+        while (acc + 1e-7 >= 50) {
+          changed = step() || changed;
+          acc = Math.max(0, acc - 50);
+        }
+        if (changed) dirty = true;
+        if (dirty && now - lastSaved >= 500) {
+          save();
+          lastSaved = now;
+          dirty = false;
+        }
+        if (changed) redraw();
+        else if (!reduced.matches) {
+          seed = 42;
+          draw();
+        }
+      }
+      document.addEventListener("visibilitychange", () => {
+        prev = 0;
+        if (document.hidden) save();
+      });
+      window.addEventListener("pagehide", save);
+      load();
+      redraw();
+      requestAnimationFrame(frame);
+    </script>
+  </body>
+</html>
