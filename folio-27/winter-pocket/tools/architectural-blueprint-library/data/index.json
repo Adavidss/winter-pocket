@@ -1,0 +1,2531 @@
+{
+  "updated": "2026-12-24T15:42:49.203769+00:00",
+  "sheets": [
+    {
+      "id": "ca1653-01",
+      "item": "ca1653",
+      "number": 1,
+      "resource": "https://www.loc.gov/resource/hhh.ca1653.sheet",
+      "pixels": [
+        14442,
+        9632
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ca/ca1600/ca1653/sheet/00001a.tif",
+      "file": "ca1653-01-fc6ac2c612796ddb.jpg",
+      "rev": "fc6ac2c612796ddb",
+      "size": [
+        5000,
+        3335
+      ],
+      "retrieved": "2026-12-21T06:38:07.093353+00:00",
+      "survey": "HAER CA-106",
+      "name": "Wawona Covered Bridge",
+      "view": "Elevation/Section, Plan",
+      "source": "https://www.loc.gov/item/ca1653/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html"
+    },
+    {
+      "id": "ca1653-02",
+      "item": "ca1653",
+      "number": 2,
+      "resource": "https://www.loc.gov/resource/hhh.ca1653.sheet",
+      "pixels": [
+        14436,
+        9632
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ca/ca1600/ca1653/sheet/00002a.tif",
+      "file": "ca1653-02-5de3ce13fa2651fd.jpg",
+      "rev": "5de3ce13fa2651fd",
+      "size": [
+        5000,
+        3336
+      ],
+      "retrieved": "2026-12-21T06:38:08.970430+00:00",
+      "survey": "HAER CA-106",
+      "name": "Wawona Covered Bridge",
+      "view": "Isometric Projection, Location Map",
+      "source": "https://www.loc.gov/item/ca1653/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html"
+    },
+    {
+      "id": "pa1690-01",
+      "item": "pa1690",
+      "number": 1,
+      "resource": "https://www.loc.gov/resource/hhh.pa1690.sheet",
+      "pixels": [
+        13632,
+        17677
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/pa/pa1600/pa1690/sheet/00001a.tif",
+      "file": "pa1690-01-ef63b1d07c8eab6a.jpg",
+      "rev": "ef63b1d07c8eab6a",
+      "size": [
+        5000,
+        3856
+      ],
+      "retrieved": "2026-12-21T06:38:15.041344+00:00",
+      "survey": "HABS PA-5346",
+      "name": "Fallingwater",
+      "view": "Title Sheet",
+      "source": "https://www.loc.gov/item/pa1690/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html"
+    },
+    {
+      "id": "pa1690-02",
+      "item": "pa1690",
+      "number": 2,
+      "resource": "https://www.loc.gov/resource/hhh.pa1690.sheet",
+      "pixels": [
+        13632,
+        17676
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/pa/pa1600/pa1690/sheet/00002a.tif",
+      "file": "pa1690-02-31d70e79c9dd9f14.jpg",
+      "rev": "31d70e79c9dd9f14",
+      "size": [
+        5000,
+        3856
+      ],
+      "retrieved": "2026-12-21T06:38:17.864479+00:00",
+      "survey": "HABS PA-5346",
+      "name": "Fallingwater",
+      "view": "Site Plan",
+      "source": "https://www.loc.gov/item/pa1690/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html"
+    },
+    {
+      "id": "pa1690-03",
+      "item": "pa1690",
+      "number": 3,
+      "resource": "https://www.loc.gov/resource/hhh.pa1690.sheet",
+      "pixels": [
+        13632,
+        17682
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/pa/pa1600/pa1690/sheet/00003a.tif",
+      "file": "pa1690-03-a2d8e59faa5fb0ea.jpg",
+      "rev": "a2d8e59faa5fb0ea",
+      "size": [
+        5000,
+        3855
+      ],
+      "retrieved": "2026-12-21T06:38:20.645277+00:00",
+      "survey": "HABS PA-5346",
+      "name": "Fallingwater",
+      "view": "Basement Plan",
+      "source": "https://www.loc.gov/item/pa1690/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html"
+    },
+    {
+      "id": "pa1690-04",
+      "item": "pa1690",
+      "number": 4,
+      "resource": "https://www.loc.gov/resource/hhh.pa1690.sheet",
+      "pixels": [
+        13632,
+        17683
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/pa/pa1600/pa1690/sheet/00004a.tif",
+      "file": "pa1690-04-91b0ae34e219f87d.jpg",
+      "rev": "91b0ae34e219f87d",
+      "size": [
+        5000,
+        3855
+      ],
+      "retrieved": "2026-12-21T06:38:23.322017+00:00",
+      "survey": "HABS PA-5346",
+      "name": "Fallingwater",
+      "view": "First Floor Plan",
+      "source": "https://www.loc.gov/item/pa1690/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html"
+    },
+    {
+      "id": "pa1690-05",
+      "item": "pa1690",
+      "number": 5,
+      "resource": "https://www.loc.gov/resource/hhh.pa1690.sheet",
+      "pixels": [
+        13632,
+        17685
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/pa/pa1600/pa1690/sheet/00005a.tif",
+      "file": "pa1690-05-8a256564602135da.jpg",
+      "rev": "8a256564602135da",
+      "size": [
+        5000,
+        3854
+      ],
+      "retrieved": "2026-12-21T06:38:25.975329+00:00",
+      "survey": "HABS PA-5346",
+      "name": "Fallingwater",
+      "view": "Second Floor Plan",
+      "source": "https://www.loc.gov/item/pa1690/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html"
+    },
+    {
+      "id": "pa1690-06",
+      "item": "pa1690",
+      "number": 6,
+      "resource": "https://www.loc.gov/resource/hhh.pa1690.sheet",
+      "pixels": [
+        13632,
+        17680
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/pa/pa1600/pa1690/sheet/00006a.tif",
+      "file": "pa1690-06-32efd9079996f934.jpg",
+      "rev": "32efd9079996f934",
+      "size": [
+        5000,
+        3855
+      ],
+      "retrieved": "2026-12-21T06:38:28.687944+00:00",
+      "survey": "HABS PA-5346",
+      "name": "Fallingwater",
+      "view": "Third Floor Plan",
+      "source": "https://www.loc.gov/item/pa1690/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html"
+    },
+    {
+      "id": "pa1690-07",
+      "item": "pa1690",
+      "number": 7,
+      "resource": "https://www.loc.gov/resource/hhh.pa1690.sheet",
+      "pixels": [
+        13632,
+        17702
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/pa/pa1600/pa1690/sheet/00007a.tif",
+      "file": "pa1690-07-0ebd902781e3c536.jpg",
+      "rev": "0ebd902781e3c536",
+      "size": [
+        5000,
+        3850
+      ],
+      "retrieved": "2026-12-21T06:38:31.463074+00:00",
+      "survey": "HABS PA-5346",
+      "name": "Fallingwater",
+      "view": "South Elevation",
+      "source": "https://www.loc.gov/item/pa1690/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html"
+    },
+    {
+      "id": "pa1690-08",
+      "item": "pa1690",
+      "number": 8,
+      "resource": "https://www.loc.gov/resource/hhh.pa1690.sheet",
+      "pixels": [
+        13632,
+        17661
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/pa/pa1600/pa1690/sheet/00008a.tif",
+      "file": "pa1690-08-234f3458c8314e00.jpg",
+      "rev": "234f3458c8314e00",
+      "size": [
+        5000,
+        3859
+      ],
+      "retrieved": "2026-12-21T06:38:34.174310+00:00",
+      "survey": "HABS PA-5346",
+      "name": "Fallingwater",
+      "view": "North & West Elevations",
+      "source": "https://www.loc.gov/item/pa1690/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html"
+    },
+    {
+      "id": "pa1690-09",
+      "item": "pa1690",
+      "number": 9,
+      "resource": "https://www.loc.gov/resource/hhh.pa1690.sheet",
+      "pixels": [
+        13632,
+        17687
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/pa/pa1600/pa1690/sheet/00009a.tif",
+      "file": "pa1690-09-af900b7d3f7db72a.jpg",
+      "rev": "af900b7d3f7db72a",
+      "size": [
+        5000,
+        3854
+      ],
+      "retrieved": "2026-12-21T06:38:36.865811+00:00",
+      "survey": "HABS PA-5346",
+      "name": "Fallingwater",
+      "view": "East Elevation",
+      "source": "https://www.loc.gov/item/pa1690/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html"
+    },
+    {
+      "id": "pa1690-10",
+      "item": "pa1690",
+      "number": 10,
+      "resource": "https://www.loc.gov/resource/hhh.pa1690.sheet",
+      "pixels": [
+        13632,
+        17702
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/pa/pa1600/pa1690/sheet/00010a.tif",
+      "file": "pa1690-10-8b68da4d2be94f46.jpg",
+      "rev": "8b68da4d2be94f46",
+      "size": [
+        5000,
+        3850
+      ],
+      "retrieved": "2026-12-21T06:38:39.585696+00:00",
+      "survey": "HABS PA-5346",
+      "name": "Fallingwater",
+      "view": "Sections",
+      "source": "https://www.loc.gov/item/pa1690/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html"
+    },
+    {
+      "id": "pa1690-11",
+      "item": "pa1690",
+      "number": 11,
+      "resource": "https://www.loc.gov/resource/hhh.pa1690.sheet",
+      "pixels": [
+        13632,
+        17682
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/pa/pa1600/pa1690/sheet/00011a.tif",
+      "file": "pa1690-11-e58857b2003b8573.jpg",
+      "rev": "e58857b2003b8573",
+      "size": [
+        5000,
+        3855
+      ],
+      "retrieved": "2026-12-21T06:38:42.368983+00:00",
+      "survey": "HABS PA-5346",
+      "name": "Fallingwater",
+      "view": "Details of Fireplaces, Living Room Hatch, Dressing Room Desk, and Lamps",
+      "source": "https://www.loc.gov/item/pa1690/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html"
+    },
+    {
+      "id": "nc0610-01",
+      "item": "nc0610",
+      "number": 1,
+      "pixels": [
+        13600,
+        17600
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/nc/nc0600/nc0610/sheet/00001a.tif",
+      "file": "nc0610-01-e27337f8eea04004.jpg",
+      "rev": "e27337f8eea04004",
+      "size": [
+        3864,
+        5000
+      ],
+      "retrieved": "2026-12-21T06:43:05.267062+00:00",
+      "survey": "HABS NC-203-A",
+      "name": "Cape Lookout Light Station",
+      "view": "Construction drawing (1857)",
+      "source": "https://www.loc.gov/item/nc0610/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.nc0610.sheet"
+    },
+    {
+      "id": "nc0610-02",
+      "item": "nc0610",
+      "number": 2,
+      "pixels": [
+        13600,
+        17600
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/nc/nc0600/nc0610/sheet/00002a.tif",
+      "file": "nc0610-02-52d684df2c99e966.jpg",
+      "rev": "52d684df2c99e966",
+      "size": [
+        3864,
+        5000
+      ],
+      "retrieved": "2026-12-21T06:43:07.945027+00:00",
+      "survey": "HABS NC-203-A",
+      "name": "Cape Lookout Light Station",
+      "view": "Plans (first to fourth levels) and section A-A",
+      "source": "https://www.loc.gov/item/nc0610/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.nc0610.sheet"
+    },
+    {
+      "id": "nc0610-03",
+      "item": "nc0610",
+      "number": 3,
+      "pixels": [
+        13600,
+        17600
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/nc/nc0600/nc0610/sheet/00003a.tif",
+      "file": "nc0610-03-31c8205b9d06fd31.jpg",
+      "rev": "31c8205b9d06fd31",
+      "size": [
+        3864,
+        5000
+      ],
+      "retrieved": "2026-12-21T06:43:10.571173+00:00",
+      "survey": "HABS NC-203-A",
+      "name": "Cape Lookout Light Station",
+      "view": "Plans (fifth level to roof) and section B-B",
+      "source": "https://www.loc.gov/item/nc0610/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.nc0610.sheet"
+    },
+    {
+      "id": "nc0610-04",
+      "item": "nc0610",
+      "number": 4,
+      "pixels": [
+        13600,
+        17600
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/nc/nc0600/nc0610/sheet/00004a.tif",
+      "file": "nc0610-04-9e7ddc5f535eef53.jpg",
+      "rev": "9e7ddc5f535eef53",
+      "size": [
+        3864,
+        5000
+      ],
+      "retrieved": "2026-12-21T06:43:22.661922+00:00",
+      "survey": "HABS NC-203-A",
+      "name": "Cape Lookout Light Station",
+      "view": "East and north elevations",
+      "source": "https://www.loc.gov/item/nc0610/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.nc0610.sheet"
+    },
+    {
+      "id": "nc0610-05",
+      "item": "nc0610",
+      "number": 5,
+      "pixels": [
+        13600,
+        17600
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/nc/nc0600/nc0610/sheet/00005a.tif",
+      "file": "nc0610-05-a1f3c89e482159ee.jpg",
+      "rev": "a1f3c89e482159ee",
+      "size": [
+        3864,
+        5000
+      ],
+      "retrieved": "2026-12-21T06:43:30.496658+00:00",
+      "survey": "HABS NC-203-A",
+      "name": "Cape Lookout Light Station",
+      "view": "West and south elevations; details",
+      "source": "https://www.loc.gov/item/nc0610/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.nc0610.sheet"
+    },
+    {
+      "id": "ny1231-01",
+      "item": "ny1231",
+      "number": 1,
+      "pixels": [
+        14492,
+        9632
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ny/ny1200/ny1231/sheet/00001a.tif",
+      "file": "ny1231-01-640c3f51ddc7310b.jpg",
+      "rev": "640c3f51ddc7310b",
+      "size": [
+        3800,
+        2525
+      ],
+      "retrieved": "2026-12-24T15:41:01.507245+00:00",
+      "survey": "HAER NY-67",
+      "name": "Beebe Windmill",
+      "view": "Site map and mill history",
+      "source": "https://www.loc.gov/item/ny1231/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.ny1231.sheet",
+      "place": "Beebe Windmill, Hildreath Lane & Ocean Avenue (moved several times), Bridgehampton, Suffolk County, NY"
+    },
+    {
+      "id": "ny1231-02",
+      "item": "ny1231",
+      "number": 2,
+      "pixels": [
+        14464,
+        9632
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ny/ny1200/ny1231/sheet/00002a.tif",
+      "file": "ny1231-02-9da49ddf8640328d.jpg",
+      "rev": "9da49ddf8640328d",
+      "size": [
+        3800,
+        2530
+      ],
+      "retrieved": "2026-12-24T15:41:02.382839+00:00",
+      "survey": "HAER NY-67",
+      "name": "Beebe Windmill",
+      "view": "Floor plans and gearing",
+      "source": "https://www.loc.gov/item/ny1231/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.ny1231.sheet",
+      "place": "Beebe Windmill, Hildreath Lane & Ocean Avenue (moved several times), Bridgehampton, Suffolk County, NY"
+    },
+    {
+      "id": "ny1231-03",
+      "item": "ny1231",
+      "number": 3,
+      "pixels": [
+        14480,
+        9632
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ny/ny1200/ny1231/sheet/00003a.tif",
+      "file": "ny1231-03-f38555e9365c6181.jpg",
+      "rev": "f38555e9365c6181",
+      "size": [
+        3800,
+        2527
+      ],
+      "retrieved": "2026-12-24T15:41:03.600476+00:00",
+      "survey": "HAER NY-67",
+      "name": "Beebe Windmill",
+      "view": "Sail and tower elevations",
+      "source": "https://www.loc.gov/item/ny1231/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.ny1231.sheet",
+      "place": "Beebe Windmill, Hildreath Lane & Ocean Avenue (moved several times), Bridgehampton, Suffolk County, NY"
+    },
+    {
+      "id": "ny1231-04",
+      "item": "ny1231",
+      "number": 4,
+      "pixels": [
+        9632,
+        14484
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ny/ny1200/ny1231/sheet/00004a.tif",
+      "file": "ny1231-04-8b995aa08997a1d7.jpg",
+      "rev": "8b995aa08997a1d7",
+      "size": [
+        2527,
+        3800
+      ],
+      "retrieved": "2026-12-24T15:41:04.341269+00:00",
+      "survey": "HAER NY-67",
+      "name": "Beebe Windmill",
+      "view": "Windmill section",
+      "source": "https://www.loc.gov/item/ny1231/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.ny1231.sheet",
+      "place": "Beebe Windmill, Hildreath Lane & Ocean Avenue (moved several times), Bridgehampton, Suffolk County, NY"
+    },
+    {
+      "id": "ny1231-05",
+      "item": "ny1231",
+      "number": 5,
+      "pixels": [
+        9632,
+        14488
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ny/ny1200/ny1231/sheet/00005a.tif",
+      "file": "ny1231-05-b5ed22198290c731.jpg",
+      "rev": "b5ed22198290c731",
+      "size": [
+        2526,
+        3800
+      ],
+      "retrieved": "2026-12-24T15:41:05.100818+00:00",
+      "survey": "HAER NY-67",
+      "name": "Beebe Windmill",
+      "view": "Gear train in perspective",
+      "source": "https://www.loc.gov/item/ny1231/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.ny1231.sheet",
+      "place": "Beebe Windmill, Hildreath Lane & Ocean Avenue (moved several times), Bridgehampton, Suffolk County, NY"
+    },
+    {
+      "id": "ny1231-06",
+      "item": "ny1231",
+      "number": 6,
+      "pixels": [
+        14484,
+        9632
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ny/ny1200/ny1231/sheet/00006a.tif",
+      "file": "ny1231-06-7f9cbb29280671b7.jpg",
+      "rev": "7f9cbb29280671b7",
+      "size": [
+        3800,
+        2527
+      ],
+      "retrieved": "2026-12-24T15:41:06.394292+00:00",
+      "survey": "HAER NY-67",
+      "name": "Beebe Windmill",
+      "view": "Millwheel details",
+      "source": "https://www.loc.gov/item/ny1231/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.ny1231.sheet",
+      "place": "Beebe Windmill, Hildreath Lane & Ocean Avenue (moved several times), Bridgehampton, Suffolk County, NY"
+    },
+    {
+      "id": "il0039-01",
+      "item": "il0039",
+      "number": 1,
+      "pixels": [
+        9672,
+        7616
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/il/il0000/il0039/sheet/00001a.tif",
+      "file": "il0039-01-14beb53cd95e7063.jpg",
+      "rev": "14beb53cd95e7063",
+      "size": [
+        3800,
+        2992
+      ],
+      "retrieved": "2026-12-24T15:40:19.077740+00:00",
+      "survey": "HABS IL-1005",
+      "name": "Robie House",
+      "view": "Site plan and introduction",
+      "source": "https://www.loc.gov/item/il0039/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.il0039.sheet",
+      "place": "Frederick C. Robie House, 5757 Woodlawn Avenue, Chicago, Cook County, IL"
+    },
+    {
+      "id": "il0039-02",
+      "item": "il0039",
+      "number": 2,
+      "pixels": [
+        9654,
+        7616
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/il/il0000/il0039/sheet/00002a.tif",
+      "file": "il0039-02-154ac6305220a640.jpg",
+      "rev": "154ac6305220a640",
+      "size": [
+        3800,
+        2998
+      ],
+      "retrieved": "2026-12-24T15:40:19.368762+00:00",
+      "survey": "HABS IL-1005",
+      "name": "Robie House",
+      "view": "Ground floor plan",
+      "source": "https://www.loc.gov/item/il0039/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.il0039.sheet",
+      "place": "Frederick C. Robie House, 5757 Woodlawn Avenue, Chicago, Cook County, IL"
+    },
+    {
+      "id": "il0039-03",
+      "item": "il0039",
+      "number": 3,
+      "pixels": [
+        9654,
+        7616
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/il/il0000/il0039/sheet/00003a.tif",
+      "file": "il0039-03-fd0d1e7cf2cee91c.jpg",
+      "rev": "fd0d1e7cf2cee91c",
+      "size": [
+        3800,
+        2998
+      ],
+      "retrieved": "2026-12-24T15:40:19.845619+00:00",
+      "survey": "HABS IL-1005",
+      "name": "Robie House",
+      "view": "Main floor plan",
+      "source": "https://www.loc.gov/item/il0039/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.il0039.sheet",
+      "place": "Frederick C. Robie House, 5757 Woodlawn Avenue, Chicago, Cook County, IL"
+    },
+    {
+      "id": "il0039-04",
+      "item": "il0039",
+      "number": 4,
+      "pixels": [
+        9654,
+        7616
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/il/il0000/il0039/sheet/00004a.tif",
+      "file": "il0039-04-3d3b13011998c688.jpg",
+      "rev": "3d3b13011998c688",
+      "size": [
+        3800,
+        2998
+      ],
+      "retrieved": "2026-12-24T15:40:20.358787+00:00",
+      "survey": "HABS IL-1005",
+      "name": "Robie House",
+      "view": "Third floor plan",
+      "source": "https://www.loc.gov/item/il0039/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.il0039.sheet",
+      "place": "Frederick C. Robie House, 5757 Woodlawn Avenue, Chicago, Cook County, IL"
+    },
+    {
+      "id": "il0039-05",
+      "item": "il0039",
+      "number": 5,
+      "pixels": [
+        9640,
+        7616
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/il/il0000/il0039/sheet/00005a.tif",
+      "file": "il0039-05-404d94cc4459c9af.jpg",
+      "rev": "404d94cc4459c9af",
+      "size": [
+        3800,
+        3002
+      ],
+      "retrieved": "2026-12-24T15:40:20.908815+00:00",
+      "survey": "HABS IL-1005",
+      "name": "Robie House",
+      "view": "South elevation with long section",
+      "source": "https://www.loc.gov/item/il0039/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.il0039.sheet",
+      "place": "Frederick C. Robie House, 5757 Woodlawn Avenue, Chicago, Cook County, IL"
+    },
+    {
+      "id": "il0039-06",
+      "item": "il0039",
+      "number": 6,
+      "pixels": [
+        9650,
+        7616
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/il/il0000/il0039/sheet/00006a.tif",
+      "file": "il0039-06-33019f29c64d673a.jpg",
+      "rev": "33019f29c64d673a",
+      "size": [
+        3800,
+        2999
+      ],
+      "retrieved": "2026-12-24T15:40:21.541914+00:00",
+      "survey": "HABS IL-1005",
+      "name": "Robie House",
+      "view": "Three exterior elevations",
+      "source": "https://www.loc.gov/item/il0039/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.il0039.sheet",
+      "place": "Frederick C. Robie House, 5757 Woodlawn Avenue, Chicago, Cook County, IL"
+    },
+    {
+      "id": "il0039-07",
+      "item": "il0039",
+      "number": 7,
+      "pixels": [
+        9672,
+        7616
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/il/il0000/il0039/sheet/00007a.tif",
+      "file": "il0039-07-30af6bf8973716f8.jpg",
+      "rev": "30af6bf8973716f8",
+      "size": [
+        3800,
+        2992
+      ],
+      "retrieved": "2026-12-24T15:40:22.012917+00:00",
+      "survey": "HABS IL-1005",
+      "name": "Robie House",
+      "view": "Fireplaces",
+      "source": "https://www.loc.gov/item/il0039/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.il0039.sheet",
+      "place": "Frederick C. Robie House, 5757 Woodlawn Avenue, Chicago, Cook County, IL"
+    },
+    {
+      "id": "il0039-08",
+      "item": "il0039",
+      "number": 8,
+      "pixels": [
+        9638,
+        7616
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/il/il0000/il0039/sheet/00008a.tif",
+      "file": "il0039-08-1aa497c452f86eb2.jpg",
+      "rev": "1aa497c452f86eb2",
+      "size": [
+        3800,
+        3002
+      ],
+      "retrieved": "2026-12-24T15:40:22.546727+00:00",
+      "survey": "HABS IL-1005",
+      "name": "Robie House",
+      "view": "Window joinery",
+      "source": "https://www.loc.gov/item/il0039/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.il0039.sheet",
+      "place": "Frederick C. Robie House, 5757 Woodlawn Avenue, Chicago, Cook County, IL"
+    },
+    {
+      "id": "il0039-09",
+      "item": "il0039",
+      "number": 9,
+      "pixels": [
+        9650,
+        7616
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/il/il0000/il0039/sheet/00009a.tif",
+      "file": "il0039-09-7d9d5095de466572.jpg",
+      "rev": "7d9d5095de466572",
+      "size": [
+        3800,
+        2999
+      ],
+      "retrieved": "2026-12-24T15:40:23.129870+00:00",
+      "survey": "HABS IL-1005",
+      "name": "Robie House",
+      "view": "Glazing on the main floor",
+      "source": "https://www.loc.gov/item/il0039/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.il0039.sheet",
+      "place": "Frederick C. Robie House, 5757 Woodlawn Avenue, Chicago, Cook County, IL"
+    },
+    {
+      "id": "il0039-10",
+      "item": "il0039",
+      "number": 10,
+      "pixels": [
+        9632,
+        7616
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/il/il0000/il0039/sheet/00010a.tif",
+      "file": "il0039-10-be2f08e6d226774e.jpg",
+      "rev": "be2f08e6d226774e",
+      "size": [
+        3800,
+        3004
+      ],
+      "retrieved": "2026-12-24T15:40:24.039389+00:00",
+      "survey": "HABS IL-1005",
+      "name": "Robie House",
+      "view": "Living room ventilation",
+      "source": "https://www.loc.gov/item/il0039/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.il0039.sheet",
+      "place": "Frederick C. Robie House, 5757 Woodlawn Avenue, Chicago, Cook County, IL"
+    },
+    {
+      "id": "il0039-11",
+      "item": "il0039",
+      "number": 11,
+      "pixels": [
+        9666,
+        7616
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/il/il0000/il0039/sheet/00011a.tif",
+      "file": "il0039-11-85432f11cf965b0f.jpg",
+      "rev": "85432f11cf965b0f",
+      "size": [
+        3800,
+        2994
+      ],
+      "retrieved": "2026-12-24T15:40:24.539205+00:00",
+      "survey": "HABS IL-1005",
+      "name": "Robie House",
+      "view": "Bedroom furniture",
+      "source": "https://www.loc.gov/item/il0039/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.il0039.sheet",
+      "place": "Frederick C. Robie House, 5757 Woodlawn Avenue, Chicago, Cook County, IL"
+    },
+    {
+      "id": "il0039-12",
+      "item": "il0039",
+      "number": 12,
+      "pixels": [
+        9624,
+        7616
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/il/il0000/il0039/sheet/00012a.tif",
+      "file": "il0039-12-fcae1d780491769e.jpg",
+      "rev": "fcae1d780491769e",
+      "size": [
+        3800,
+        3007
+      ],
+      "retrieved": "2026-12-24T15:40:25.032999+00:00",
+      "survey": "HABS IL-1005",
+      "name": "Robie House",
+      "view": "Living and dining furniture",
+      "source": "https://www.loc.gov/item/il0039/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.il0039.sheet",
+      "place": "Frederick C. Robie House, 5757 Woodlawn Avenue, Chicago, Cook County, IL"
+    },
+    {
+      "id": "il0039-13",
+      "item": "il0039",
+      "number": 13,
+      "pixels": [
+        9668,
+        7616
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/il/il0000/il0039/sheet/00013a.tif",
+      "file": "il0039-13-92f4bae15b24158c.jpg",
+      "rev": "92f4bae15b24158c",
+      "size": [
+        3800,
+        2993
+      ],
+      "retrieved": "2026-12-24T15:40:25.476969+00:00",
+      "survey": "HABS IL-1005",
+      "name": "Robie House",
+      "view": "Chair details",
+      "source": "https://www.loc.gov/item/il0039/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.il0039.sheet",
+      "place": "Frederick C. Robie House, 5757 Woodlawn Avenue, Chicago, Cook County, IL"
+    },
+    {
+      "id": "il0039-14",
+      "item": "il0039",
+      "number": 14,
+      "pixels": [
+        9658,
+        7616
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/il/il0000/il0039/sheet/00014a.tif",
+      "file": "il0039-14-60f82fb333fb6e3e.jpg",
+      "rev": "60f82fb333fb6e3e",
+      "size": [
+        3800,
+        2996
+      ],
+      "retrieved": "2026-12-24T15:40:25.957550+00:00",
+      "survey": "HABS IL-1005",
+      "name": "Robie House",
+      "view": "Side chair",
+      "source": "https://www.loc.gov/item/il0039/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.il0039.sheet",
+      "place": "Frederick C. Robie House, 5757 Woodlawn Avenue, Chicago, Cook County, IL"
+    },
+    {
+      "id": "il0039-15",
+      "item": "il0039",
+      "number": 15,
+      "pixels": [
+        9676,
+        7616
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/il/il0000/il0039/sheet/00015a.tif",
+      "file": "il0039-15-16def41e5dfe9da8.jpg",
+      "rev": "16def41e5dfe9da8",
+      "size": [
+        3800,
+        2991
+      ],
+      "retrieved": "2026-12-24T15:40:26.537841+00:00",
+      "survey": "HABS IL-1005",
+      "name": "Robie House",
+      "view": "Corner post detail",
+      "source": "https://www.loc.gov/item/il0039/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.il0039.sheet",
+      "place": "Frederick C. Robie House, 5757 Woodlawn Avenue, Chicago, Cook County, IL"
+    },
+    {
+      "id": "il0039-16",
+      "item": "il0039",
+      "number": 16,
+      "pixels": [
+        9668,
+        7616
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/il/il0000/il0039/sheet/00016a.tif",
+      "file": "il0039-16-3176a171a183f4b8.jpg",
+      "rev": "3176a171a183f4b8",
+      "size": [
+        3800,
+        2993
+      ],
+      "retrieved": "2026-12-24T15:40:27.091982+00:00",
+      "survey": "HABS IL-1005",
+      "name": "Robie House",
+      "view": "Ground level, second study",
+      "source": "https://www.loc.gov/item/il0039/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.il0039.sheet",
+      "place": "Frederick C. Robie House, 5757 Woodlawn Avenue, Chicago, Cook County, IL"
+    },
+    {
+      "id": "il0039-17",
+      "item": "il0039",
+      "number": 17,
+      "pixels": [
+        9662,
+        7616
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/il/il0000/il0039/sheet/00017a.tif",
+      "file": "il0039-17-a0536d1430fdfe2e.jpg",
+      "rev": "a0536d1430fdfe2e",
+      "size": [
+        3800,
+        2995
+      ],
+      "retrieved": "2026-12-24T15:40:27.633677+00:00",
+      "survey": "HABS IL-1005",
+      "name": "Robie House",
+      "view": "Main level, second study",
+      "source": "https://www.loc.gov/item/il0039/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.il0039.sheet",
+      "place": "Frederick C. Robie House, 5757 Woodlawn Avenue, Chicago, Cook County, IL"
+    },
+    {
+      "id": "il0039-18",
+      "item": "il0039",
+      "number": 18,
+      "pixels": [
+        9640,
+        7616
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/il/il0000/il0039/sheet/00018a.tif",
+      "file": "il0039-18-d4b8d63fb45ff6ed.jpg",
+      "rev": "d4b8d63fb45ff6ed",
+      "size": [
+        3800,
+        3002
+      ],
+      "retrieved": "2026-12-24T15:40:28.132025+00:00",
+      "survey": "HABS IL-1005",
+      "name": "Robie House",
+      "view": "Upper level, second study",
+      "source": "https://www.loc.gov/item/il0039/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.il0039.sheet",
+      "place": "Frederick C. Robie House, 5757 Woodlawn Avenue, Chicago, Cook County, IL"
+    },
+    {
+      "id": "il0039-19",
+      "item": "il0039",
+      "number": 19,
+      "pixels": [
+        9642,
+        7616
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/il/il0000/il0039/sheet/00019a.tif",
+      "file": "il0039-19-a48a8250e0559247.jpg",
+      "rev": "a48a8250e0559247",
+      "size": [
+        3800,
+        3001
+      ],
+      "retrieved": "2026-12-24T15:40:28.682941+00:00",
+      "survey": "HABS IL-1005",
+      "name": "Robie House",
+      "view": "South facade",
+      "source": "https://www.loc.gov/item/il0039/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.il0039.sheet",
+      "place": "Frederick C. Robie House, 5757 Woodlawn Avenue, Chicago, Cook County, IL"
+    },
+    {
+      "id": "il0039-20",
+      "item": "il0039",
+      "number": 20,
+      "pixels": [
+        9666,
+        7616
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/il/il0000/il0039/sheet/00020a.tif",
+      "file": "il0039-20-a58c5221a3000882.jpg",
+      "rev": "a58c5221a3000882",
+      "size": [
+        3800,
+        2994
+      ],
+      "retrieved": "2026-12-24T15:40:29.254719+00:00",
+      "survey": "HABS IL-1005",
+      "name": "Robie House",
+      "view": "North facade",
+      "source": "https://www.loc.gov/item/il0039/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.il0039.sheet",
+      "place": "Frederick C. Robie House, 5757 Woodlawn Avenue, Chicago, Cook County, IL"
+    },
+    {
+      "id": "il0039-21",
+      "item": "il0039",
+      "number": 21,
+      "pixels": [
+        9666,
+        7616
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/il/il0000/il0039/sheet/00021a.tif",
+      "file": "il0039-21-19c2763ee1d626d0.jpg",
+      "rev": "19c2763ee1d626d0",
+      "size": [
+        3800,
+        2994
+      ],
+      "retrieved": "2026-12-24T15:40:29.802671+00:00",
+      "survey": "HABS IL-1005",
+      "name": "Robie House",
+      "view": "End elevations",
+      "source": "https://www.loc.gov/item/il0039/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.il0039.sheet",
+      "place": "Frederick C. Robie House, 5757 Woodlawn Avenue, Chicago, Cook County, IL"
+    },
+    {
+      "id": "il0039-22",
+      "item": "il0039",
+      "number": 22,
+      "pixels": [
+        9658,
+        7616
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/il/il0000/il0039/sheet/00022a.tif",
+      "file": "il0039-22-845708eeb282c4c4.jpg",
+      "rev": "845708eeb282c4c4",
+      "size": [
+        3800,
+        2996
+      ],
+      "retrieved": "2026-12-24T15:40:30.272011+00:00",
+      "survey": "HABS IL-1005",
+      "name": "Robie House",
+      "view": "Long section",
+      "source": "https://www.loc.gov/item/il0039/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.il0039.sheet",
+      "place": "Frederick C. Robie House, 5757 Woodlawn Avenue, Chicago, Cook County, IL"
+    },
+    {
+      "id": "il0039-23",
+      "item": "il0039",
+      "number": 23,
+      "pixels": [
+        9668,
+        7616
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/il/il0000/il0039/sheet/00023a.tif",
+      "file": "il0039-23-21a19cc6df585a83.jpg",
+      "rev": "21a19cc6df585a83",
+      "size": [
+        3800,
+        2993
+      ],
+      "retrieved": "2026-12-24T15:40:30.739688+00:00",
+      "survey": "HABS IL-1005",
+      "name": "Robie House",
+      "view": "Cross section",
+      "source": "https://www.loc.gov/item/il0039/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.il0039.sheet",
+      "place": "Frederick C. Robie House, 5757 Woodlawn Avenue, Chicago, Cook County, IL"
+    },
+    {
+      "id": "il0039-24",
+      "item": "il0039",
+      "number": 24,
+      "pixels": [
+        9642,
+        7616
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/il/il0000/il0039/sheet/00024a.tif",
+      "file": "il0039-24-85f2914c1f3cfae0.jpg",
+      "rev": "85f2914c1f3cfae0",
+      "size": [
+        3800,
+        3001
+      ],
+      "retrieved": "2026-12-24T15:40:31.252451+00:00",
+      "survey": "HABS IL-1005",
+      "name": "Robie House",
+      "view": "Front entry detail",
+      "source": "https://www.loc.gov/item/il0039/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.il0039.sheet",
+      "place": "Frederick C. Robie House, 5757 Woodlawn Avenue, Chicago, Cook County, IL"
+    },
+    {
+      "id": "il0039-25",
+      "item": "il0039",
+      "number": 25,
+      "pixels": [
+        9662,
+        7616
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/il/il0000/il0039/sheet/00025a.tif",
+      "file": "il0039-25-a72af3a1831682c9.jpg",
+      "rev": "a72af3a1831682c9",
+      "size": [
+        3800,
+        2995
+      ],
+      "retrieved": "2026-12-24T15:40:31.778784+00:00",
+      "survey": "HABS IL-1005",
+      "name": "Robie House",
+      "view": "Geometric glazing detail",
+      "source": "https://www.loc.gov/item/il0039/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.il0039.sheet",
+      "place": "Frederick C. Robie House, 5757 Woodlawn Avenue, Chicago, Cook County, IL"
+    },
+    {
+      "id": "pa0596-01",
+      "item": "pa0596",
+      "number": 1,
+      "pixels": [
+        9634,
+        7584
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/pa/pa0500/pa0596/sheet/00001a.tif",
+      "file": "pa0596-01-71c86995a00fc4db.jpg",
+      "rev": "71c86995a00fc4db",
+      "size": [
+        3800,
+        2991
+      ],
+      "retrieved": "2026-12-24T15:40:54.164622+00:00",
+      "survey": "HABS PA-1165-A",
+      "name": "Dewitt Farm Barn",
+      "view": "Farm history and location",
+      "source": "https://www.loc.gov/item/pa0596/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.pa0596.sheet",
+      "place": "Dewitt Farm, Barn, (Middle Smithfield Township), Shawnee on Delaware, Monroe County, PA"
+    },
+    {
+      "id": "pa0596-02",
+      "item": "pa0596",
+      "number": 2,
+      "pixels": [
+        9632,
+        7584
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/pa/pa0500/pa0596/sheet/00002a.tif",
+      "file": "pa0596-02-12b2ba9df24be928.jpg",
+      "rev": "12b2ba9df24be928",
+      "size": [
+        3800,
+        2992
+      ],
+      "retrieved": "2026-12-24T15:40:55.119583+00:00",
+      "survey": "HABS PA-1165-A",
+      "name": "Dewitt Farm Barn",
+      "view": "Upper and lower floor plans",
+      "source": "https://www.loc.gov/item/pa0596/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.pa0596.sheet",
+      "place": "Dewitt Farm, Barn, (Middle Smithfield Township), Shawnee on Delaware, Monroe County, PA"
+    },
+    {
+      "id": "pa0596-03",
+      "item": "pa0596",
+      "number": 3,
+      "pixels": [
+        9632,
+        7584
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/pa/pa0500/pa0596/sheet/00003a.tif",
+      "file": "pa0596-03-160fbbd8fc9c50c1.jpg",
+      "rev": "160fbbd8fc9c50c1",
+      "size": [
+        3800,
+        2992
+      ],
+      "retrieved": "2026-12-24T15:40:56.368539+00:00",
+      "survey": "HABS PA-1165-A",
+      "name": "Dewitt Farm Barn",
+      "view": "Two elevations",
+      "source": "https://www.loc.gov/item/pa0596/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.pa0596.sheet",
+      "place": "Dewitt Farm, Barn, (Middle Smithfield Township), Shawnee on Delaware, Monroe County, PA"
+    },
+    {
+      "id": "pa0596-04",
+      "item": "pa0596",
+      "number": 4,
+      "pixels": [
+        9632,
+        7584
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/pa/pa0500/pa0596/sheet/00004a.tif",
+      "file": "pa0596-04-5583286e5c01a826.jpg",
+      "rev": "5583286e5c01a826",
+      "size": [
+        3800,
+        2992
+      ],
+      "retrieved": "2026-12-24T15:40:57.583030+00:00",
+      "survey": "HABS PA-1165-A",
+      "name": "Dewitt Farm Barn",
+      "view": "Timber joints and doorway",
+      "source": "https://www.loc.gov/item/pa0596/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.pa0596.sheet",
+      "place": "Dewitt Farm, Barn, (Middle Smithfield Township), Shawnee on Delaware, Monroe County, PA"
+    },
+    {
+      "id": "pa0596-05",
+      "item": "pa0596",
+      "number": 5,
+      "pixels": [
+        9626,
+        7584
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/pa/pa0500/pa0596/sheet/00005a.tif",
+      "file": "pa0596-05-3d9cab7ba270e2ec.jpg",
+      "rev": "3d9cab7ba270e2ec",
+      "size": [
+        3800,
+        2994
+      ],
+      "retrieved": "2026-12-24T15:40:58.165824+00:00",
+      "survey": "HABS PA-1165-A",
+      "name": "Dewitt Farm Barn",
+      "view": "Barn section",
+      "source": "https://www.loc.gov/item/pa0596/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.pa0596.sheet",
+      "place": "Dewitt Farm, Barn, (Middle Smithfield Township), Shawnee on Delaware, Monroe County, PA"
+    },
+    {
+      "id": "pa0596-06",
+      "item": "pa0596",
+      "number": 6,
+      "pixels": [
+        9636,
+        7584
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/pa/pa0500/pa0596/sheet/00006a.tif",
+      "file": "pa0596-06-f93ce1ac3cdf2dc1.jpg",
+      "rev": "f93ce1ac3cdf2dc1",
+      "size": [
+        3800,
+        2990
+      ],
+      "retrieved": "2026-12-24T15:40:58.880231+00:00",
+      "survey": "HABS PA-1165-A",
+      "name": "Dewitt Farm Barn",
+      "view": "Frame in perspective",
+      "source": "https://www.loc.gov/item/pa0596/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.pa0596.sheet",
+      "place": "Dewitt Farm, Barn, (Middle Smithfield Township), Shawnee on Delaware, Monroe County, PA"
+    },
+    {
+      "id": "pa0596-07",
+      "item": "pa0596",
+      "number": 7,
+      "pixels": [
+        9632,
+        7584
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/pa/pa0500/pa0596/sheet/00007a.tif",
+      "file": "pa0596-07-609f2235cce5fc05.jpg",
+      "rev": "609f2235cce5fc05",
+      "size": [
+        3800,
+        2992
+      ],
+      "retrieved": "2026-12-24T15:41:00.168489+00:00",
+      "survey": "HABS PA-1165-A",
+      "name": "Dewitt Farm Barn",
+      "view": "Wall and roof framing details",
+      "source": "https://www.loc.gov/item/pa0596/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.pa0596.sheet",
+      "place": "Dewitt Farm, Barn, (Middle Smithfield Township), Shawnee on Delaware, Monroe County, PA"
+    },
+    {
+      "id": "sc0009-01",
+      "item": "sc0009",
+      "number": 1,
+      "pixels": [
+        14414,
+        10008
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/sc/sc0000/sc0009/sheet/00001a.tif",
+      "file": "sc0009-01-42902b56a030822f.jpg",
+      "rev": "42902b56a030822f",
+      "size": [
+        3800,
+        2638
+      ],
+      "retrieved": "2026-12-24T15:40:33.258043+00:00",
+      "survey": "HABS SC-268",
+      "name": "Farmers' & Exchange Bank",
+      "view": "Perspective and history",
+      "source": "https://www.loc.gov/item/sc0009/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.sc0009.sheet",
+      "place": "Farmers' & Exchange Bank, 141 East Bay Street, Charleston, Charleston County, SC"
+    },
+    {
+      "id": "sc0009-02",
+      "item": "sc0009",
+      "number": 2,
+      "pixels": [
+        14418,
+        10008
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/sc/sc0000/sc0009/sheet/00002a.tif",
+      "file": "sc0009-02-89c5f20041036686.jpg",
+      "rev": "89c5f20041036686",
+      "size": [
+        3800,
+        2637
+      ],
+      "retrieved": "2026-12-24T15:40:35.529433+00:00",
+      "survey": "HABS SC-268",
+      "name": "Farmers' & Exchange Bank",
+      "view": "Site plan",
+      "source": "https://www.loc.gov/item/sc0009/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.sc0009.sheet",
+      "place": "Farmers' & Exchange Bank, 141 East Bay Street, Charleston, Charleston County, SC"
+    },
+    {
+      "id": "sc0009-03",
+      "item": "sc0009",
+      "number": 3,
+      "pixels": [
+        14423,
+        10008
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/sc/sc0000/sc0009/sheet/00003a.tif",
+      "file": "sc0009-03-e566cd2b0a3ca37c.jpg",
+      "rev": "e566cd2b0a3ca37c",
+      "size": [
+        3800,
+        2636
+      ],
+      "retrieved": "2026-12-24T15:40:37.307674+00:00",
+      "survey": "HABS SC-268",
+      "name": "Farmers' & Exchange Bank",
+      "view": "Two floor plans",
+      "source": "https://www.loc.gov/item/sc0009/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.sc0009.sheet",
+      "place": "Farmers' & Exchange Bank, 141 East Bay Street, Charleston, Charleston County, SC"
+    },
+    {
+      "id": "sc0009-04",
+      "item": "sc0009",
+      "number": 4,
+      "pixels": [
+        14427,
+        10008
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/sc/sc0000/sc0009/sheet/00004a.tif",
+      "file": "sc0009-04-ec707579b1e43333.jpg",
+      "rev": "ec707579b1e43333",
+      "size": [
+        3800,
+        2636
+      ],
+      "retrieved": "2026-12-24T15:40:39.145396+00:00",
+      "survey": "HABS SC-268",
+      "name": "Farmers' & Exchange Bank",
+      "view": "Street elevation",
+      "source": "https://www.loc.gov/item/sc0009/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.sc0009.sheet",
+      "place": "Farmers' & Exchange Bank, 141 East Bay Street, Charleston, Charleston County, SC"
+    },
+    {
+      "id": "sc0009-05",
+      "item": "sc0009",
+      "number": 5,
+      "pixels": [
+        14411,
+        10008
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/sc/sc0000/sc0009/sheet/00005a.tif",
+      "file": "sc0009-05-afd7500916b530c5.jpg",
+      "rev": "afd7500916b530c5",
+      "size": [
+        3800,
+        2639
+      ],
+      "retrieved": "2026-12-24T15:40:40.363737+00:00",
+      "survey": "HABS SC-268",
+      "name": "Farmers' & Exchange Bank",
+      "view": "Side and rear elevations",
+      "source": "https://www.loc.gov/item/sc0009/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.sc0009.sheet",
+      "place": "Farmers' & Exchange Bank, 141 East Bay Street, Charleston, Charleston County, SC"
+    },
+    {
+      "id": "sc0009-06",
+      "item": "sc0009",
+      "number": 6,
+      "pixels": [
+        14409,
+        10008
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/sc/sc0000/sc0009/sheet/00006a.tif",
+      "file": "sc0009-06-2d9b4b00c3c0d110.jpg",
+      "rev": "2d9b4b00c3c0d110",
+      "size": [
+        3800,
+        2639
+      ],
+      "retrieved": "2026-12-24T15:40:42.431418+00:00",
+      "survey": "HABS SC-268",
+      "name": "Farmers' & Exchange Bank",
+      "view": "Section through the bank",
+      "source": "https://www.loc.gov/item/sc0009/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.sc0009.sheet",
+      "place": "Farmers' & Exchange Bank, 141 East Bay Street, Charleston, Charleston County, SC"
+    },
+    {
+      "id": "sc0009-07",
+      "item": "sc0009",
+      "number": 7,
+      "pixels": [
+        14410,
+        10008
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/sc/sc0000/sc0009/sheet/00007a.tif",
+      "file": "sc0009-07-042b39d4ee751f59.jpg",
+      "rev": "042b39d4ee751f59",
+      "size": [
+        3800,
+        2639
+      ],
+      "retrieved": "2026-12-24T15:40:44.469159+00:00",
+      "survey": "HABS SC-268",
+      "name": "Farmers' & Exchange Bank",
+      "view": "Circular window detail",
+      "source": "https://www.loc.gov/item/sc0009/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.sc0009.sheet",
+      "place": "Farmers' & Exchange Bank, 141 East Bay Street, Charleston, Charleston County, SC"
+    },
+    {
+      "id": "sc0009-08",
+      "item": "sc0009",
+      "number": 8,
+      "pixels": [
+        14408,
+        10008
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/sc/sc0000/sc0009/sheet/00008a.tif",
+      "file": "sc0009-08-7862841bc478fce6.jpg",
+      "rev": "7862841bc478fce6",
+      "size": [
+        3800,
+        2639
+      ],
+      "retrieved": "2026-12-24T15:40:45.905775+00:00",
+      "survey": "HABS SC-268",
+      "name": "Farmers' & Exchange Bank",
+      "view": "Vestibule elevations",
+      "source": "https://www.loc.gov/item/sc0009/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.sc0009.sheet",
+      "place": "Farmers' & Exchange Bank, 141 East Bay Street, Charleston, Charleston County, SC"
+    },
+    {
+      "id": "sc0009-09",
+      "item": "sc0009",
+      "number": 9,
+      "pixels": [
+        14427,
+        10008
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/sc/sc0000/sc0009/sheet/00009a.tif",
+      "file": "sc0009-09-128853474656daaa.jpg",
+      "rev": "128853474656daaa",
+      "size": [
+        3800,
+        2636
+      ],
+      "retrieved": "2026-12-24T15:40:47.536751+00:00",
+      "survey": "HABS SC-268",
+      "name": "Farmers' & Exchange Bank",
+      "view": "Door hardware and profiles",
+      "source": "https://www.loc.gov/item/sc0009/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.sc0009.sheet",
+      "place": "Farmers' & Exchange Bank, 141 East Bay Street, Charleston, Charleston County, SC"
+    },
+    {
+      "id": "sc0009-10",
+      "item": "sc0009",
+      "number": 10,
+      "pixels": [
+        14405,
+        10008
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/sc/sc0000/sc0009/sheet/00010a.tif",
+      "file": "sc0009-10-4d3d6485506127a4.jpg",
+      "rev": "4d3d6485506127a4",
+      "size": [
+        3800,
+        2640
+      ],
+      "retrieved": "2026-12-24T15:40:50.136249+00:00",
+      "survey": "HABS SC-268",
+      "name": "Farmers' & Exchange Bank",
+      "view": "Window trim",
+      "source": "https://www.loc.gov/item/sc0009/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.sc0009.sheet",
+      "place": "Farmers' & Exchange Bank, 141 East Bay Street, Charleston, Charleston County, SC"
+    },
+    {
+      "id": "sc0009-11",
+      "item": "sc0009",
+      "number": 11,
+      "pixels": [
+        14416,
+        10008
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/sc/sc0000/sc0009/sheet/00011a.tif",
+      "file": "sc0009-11-33953ba99ffb7684.jpg",
+      "rev": "33953ba99ffb7684",
+      "size": [
+        3800,
+        2638
+      ],
+      "retrieved": "2026-12-24T15:40:51.771713+00:00",
+      "survey": "HABS SC-268",
+      "name": "Farmers' & Exchange Bank",
+      "view": "Ceiling plans and ornament",
+      "source": "https://www.loc.gov/item/sc0009/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.sc0009.sheet",
+      "place": "Farmers' & Exchange Bank, 141 East Bay Street, Charleston, Charleston County, SC"
+    },
+    {
+      "id": "sc0009-12",
+      "item": "sc0009",
+      "number": 12,
+      "pixels": [
+        14406,
+        10008
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/sc/sc0000/sc0009/sheet/00012a.tif",
+      "file": "sc0009-12-04da98fad046bb25.jpg",
+      "rev": "04da98fad046bb25",
+      "size": [
+        3800,
+        2640
+      ],
+      "retrieved": "2026-12-24T15:40:53.301644+00:00",
+      "survey": "HABS SC-268",
+      "name": "Farmers' & Exchange Bank",
+      "view": "Columns and capitals",
+      "source": "https://www.loc.gov/item/sc0009/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.sc0009.sheet",
+      "place": "Farmers' & Exchange Bank, 141 East Bay Street, Charleston, Charleston County, SC"
+    },
+    {
+      "id": "va0897-01",
+      "item": "va0897",
+      "number": 1,
+      "pixels": [
+        9436,
+        7616
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/va/va0800/va0897/sheet/00001a.tif",
+      "file": "va0897-01-cfde93bf2295303d.jpg",
+      "rev": "cfde93bf2295303d",
+      "size": [
+        3800,
+        3067
+      ],
+      "retrieved": "2026-12-24T15:41:06.936070+00:00",
+      "survey": "HAER VA-4",
+      "name": "Union Station Trainshed",
+      "view": "Map and north elevation",
+      "source": "https://www.loc.gov/item/va0897/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.va0897.sheet",
+      "place": "Union Station Trainshed, Main Street, Richmond, Richmond (Independent City), VA"
+    },
+    {
+      "id": "va0897-02",
+      "item": "va0897",
+      "number": 2,
+      "pixels": [
+        9626,
+        7616
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/va/va0800/va0897/sheet/00002a.tif",
+      "file": "va0897-02-47591ad218ce9968.jpg",
+      "rev": "47591ad218ce9968",
+      "size": [
+        3800,
+        3006
+      ],
+      "retrieved": "2026-12-24T15:41:07.479567+00:00",
+      "survey": "HAER VA-4",
+      "name": "Union Station Trainshed",
+      "view": "Plan and long section",
+      "source": "https://www.loc.gov/item/va0897/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.va0897.sheet",
+      "place": "Union Station Trainshed, Main Street, Richmond, Richmond (Independent City), VA"
+    },
+    {
+      "id": "va0897-03",
+      "item": "va0897",
+      "number": 3,
+      "pixels": [
+        9634,
+        7616
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/va/va0800/va0897/sheet/00003a.tif",
+      "file": "va0897-03-c6df4c6191b8bb31.jpg",
+      "rev": "c6df4c6191b8bb31",
+      "size": [
+        3800,
+        3004
+      ],
+      "retrieved": "2026-12-24T15:41:08.042645+00:00",
+      "survey": "HAER VA-4",
+      "name": "Union Station Trainshed",
+      "view": "Two roof sections",
+      "source": "https://www.loc.gov/item/va0897/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.va0897.sheet",
+      "place": "Union Station Trainshed, Main Street, Richmond, Richmond (Independent City), VA"
+    },
+    {
+      "id": "ma0103-01",
+      "item": "ma0103",
+      "number": 1,
+      "pixels": [
+        9348,
+        7584
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ma/ma0100/ma0103/sheet/00001a.tif",
+      "file": "ma0103-01-f343185443f11467.jpg",
+      "rev": "f343185443f11467",
+      "size": [
+        3800,
+        3083
+      ],
+      "retrieved": "2026-12-24T15:41:08.621745+00:00",
+      "survey": "HABS MA-674",
+      "name": "Shaker Round Barn",
+      "view": "Section and barn elevation",
+      "source": "https://www.loc.gov/item/ma0103/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.ma0103.sheet",
+      "place": "Shaker Church Family Round Barn, U.S. Route 20, Hancock, Berkshire County, MA"
+    },
+    {
+      "id": "ma0103-02",
+      "item": "ma0103",
+      "number": 2,
+      "pixels": [
+        9358,
+        7584
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ma/ma0100/ma0103/sheet/00002a.tif",
+      "file": "ma0103-02-d741eec347dc6565.jpg",
+      "rev": "d741eec347dc6565",
+      "size": [
+        3800,
+        3079
+      ],
+      "retrieved": "2026-12-24T15:41:09.157289+00:00",
+      "survey": "HABS MA-674",
+      "name": "Shaker Round Barn",
+      "view": "Circular floor plans and roof",
+      "source": "https://www.loc.gov/item/ma0103/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.ma0103.sheet",
+      "place": "Shaker Church Family Round Barn, U.S. Route 20, Hancock, Berkshire County, MA"
+    },
+    {
+      "id": "la0131-01",
+      "item": "la0131",
+      "number": 1,
+      "pixels": [
+        9650,
+        7584
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/la/la0100/la0131/sheet/00001a.tif",
+      "file": "la0131-01-a8cb39ffe787cd02.jpg",
+      "rev": "a8cb39ffe787cd02",
+      "size": [
+        3800,
+        2986
+      ],
+      "retrieved": "2026-12-24T15:40:47.572539+00:00",
+      "survey": "HABS LA-1148",
+      "name": "Fouche House",
+      "view": "Townhouse history and plan",
+      "source": "https://www.loc.gov/item/la0131/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.la0131.sheet",
+      "place": "Fouche House, 619 Bourbon Street, New Orleans, Orleans Parish, LA"
+    },
+    {
+      "id": "la0131-02",
+      "item": "la0131",
+      "number": 2,
+      "pixels": [
+        9644,
+        7584
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/la/la0100/la0131/sheet/00002a.tif",
+      "file": "la0131-02-a30887068d331c99.jpg",
+      "rev": "a30887068d331c99",
+      "size": [
+        3800,
+        2988
+      ],
+      "retrieved": "2026-12-24T15:40:48.104777+00:00",
+      "survey": "HABS LA-1148",
+      "name": "Fouche House",
+      "view": "Floor plans and courtyard",
+      "source": "https://www.loc.gov/item/la0131/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.la0131.sheet",
+      "place": "Fouche House, 619 Bourbon Street, New Orleans, Orleans Parish, LA"
+    },
+    {
+      "id": "la0131-03",
+      "item": "la0131",
+      "number": 3,
+      "pixels": [
+        9650,
+        7584
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/la/la0100/la0131/sheet/00003a.tif",
+      "file": "la0131-03-ff5d2bc15dd8eaca.jpg",
+      "rev": "ff5d2bc15dd8eaca",
+      "size": [
+        3800,
+        2986
+      ],
+      "retrieved": "2026-12-24T15:40:48.651116+00:00",
+      "survey": "HABS LA-1148",
+      "name": "Fouche House",
+      "view": "Elevations and section",
+      "source": "https://www.loc.gov/item/la0131/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.la0131.sheet",
+      "place": "Fouche House, 619 Bourbon Street, New Orleans, Orleans Parish, LA"
+    },
+    {
+      "id": "la0131-04",
+      "item": "la0131",
+      "number": 4,
+      "pixels": [
+        9652,
+        7584
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/la/la0100/la0131/sheet/00004a.tif",
+      "file": "la0131-04-c4412a91f2b9892d.jpg",
+      "rev": "c4412a91f2b9892d",
+      "size": [
+        3800,
+        2986
+      ],
+      "retrieved": "2026-12-24T15:40:49.272638+00:00",
+      "survey": "HABS LA-1148",
+      "name": "Fouche House",
+      "view": "Ironwork and moulding",
+      "source": "https://www.loc.gov/item/la0131/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.la0131.sheet",
+      "place": "Fouche House, 619 Bourbon Street, New Orleans, Orleans Parish, LA"
+    },
+    {
+      "id": "la0131-05",
+      "item": "la0131",
+      "number": 5,
+      "pixels": [
+        9640,
+        7584
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/la/la0100/la0131/sheet/00005a.tif",
+      "file": "la0131-05-ba505724a483619a.jpg",
+      "rev": "ba505724a483619a",
+      "size": [
+        3800,
+        2989
+      ],
+      "retrieved": "2026-12-24T15:40:50.012717+00:00",
+      "survey": "HABS LA-1148",
+      "name": "Fouche House",
+      "view": "Fireplace and plaster details",
+      "source": "https://www.loc.gov/item/la0131/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.la0131.sheet",
+      "place": "Fouche House, 619 Bourbon Street, New Orleans, Orleans Parish, LA"
+    },
+    {
+      "id": "la0286-01",
+      "item": "la0286",
+      "number": 1,
+      "pixels": [
+        14510,
+        9632
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/la/la0200/la0286/sheet/00001a.tif",
+      "file": "la0286-01-38ec2f8b7e384dba.jpg",
+      "rev": "38ec2f8b7e384dba",
+      "size": [
+        3800,
+        2522
+      ],
+      "retrieved": "2026-12-24T15:40:50.877945+00:00",
+      "survey": "HABS LA-1211",
+      "name": "Gallier House",
+      "view": "Courtyard site plan and notes",
+      "source": "https://www.loc.gov/item/la0286/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.la0286.sheet",
+      "place": "Gallier House, 1132 Royal Street, New Orleans, Orleans Parish, LA"
+    },
+    {
+      "id": "la0286-02",
+      "item": "la0286",
+      "number": 2,
+      "pixels": [
+        14452,
+        9632
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/la/la0200/la0286/sheet/00002a.tif",
+      "file": "la0286-02-c2c213bee367b7bb.jpg",
+      "rev": "c2c213bee367b7bb",
+      "size": [
+        3800,
+        2532
+      ],
+      "retrieved": "2026-12-24T15:40:51.924400+00:00",
+      "survey": "HABS LA-1211",
+      "name": "Gallier House",
+      "view": "Ground and upper floor plans",
+      "source": "https://www.loc.gov/item/la0286/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.la0286.sheet",
+      "place": "Gallier House, 1132 Royal Street, New Orleans, Orleans Parish, LA"
+    },
+    {
+      "id": "la0286-03",
+      "item": "la0286",
+      "number": 3,
+      "pixels": [
+        14452,
+        9632
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/la/la0200/la0286/sheet/00003a.tif",
+      "file": "la0286-03-beac89fcff0d37cc.jpg",
+      "rev": "beac89fcff0d37cc",
+      "size": [
+        3800,
+        2532
+      ],
+      "retrieved": "2026-12-24T15:40:52.797719+00:00",
+      "survey": "HABS LA-1211",
+      "name": "Gallier House",
+      "view": "Loft and upper plans",
+      "source": "https://www.loc.gov/item/la0286/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.la0286.sheet",
+      "place": "Gallier House, 1132 Royal Street, New Orleans, Orleans Parish, LA"
+    },
+    {
+      "id": "la0286-04",
+      "item": "la0286",
+      "number": 4,
+      "pixels": [
+        14476,
+        9632
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/la/la0200/la0286/sheet/00004a.tif",
+      "file": "la0286-04-8bcd18b66aedaf18.jpg",
+      "rev": "8bcd18b66aedaf18",
+      "size": [
+        3800,
+        2528
+      ],
+      "retrieved": "2026-12-24T15:40:54.269030+00:00",
+      "survey": "HABS LA-1211",
+      "name": "Gallier House",
+      "view": "Roof plan",
+      "source": "https://www.loc.gov/item/la0286/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.la0286.sheet",
+      "place": "Gallier House, 1132 Royal Street, New Orleans, Orleans Parish, LA"
+    },
+    {
+      "id": "la0286-05",
+      "item": "la0286",
+      "number": 5,
+      "pixels": [
+        14480,
+        9632
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/la/la0200/la0286/sheet/00005a.tif",
+      "file": "la0286-05-39799abbb6bd44d2.jpg",
+      "rev": "39799abbb6bd44d2",
+      "size": [
+        3800,
+        2527
+      ],
+      "retrieved": "2026-12-24T15:40:55.253494+00:00",
+      "survey": "HABS LA-1211",
+      "name": "Gallier House",
+      "view": "Front and rear elevations",
+      "source": "https://www.loc.gov/item/la0286/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.la0286.sheet",
+      "place": "Gallier House, 1132 Royal Street, New Orleans, Orleans Parish, LA"
+    },
+    {
+      "id": "la0286-06",
+      "item": "la0286",
+      "number": 6,
+      "pixels": [
+        14468,
+        9632
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/la/la0200/la0286/sheet/00006a.tif",
+      "file": "la0286-06-8c72c1935ce0a5f0.jpg",
+      "rev": "8c72c1935ce0a5f0",
+      "size": [
+        3800,
+        2530
+      ],
+      "retrieved": "2026-12-24T15:40:55.991893+00:00",
+      "survey": "HABS LA-1211",
+      "name": "Gallier House",
+      "view": "Cross sections",
+      "source": "https://www.loc.gov/item/la0286/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.la0286.sheet",
+      "place": "Gallier House, 1132 Royal Street, New Orleans, Orleans Parish, LA"
+    },
+    {
+      "id": "la0286-07",
+      "item": "la0286",
+      "number": 7,
+      "pixels": [
+        14472,
+        9632
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/la/la0200/la0286/sheet/00007a.tif",
+      "file": "la0286-07-590cc9b2f14786bb.jpg",
+      "rev": "590cc9b2f14786bb",
+      "size": [
+        3800,
+        2529
+      ],
+      "retrieved": "2026-12-24T15:40:56.969278+00:00",
+      "survey": "HABS LA-1211",
+      "name": "Gallier House",
+      "view": "Long section",
+      "source": "https://www.loc.gov/item/la0286/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.la0286.sheet",
+      "place": "Gallier House, 1132 Royal Street, New Orleans, Orleans Parish, LA"
+    },
+    {
+      "id": "la0286-08",
+      "item": "la0286",
+      "number": 8,
+      "pixels": [
+        14476,
+        9632
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/la/la0200/la0286/sheet/00008a.tif",
+      "file": "la0286-08-5bac52088b36985f.jpg",
+      "rev": "5bac52088b36985f",
+      "size": [
+        3800,
+        2528
+      ],
+      "retrieved": "2026-12-24T15:40:57.687460+00:00",
+      "survey": "HABS LA-1211",
+      "name": "Gallier House",
+      "view": "Veranda posts",
+      "source": "https://www.loc.gov/item/la0286/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.la0286.sheet",
+      "place": "Gallier House, 1132 Royal Street, New Orleans, Orleans Parish, LA"
+    },
+    {
+      "id": "la0286-09",
+      "item": "la0286",
+      "number": 9,
+      "pixels": [
+        14444,
+        9632
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/la/la0200/la0286/sheet/00009a.tif",
+      "file": "la0286-09-a6cd29c514cf4a73.jpg",
+      "rev": "a6cd29c514cf4a73",
+      "size": [
+        3800,
+        2534
+      ],
+      "retrieved": "2026-12-24T15:40:59.891611+00:00",
+      "survey": "HABS LA-1211",
+      "name": "Gallier House",
+      "view": "Openings and panel details",
+      "source": "https://www.loc.gov/item/la0286/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.la0286.sheet",
+      "place": "Gallier House, 1132 Royal Street, New Orleans, Orleans Parish, LA"
+    },
+    {
+      "id": "la0286-10",
+      "item": "la0286",
+      "number": 10,
+      "pixels": [
+        14458,
+        9632
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/la/la0200/la0286/sheet/00010a.tif",
+      "file": "la0286-10-2dbd6426477999b2.jpg",
+      "rev": "2dbd6426477999b2",
+      "size": [
+        3800,
+        2531
+      ],
+      "retrieved": "2026-12-24T15:41:01.440706+00:00",
+      "survey": "HABS LA-1211",
+      "name": "Gallier House",
+      "view": "Door and window elevations",
+      "source": "https://www.loc.gov/item/la0286/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.la0286.sheet",
+      "place": "Gallier House, 1132 Royal Street, New Orleans, Orleans Parish, LA"
+    },
+    {
+      "id": "la0286-11",
+      "item": "la0286",
+      "number": 11,
+      "pixels": [
+        14484,
+        9632
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/la/la0200/la0286/sheet/00011a.tif",
+      "file": "la0286-11-26d47dc556fd725a.jpg",
+      "rev": "26d47dc556fd725a",
+      "size": [
+        3800,
+        2527
+      ],
+      "retrieved": "2026-12-24T15:41:02.219162+00:00",
+      "survey": "HABS LA-1211",
+      "name": "Gallier House",
+      "view": "Window and faucet details",
+      "source": "https://www.loc.gov/item/la0286/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.la0286.sheet",
+      "place": "Gallier House, 1132 Royal Street, New Orleans, Orleans Parish, LA"
+    },
+    {
+      "id": "la0286-12",
+      "item": "la0286",
+      "number": 12,
+      "pixels": [
+        9632,
+        14472
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/la/la0200/la0286/sheet/00012a.tif",
+      "file": "la0286-12-ca38dac01a5b3ca1.jpg",
+      "rev": "ca38dac01a5b3ca1",
+      "size": [
+        2529,
+        3800
+      ],
+      "retrieved": "2026-12-24T15:41:03.285871+00:00",
+      "survey": "HABS LA-1211",
+      "name": "Gallier House",
+      "view": "Sash section",
+      "source": "https://www.loc.gov/item/la0286/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.la0286.sheet",
+      "place": "Gallier House, 1132 Royal Street, New Orleans, Orleans Parish, LA"
+    },
+    {
+      "id": "la0286-13",
+      "item": "la0286",
+      "number": 13,
+      "pixels": [
+        14472,
+        9632
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/la/la0200/la0286/sheet/00013a.tif",
+      "file": "la0286-13-54a63453e36456db.jpg",
+      "rev": "54a63453e36456db",
+      "size": [
+        3800,
+        2529
+      ],
+      "retrieved": "2026-12-24T15:41:03.969570+00:00",
+      "survey": "HABS LA-1211",
+      "name": "Gallier House",
+      "view": "Balcony grille and capital",
+      "source": "https://www.loc.gov/item/la0286/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.la0286.sheet",
+      "place": "Gallier House, 1132 Royal Street, New Orleans, Orleans Parish, LA"
+    },
+    {
+      "id": "la0286-14",
+      "item": "la0286",
+      "number": 14,
+      "pixels": [
+        9632,
+        14442
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/la/la0200/la0286/sheet/00014a.tif",
+      "file": "la0286-14-e8531904004213ca.jpg",
+      "rev": "e8531904004213ca",
+      "size": [
+        2534,
+        3800
+      ],
+      "retrieved": "2026-12-24T15:41:04.887871+00:00",
+      "survey": "HABS LA-1211",
+      "name": "Gallier House",
+      "view": "Decorative ironwork",
+      "source": "https://www.loc.gov/item/la0286/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.la0286.sheet",
+      "place": "Gallier House, 1132 Royal Street, New Orleans, Orleans Parish, LA"
+    },
+    {
+      "id": "la0286-15",
+      "item": "la0286",
+      "number": 15,
+      "pixels": [
+        14452,
+        9632
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/la/la0200/la0286/sheet/00015a.tif",
+      "file": "la0286-15-50d99cbfd4358067.jpg",
+      "rev": "50d99cbfd4358067",
+      "size": [
+        3800,
+        2532
+      ],
+      "retrieved": "2026-12-24T15:41:05.769752+00:00",
+      "survey": "HABS LA-1211",
+      "name": "Gallier House",
+      "view": "Door construction",
+      "source": "https://www.loc.gov/item/la0286/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.la0286.sheet",
+      "place": "Gallier House, 1132 Royal Street, New Orleans, Orleans Parish, LA"
+    },
+    {
+      "id": "la0286-16",
+      "item": "la0286",
+      "number": 16,
+      "pixels": [
+        14452,
+        9632
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/la/la0200/la0286/sheet/00016a.tif",
+      "file": "la0286-16-4b5eef49a7b6cd01.jpg",
+      "rev": "4b5eef49a7b6cd01",
+      "size": [
+        3800,
+        2532
+      ],
+      "retrieved": "2026-12-24T15:41:06.964162+00:00",
+      "survey": "HABS LA-1211",
+      "name": "Gallier House",
+      "view": "Lock and hardware",
+      "source": "https://www.loc.gov/item/la0286/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.la0286.sheet",
+      "place": "Gallier House, 1132 Royal Street, New Orleans, Orleans Parish, LA"
+    },
+    {
+      "id": "la0286-17",
+      "item": "la0286",
+      "number": 17,
+      "pixels": [
+        14492,
+        9632
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/la/la0200/la0286/sheet/00017a.tif",
+      "file": "la0286-17-4896bacf808bf6e5.jpg",
+      "rev": "4896bacf808bf6e5",
+      "size": [
+        3800,
+        2525
+      ],
+      "retrieved": "2026-12-24T15:41:08.229973+00:00",
+      "survey": "HABS LA-1211",
+      "name": "Gallier House",
+      "view": "Stair and newel",
+      "source": "https://www.loc.gov/item/la0286/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.la0286.sheet",
+      "place": "Gallier House, 1132 Royal Street, New Orleans, Orleans Parish, LA"
+    },
+    {
+      "id": "la0286-18",
+      "item": "la0286",
+      "number": 18,
+      "pixels": [
+        14442,
+        9632
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/la/la0200/la0286/sheet/00018a.tif",
+      "file": "la0286-18-233972a4bd194f5c.jpg",
+      "rev": "233972a4bd194f5c",
+      "size": [
+        3800,
+        2534
+      ],
+      "retrieved": "2026-12-24T15:41:09.067536+00:00",
+      "survey": "HABS LA-1211",
+      "name": "Gallier House",
+      "view": "Marble fireplace",
+      "source": "https://www.loc.gov/item/la0286/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.la0286.sheet",
+      "place": "Gallier House, 1132 Royal Street, New Orleans, Orleans Parish, LA"
+    },
+    {
+      "id": "la0286-19",
+      "item": "la0286",
+      "number": 19,
+      "pixels": [
+        14444,
+        9632
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/la/la0200/la0286/sheet/00019a.tif",
+      "file": "la0286-19-6725d21d3cab6567.jpg",
+      "rev": "6725d21d3cab6567",
+      "size": [
+        3800,
+        2534
+      ],
+      "retrieved": "2026-12-24T15:41:09.724241+00:00",
+      "survey": "HABS LA-1211",
+      "name": "Gallier House",
+      "view": "Decorative scrollwork",
+      "source": "https://www.loc.gov/item/la0286/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.la0286.sheet",
+      "place": "Gallier House, 1132 Royal Street, New Orleans, Orleans Parish, LA"
+    },
+    {
+      "id": "la0286-20",
+      "item": "la0286",
+      "number": 20,
+      "pixels": [
+        9632,
+        14458
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/la/la0200/la0286/sheet/00020a.tif",
+      "file": "la0286-20-ff6811a275a7fa59.jpg",
+      "rev": "ff6811a275a7fa59",
+      "size": [
+        2531,
+        3800
+      ],
+      "retrieved": "2026-12-24T15:41:10.834500+00:00",
+      "survey": "HABS LA-1211",
+      "name": "Gallier House",
+      "view": "Ornamental bracket",
+      "source": "https://www.loc.gov/item/la0286/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.la0286.sheet",
+      "place": "Gallier House, 1132 Royal Street, New Orleans, Orleans Parish, LA"
+    },
+    {
+      "id": "la0286-21",
+      "item": "la0286",
+      "number": 21,
+      "pixels": [
+        14484,
+        9632
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/la/la0200/la0286/sheet/00021a.tif",
+      "file": "la0286-21-b09c03ba7db097ef.jpg",
+      "rev": "b09c03ba7db097ef",
+      "size": [
+        3800,
+        2527
+      ],
+      "retrieved": "2026-12-24T15:42:14.108100+00:00",
+      "survey": "HABS LA-1211",
+      "name": "Gallier House",
+      "view": "Ceiling rosette and column",
+      "source": "https://www.loc.gov/item/la0286/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.la0286.sheet",
+      "place": "Gallier House, 1132 Royal Street, New Orleans, Orleans Parish, LA"
+    },
+    {
+      "id": "la0286-22",
+      "item": "la0286",
+      "number": 22,
+      "pixels": [
+        9632,
+        14434
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/la/la0200/la0286/sheet/00022a.tif",
+      "file": "la0286-22-064c1d23b83ee493.jpg",
+      "rev": "064c1d23b83ee493",
+      "size": [
+        2535,
+        3800
+      ],
+      "retrieved": "2026-12-24T15:42:15.501950+00:00",
+      "survey": "HABS LA-1211",
+      "name": "Gallier House",
+      "view": "Pendant gas fixture",
+      "source": "https://www.loc.gov/item/la0286/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.la0286.sheet",
+      "place": "Gallier House, 1132 Royal Street, New Orleans, Orleans Parish, LA"
+    },
+    {
+      "id": "la0286-23",
+      "item": "la0286",
+      "number": 23,
+      "pixels": [
+        14480,
+        9632
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/la/la0200/la0286/sheet/00023a.tif",
+      "file": "la0286-23-a98831308bb1b7f5.jpg",
+      "rev": "a98831308bb1b7f5",
+      "size": [
+        3800,
+        2527
+      ],
+      "retrieved": "2026-12-24T15:42:16.787122+00:00",
+      "survey": "HABS LA-1211",
+      "name": "Gallier House",
+      "view": "Plaster ornament",
+      "source": "https://www.loc.gov/item/la0286/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.la0286.sheet",
+      "place": "Gallier House, 1132 Royal Street, New Orleans, Orleans Parish, LA"
+    },
+    {
+      "id": "la0286-24",
+      "item": "la0286",
+      "number": 24,
+      "pixels": [
+        9632,
+        14456
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/la/la0200/la0286/sheet/00024a.tif",
+      "file": "la0286-24-59d8b0c93ff6bc0f.jpg",
+      "rev": "59d8b0c93ff6bc0f",
+      "size": [
+        2532,
+        3800
+      ],
+      "retrieved": "2026-12-24T15:42:17.606089+00:00",
+      "survey": "HABS LA-1211",
+      "name": "Gallier House",
+      "view": "Chandelier detail",
+      "source": "https://www.loc.gov/item/la0286/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.la0286.sheet",
+      "place": "Gallier House, 1132 Royal Street, New Orleans, Orleans Parish, LA"
+    },
+    {
+      "id": "la0286-25",
+      "item": "la0286",
+      "number": 25,
+      "pixels": [
+        14460,
+        9632
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/la/la0200/la0286/sheet/00025a.tif",
+      "file": "la0286-25-3a6466a715609e2e.jpg",
+      "rev": "3a6466a715609e2e",
+      "size": [
+        3800,
+        2531
+      ],
+      "retrieved": "2026-12-24T15:42:18.408503+00:00",
+      "survey": "HABS LA-1211",
+      "name": "Gallier House",
+      "view": "Courtyard walls and gates",
+      "source": "https://www.loc.gov/item/la0286/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.la0286.sheet",
+      "place": "Gallier House, 1132 Royal Street, New Orleans, Orleans Parish, LA"
+    },
+    {
+      "id": "nj0329-01",
+      "item": "nj0329",
+      "number": 1,
+      "pixels": [
+        9362,
+        7584
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/nj/nj0300/nj0329/sheet/00000a.tif",
+      "file": "nj0329-01-e6dc7b2213b0ca91.jpg",
+      "rev": "e6dc7b2213b0ca91",
+      "size": [
+        3800,
+        3078
+      ],
+      "retrieved": "2026-12-24T15:42:04.534629+00:00",
+      "survey": "HABS NJ-532",
+      "name": "Hockamick Log Cabin",
+      "view": "Location map",
+      "source": "https://www.loc.gov/item/nj0329/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.nj0329.sheet",
+      "place": "Hockamick Log Cabin, Cookstown, Burlington County, NJ"
+    },
+    {
+      "id": "nj0329-02",
+      "item": "nj0329",
+      "number": 2,
+      "pixels": [
+        9336,
+        7584
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/nj/nj0300/nj0329/sheet/00001a.tif",
+      "file": "nj0329-02-01a44ef73e9fef82.jpg",
+      "rev": "01a44ef73e9fef82",
+      "size": [
+        3800,
+        3087
+      ],
+      "retrieved": "2026-12-24T15:42:05.357038+00:00",
+      "survey": "HABS NJ-532",
+      "name": "Hockamick Log Cabin",
+      "view": "Log construction, plan and elevations",
+      "source": "https://www.loc.gov/item/nj0329/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.nj0329.sheet",
+      "place": "Hockamick Log Cabin, Cookstown, Burlington County, NJ"
+    },
+    {
+      "id": "va0052-01",
+      "item": "va0052",
+      "number": 1,
+      "pixels": [
+        9793,
+        14400
+      ],
+      "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/va/va0000/va0052/sheet/00001a.tif",
+      "file": "va0052-01-98a75e10ce74411d.jpg",
+      "rev": "98a75e10ce74411d",
+      "size": [
+        2584,
+        3800
+      ],
+      "retrieved": "2026-12-24T15:42:06.413847+00:00",
+      "survey": "HABS VA-193-A",
+      "name": "Rotunda, University of Virginia",
+      "view": "Circular plan and dome section",
+      "source": "https://www.loc.gov/item/va0052/",
+      "rights": "No known restrictions on images made by the U.S. Government; images     copied from other sources may be restricted.    https://www.loc.gov/rr/print/res/114_habs.html",
+      "resource": "https://www.loc.gov/resource/hhh.va0052.sheet",
+      "place": "University of Virginia, Rotunda, University Avenue & Rugby Road, Charlottesville, Charlottesville (Independent City), VA"
+    }
+  ]
+}
