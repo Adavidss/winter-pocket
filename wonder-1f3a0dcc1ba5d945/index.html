@@ -159,7 +159,7 @@ nav{z-index:1}
 <div class="giftRow"><button id="reread">Christmas note</button><button id="quietMode">Hide controls</button><button id="viewPrint">Save this view</button></div><div id="spots"></div><details><summary>My changes</summary><div class=pair><button id=viiUndo>Undo</button><button id=viiRedo>Redo</button><button id=viiReset>Reset</button></div><div class=pair><button id=viiExport>Export</button><button id=viiImport>Import</button></div><input hidden type=file id=viiFile accept=".json"></details>
 <div class="pair"><button id="music">Music off</button><button id="sound">Effects off</button></div>
 <div class="pair"><button id="desk">Desk clock</button><button id="play">Pause</button></div><div><button id="answer">Try a touch</button></div>
-<details id="drawer"><summary id="secrets">Something is hidden here</summary><p>Gold glints hide games. Mint glints hide apps. Pick a hint, then tap the glint. Hold it for a little scene. To save an app to your Home Screen, first tap Full app ↗.</p></details>
+<details id="drawer"><summary id="secrets">Something is hidden here</summary><p>Choose a hint, then tap the gold glint. Hold the glint for a little scene.</p></details>
 <a id="display" href="./display.html">Phone wallpapers ↗</a>
 <a id="optionalWalk" href="./walk.html">Take a walk ↗</a><details id="settings"><summary>Time & atmosphere</summary>
 <label>Desk view<select id="tour"><option value="stay">Stay here</option><option value="wander">Change each minute</option></select></label>
@@ -2261,11 +2261,11 @@ canvas.addEventListener('pointerdown',hush,true)
 
 
 // Points belong to the artwork. A touch always plays the scene's own response first.
-const prizes=[{"id": "m-bend", "title": "The Inlet", "hint": "Steer the boat one leg at a time. Let the current carry you to the pier.", "side": 1, "name": "The sail", "clue": "A triangular patch of white", "icon": "sail", "point": [581, 242], "song": ["Hoist the signals", 0.45, 0.28, 0.66, 0.32, 0.48, 0.59], "pix": ".....7rr.../....w7...../...ww7a..../..www7aa.../..www7aa.../.wwww7aaa../wwwww7aaaa./.....7...../rrrrrrrrrrr/.555555555./..aaaaaaaa."}, {"id": "x-friar-finish", "title": "Friar Finish", "hint": "Choose a play for the Friars, then see how the odds change.", "side": 0, "name": "The life ring", "clue": "A red hoop beside the rope", "icon": "ring", "point": [189, 372], "song": ["A ripple past the pier", 0.29, 0.78, 0.53, 0.6, 0.7, 0.51], "pix": "...wwwww.../..rwwwwwr../.rrrwwwrrr./wwr.....rww/www.....www/www.....www/www.....www/wwr.....rww/.rrrwwwrrr./..rwwwwwr../...wwwww..."}, {"id": "p-shoal", "title": "Coastal Crosswords", "hint": "Solve clues at the coast. Tap a crossing to turn.", "side": 0, "name": "The pier", "clue": "Where the gull rests", "icon": "wave", "point": [161, 293], "song": ["A call across the water", 0.32, 0.71, 0.54, 0.34, 0.67, 0.23], "pix": "......aaaa./....aawwaa./...aaw...a./..aaw....../.aaw..a..../.aw..aaa.../aw..waaatta/aw.wwaaaaaa/taawwattttt/.ttaaatt.../...ttttt..."}, {"id": "tool-friars-abroad", "title": "Friars Abroad", "route": "/winter-pocket/collection/friars-abroad/", "side": 0, "point": [259, 166], "name": "The bridge", "clue": "The span across the water", "hint": "Follow former Friars from campus to the pros.", "pix": "..ww...ww../.wwwtttwww./.wtwwwwwtw./..wtttttw../..wtwwttw../..wttwttw../..wtwwwtw../..wtttttw../..wwwwwww..", "song": ["Call the gulls", 0.45, 0.24, 0.66, 0.2]}, {"id": "tool-mathematics-of-the-ocean", "title": "Mathematics of the Ocean", "route": "/winter-pocket/tools/mathematics-of-the-ocean/", "side": 1, "point": [504, 239], "name": "The red buoy", "clue": "A float to the left of the sail", "hint": "Compare predicted and observed tides in Newport.", "pix": ".....www.../...wwaaaw../..waaaaaaw./.waaaaww.../.waaatw..../.aaattw..../waaaattw..w/aaaaaaatwwa/ttaaaaaaaat/ttttttttttt", "song": ["Raise the flags", 0.52, 0.581]}],plane=[233, 340, 896]
+const prizes=[{"id": "p-shoal", "title": "Coastal Crosswords", "hint": "Solve clues at the coast. Tap a crossing to turn.", "side": 0, "name": "The pier", "clue": "Where the gull rests", "icon": "wave", "point": [161, 293], "song": ["A call across the water", 0.32, 0.71, 0.54, 0.34, 0.67, 0.23], "pix": "......aaaa./....aawwaa./...aaw...a./..aaw....../.aaw..a..../.aw..aaa.../aw..waaatta/aw.wwaaaaaa/taawwattttt/.ttaaatt.../...ttttt..."}],plane=[233, 340, 896]
 const drawer=$('drawer'),player=$('player'),lights=$('lights'),found=$('found')
 let pushedLength=-1,current=null,pointed=null,opened=null,loadingTimer,originalFocus=null
 const known=new Set()
-if(raster)world.frameEdge=Math.min(432,Math.max(...prizes.map(g=>g.point[1]))+22)
+if(prizes.length&&raster)world.frameEdge=Math.min(432,Math.max(...prizes.map(g=>g.point[1]))+22)
 const stampKey=item=>'living.found.gift.'+place+'.'+item.id
 function readDiscoveries(){
  try{for(const item of prizes)if(localStorage.getItem(stampKey(item))==='yes')known.add(item)}catch{}
@@ -2379,7 +2379,7 @@ function setupGame(){
  // permission prompt, and a redirect never inherits access.
  if(g.route){
    const allow=["clipboard-write 'self'"]
-   if(g.id==='tool-phonetics-laboratory')allow.push("microphone 'self'")
+
    box.allow=allow.join('; ')
  }
  $('waitGame').hidden=false;$('retryGame').hidden=true

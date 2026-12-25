@@ -171,7 +171,7 @@ body.inplay #viibar button[data-piece][aria-pressed=true]{border:2px solid #ffcc
 <div class="giftRow"><button id="reread">Christmas note</button><button id="quietMode">Hide controls</button><button id="viewPrint">Save this view</button></div><div id="spots"></div><details><summary>My changes</summary><div class=pair><button id=viiUndo>Undo</button><button id=viiRedo>Redo</button><button id=viiReset>Reset</button></div><div class=pair><button id=viiExport>Export</button><button id=viiImport>Import</button></div><input hidden type=file id=viiFile accept=".json"></details>
 <div class="pair"><button id="music">Music off</button><button id="sound">Effects off</button></div>
 <div class="pair"><button id="desk">Desk clock</button><button id="play">Pause</button></div><div><button id="answer">Try a touch</button></div>
-<details id="drawer"><summary id="secrets">Something is hidden here</summary><p>Tap a mint glint to explore the plans. Choose a hint to turn toward it.</p></details>
+<details id="drawer"><summary id="secrets">Something is hidden here</summary><p>Follow the mint glint to find the app. Hold the glint for a little scene.</p></details>
 <a id="display" href="./display.html">Phone wallpapers ↗</a>
 <a id="optionalWalk" href="./walk.html">Take a walk ↗</a><details id="settings"><summary>Time & atmosphere</summary>
 <label>Desk view<select id="tour"><option value="stay">Stay here</option><option value="wander">Change each minute</option></select></label>
@@ -2861,7 +2861,7 @@ const prizes=[{"id": "tool-architectural-blueprint-library", "title": "Architect
 const drawer=$('drawer'),player=$('player'),lights=$('lights'),found=$('found')
 let pushedLength=-1,current=null,pointed=null,opened=null,loadingTimer,originalFocus=null
 const known=new Set()
-if(raster)world.frameEdge=Math.min(432,Math.max(...prizes.map(g=>g.point[1]))+22)
+if(prizes.length&&raster)world.frameEdge=Math.min(432,Math.max(...prizes.map(g=>g.point[1]))+22)
 const stampKey=item=>'living.found.gift.'+place+'.'+item.id
 function readDiscoveries(){
  try{for(const item of prizes)if(localStorage.getItem(stampKey(item))==='yes')known.add(item)}catch{}
@@ -2975,7 +2975,7 @@ function setupGame(){
  // permission prompt, and a redirect never inherits access.
  if(g.route){
    const allow=["clipboard-write 'self'"]
-   if(g.id==='tool-phonetics-laboratory')allow.push("microphone 'self'")
+
    box.allow=allow.join('; ')
  }
  $('waitGame').hidden=false;$('retryGame').hidden=true

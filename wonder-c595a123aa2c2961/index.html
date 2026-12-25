@@ -159,7 +159,7 @@ nav{z-index:1}
 <div class="giftRow"><button id="reread">Christmas note</button><button id="quietMode">Hide controls</button><button id="viewPrint">Save this view</button></div><div id="spots"></div><details><summary>My changes</summary><div class=pair><button id=viiUndo>Undo</button><button id=viiRedo>Redo</button><button id=viiReset>Reset</button></div><div class=pair><button id=viiExport>Export</button><button id=viiImport>Import</button></div><input hidden type=file id=viiFile accept=".json"></details>
 <div class="pair"><button id="music">Music off</button><button id="sound">Effects off</button></div>
 <div class="pair"><button id="desk">Desk clock</button><button id="play">Pause</button></div><div><button id="answer">Try a touch</button></div>
-<details id="drawer"><summary id="secrets">Something is hidden here</summary><p>Gold glints hide games. Mint glints hide apps. Pick a hint, then tap the glint. Hold it for a little scene. To save an app to your Home Screen, first tap Full app ↗.</p></details>
+<details id="drawer"><summary id="secrets">Something is hidden here</summary><p>Choose a hint, then tap the gold glint. Hold the glint for a little scene.</p></details>
 <a id="display" href="./display.html">Phone wallpapers ↗</a>
 <a id="optionalWalk" href="./walk.html">Take a walk ↗</a><details id="settings"><summary>Time & atmosphere</summary>
 <label>Desk view<select id="tour"><option value="stay">Stay here</option><option value="wander">Change each minute</option></select></label>
@@ -2306,11 +2306,11 @@ canvas.addEventListener('pointerdown',hush,true)
 
 
 // Points belong to the artwork. A touch always plays the scene's own response first.
-const prizes=[{"id": "m-attic", "title": "The Midnight Post", "hint": "Turn the shelves to join the gold route, then send a letter.", "side": 0, "name": "The chart", "clue": "A golden path on parchment", "icon": "mail", "point": [220, 365], "song": ["A paper constellation", 0.23, 0.37, 0.42, 0.28, 0.61, 0.39, 0.73, 0.29, 0.49, 0.18], "pix": ".....r...../...rrwrr.../.rrwwwwwrr./rwwwwwwwwwr/wrwwwwwwwrw/wwrwwwwwrww/wwwrr7rrwww/wwrww7wwrww/wrwwwwwwwrw/wwwwwwwwwww/.777777777."}, {"id": "x-the-portrait-that-lies", "title": "The Portrait That Lies", "hint": "Compare the witnesses and rule out portraits until one liar remains.", "side": 1, "name": "The fountain", "clue": "A reflection in the courtyard", "icon": "wave", "point": [535, 237], "song": ["Moonlit water", 0.32, 0.6, 0.65, 0.61, 0.49, 0.5], "pix": "......aaaa./....aawwaa./...aaw...a./..aaw....../.aaw..a..../.aw..aaa.../aw..waaatta/aw.wwaaaaaa/taawwattttt/.ttaaatt.../...ttttt..."}, {"id": "p-nocturne", "title": "Starweave Academy", "hint": "Choose your spells and deliver an Owl Post letter.", "side": 0, "name": "The telescope", "clue": "Where a brass tube meets the stars", "icon": "star", "point": [259, 212], "song": ["A trail of stars", 0.33, 0.23, 0.44, 0.35, 0.59, 0.21, 0.72, 0.33], "pix": ".....7...../....777..../....7w7..../...77w77.../7777www7777/.77wwwww77./..7777777../..7777777../.7777.7777./.77.....77./.7.......7."}, {"id": "tool-the-prop-cabinet", "title": "The Prop Cabinet", "route": "/winter-pocket/collection/the-prop-cabinet/", "side": 0, "point": [300, 292], "name": "The brass stand", "clue": "At the foot of the telescope", "hint": "Explore the workshop stories behind screen props.", "pix": ".........ww/........waw/.......wat./......wat../.....wat.../.7..wat..../..7wat...../...77....../..b..7...../.b....7..../7..........", "song": ["Draw a star map", 0.26, 0.29, 0.37, 0.2, 0.52, 0.3, 0.61, 0.18, 0.73, 0.27]}, {"id": "tool-follow-the-shelf", "title": "Follow the Shelf", "route": "/winter-pocket/tools/follow-the-shelf/", "side": 1, "point": [588, 336], "name": "The quill", "clue": "Beside the ink and books", "hint": "Follow an author from one book to the next.", "pix": "..44444444./.rwwwwwwww./..rrrrrrrr./.77777777../.7wwwwwwww./.bbbbbbbbb./..aaaaaaaaa/.twwwwwwww./..ttttttttt", "song": ["Wake moon lilies", 0.53, 0.52]}],plane=[247, 289, 862]
+const prizes=[{"id": "m-attic", "title": "The Midnight Post", "hint": "Turn the shelves to join the gold route, then send a letter.", "side": 0, "name": "The chart", "clue": "A golden path on parchment", "icon": "mail", "point": [220, 365], "song": ["A paper constellation", 0.23, 0.37, 0.42, 0.28, 0.61, 0.39, 0.73, 0.29, 0.49, 0.18], "pix": ".....r...../...rrwrr.../.rrwwwwwrr./rwwwwwwwwwr/wrwwwwwwwrw/wwrwwwwwrww/wwwrr7rrwww/wwrww7wwrww/wrwwwwwwwrw/wwwwwwwwwww/.777777777."}],plane=[247, 289, 862]
 const drawer=$('drawer'),player=$('player'),lights=$('lights'),found=$('found')
 let pushedLength=-1,current=null,pointed=null,opened=null,loadingTimer,originalFocus=null
 const known=new Set()
-if(raster)world.frameEdge=Math.min(432,Math.max(...prizes.map(g=>g.point[1]))+22)
+if(prizes.length&&raster)world.frameEdge=Math.min(432,Math.max(...prizes.map(g=>g.point[1]))+22)
 const stampKey=item=>'living.found.gift.'+place+'.'+item.id
 function readDiscoveries(){
  try{for(const item of prizes)if(localStorage.getItem(stampKey(item))==='yes')known.add(item)}catch{}
@@ -2424,7 +2424,7 @@ function setupGame(){
  // permission prompt, and a redirect never inherits access.
  if(g.route){
    const allow=["clipboard-write 'self'"]
-   if(g.id==='tool-phonetics-laboratory')allow.push("microphone 'self'")
+
    box.allow=allow.join('; ')
  }
  $('waitGame').hidden=false;$('retryGame').hidden=true

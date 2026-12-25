@@ -209,7 +209,7 @@ body.strolling #base:hover,body.strolling #base:focus-within{opacity:1}
 <p id="help">Tap the scene to walk, or drag to travel. Hold ← or → to roam. Cross between paths at stops 2 and 4. Choose Roam to explore off the path. Try leaving two neighboring stops active at once. <span class="keyboardHelp">Use 1–5 to travel, Enter to interact, X to cross, R to roam, M for the map and C for photos.</span></p>
 </div></dialog>
 <dialog id="picture" aria-labelledby="photoTitle"><div class="inside"><header><h1 id="photoTitle">Your photograph</h1><button id="discard" aria-label="Close photo">×</button></header><img id="saveImage" alt=""><header><a class="solid" id="download" download>Save PNG</a><p id="hint">On a phone, touch and hold the image to save it.</p></header></div></dialog>
-<script>window.trails={};window.landmarks={};window.routeData={"key": "moss", "gifts": [{"id": "1", "title": "Dewkeeper"}, null, {"id": "2", "title": "Spore Mail"}, {"id": "3", "title": "Mosslight Nursery"}, {"id": "4", "title": "Loop Garden"}], "title": "The Mosslight Conservatory"}</script>
+<script>window.trails={};window.landmarks={};window.routeData={"key": "moss", "gifts": [null, null, null, null, null], "title": "The Mosslight Conservatory"}</script>
 <script>// Two paths under glass and stars. All drawing uses integer-scale pixels.
 ;(()=>{
 'use strict'
@@ -1949,7 +1949,7 @@ $('visit').onclick=()=>{
  if(!o||!seen[idx])return
  $('book').close();stopTour();save()
  if(parent!==window)parent.postMessage({walk:'gift',id:o.id},'*')
- else if(['3','4'].includes(String(o.id)))location.href='./inside/'+o.id+'/index.html';else location.href='index.html#inside-'+encodeURIComponent(o.id)
+ else location.href='index.html#inside-'+encodeURIComponent(o.id)
 }
 function keyboard(e){
  if(e.metaKey||e.ctrlKey||e.altKey||document.querySelector('dialog[open]'))return

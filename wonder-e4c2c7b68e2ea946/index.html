@@ -165,7 +165,7 @@ nav{z-index:1}
 <div class="giftRow"><button id="reread">Christmas note</button><button id="quietMode">Hide controls</button><button id="viewPrint">Save this view</button></div><div id="spots"></div><details><summary>My changes</summary><div class=pair><button id=viiUndo>Undo</button><button id=viiRedo>Redo</button><button id=viiReset>Reset</button></div><div class=pair><button id=viiExport>Export</button><button id=viiImport>Import</button></div><input hidden type=file id=viiFile accept=".json"></details>
 <div class="pair"><button id="music">Music off</button><button id="sound">Effects off</button></div>
 <div class="pair"><button id="desk">Desk clock</button><button id="play">Pause</button></div><div><button id="answer">Try a touch</button></div>
-<details id="drawer"><summary id="secrets">Something is hidden here</summary><p>Gold glints hide games. Mint glints hide apps. Pick a hint, then tap the glint. Hold it for a little scene. To save an app to your Home Screen, first tap Full app ↗.</p></details>
+<details id="drawer"><summary id="secrets">Something is hidden here</summary><p>Choose a hint, then tap the gold glint. Hold the glint for a little scene.</p></details>
 <a id="display" href="./display.html">Phone wallpapers ↗</a>
 <a id="optionalWalk" href="./walk.html">Take a walk ↗</a><details id="settings"><summary>Time & atmosphere</summary>
 <label>Desk view<select id="tour"><option value="stay">Stay here</option><option value="wander">Change each minute</option></select></label>
@@ -2309,11 +2309,11 @@ canvas.addEventListener('pointerdown',hush,true)
 
 
 // Points belong to the artwork. A touch always plays the scene's own response first.
-const prizes=[{"id": "m-spines", "title": "Bound in Light", "hint": "Swap the books to change the room. Bookmark a favorite story.", "side": 0, "name": "The open book", "clue": "A flower on a printed page", "icon": "book", "point": [215, 333], "song": ["The pressed flowers", 0.34, 0.77, 0.59, 0.76, 0.49, 0.83], "pix": "wwww...wwww/w777www777w/w7777w7777w/w5557w7555w/w7777w7777w/w5557w7555w/w7777w7777w/wwwwwrwwwww/rrrrrrrrrrr/.....r...../.....r....."}, {"id": "x-pawprint-journal", "title": "Pawprint Journal", "hint": "Pick a prompt and add a small memory to your book.", "side": 0, "name": "The spectacles", "clue": "A pair of lenses on the desk", "icon": "paw", "point": [291, 405], "song": ["Petals on the breeze", 0.36, 0.35, 0.56, 0.62, 0.65, 0.78, 0.36, 0.81], "pix": "...77..77../...77..77../77.......77/77...77..77/....7777.../...777777../..77777777./.7777777777/.7777777777/..777..777."}, {"id": "p-veranda", "title": "Tea & Crosswords", "hint": "Choose a crossword and tap a clue to begin.", "side": 1, "name": "The tea table", "clue": "Two cups among the roses", "icon": "cup", "point": [544, 248], "song": ["A pair of swans", 0.36, 0.52, 0.61, 0.56, 0.46, 0.59], "pix": "...w...w.../..w...w..../...w...w.../wwwwwwww.../waaaaataww./waaaaata..w/waaaaata..w/waaaaataww./.waaattw.../..ttttt..../wwwwwwwww.."}, {"id": "tool-a-seat-at-the-table", "title": "A Seat at the Table", "route": "/winter-pocket/collection/a-seat-at-the-table/", "side": 1, "point": [546, 203], "name": "The bouquet", "clue": "Between the garden chairs", "hint": "Explore book gatherings and find a conversation to join.", "pix": "..777777.../.7rrrrrr7../.7rr44rr7../.7rrrrrr7../44rrrrrr44./4r4444444r./4r7777774r./.rrrrrrrr../..b....b...", "song": ["Pour the tea", 0.4, 0.553]}, {"id": "tool-one-story-before-coffee", "title": "One Story Before Coffee", "route": "/winter-pocket/tools/one-story-before-coffee/", "side": 0, "point": [300, 287], "name": "The cup", "clue": "Where the coffee waits on the veranda", "hint": "Choose a short story that fits your break and listen along.", "pix": "..w...w..../...w.w...../..w...w..../wwwwwwww.../w555555wwww/wwwwwwww..w/waaaaaww..w/.waaaawwww./..wwww...../tttttttttt.", "song": ["Grow a bouquet", 0.35, 0.78, 0.62, 0.78, 0.48, 0.81]}],plane=[246, 302, 886]
+const prizes=[{"id": "p-veranda", "title": "Tea & Crosswords", "hint": "Choose a crossword and tap a clue to begin.", "side": 1, "name": "The tea table", "clue": "Two cups among the roses", "icon": "cup", "point": [544, 248], "song": ["A pair of swans", 0.36, 0.52, 0.61, 0.56, 0.46, 0.59], "pix": "...w...w.../..w...w..../...w...w.../wwwwwwww.../waaaaataww./waaaaata..w/waaaaata..w/waaaaataww./.waaattw.../..ttttt..../wwwwwwwww.."}],plane=[246, 302, 886]
 const drawer=$('drawer'),player=$('player'),lights=$('lights'),found=$('found')
 let pushedLength=-1,current=null,pointed=null,opened=null,loadingTimer,originalFocus=null
 const known=new Set()
-if(raster)world.frameEdge=Math.min(432,Math.max(...prizes.map(g=>g.point[1]))+22)
+if(prizes.length&&raster)world.frameEdge=Math.min(432,Math.max(...prizes.map(g=>g.point[1]))+22)
 const stampKey=item=>'living.found.gift.'+place+'.'+item.id
 function readDiscoveries(){
  try{for(const item of prizes)if(localStorage.getItem(stampKey(item))==='yes')known.add(item)}catch{}
@@ -2427,7 +2427,7 @@ function setupGame(){
  // permission prompt, and a redirect never inherits access.
  if(g.route){
    const allow=["clipboard-write 'self'"]
-   if(g.id==='tool-phonetics-laboratory')allow.push("microphone 'self'")
+
    box.allow=allow.join('; ')
  }
  $('waitGame').hidden=false;$('retryGame').hidden=true

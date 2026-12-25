@@ -159,7 +159,7 @@ nav{z-index:1}
 <div class="giftRow"><button id="reread">Christmas note</button><button id="quietMode">Hide controls</button><button id="viewPrint">Save this view</button></div><div id="spots"></div><details><summary>My changes</summary><div class=pair><button id=viiUndo>Undo</button><button id=viiRedo>Redo</button><button id=viiReset>Reset</button></div><div class=pair><button id=viiExport>Export</button><button id=viiImport>Import</button></div><input hidden type=file id=viiFile accept=".json"></details>
 <div class="pair"><button id="music">Music off</button><button id="sound">Effects off</button></div>
 <div class="pair"><button id="desk">Desk clock</button><button id="play">Pause</button></div><div><button id="answer">Try a touch</button></div>
-<details id="drawer"><summary id="secrets">Something is hidden here</summary><p>Tap a glint to explore. Hold it for a little scene. Choose a hint to turn toward it.</p></details>
+<details id="drawer"><summary id="secrets">Something is hidden here</summary><p>Follow the mint glint to find the app. Hold the glint for a little scene.</p></details>
 <a id="display" href="./display.html">Phone wallpapers ↗</a>
 <a id="optionalWalk" href="./walk.html">Take a walk ↗</a><details id="settings"><summary>Time & atmosphere</summary>
 <label>Desk view<select id="tour"><option value="stay">Stay here</option><option value="wander">Change each minute</option></select></label>
@@ -2002,9 +2002,7 @@ canvas.addEventListener('pointerup',e=>{
  if(!p.moved&&abs(p.y-e.clientY)<9){
   const x=e.clientX/canvas.clientWidth,y=e.clientY/canvas.clientHeight;
   peekPond(x,y);const hit=treasureAt(x,y)
-  if(hit===prizes[0]||(place==='gilt'&&camera<.13&&x>.23&&x<.77&&y>.38&&y<.70)||(!hit&&place==='oak'&&camera<.14&&x>.15&&x<.86&&y>.31&&y<.53)){
-    respond(x,y);move(0,1.48);reveal(prizes[0])
-   }else if(hit){respond(x,y);reveal(hit)}
+  if(hit){respond(x,y);reveal(hit)}
   else if(x<.16)move(0);else if(x>.84)move(1);else respond(x,y)
  }else if(p.moved&&min(goal,1-goal)<.09)move(round(goal),zoomGoal)
 });
@@ -2489,11 +2487,11 @@ canvas.addEventListener('pointerdown',hush,true)
 
 
 // Points belong to the artwork. A touch always plays the scene's own response first.
-const prizes=[{"id": "hide", "title": "The Bird Blind", "hint": "Look through the field glasses and record the birds you see.", "side": 0, "name": "The branch", "clue": "Tap a perched bird to log it. The glint opens practice.", "icon": "leaf", "point": [231, 202], "song": ["Tip a leaf onto the pond", 0.35, 0.19, 0.48, 0.27, 0.52, 0.56], "pix": "........ggg/.....gggggg/...ggggwtgg/..ggggwttgg/.ggggwttttg/.gggwttttg./.ggwttttg../.gwttttg.../.wttt....../w........../..........."}, {"id": "tool-elephant-earth", "title": "Elephant Earth", "route": "/winter-pocket/tools/elephant-earth/", "side": 1, "point": [454, 180], "name": "The boathouse", "clue": "A red roof across the lake", "hint": "Explore the elephant atlas and see where records are concentrated.", "pix": "....aaa..../..aagggaa../.awggaagaa./.aagaaaaat./agggaaaggat/agaaaaggggt/aaagaaaaggt/.aagggagat./.taagtatt../..ttgtttt../....ttt....", "song": ["Call ducklings", 0.42, 0.63, 0.57, 0.66]}],plane=[244, 254, 780]
+const prizes=[{"id": "tool-elephant-earth", "title": "Elephant Earth", "route": "/winter-pocket/tools/elephant-earth/", "side": 1, "point": [454, 180], "name": "The boathouse", "clue": "A red roof across the lake", "hint": "Explore the elephant atlas and see where records are concentrated.", "pix": "....aaa..../..aagggaa../.awggaagaa./.aagaaaaat./agggaaaggat/agaaaaggggt/aaagaaaaggt/.aagggagat./.taagtatt../..ttgtttt../....ttt....", "song": ["Call ducklings", 0.42, 0.63, 0.57, 0.66]}],plane=[244, 254, 780]
 const drawer=$('drawer'),player=$('player'),lights=$('lights'),found=$('found')
 let pushedLength=-1,current=null,pointed=null,opened=null,loadingTimer,originalFocus=null
 const known=new Set()
-if(raster)world.frameEdge=Math.min(432,Math.max(...prizes.map(g=>g.point[1]))+22)
+if(prizes.length&&raster)world.frameEdge=Math.min(432,Math.max(...prizes.map(g=>g.point[1]))+22)
 const stampKey=item=>'living.found.gift.'+place+'.'+item.id
 function readDiscoveries(){
  try{for(const item of prizes)if(localStorage.getItem(stampKey(item))==='yes')known.add(item)}catch{}
@@ -2572,7 +2570,7 @@ function treasureAt(x,y){
 }
 function choose(g){
  sheet.close()
- if(g===prizes[0]){move(0,1.48);reveal(g);return}if(known.has(g)){launch(g);return}
+ if(known.has(g)){launch(g);return}
  // Hints turn toward the object, leaving the discovery to the viewer.
  spot(g.side?2:0);pointed=g;g.star.classList.add('signal')
  $('description').textContent=g.name+'. Press Enter for the gift or Space to play the scene.'
@@ -2607,7 +2605,7 @@ function setupGame(){
  // permission prompt, and a redirect never inherits access.
  if(g.route){
    const allow=["clipboard-write 'self'"]
-   if(g.id==='tool-phonetics-laboratory')allow.push("microphone 'self'")
+
    box.allow=allow.join('; ')
  }
  $('waitGame').hidden=false;$('retryGame').hidden=true
@@ -2661,7 +2659,7 @@ function exitPlayer(draw,back=false){
  const g=opened
  opened=null;clearTimeout(loadingTimer)
  $('stage').replaceChildren()
- player.close();activity({});if(g===prizes[0])move(0)
+ player.close();activity({});
  if(!back&&window.top===window&&location.hash==='#inside-'+g.id){
    try{
     // A child hash change adds joint history. Clear the route synchronously

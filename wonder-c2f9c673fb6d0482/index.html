@@ -159,7 +159,7 @@ nav{z-index:1}
 <div class="giftRow"><button id="reread">Christmas note</button><button id="quietMode">Hide controls</button><button id="viewPrint">Save this view</button></div><div id="spots"></div><details><summary>My changes</summary><div class=pair><button id=viiUndo>Undo</button><button id=viiRedo>Redo</button><button id=viiReset>Reset</button></div><div class=pair><button id=viiExport>Export</button><button id=viiImport>Import</button></div><input hidden type=file id=viiFile accept=".json"></details>
 <div class="pair"><button id="music">Music off</button><button id="sound">Effects off</button></div>
 <div class="pair"><button id="desk">Desk clock</button><button id="play">Pause</button></div><div><button id="answer">Try a touch</button></div>
-<details id="drawer"><summary id="secrets">Something is hidden here</summary><p>Gold glints hide games. Mint glints hide apps. Pick a hint, then tap the glint. Hold it for a little scene. To save an app to your Home Screen, first tap Full app ↗.</p></details>
+<details id="drawer"><summary id="secrets">Something is hidden here</summary><p>Choose a hint, then tap the gold glint. Hold the glint for a little scene.</p></details>
 <a id="display" href="./display.html">Phone wallpapers ↗</a>
 <a id="optionalWalk" href="./walk.html">Take a walk ↗</a><details id="settings"><summary>Time & atmosphere</summary>
 <label>Desk view<select id="tour"><option value="stay">Stay here</option><option value="wander">Change each minute</option></select></label>
@@ -2245,11 +2245,11 @@ canvas.addEventListener('pointerdown',hush,true)
 
 
 // Points belong to the artwork. A touch always plays the scene's own response first.
-const prizes=[{"id": "m-spin", "title": "Spin Studio", "hint": "Aim across the net and compare a flat shot with topspin.", "side": 1, "name": "The bicycle", "clue": "Two wheels in the shade", "icon": "cog", "point": [481, 358], "song": ["A visitor in the basket", 0.38, 0.41, 0.55, 0.46, 0.26, 0.78], "pix": "....77...../.77.77.77../.77777777../..77rr77.../777r..r777./777r..r777./..77rr77.../.77777777../.77.77.77../....77....."}, {"id": "x-hide-seek", "title": "Hide & Seek", "hint": "Match the habitat and light to each clue, then release the shutter.", "side": 0, "name": "The sleeping dog", "clue": "A friend curled up beside the bench", "icon": "paw", "point": [304, 354], "song": ["Wake the retriever", 0.42, 0.53, 0.64, 0.59, 0.76, 0.82], "pix": "...77..77../...77..77../77.......77/77...77..77/....7777.../...777777../..77777777./.7777777777/.7777777777/..777..777."}, {"id": "p-baseline", "title": "Perfect Pairs Club", "hint": "Keep score and track the next server.", "side": 0, "name": "The paddle", "clue": "A red handle on the bench", "icon": "bat", "point": [194, 315], "song": ["A rally in the shade", 0.33, 0.44, 0.7, 0.39, 0.39, 0.51, 0.62, 0.45], "pix": "...rrrr..../..r777rr.../.r77777rr../.r777777r../.r77777rr../..r777rr.../...rrrr..../......ww.../.......ww../........ww./.........w."}, {"id": "tool-hide-light", "title": "Hide & Light", "route": "/winter-pocket/collection/hide-light/", "side": 0, "point": [274, 202], "name": "The court fence", "clue": "Where the far court meets the trees", "hint": "Choose a wildlife hide with light and distance in mind.", "pix": "....www..../..7.aaa..../aaaaaaaaaaa/tttawwwatt7/ttwaatttatt/ttwat5ttatt/ttwtttttatt/tttawwwattt/ttttttttttt", "song": ["Steer a kite", 0.35, 0.17, 0.64, 0.23, 0.53, 0.16]}, {"id": "tool-birds-in-the-light", "title": "Birds in the Light", "route": "/winter-pocket/tools/birds-in-the-light/", "side": 1, "point": [581, 303], "name": "The parasol", "clue": "Shade by the far bench", "hint": "Look for a bird and compare when it has been reported.", "pix": "......777../.....7w5w7./.a...rw777b/.aaa7rrr7../.taaa77w7../..taawww.../...ttww..../....7.7..../.bbbbbbbb..", "song": ["Peek in the basket", 0.27, 0.811]}],plane=[253, 283, 861]
+const prizes=[{"id": "m-spin", "title": "Spin Studio", "hint": "Aim across the net and compare a flat shot with topspin.", "side": 1, "name": "The bicycle", "clue": "Two wheels in the shade", "icon": "cog", "point": [481, 358], "song": ["A visitor in the basket", 0.38, 0.41, 0.55, 0.46, 0.26, 0.78], "pix": "....77...../.77.77.77../.77777777../..77rr77.../777r..r777./777r..r777./..77rr77.../.77777777../.77.77.77../....77....."}],plane=[253, 283, 861]
 const drawer=$('drawer'),player=$('player'),lights=$('lights'),found=$('found')
 let pushedLength=-1,current=null,pointed=null,opened=null,loadingTimer,originalFocus=null
 const known=new Set()
-if(raster)world.frameEdge=Math.min(432,Math.max(...prizes.map(g=>g.point[1]))+22)
+if(prizes.length&&raster)world.frameEdge=Math.min(432,Math.max(...prizes.map(g=>g.point[1]))+22)
 const stampKey=item=>'living.found.gift.'+place+'.'+item.id
 function readDiscoveries(){
  try{for(const item of prizes)if(localStorage.getItem(stampKey(item))==='yes')known.add(item)}catch{}
@@ -2363,7 +2363,7 @@ function setupGame(){
  // permission prompt, and a redirect never inherits access.
  if(g.route){
    const allow=["clipboard-write 'self'"]
-   if(g.id==='tool-phonetics-laboratory')allow.push("microphone 'self'")
+
    box.allow=allow.join('; ')
  }
  $('waitGame').hidden=false;$('retryGame').hidden=true

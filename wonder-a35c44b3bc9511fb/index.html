@@ -183,7 +183,7 @@ nav{z-index:1}
 <div class="giftRow"><button id="reread">Christmas note</button><button id="quietMode">Hide controls</button><button id="viewPrint">Save this view</button></div><div id="spots"></div><details><summary>My changes</summary><div class=pair><button id=viiUndo>Undo</button><button id=viiRedo>Redo</button><button id=viiReset>Reset</button></div><div class=pair><button id=viiExport>Export</button><button id=viiImport>Import</button></div><input hidden type=file id=viiFile accept=".json"></details>
 <div class="pair"><button id="music">Music off</button><button id="sound">Effects off</button></div>
 <div class="pair"><button id="desk">Desk clock</button><button id="play">Pause</button></div><div><button id="answer">Try a touch</button></div>
-<details id="drawer"><summary id="secrets">Something is hidden here</summary><p>Tap a glint to explore. Hold it for a little scene. Choose a hint to turn toward it.</p></details>
+<details id="drawer"><summary id="secrets">Something is hidden here</summary><p>Choose a hint, then tap the gold glint. Hold the glint for a little scene.</p></details>
 <a id="display" href="./display.html">Phone wallpapers ↗</a>
 <a id="optionalWalk" href="./walk.html">Take a walk ↗</a><details id="settings"><summary>Time & atmosphere</summary>
 <label>Desk view<select id="tour"><option value="stay">Stay here</option><option value="wander">Change each minute</option></select></label>
@@ -2530,11 +2530,11 @@ canvas.addEventListener('pointerdown',hush,true)
 
 
 // Points belong to the artwork. A touch always plays the scene's own response first.
-const prizes=[{"id": "m-voice", "title": "Vowel Press", "hint": "Drag the yellow dot to shape a vowel. Pin it to compare sounds.", "side": 0, "name": "The blue house", "clue": "A star in a blue tower", "icon": "star", "point": [-0.118, 4.095, -0.165], "song": ["Fly the bunting", 0.31, 0.26, 0.64, 0.27, 0.48, 0.18], "pix": ".....7...../....777..../....7w7..../...77w77.../7777www7777/.77wwwww77./..7777777../..7777777../.7777.7777./.77.....77./.7.......7."}, {"id": "p-cutout", "title": "Paper & Signs", "hint": "Read the hands and practise missed letters.", "side": 1, "name": "The press", "clue": "At the back, a little gold wheel", "icon": "cog", "point": [-0.066, 2.075, -0.424], "song": ["Backstage chorus", 0.26, 0.34, 0.44, 0.45, 0.67, 0.61, 0.54, 0.72], "pix": "....77...../.77.77.77../.77777777../..77rr77.../777r..r777./777r..r777./..77rr77.../.77777777../.77.77.77../....77....."}, {"id": "tool-phonetics-laboratory", "title": "Phonetics Laboratory", "route": "/winter-pocket/tools/phonetics-laboratory/", "side": 1, "point": [0.55, 4.1, -1.06], "name": "The paper folds", "clue": "Above the bellows, a zigzag of paper", "hint": "Change a sound and compare the words it makes.", "pix": "....ww..../...waaa.../...waaa.../.7.waaa.7./.7.waaa.7./.7..tt..7./..7....7../...7777.../....77..../..777777..", "song": ["Backstage chorus", 0.26, 0.34, 0.44, 0.45, 0.67, 0.61, 0.54, 0.72]}],plane=null
+const prizes=[{"id": "m-voice", "title": "Vowel Press", "hint": "Drag the yellow dot to shape a vowel. Pin it to compare sounds.", "side": 0, "name": "The blue house", "clue": "A star in a blue tower", "icon": "star", "point": [-0.118, 4.095, -0.165], "song": ["Fly the bunting", 0.31, 0.26, 0.64, 0.27, 0.48, 0.18], "pix": ".....7...../....777..../....7w7..../...77w77.../7777www7777/.77wwwww77./..7777777../..7777777../.7777.7777./.77.....77./.7.......7."}, {"id": "p-cutout", "title": "Paper & Signs", "hint": "Read the hands and practise missed letters.", "side": 1, "name": "The press", "clue": "At the back, a little gold wheel", "icon": "cog", "point": [-0.066, 2.075, -0.424], "song": ["Backstage chorus", 0.26, 0.34, 0.44, 0.45, 0.67, 0.61, 0.54, 0.72], "pix": "....77...../.77.77.77../.77777777../..77rr77.../777r..r777./777r..r777./..77rr77.../.77777777../.77.77.77../....77....."}],plane=null
 const drawer=$('drawer'),player=$('player'),lights=$('lights'),found=$('found')
 let pushedLength=-1,current=null,pointed=null,opened=null,loadingTimer,originalFocus=null
 const known=new Set()
-if(raster)world.frameEdge=Math.min(432,Math.max(...prizes.map(g=>g.point[1]))+22)
+if(prizes.length&&raster)world.frameEdge=Math.min(432,Math.max(...prizes.map(g=>g.point[1]))+22)
 const stampKey=item=>'living.found.gift.'+place+'.'+item.id
 function readDiscoveries(){
  try{for(const item of prizes)if(localStorage.getItem(stampKey(item))==='yes')known.add(item)}catch{}
@@ -2648,7 +2648,7 @@ function setupGame(){
  // permission prompt, and a redirect never inherits access.
  if(g.route){
    const allow=["clipboard-write 'self'"]
-   if(g.id==='tool-phonetics-laboratory')allow.push("microphone 'self'")
+
    box.allow=allow.join('; ')
  }
  $('waitGame').hidden=false;$('retryGame').hidden=true
