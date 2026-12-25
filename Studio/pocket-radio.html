@@ -129,6 +129,32 @@ audio{width:100%;margin:6px 0}
 }
 @media (max-width:335px){.levels{grid-template-columns:repeat(3,1fr)}}
 @media (max-height:680px) and (orientation:landscape) and (max-width:630px){#prompt{font-size:12px}}
+#receiver{display:flex;background:#151625;border-radius:0 0 10px 10px;border:1px solid #49415c;border-top:0;margin-top:2px;padding:2px;gap:4px}
+#receiver button{font-size:14px;min-height:42px;padding:4px 10px}
+#fm{background:#ffcc72;color:#301b31;border-color:#ffdb96;min-width:98px}
+#fm.tuned{background:var(--sea);border-color:#affff4}
+#mix{flex:1;justify-content:space-between;color:var(--fg);background:#202036;box-shadow:none;border:none}
+#meter{width:clamp(31px,13vw,64px);height:24px;image-rendering:pixelated}
+.tracks{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.tracks button{display:flex;flex-direction:column;align-items:start;text-align:left;gap:3px;font-size:14px;padding:10px}
+.tracks small{font:11px var(--mono);color:var(--muted)}
+#details button[aria-pressed=true]{color:var(--sea);border-color:var(--sea);background:#1a3438}
+.sliders label{display:flex;align-items:center;justify-content:space-between;min-height:46px;gap:10px}
+.sliders label:last-child{justify-content:start}
+.sliders input{accent-color:var(--sea);height:26px}
+.sliders input[type=range]{width:65%}
+.sliders input[type=checkbox]{width:22px}
+@media (max-width:360px),(max-height:480px){#receiver button{font-size:12px;padding-inline:6px}#fm{min-width:80px}#meter{width:28px}}
+@media (orientation:portrait) and (max-width:769px){#board{width:min(100%,max(var(--floor),calc(100svh - 420px)),410px)}}
+@media (max-height:650px) and (orientation:portrait){#board{width:min(100%,max(var(--floor),calc(100svh - 353px)))}}
+@media (max-height:390px) and (orientation:landscape){#meter{display:none}#receiver button{min-height:38px}
+ #sub{display:none}#scene{height:clamp(35px,calc(100svh - 305px),83px)}
+ #level{margin-top:2px}#app>header{margin:0}#prompt{margin-bottom:0}}
+.scrub{display:flex;align-items:center;gap:8px;font:12px var(--mono);color:var(--sea);padding:0 3px}
+.scrub input{flex:1;min-width:0;accent-color:var(--gold);height:36px}
+#receiver #mix{cursor:pointer}
+#receiver #song{overflow-wrap:anywhere}
+#details .mixcopy{font-size:14px;line-height:1.32;color:#e6deea}
 </style>
 <main id=app>
 <header><h1>Pocket Radio</h1><button id=map>Stations</button><button id=help aria-label="How to play">?</button></header>
@@ -136,6 +162,7 @@ audio{width:100%;margin:6px 0}
 <div id=instrument>
 <div id=display><canvas id=scene width=192 height=54 aria-label="A cyclist carrying a radio between stations"></canvas>
 <div id=dial><span id=band></span><span id=signal></span></div></div>
+<div id=receiver><button id=fm>▶ Play FM</button><button id=mix aria-label="Choose a track and adjust the mix"><canvas aria-hidden=true id=meter width=64 height=24></canvas><span id=song></span><span aria-hidden=true>⌄</span></button></div>
 <div id=level class=row><b id=title></b><span id=moves></span></div>
 <div id=prompt role=status></div>
 </div>
@@ -484,6 +511,7 @@ function routine(){
 }
 function update(note=''){
  live=power()
+ syncFM()
  for(let [i,btn] of parts.entries()){
   const isOn=live.has(i),m=round.board[i]
   btn.className=[isOn?'live':'',locked[i]?'rigid':'',i===tx?'source':'',hint===i?'highlight':'',round.done?'win':''].join(' ')
@@ -618,6 +646,8 @@ function victory(){
  let next=day?app.campaign:(current+1)%36
  let nextCaption=day?'Back to route':current===35?'See the whole route':'Next · '+areas[Math.floor(next/6)][2][next%6][0]+' →'
  modal(t,'<canvas id=postcard width=192 height=54></canvas><div id=stars>'+stars(round.rating)+'</div><div class=big>'+(round.one?'⚡ One take · ':'')+round.m+' turn'+(round.m===1?'':'s')+' · Par '+par+(round.help?' · Assisted':'')+'</div><div class=cell><small>'+response[1]+'</small><blockquote>“'+response[2]+'”</blockquote></div><button class="wide primary" id=advance>'+nextCaption+'</button><div class=row><button id=again>Replay</button><button id=print>Save card</button></div><p id=saveResult></p><small>'+routine()+'</small><button class=wide id=liveTry>'+(record().one?'⚡ One take cleared · Play again':'Try one take · No undo')+'</button>')
+ $('details').insertAdjacentHTML('beforeend','<button class=wide id=air></button>')
+ $('air').onclick=toggleFM;refreshFM()
  paint($('postcard').getContext('2d'),zone,step,true)
  $('again').onclick=()=>openStage(current,true)
  $('liveTry').onclick=()=>{
@@ -663,9 +693,9 @@ $('daily').onclick=()=>{
  if(day===today)return openStage(app.campaign)
  openStage('D'+today);if(round.done)victory()
 }
-$('help').onclick=()=>modal('Tune the route','<p>Carry a radio across six neighborhoods. Restore all 36 signals to collect messages and pixel postcards.</p><div class=cell><strong>1 · Start at the orange radio.</strong><p>Follow the bright green signal. A connection works when the ends touch across a tile edge.</p><strong>2 · Tap to rotate.</strong><p>Each tap turns a tile a quarter turn clockwise. Tiny locks mark fixed cables. The orange transmitter stays put.</p><strong>3 · Power every tile.</strong><p>Round ends need one neighbor. Bends and branches need all their arms connected. Even green cables might need turning.</p><strong>4 · Linked tuners.</strong><p>On later boards, A+ turns itself and A. Plain A turns alone. Start with the plus tiles, then adjust their partners. Same for B and C.</p></div><p>★ with hints · ★★ without hints · ★★★ at par without hints. Undo refunds the last turn in practice. After a win, try one take with exactly par turns and no undo.</p><p>Daily dial is a fresh puzzle each local day. You can switch back to the main route at any time.</p><button class="wide primary" id=got>Got it</button>')||($('got').onclick=closePanel)
+$('help').onclick=()=>modal('Tune the route','<p>Tap Play FM, then link cables to clear the signal. Tap the track title to change tracks or adjust the mix. Restore all 36 signals to collect messages and pixel postcards.</p><div class=cell><strong>1 · Start at the orange radio.</strong><p>Follow the bright green signal. A connection works when the ends touch across a tile edge.</p><strong>2 · Tap to rotate.</strong><p>Each tap turns a tile a quarter turn clockwise. Tiny locks mark fixed cables. The orange transmitter stays put.</p><strong>3 · Power every tile.</strong><p>Round ends need one neighbor. Bends and branches need all their arms connected. Even green cables might need turning.</p><strong>4 · Linked tuners.</strong><p>On later boards, A+ turns itself and A. Plain A turns alone. Start with the plus tiles, then adjust their partners. Same for B and C.</p></div><p>★ with hints · ★★ without hints · ★★★ at par without hints. Undo refunds the last turn in practice. After a win, try one take with exactly par turns and no undo.</p><p>Daily dial is a fresh puzzle each local day. You can switch back to the main route at any time.</p><button class="wide primary" id=got>Got it</button>')||($('got').onclick=closePanel)
 $('more').onclick=()=>{
- modal('Pocket Radio','<p>Made for Huni · Signal Run</p><p>This is a visual game. Use <b>My tapes</b> to listen to music you choose from this device, or open the original studio.</p><a class=wide href="./pocket-radio-classic.html">Original studio &amp; Side B ↗</a><p>Separate progress. The original game opens in this tab. Go back to return.</p><div class=cell><strong>Local saves</strong><p>'+(blocked||sessionOnly?'Saving is unavailable in this tab.':'Your progress stays in this browser on this device. Clearing site data removes it.')+'</p></div>')
+ modal('Pocket Radio','<p>Made for Huni · Signal Run</p><p>Tap Play FM to hear six instrumental tracks. Tap the track title for the mixer. Use <b>My tapes</b> to listen to music you choose from this device, or open the original studio.</p><a class=wide href="./pocket-radio-classic.html">Original studio &amp; Side B ↗</a><p>Separate progress. The original game opens in this tab. Go back to return.</p><div class=cell><strong>Local saves</strong><p>'+(blocked||sessionOnly?'Saving is unavailable in this tab.':'Your progress stays in this browser on this device. Clearing site data removes it.')+'</p></div>')
 }
 let playlist=[],playingIndex=-1,url=''
 const audio=$('audio')
@@ -704,10 +734,154 @@ $('files').onchange=e=>{
  if(files.length){discard();playlist=files;track(0)}
 }
 audio.onended=()=>{if(playingIndex+1<playlist.length)track(playingIndex+1,true)}
-audio.onplay=()=>$('deck').classList.add('active')
+audio.onplay=()=>{if(on())silence();$('deck').classList.add('active')}
 audio.onpause=()=>$('deck').classList.remove('active')
 audio.onerror=()=>{if(url)$('tape').textContent='Cannot play this file. Try a different one.'}
 $('panel').addEventListener('close',()=>{if($('panel').contains(audio)) {audio.hidden=true;document.body.append(audio)}})
+// On-demand station player. The signal changes the recording's filter, never its timing.
+const cuts=['Ferry Funk','Quad Arcade','Canyon Keys','Neon Transit','Last Ferry','Cloudline']
+let ctx,src,filter,bass,master,scope,buffer,loaded=-1,offset=0,epoch=0,request=0,raf=0
+let fmFollow=true,channel=0,statusFM='off',serial=-1,sequence=false
+const mix={volume:64,bass:1,clarity:1}
+try{
+ const prefs=JSON.parse(localStorage.getItem('radio.mix.1'))
+ for(const k in mix)if(Number.isFinite(prefs?.[k])&&prefs[k]>=0&&prefs[k]<=({volume:100,bass:8,clarity:1})[k])mix[k]=prefs[k]
+}catch{}
+const dial=()=>fmFollow?zone:channel
+const on=()=>statusFM==='live'||statusFM==='loading'
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches
+function applyMix(){
+ if(!ctx)return
+ const quality=round.done||!fmFollow||!mix.clarity?1:live.size/goal.length
+ filter.frequency.setTargetAtTime(490+18200*quality**7,ctx.currentTime,.075)
+ bass.gain.setTargetAtTime(mix.bass,ctx.currentTime,.035)
+ master.gain.setTargetAtTime((mix.volume/100)**1.4*.75,ctx.currentTime,.04)
+}
+function meter(){
+ const canvas=$('meter'),g=canvas.getContext('2d'),bins=new Uint8Array(128)
+ cancelAnimationFrame(raf)
+ function paintBands(){
+  g.clearRect(0,0,64,24)
+  if(statusFM==='live')scope.getByteFrequencyData(bins)
+  for(let i=0;i<14;i++){
+   const h=statusFM==='live'&&!still?Math.ceil(bins[Math.floor(1.4**i)]/27):0
+   for(let j=0;j<=h;j++){g.fillStyle=j>7?'#ffcb76':j?'#71f1cf':'#518083';g.fillRect(i*4,22-2*j,3,1.5)}
+  }
+  if(statusFM==='live'&&!still)raf=requestAnimationFrame(paintBands)
+ }
+ paintBands()
+}
+function showPosition(){
+ const seek=$('seek')
+ if(!seek)return
+ const ready=loaded===dial()&&buffer
+ const dur=ready?buffer.duration:0
+ const elapsed=ready?(src?(ctx.currentTime-epoch)%dur:offset):0
+ const label=x=>'0:'+String(Math.floor(x)).padStart(2,'0')
+ seek.disabled=!ready
+ seek.max=dur||1
+ if(!scrubbing)seek.value=elapsed
+ $('elapsed').textContent=label(scrubbing?+seek.value:elapsed)
+ $('length').textContent=label(dur)
+}
+let scrubbing=false
+function refreshFM(){
+ showPosition()
+ const pos=dial(),label=statusFM==='failed'?'Retry FM':on()?'Pause':'Play FM'
+ $('fm').textContent=(on()?'Ⅱ ':'▶ ')+label
+ $('fm').setAttribute('aria-label',label+' · '+cuts[pos])
+ $('song').textContent=statusFM==='loading'?'Tuning…':statusFM==='failed'?'Signal lost':cuts[pos]
+ $('fm').classList.toggle('tuned',on())
+ if($('listen'))$('listen').textContent=label+' · '+cuts[pos]
+ if($('air'))$('air').textContent=label+' · '+cuts[pos]
+ if($('follow')){
+  $('follow').setAttribute('aria-pressed',String(fmFollow))
+  $('follow').textContent=fmFollow?'✓ Follow puzzle':'Follow puzzle'
+  $('spinAll').setAttribute('aria-pressed',String(sequence))
+  $('spinAll').textContent=sequence?'✓ Play all':'Play all'
+  for(const btn of $('details').querySelectorAll('[data-cut]'))btn.setAttribute('aria-pressed',String(+btn.dataset.cut===pos))
+ }
+ meter()
+}
+function detach(){
+ if(src){src.onended=null;src.stop();src.disconnect();src=null}
+}
+function silence(){
+ if(src)offset=(ctx.currentTime-epoch)%buffer.duration
+ ++request;detach();statusFM='off';refreshFM()
+}
+async function tune(from=null){
+ const token=++request,idx=dial()
+ audio.pause()
+ detach()
+ statusFM='loading';refreshFM()
+ try{
+  if(!ctx){
+   ctx=new (window.AudioContext||window.webkitAudioContext)()
+   filter=ctx.createBiquadFilter();filter.type='lowpass';filter.Q.value=-3
+   bass=ctx.createBiquadFilter();bass.type='lowshelf';bass.frequency.value=205
+   master=ctx.createGain();scope=ctx.createAnalyser();scope.fftSize=256
+   bass.connect(filter).connect(master).connect(scope).connect(ctx.destination)
+  }
+  await ctx.resume()
+  if(token!==request)return
+  if(loaded!==idx){
+   const res=await fetch('./fm/dial-'+idx+'.mp3')
+   if(!res.ok)throw Error()
+   const next=await ctx.decodeAudioData(await res.arrayBuffer())
+   if(token!==request)return
+   buffer=next;loaded=idx;offset=0
+  }
+  if(document.hidden){silence();return}
+  if(from!==null)offset=Math.min(buffer.duration-.01,from)
+  src=ctx.createBufferSource();src.buffer=buffer;src.loop=!sequence
+  src.connect(bass);applyMix();epoch=ctx.currentTime-offset
+  src.onended=()=>{if(token!==request||!sequence)return;src=null;channel=(idx+1)%6;offset=0;tune()}
+  src.start(0,offset);statusFM='live';refreshFM()
+ }catch(e){if(token===request){detach();statusFM='failed';refreshFM()}}
+}
+function toggleFM(){if(on())silence();else tune()}
+function syncFM(){
+ applyMix()
+ if(serial!==zone){
+  serial=zone
+  if(fmFollow&&on())tune()
+  else refreshFM()
+ }
+}
+function pickFM(index,all=false,follow=false){
+ fmFollow=follow;channel=index;sequence=all;offset=0;tune()
+}
+function mixer(){
+ modal('On the dial','<button class="wide primary" id=listen></button><div class=scrub><span id=elapsed></span><input aria-label="Track position in seconds" id=seek type=range min=0 step=0.05><span id=length></span></div><div class=row><button id=follow></button><button id=spinAll></button></div><p class=mixcopy>Link cables to clear the signal. Choose a track below for full sound on any puzzle.</p><div class=tracks>'+cuts.map((title,i)=>'<button data-cut="'+i+'"><small>'+areas[i][0]+'</small>'+title+'</button>').join('')+'</div><div class=sliders><label>Volume <input id=volume type=range min=0 max=100></label><label>Bass <input id=bass type=range min=0 max=8></label><label><input type=checkbox id=clarity> Tune with puzzle progress</label></div>')
+ scrubbing=false
+ const ticker=setInterval(()=>{if(!$('panel').open||!$('seek'))clearInterval(ticker);else showPosition()},250)
+ $('seek').oninput=()=>{scrubbing=true;showPosition()}
+ $('seek').onchange=e=>{
+  scrubbing=false;offset=+e.target.value
+  if(on())tune(offset)
+  else showPosition()
+ }
+ $('seek').onpointercancel=()=>{scrubbing=false}
+ $('listen').onclick=toggleFM
+ $('follow').onclick=()=>pickFM(zone,false,true)
+ $('spinAll').onclick=()=>pickFM(dial(),!sequence)
+ for(const btn of $('details').querySelectorAll('[data-cut]'))btn.onclick=()=>pickFM(+btn.dataset.cut)
+ for(const k in mix){
+  const el=$(k)
+  if(k==='clarity')el.checked=!!mix[k];else el.value=mix[k]
+  el.oninput=()=>{
+   mix[k]=k==='clarity'?Number(el.checked):Number(el.value)
+   applyMix();try{localStorage.setItem('radio.mix.1',JSON.stringify(mix))}catch{}
+  }
+ }
+ refreshFM()
+}
+$('fm').onclick=toggleFM
+$('mix').onclick=mixer
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&on())silence()})
+window.addEventListener('pagehide',()=>{if(on())silence()})
+
 read()
 openStage(app.selected)
 

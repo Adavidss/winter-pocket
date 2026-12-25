@@ -88,6 +88,12 @@ dialog header{margin:0;padding:14px;position:sticky;top:0;background:#172929;bor
  #end{margin:4px 0 0;padding:8px}#end h2{font-size:22px}#end p{font-size:13px;margin:4px 0}#end button{min-height:44px}
 }
 @media(prefers-reduced-motion:reduce){button:active,.pushed{transform:none!important}}
+#pads{grid-template-columns:1fr 1.14fr 1fr 1.16fr;gap:6px}
+#pads button{font-size:clamp(14px,4vw,19px);padding-inline:1px;min-width:0}
+#pads #back,#pads #forward{background:#215854;border-color:#49887a;color:#dcfff3}
+#pads #brake{background:#6b3530;border-color:#c77e61}
+#pads button span{font-size:11px}
+@media(max-width:355px),(max-height:480px){#pads{gap:4px}#pads button{font-size:13px}}
 </style>
 <main>
 <header><div><small>California · Moto</small><h1>Trail Atlas</h1></div><button id=routes><svg width="19" height="19" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 4l6-2 6 3 6-2v15l-6 2-6-3-6 2zM8 2v15m6-12v15"/></svg>Trails</button><button id=help aria-label="How to ride and settings">?</button></header>
@@ -100,7 +106,7 @@ dialog header{margin:0;padding:14px;position:sticky;top:0;background:#172929;bor
 <div class=row id=namebar><div><small id=zone></small><h2 id=title></h2></div><span id=stars></span></div>
 <section id=ride>
 <p id=status></p>
-<div id=pads><button id=brake>Brake<span>Air · nose ↓</span></button><button id=gas>Throttle<span>Air · nose ↑</span></button></div>
+<div id=pads><button id=back>Back<span>Nose ↑</span></button><button id=forward>Forward<span>Nose ↓</span></button><button id=brake>Brake<span>Slow</span></button><button id=gas>Throttle<span>Pulse</span></button></div>
 </section>
 <section id=end hidden role=status><small id=badge></small><h2 id=result></h2><p id=summary></p><button class=action id=continue></button><button hidden id=cruise></button><button hidden id=post>Make a ride card</button></section>
 <div id=bar><button id=pause>Pause</button><button id=retry>Restart</button></div>
@@ -167,13 +173,19 @@ function track(id){
 const effect=['Fast strip · build speed','Loose gravel · softer brakes','Root bed · less drive','Deep sand · carry speed','Icy trail · brake early','Soft cinder · carry speed']
 const step=1/120
 function launch(t,gate=0){return {x:t.gates[gate],y:0,v:0,vy:0,a:0,w:0,air:0,gate,elapsed:0,crashes:0,perfect:0,airtime:0,bestAir:0,finished:false,crash:false}}
-function advance(t,s,gas,brake){
+// The center rises as the frame rotates about the contact wheel.
+function axle(t,s){return s.y+7+Math.max(0,11*Math.abs(Math.sin(s.a))-11*Math.abs(Math.sin(t.slope(s.x))))}
+function helmet(t,s){
+ const x=Math.round(s.v/60)-Math.round(3*(s.weight||0)),y=23+Math.round(Math.abs(Math.sin(s.x/7*.24))*Math.min(2,s.v/100))
+ return [s.x+x*Math.cos(s.a)-y*Math.sin(s.a),axle(t,s)+x*Math.sin(s.a)+y*Math.cos(s.a)]
+}
+function advance(t,s,gas,brake,lean=0,assist=false){
  if(s.crash||s.finished)return
  const dt=step,oldX=s.x,oldY=s.y,sl=t.slope(oldX)
  s.elapsed+=dt
  if(!s.air){
   const riding=t.mat(s.x)
-  let thrust=brake?-255:gas?112:0
+  let thrust=brake?-325:gas?235:0
   if(riding){
     if(s.x-s.trackAt>1||s.trackAt===undefined){s.flash=t.surface;s.flashAt=s.elapsed}
     s.trackAt=s.x
@@ -181,32 +193,52 @@ function advance(t,s,gas,brake){
     else if(gas)thrust*=[1.39,.91,.78,1,.89,.96][t.z]
     if(t.z===3||t.z===5)thrust-=s.v*.24
   }
-  s.v=clamp(0,181,s.v+(thrust-14-.0039*s.v*s.v-103*Math.sin(sl))*dt)
+  s.v=clamp(0,181,s.v+(thrust-19-.0072*s.v*s.v-103*Math.sin(sl))*dt)
  }else s.v=Math.max(0,s.v-(brake?5:1)*dt)
  s.x+=s.v*dt
  const floor=t.road(s.x),a=t.slope(s.x),landingVy=(floor-oldY)/dt
  s.vy-=440*dt
  s.y+=s.vy*dt
- if(s.y>floor+.015&&s.v>19){
+ s.weight=(s.weight||0)*.9+lean*.1
+ const airborne=s.y>floor+.015&&s.v>19
+ const drive=gas&&!brake
+ if(airborne){
   s.air+=dt;s.airtime+=dt
-  const bias=brake?-1.7:gas?1.42:-.16
-  s.w+=dt*(bias*8.0-s.w*4-s.a*3.8)
-  s.a=clamp(-1.52,1.52,s.a+s.w*dt)
+  s.w+=dt*((brake?-10:drive?9:-1)+lean*26-2.2*s.w)
+  s.a+=dt*s.w
  }else{
+  let pitch=s.a-(s.air?a:sl)
   if(s.air>.095){
-   const miss=Math.abs(s.a-a)
+   const miss=Math.abs(pitch)
    s.bestAir=Math.max(s.air,s.bestAir)
-   if(miss>1.06-.057*t.d&&s.v>54){
-    s.crash=true;s.crashes++;s.cause=s.a>a?'Nose too high · tap Brake in the air.':'Nose too low · tap Throttle in the air.'
-    return
-   }
-   if(miss<.25&&s.air>.18){
+   if(miss>1.04-.045*t.d&&s.v>54){
+    s.w=Math.sign(pitch)*Math.max(3,Math.abs(s.w))
+    s.v*=.74
+   }else if(miss<.25&&s.air>.18){
     s.perfect++;s.v=Math.min(181,s.v+15);s.flash='Clean landing +3 mph';s.flashAt=s.elapsed
    }else if(miss>.46){
     s.v*=.65;s.flash='Rough landing';s.flashAt=s.elapsed
    }
   }
-  s.y=floor;s.vy=s.air?0:landingVy;s.w=0;s.a=a;s.air=0
+  if(s.air&&Math.abs(pitch)<.69){pitch*=.27;s.w*=.23}
+  const torque=(brake&&s.v>12?-15:drive?13+.65*t.d+Math.max(0,s.v-105)*.12+Math.sin(a)*5:0)+lean*9
+  const restoring=clamp(-9,9,pitch*24)
+  const topple=Math.sign(pitch)*Math.max(0,Math.abs(pitch)-.92)*24
+  s.w+=dt*(torque-restoring+topple-4*s.w)
+  pitch+=dt*s.w
+  if(s.v<1&&!drive&&Math.abs(pitch)<.6)pitch*=.9
+  s.a=a+pitch
+  s.y=floor;s.vy=s.air?0:landingVy;s.air=0
+ }
+ if(assist&&!lean&&!brake&&Math.abs(s.a-a)<1.35){
+  s.a=airborne?clamp(-.25,.25,s.a):a;s.w=0
+ }
+ s.a=clamp(-2.95,2.95,s.a)
+ const [hx,hy]=helmet(t,s)
+ if(hy-5<=t.h(hx)){
+  s.crash=true;s.head=true;s.crashes++
+  s.cause=s.a>0?'Backflip · use shorter bursts or lean forward.':'Over the bars · ease off the brake and lean back.'
+  return
  }
  if(s.x>=t.gates[s.gate+1]){
   s.gate++
@@ -214,9 +246,7 @@ function advance(t,s,gas,brake){
   else{s.flash='Checkpoint '+s.gate+' / 3';s.flashAt=s.elapsed}
  }
 }
-function recover(t,s){
- return Object.assign(launch(t,s.gate),{elapsed:s.elapsed+2,crashes:s.crashes,perfect:s.perfect,bestAir:s.bestAir,airtime:s.airtime})
-}
+function recover(t,s){return launch(t)}
 
 const palettes=[
  ['4b9abb','ffe8ae','ffe894','6ba4ad','426c76','305758','8fa64e','f0c16a','bc7948','704139','342d34'],
@@ -370,7 +400,7 @@ function scenery(t){
  }
  return c
 }
-function bike(x,y,a,v,spin,ghost=false){
+function bike(x,y,a,v,spin,ghost=false,weight=0){
  G.save()
  G.translate(Math.round(x),Math.round(y));G.rotate(-a)
  if(ghost)G.globalAlpha=.45
@@ -385,7 +415,7 @@ function bike(x,y,a,v,spin,ghost=false){
  line(-1,-1,5,-9,ink,4);block(-5,-8,8,9,ink);block(-4,-5,6,4,'#999b98');block(-3,-4,4,2,'#4b5863')
  line(-8,-9,6,-10,ink,4);line(-4,-7,5,-9,trim,4);block(-4,-9,8,1,cream)
  block(6,-13,5,4,cream);block(7,-12,2,2,ink)
- let lean=Math.round(v/60),bx=-4+lean,by=-10-Math.round(Math.abs(Math.sin(spin*.24))*Math.min(2,v/100))
+ let lean=Math.round(v/60)-Math.round(weight*3),bx=-4+lean,by=-10-Math.round(Math.abs(Math.sin(spin*.24))*Math.min(2,v/100))
  line(bx,by,2,by+2,ink,5);line(2,by+2,-2,-2,ink,4);line(bx,by,2,by+2,'#415d70',2);line(1,by+2,-2,-2,cream,2);block(-3,-2,5,2,ink)
  line(bx,by,bx+3,by-8,ink,8);line(bx,by-2,bx+3,by-8,trim,6);line(bx-2,by-2,bx+1,by-7,cream,2)
  line(bx+4,by-7,3,by-4,ink,4);line(3,by-4,7,-15,ink,3);line(bx+3,by-7,3,by-4,cream,2);line(3,by-4,6,-15,trim)
@@ -398,22 +428,23 @@ function paint(t,s,ghost){
  if(!C)return
  G=C.getContext('2d');G.imageSmoothingEnabled=false
  for(let l of layers)G.drawImage(l.c,-Math.round(s.x*l.speed),0)
- let px=84,py=132,cy=py+Math.round(s.y*.62),y=cy-s.y-7
+ let px=84,py=132,cy=py+Math.round(s.y*.62),y=cy-axle(t,s)
  G.drawImage(ground,px-98-Math.round(s.x),cy-195)
  if(ghost&&Math.abs(ghost[0]-s.x)>14&&ghost[0]>s.x-px-30&&ghost[0]<s.x+W-px+30)bike(px+ghost[0]-s.x,cy-ghost[1]-7,ghost[2]/100,65,ghost[0]/7,true)
- if(s.air>.04){
+ if(s.air>.04||Math.abs(s.a-t.slope(s.x))>.25){
   let y1=cy-t.h(s.x-10),y2=cy-t.h(s.x+10)
   line(px-10,y1-2,px+10,y2-2,cream)
   line(px-20,y-32,px+20,y-32,'#242431',3)
   block(px-1,y-34,3,5,cream)
-  block(px+clamp(-19,19,s.a*13)-2,y-34,4,5,gold)
+  const tilt=s.a-t.slope(s.x)
+  block(px+clamp(-19,19,tilt*16)-2,y-34,4,5,Math.abs(tilt)>.72?'#ff6237':gold)
  }else if(s.v>45&&!minimal){
   for(let i=0;i<8;i++){
    let phase=(s.x/36+i/8)%1
    block(px-14-phase*27,cy-t.h(s.x-12)-phase*phase*14+Math.sin(i)*2,1+(1-phase)*3,2,i%2?pal[7]:cream)
   }
  }
- bike(px,y,s.a,s.v,s.x/7)
+ bike(px,y,s.a,s.v,s.x/7,false,s.weight)
  const approaching=t.surfaces.find(([a,b])=>a>s.x&&a<s.x+135)
  const hint=approaching?effect[t.z]:s.flash&&s.elapsed-s.flashAt<1.16?s.flash:null
  if(hint){
@@ -455,7 +486,7 @@ function save(){
  }catch{bad=true;warn('Couldn’t save. New results are held in this tab only.')}
 }
 let t,s,trace,ground,profile,mode,prev=0,acc=0,frame=0,nextSave=0,after,accel=false,braking=false,runAt=0
-const inputs={gas:new Set(),brake:new Set()}
+const inputs={gas:new Set(),brake:new Set(),back:new Set(),forward:new Set()}
 C=$('scene')
 const number=n=>String(n).padStart(2,'0')
 const clock=n=>n.toFixed(2)
@@ -463,10 +494,10 @@ const score=v=>'★'.repeat(v)+'☆'.repeat(3-v)
 function metals(){return Object.entries(db.records).reduce((n,[id,r])=>n+(id<24?r.medal:0),0)}
 function current(){return db.records[t.id]}
 function fresh(){
- s=launch(t);trace=[];mode='ready';prev=acc=nextSave=0
+ stop();s=launch(t);trace=[];mode='ready';prev=acc=nextSave=0
 }
 function remember(){
- db.id=t.id;db.resume=(mode==='ready'&&!s.elapsed)||mode==='finished'?null:{s,trace}
+ db.id=t.id;db.resume=mode==='crash'?null:(mode==='ready'&&!s.elapsed)||mode==='finished'?null:{s,trace}
  save()
 }
 function valid(r){
@@ -508,23 +539,26 @@ function layout(){
  $('pause').textContent=mode==='active'?'Pause':mode==='ready'?'Pause':'All trails'
  $('retry').textContent=mode==='finished'?'Race again':'Restart'
  $('retry').disabled=mode==='ready'&&!s.elapsed
- $('cruise').hidden=mode!=='crash'&&mode!=='paused'
+ $('cruise').hidden=mode!=='paused'
  $('cruise').textContent=db.auto?'Cruise on · switch to manual':'Use cruise for an easier ride'
- $('post').hidden=mode!=='finished'
+ $('post').hidden=mode!=='finished'||!!s.practice
  $('brake').disabled=mode==='ready'
- $('gas').firstChild.nodeValue=db.auto?(mode==='ready'?'Start ride':'Boost'):'Throttle'
- $('gas').lastElementChild.textContent=db.auto?'Cruise on':'Air · nose ↑'
- if(mode==='ready')$('status').textContent=db.auto?'Tap Start ride for a gentle pace. Hold Boost to go faster.':'Hold Throttle to ride. Release over jumps and match the slope before landing.'
- if(mode==='active')$('status').textContent=db.auto?'Cruise on. Hold Boost for speed or to lift the nose. Brake tips it down.':'Hold to accelerate. Ease off on crests. Tap Brake in the air to tip forward.'
+ $('gas').firstChild.nodeValue=db.auto?(mode==='ready'?'Start':'Boost'):'Throttle'
+ $('gas').lastElementChild.textContent=db.auto?'Cruise on':'Pulse'
+ if(mode==='ready')$('status').textContent=db.auto?'Tap Start ride for a gentle pace. Hold Boost to go faster.':'Pulse Throttle. Lean Forward to fight wheelies. Helmet hits restart the run.'
+ if(mode==='active')$('status').textContent=db.auto?'Cruise on. Hold Boost for speed or to lift the nose. Brake tips it down.':'Feather the power. Match the bike to the slope before landing.'
  if(mode==='paused'){
   outcome('Ride paused',t.title,'Checkpoint '+s.gate+' / 3 · '+clock(s.elapsed)+' s. Your bike will wait here until you resume.','Resume',()=>{mode='active';layout();start()})
  }
  if(mode==='crash'){
-  outcome('Off balance · +2 s','Try that section again',s.cause||'Ease off over a crest before touching down.',s.gate?'From checkpoint '+s.gate:'Back to the start',()=>{
-    s=recover(t,s);mode='ready';db.resume={s,trace};save();layout();update()
-    $('retry').disabled=false
-    $('status').textContent=db.auto?'Tap Start ride. Ease off with Brake before the jump.':'Hold Throttle to try again. Ease off a little earlier this time.'
-  })
+  const fallen=s
+  function resetRun(){
+   if(s!==fallen||mode!=='crash')return
+   fresh();layout();update();remember()
+   $('status').textContent='Helmet hit · '+(fallen.cause||'Try shorter bursts.')
+  }
+  outcome('Helmet hit · run lost','Back to the start',s.cause||'Try shorter bursts.','Restart now',resetRun)
+  setTimeout(resetRun,1050)
  }
 }
 function outcome(badge,title,summary,label,fn){
@@ -546,13 +580,20 @@ function update(){
  block(x-1,0,2,36,gold);block(x-4,0,8,5,gold)
  $('time').textContent=clock(s.elapsed);$('speed').textContent=Math.round(s.v*.201)+' mph'
  if(mode==='active'){
-  const status=s.v<1&&!accel&&(!db.auto||braking)?(braking?'Release Brake to keep moving.':'Hold Throttle to keep moving.'):(db.auto?'Cruise on. Hold Boost for speed or to lift the nose. Brake tips it down.':'Hold to accelerate. Ease off on crests. Tap Brake in the air to tip forward.')
-  if($('status').textContent!==status)$('status').textContent=status
+  const status=s.v<1&&!accel&&(!db.auto||braking)?(braking?'Release Brake to keep moving.':'Tap Throttle to keep moving.'):(db.auto?'Cruise on. Hold Boost for speed or to lift the nose. Brake tips it down.':'Feather the power. Match the bike to the slope before landing.')
+  const tilt=s.a-t.slope(s.x)
+  const msg=tilt>.58?'Lean Forward ↓ · release the throttle':tilt<-.58?'Lean Back ↑ · release the brake':status
+  if($('status').textContent!==msg)$('status').textContent=msg
  }
 }
 function complete(){
  stop()
  mode='finished'
+ if(s.practice){
+  layout()
+  outcome('Practice · '+clock(s.elapsed)+' s','Trail complete','Cruise was used. Ride in manual for a medal and a new ghost.','Ride manually',()=>{db.auto=false;prepare(t.id)})
+  remember();return
+ }
  const old=current(),newPB=!old||s.elapsed<old.best
  const medal=s.crashes?1:+clock(s.elapsed)<=t.par?3:2
  const res={air:Math.max(old?.air||0,s.bestAir),perfect:Math.max(old?.perfect||0,s.perfect),clears:(old?.clears||0)+(s.crashes?0:1),medal:Math.max(old?.medal||0,medal),best:newPB?s.elapsed:old.best,trace:newPB?trace:old.trace,runs:(old?.runs||0)+1}
@@ -588,11 +629,14 @@ function loop(now){
  let gate=s.gate
  while(acc>=step){
   let i=Math.floor(s.elapsed*10)
-  if(i<2400&&trace[i]===undefined)trace[i]=[Math.round(s.x),Math.round(s.y),Math.round(s.a*100)]
-  advance(t,s,accel||db.auto&&!s.air&&s.v<95,braking)
+  if(i<2400&&trace[i]===undefined)trace[i]=[Math.round(s.x),Math.round(axle(t,s)-7),Math.round(s.a*100)]
+  advance(t,s,accel||db.auto&&!s.air&&s.v<95,braking,+!!inputs.back.size-!!inputs.forward.size,db.auto&&!accel)
+  if(db.auto)s.practice=true
   acc-=step
   if(s.finished){complete();update();return}
-  if(s.crash){stop();mode='crash';layout();update();remember();return}
+  if(s.crash){
+   stop();mode='crash';layout();update();remember();return
+  }
  }
  if(gate!==s.gate&&current()&&db.ghost){
   const split=current().trace.findIndex(point=>point&&point[0]>=t.gates[s.gate])
@@ -610,7 +654,7 @@ function press(k,pointer,down){
  if(down&&mode==='ready'&&k==='gas'){
   mode='active';layout();start()
  }
- if(mode!=='active')return
+ if(mode!=='active'&&!(mode==='ready'&&(k==='back'||k==='forward')))return
  if(down)inputs[k].add(pointer);else inputs[k].delete(pointer)
  accel=inputs.gas.size>0;braking=inputs.brake.size>0
  $('gas').classList.toggle('pushed',accel);$('brake').classList.toggle('pushed',braking)
@@ -626,7 +670,7 @@ for(const k in inputs){
   press(k,'click',true);setTimeout(()=>press(k,'click',false),380)
  }
 }
-const keys={ArrowUp:'gas',ArrowRight:'gas',KeyW:'gas',ArrowDown:'brake',ArrowLeft:'brake',KeyS:'brake'}
+const keys={KeyA:'back',KeyD:'forward',ArrowUp:'gas',ArrowRight:'gas',KeyW:'gas',ArrowDown:'brake',ArrowLeft:'brake',KeyS:'brake'}
 addEventListener('keydown',e=>{
  if($('sheet').open||e.altKey||e.ctrlKey||e.metaKey)return
  if(keys[e.code]){e.preventDefault();if(!e.repeat)press(keys[e.code],e.code,true)}
@@ -680,9 +724,9 @@ function journal(){
  $('toMap').onclick=routes
 }
 function guide(){
- panel('Field guide',`<h3>Throttle &amp; brake</h3><p>Hold Throttle to accelerate. Let go just before a crest. In midair, Throttle lifts the nose and Brake tips it down. Aim both wheels along the white landing line. A smooth landing gives a speed boost.</p>
- <p><b>Keyboard</b> · W or → for Throttle. S or ← for Brake. Escape pauses.</p>
- <h3>Ride settings</h3><p>Cruise holds a gentle pace on the ground. You can brake, add speed or adjust your angle in flight. The cyan ghost follows your best time.</p>
+ panel('Field guide',`<h3>Throttle &amp; brake</h3><p>Use short bursts. Hold Forward with Throttle to keep the front wheel down. Back lifts the nose. Release over crests. A helmet hit restarts the whole trail, even after a checkpoint. In midair, Throttle lifts the nose and Brake tips it down. Aim both wheels along the white landing line. A smooth landing gives a speed boost.</p>
+ <p><b>Keyboard</b> · W or → for Throttle. S or ← for Brake. A leans back, D leans forward. Escape pauses.</p>
+ <h3>Ride settings</h3><p>Cruise is practice only. It stabilizes the bike when you release the controls. Only fully manual rides earn records. You can brake, add speed or adjust your angle in flight. The cyan ghost follows your best time.</p>
  <div class=row><button id=auto aria-pressed="${db.auto}">Cruise ${db.auto?'on':'off'}</button><button id=ghost aria-pressed="${db.ghost}">Ghost ${db.ghost?'on':'off'}</button></div>
  <h3>Jersey</h3><div class=row>${paints.map(([label,c],i)=>`<button aria-label="${label}" aria-pressed="${i===db.paint}" data-paint="${i}" style="border-bottom:6px solid ${c}">${i===db.paint?'✓':'•'}</button>`).join('')}</div>
  <h3>Earn three stars</h3><p>★ Finish the trail.<br>★★ No falls.<br>★★★ No falls and meet gold time.</p><p>Choose any of the 24 trails. The daily scramble changes each local morning. The last 14 daily results are kept on this device.</p>
@@ -697,7 +741,7 @@ function guide(){
 $('help').onclick=guide;$('routes').onclick=routes
 $('pause').onclick=()=>mode==='active'?pause():routes()
 $('retry').onclick=()=>{
- if(mode==='finished'){prepare(t.id);return}
+ if(mode==='finished'||mode==='crash'){prepare(t.id);return}
  panel('Restart trail?',`<p>Return to the start of ${t.title}. Your best time stays saved.</p><div class=row><button id=stay>Cancel</button><button id=go class=action>Restart</button></div>`)
  $('stay').onclick=done;$('go').onclick=()=>{done();prepare(t.id)}
 }
