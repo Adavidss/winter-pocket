@@ -66,8 +66,8 @@ html:has(dialog[open]){overflow:hidden}
 #pane p,#pane li,#pane summary{font-size:15px}
 #pane p{margin-bottom:14px}
 #pane button.wide{width:100%;margin-bottom:10px}
-#pane .chart{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0 18px}
-#pane .course{display:flex;flex-direction:column;text-align:center;padding:9px 1px;gap:4px;font-size:14px;line-height:1.2;min-height:70px}
+#pane .chart{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 18px}
+#pane .course{flex:1 0 calc(33.333% - 4px);min-width:min-content;display:flex;flex-direction:column;text-align:center;padding:9px 1px;gap:4px;font-size:14px;line-height:1.2;min-height:70px}
 #pane .course[aria-current]{box-shadow:inset 0 0 0 2px var(--mint)}
 #pane .course small{font:600 12px/1.2 var(--mono);color:var(--blue)}
 #pane .course .medal3{color:var(--gold)}
@@ -81,7 +81,7 @@ html:has(dialog[open]){overflow:hidden}
 #pane .note{color:var(--gold);font-weight:bold}
 @media(max-width:366px){header{gap:5px}#courses{padding:6px 9px;gap:4px}#courses svg{display:none}.cap,#readout span{font-size:10px}#status,#report{font-size:14px}#target{font-size:14px}}
 @media(max-height:680px){main{padding-top:max(6px,env(safe-area-inset-top))}header{margin-bottom:7px}.art{height:68px}#helm{margin-top:8px}#readout{padding-block:7px}#status,#report{margin:6px 0 8px;font-size:14px}#wind li{height:24px}#readout strong{font-size:17px}}
-@media(min-width:825px) and (min-height:520px){
+@media(min-width:800px) and (min-height:520px){
  main{display:grid;grid-template-columns:minmax(440px,520px) minmax(258px,340px);column-gap:28px;justify-content:center;align-content:center;min-height:100svh;width:min(100%,960px);padding:28px}
  header{grid-column:1/-1;margin-bottom:16px}
  #helm{align-self:center;padding:20px;background:#0d2d3c;border:1px solid var(--border);border-radius:14px}
@@ -152,12 +152,21 @@ html:has(dialog[open]){overflow:hidden}
  #playing .calm{font-size:10px;padding-inline:1px}
  #status,#report{font-size:13px}
 }
-@media(min-width:825px) and (min-height:520px) and (max-height:620px){
+@media(min-width:800px) and (min-height:520px) and (max-height:620px){
  main{padding-block:10px}
  header{margin-bottom:9px}
  .art{height:clamp(67px,13svh,84px)}
  #sea{height:308px}
 }
+
+/* Long race names need room in the course book on a small phone. */
+@media(max-width:366px){#pane .course{flex-basis:calc(50% - 3px)}}
+
+/* Let larger type flow onto another line without narrowing touch targets. */
+header{flex-wrap:wrap}
+.title{min-width:min-content}
+#playing .row,#result .row{flex-wrap:wrap}
+#playing .row button,#result .row button{min-width:min-content}
 </style></head><body>
 <main>
 <header>
@@ -581,7 +590,7 @@ const storageKey='winter.thorsteinn.regatta.2',classicKey='winter.thorsteinn.1'
 const board=$('board'),sheet=$('sheet'),wind=$('wind'),motion=matchMedia('(prefers-reduced-motion: reduce)')
 const validDay=x=>typeof x==='string'&&/^20\d\d-\d\d-\d\d$/.test(x)
 const validId=x=>Number.isInteger(x)&&x>=1&&x<=18||validDay(x)
-const empty=()=>({path:[],best:null,aided:false,clean:false})
+const empty=()=>({previous:null,path:[],best:null,aided:false,clean:false})
 const fresh=()=>({version:2,selected:1,races:{}})
 let db=fresh(),snapshot=null,blocked=false,legacy=null
 let c,s,record,end,hint=null,ghost=false,lastAction='',awarded='',prev=null,movedAt=-1,frameHandle=0
@@ -650,6 +659,7 @@ function runCourse(id,save=true){
  paintCoast(c);paintBay(c)
  if(save)persist()
  render()
+ if(save)window.scrollTo(0,0)
 }
 function el(tag,txt,cls){
  const e=document.createElement(tag);e.textContent=txt;if(cls)e.className=cls;return e
@@ -691,7 +701,7 @@ function feedback(){
  if(hint!==null)return 'Assisted run · follow gold. Best possible time '+(s.time+c.solve(s).time)+'s.'
  if(c.id===1&&s.turn===1)return s.hand?'Switching diagonal adds 1s. Sail to buoy 1.':'Sideways clears the tack penalty. Aim for buoy 1.'
  if(!s.turn){
-  if(c.daily)return 'Today’s course. Visit 1 then 2. Finish on the checks.'
+  if(c.daily)return 'Daily course. Visit 1 then 2. Finish on the checks.'
   if(c.id===1)return 'Tap a time to sail. Visit buoy 1, then cross the checked line.'
   if(c.id===2)return 'Lift arrows show the faster diagonal. Bright green is next.'
   if(c.id===3)return 'A side reach costs 4s. It can set up a better wind shift.'
@@ -766,24 +776,25 @@ function render(){
  }
  showChart();animate()
 }
+let chartTimer=0
 function animate(){
- cancelAnimationFrame(frameHandle)
+ clearTimeout(chartTimer);cancelAnimationFrame(frameHandle)
  const moving=!motion.matches
- let lastTime=0
+
  const draw=now=>{
   const progress=prev===null||!moving?1:Math.min(1,Math.max(0,(now-movedAt)/205))
-  if(!lastTime||now-lastTime>=75||progress<1){
-   scene(c,s,record.path,{tick:moving?now/78:0,near,prev,progress,ghost:ghost&&record.best})
-   lastTime=now
+  scene(c,s,record.path,{tick:moving?now/78:0,near,prev,progress,ghost:ghost&&record.best})
+  if(moving&&!document.hidden&&!sheet.open){
+   if(progress<1)frameHandle=requestAnimationFrame(draw)
+   else chartTimer=setTimeout(()=>{frameHandle=requestAnimationFrame(draw)},76)
   }
-  if(moving&&!document.hidden&&!sheet.open)frameHandle=requestAnimationFrame(draw)
  }
  draw(performance.now())
 }
 function modal(title){
  $('sheetTitle').textContent=title;$('pane').replaceChildren()
  if(!sheet.open)sheet.showModal()
- cancelAnimationFrame(frameHandle);sheet.scrollTop=0
+ clearTimeout(chartTimer);cancelAnimationFrame(frameHandle);sheet.scrollTop=0
  return $('pane')
 }
 $('close').onclick=()=>sheet.close()
@@ -794,7 +805,6 @@ function dialogButton(label,fn,cls='wide'){
 function selectRace(id){
  sheet.close()
  if(id!==c.id)runCourse(id)
- window.scrollTo(0,0)
 }
 function courses(){
  const pane=modal('Race book')
@@ -811,7 +821,8 @@ function courses(){
  }
  const day=localDay(),dayRank=getRank(day)
  pane.append(dialogButton('Daily crossing · '+(dayRank?names[dayRank]:day.slice(5)),()=>selectRace(day),'wide primary'))
- if(c.daily&&c.id!==day)pane.append(dialogButton('Resume '+c.id,()=>selectRace(c.id)))
+ const previousDay=Object.keys(db.races).filter(id=>validDay(id)&&id!==day&&id!==c.id&&db.races[id].path.length&&!db.races[id].best).sort().at(-1)
+ if(previousDay)pane.append(dialogButton('Resume '+previousDay,()=>selectRace(previousDay)))
  pane.append(el('p','Each course keeps its own place. Finish a race to unlock the next one.','small'))
  for(let j=0;j<4;j++){
   pane.append(el('h3',chapters[j]))
@@ -841,7 +852,7 @@ function help(){
  pane.append(el('p','A fictional harbour puzzle with simplified sailing rules.','small'))
 }
 $('courses').onclick=courses;$('help').onclick=help
-$('undo').onclick=undo
+$('undo').onclick=e=>{undo();if(!e.detail)focusHelm()}
 $('hint').onclick=()=>{
  if(end)return
  hint=hint===null?c.solve(s).path[0]:null
@@ -860,7 +871,7 @@ $('next').onclick=()=>{
 }
 document.addEventListener('keydown',e=>{
  if(sheet.open||e.ctrlKey||e.metaKey||e.altKey||e.repeat)return
- if(e.key.toLowerCase()==='u'){undo();return}
+ if(e.key.toLowerCase()==='u'){undo();focusHelm();return}
  if(end)return
  if(e.key.toLowerCase()==='h'){$('hint').click();return}
  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
@@ -869,7 +880,7 @@ document.addEventListener('keydown',e=>{
   if(m){step(m);focusHelm()}
  }
 })
-document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(frameHandle);else animate()})
+document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(chartTimer);cancelAnimationFrame(frameHandle)}else animate()})
 motion.addEventListener('change',animate)
 window.addEventListener('storage',e=>{if(e.key===storageKey&&e.newValue!==snapshot)warn('Another tab changed the race. Reload to continue there.')})
 window.addEventListener('pageshow',e=>{if(e.persisted&&!blocked){read();runCourse(db.selected,false)}})

@@ -30,18 +30,88 @@ dialog{width:min(94vw,410px);max-height:84svh;border:1px solid var(--line);borde
 @media(max-height:610px){.tag{aspect-ratio:1.43}.paper{font-size:13px;padding-bottom:3px}#window{height:56px}#tray{max-width:300px}}
 @media(min-width:830px) and (min-height:560px){body{display:grid;place-items:center}main{max-width:990px;width:95%;display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}h1{font-size:clamp(36px,4vw,48px);margin:15px 0}#window{height:auto}#ticket{padding:14px;margin-top:6px}#wanted{font-size:17px}#wanted canvas{width:40px}#line,#controls{max-width:396px;margin:auto}}
 @media(prefers-reduced-motion:no-preference){.shown canvas{animation:turn .22s ease-out}@keyframes turn{from{transform:rotateY(78deg) scale(.84)}to{transform:none}}}
+@media(max-height:765px) and (min-width:365px) and (max-width:799px){#tray{max-width:350px}#window{height:min(15svh,110px);object-fit:cover}}
+@media(min-width:800px) and (max-height:715px){#tray{max-width:min(52svh,350px)}#window{height:auto}}
+@media(orientation:landscape) and (min-width:540px) and (max-height:539px){
+ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px;width:100%;max-width:960px;align-items:center;min-height:100svh;padding:5px max(11px,env(safe-area-inset-right)) 5px max(11px,env(safe-area-inset-left))}
+ #window{height:clamp(52px,24svh,126px);object-fit:cover}#tray{max-width:min(79svh,345px);gap:4px}.tag{aspect-ratio:1.34;min-height:44px}
+ #line{padding:3px 0;font-size:11px}#msg{min-height:38px;font-size:13px;padding:2px 0}#controls button{font-size:13px;padding:5px;min-width:0}
+ #ticket{padding:5px}#wanted{gap:4px;flex-wrap:wrap;font-size:12px}#wanted canvas{width:24px}
+ #order{font-size:14px}#how{width:44px}h1{font-size:24px;margin:4px 0 9px}#location{font-size:10px}
+ #result{padding:4px 2px}#resultTitle{font-size:22px}#contents canvas{width:26px}#resultText{font-size:13px;margin:6px auto}
+}
+@media(orientation:landscape) and (max-height:345px){#tray{max-width:256px}.tag{aspect-ratio:1.36}.paper{font-size:12px;padding-bottom:2px}#msg{min-height:33px;font-size:12px}#line{padding:1px 0}} 
+
+.pins canvas{width:100%;border-radius:10px}.pins p{font-size:14px;text-align:center;padding:5px;color:var(--gold)}
+.collection{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.collection button{position:relative;font-size:12px;padding:5px 2px;line-height:1.2;min-width:0;overflow-wrap:anywhere}
+.collection button[data-pinned=yes]{border-color:var(--gold);background:#613641}
+.collection button[data-pinned=yes]:after{content:'♥';position:absolute;color:var(--gold);top:2px;right:4px}
+.collection canvas{max-width:100%}.collection button:disabled canvas{filter:brightness(.21)}
+#options h3{margin:11px 0 0;font-size:15px;color:var(--rose)}
+.stand{background:radial-gradient(ellipse at center,#ffefc7,#d98a70);padding:16px 0;border-radius:10px;border-bottom:5px solid #a75156}
+.stand canvas{margin:auto;width:128px}
+#thanks{font:italic 18px/1.2 Georgia,serif;margin:10px auto;color:#fff0c1;max-width:30ch}
+#browse{background:transparent;border:0;text-decoration:underline}
+@media(min-width:725px) and (max-width:829px) and (min-height:540px){
+ main{width:96%;display:grid;max-width:800px;grid-template-columns:1fr 1fr;align-items:center;gap:24px}
+ body{display:grid;place-items:center}
+ #window{height:auto}
+}
+@media(min-width:365px) and (max-width:540px) and (min-height:631px) and (max-height:700px){#window{height:73px}#tray{max-width:320px}}
+#contents{gap:3px}
+#contents canvas{width:clamp(28px,9vw,40px)}
+@media(max-height:670px) and (max-width:540px){
+ #contents{margin:6px auto}#contents canvas{width:9vw}
+ #result{padding:5px 0}#resultTitle{font-size:24px}#rank{font-size:21px}
+ #result #next,#result #again{margin:4px auto}
+ #thanks{font-size:15px;margin-block:4px}
+ #resultText{font-size:14px;margin:4px auto 6px}
+ .stand canvas{width:90px}.stand{padding:8px 0}
+ .pins canvas{max-height:64px;object-fit:cover}
+}
+@media(max-width:374px){#wanted{flex-wrap:wrap}#wanted span{gap:1px}#wanted canvas{width:22px}}
+dialog{padding-top:0;scroll-padding-top:74px;overscroll-behavior:contain}
+dialog>.head{position:sticky;top:0;z-index:5;padding:9px 0;background:#331d31;border-bottom:1px solid #ffffff2b;gap:8px}
+dialog #close{flex:0 0 44px}
+
+#options:has(>.season){grid-template-columns:1fr 1fr}
+#options:has(>.season)>:not(.season){grid-column:1/-1}
+.season{padding:5px;font-size:14px}
+
+/* Let larger type flow onto another line without narrowing touch targets. */
+.paper{min-width:1.45em;min-height:1.64em}
 </style>
 <main><div><header><small id=location></small><nav><button id=case>Album</button><button id=how aria-label="How to play">?</button></nav></header>
 <h1>Velvet Rummage</h1><canvas id=window width=240 height=72 role=img aria-label="A ginger tabby keeps watch over the market counter"></canvas>
-<div id=ticket><span id=order></span><div id=wanted></div><div id=goal></div></div><p id=warning hidden></p></div>
+<div id=ticket><span id=order></span><div id=wanted role=list aria-label="Customer list"></div><div id=goal></div></div><p id=warning hidden></p></div>
 <section><div id=line><span id=streak></span><span id=counter></span></div>
-<div id=tray aria-label="Market tags"></div>
+<div id=tray role=group aria-label="Market tags"></div>
 <div id=msg role=status></div>
-<section id=result hidden aria-live=polite><div id=rank></div><h2 id=resultTitle></h2><div id=contents></div><div id=summary></div><p id=resultText></p><button id=next class=bright></button><button id=again>Replay stall</button></section>
+<section id=result hidden aria-live=polite><div id=rank></div><h2 id=resultTitle tabindex="-1"></h2><div id=contents></div><div id=summary></div><p id=thanks></p><p id=resultText></p><button id=next class=bright></button><button id=again>Replay stall</button><button id=browse>Market map</button></section>
 <div id=controls><button id=map>Map</button><button id=aid>Cat token</button><button id=reset>Retry</button><button id=bank class=bright hidden>Bank</button></div>
 </section></main>
 <dialog id=dialog aria-labelledby=caption><div class=head><h2 id=caption></h2><button id=close aria-label="Close">✕</button></div><p id=copy></p><div id=options></div></dialog>
 <script>
+// A finishing tap can put a reward action under the same fingertip.
+// Give just that button a short release interval. Keyboard completions,
+// taps elsewhere and any pre-existing disabled controls are unaffected.
+function protectResult(grid,overlay){
+ grid.addEventListener('click',event=>{
+  if(!event.detail)return
+  const result=overlay()
+  if(!result)return
+  for(const button of result.querySelectorAll('button:enabled')){
+   const r=button.getBoundingClientRect()
+   if(!r.width||!r.height)continue
+   const dx=Math.max(0,r.left-event.clientX,event.clientX-r.right)
+   const dy=Math.max(0,r.top-event.clientY,event.clientY-r.bottom)
+   if(Math.hypot(dx,dy)>18)continue
+   button.disabled=true
+   setTimeout(()=>{button.disabled=false},235)
+  }
+ })
+}
+
 // Colour slots: outline, cream, highlight, body, shade, trim. All plates share a 16 unit tile.
 const plates=[
 ['Tulip cup','Peach glaze, one tiny chip.','e98178 a04555 82b39b',`
@@ -375,8 +445,10 @@ const seasons=[
  ['Rain Arcade','2b344e','738eae','ffcb86','62899a','306167'],
  ['Night bazaar','11182f','63508a','ff9489','b5456a','324d63'],
  ['Snow market','26324e','918cba','f8caa1','bc4559','255159']]
+let shopArt
 function market(season,finds,t){
- const c=$('window').getContext('2d'),[,sky,haze,light,tent,leaf]=seasons[season]
+ const target=$('window').getContext('2d'),[,sky,haze,light,tent,leaf]=seasons[season]
+ let c=target
  let seed=34+season,rd=n=>{seed=seed*16807%2147483647;return seed%n}
  const box=(x,y,w,h,k)=>{c.fillStyle='#'+k;c.fillRect(Math.floor(x),Math.floor(y),w,h)}
  const dark='25192c',wood='774452',mid='b8685a',gold='ffca77',milk='fff4cf',ivory='fde1af'
@@ -389,6 +461,11 @@ function market(season,finds,t){
  if(j%2===0){let d=j%4?1:-1;box(x+(d===1?1:-4),y-j-2,4,2,leaf);box(x+3*d,y-j-3,2,2,'87ab6f')}
  }}
  function book(x,y,w,h,col){box(x,y-h,w,h,dark);box(x+1,y-h+1,w-1,h-1,col);box(x+1,y-h+3,w-1,1,gold);box(x+1,y-2,w-1,1,ivory)}
+ // Cache one pair of transparent planes. Rain and snow pass behind the shelves.
+ if(shopArt?.season!==season){
+ const layer=()=>Object.assign(document.createElement('canvas'),{width:240,height:72})
+ shopArt={season,sky:layer(),shelves:layer(),particles:[]}
+ c=shopArt.sky.getContext('2d')
  box(0,0,240,72,sky);box(0,15,240,40,haze);box(0,35,240,22,light)
  dot(133,24,10,ivory);if(season===2)dot(129,21,9,haze)
  for(let x=0;x<240;x+=13){
@@ -401,9 +478,9 @@ function market(season,finds,t){
  for(let j=x;j<x+23;j+=6)box(j+2,58-h,3,5,rd(2)?haze:mid)}
  if(season!==0)for(let i=0;i<85;i++){
  let x=rd(240),y=rd(64),v=rd(5)+1
- if(season===1)box(x,((y+t*(16+v))%62),1,4,'b2dbec')
- if(season===2&&y<25)box(x,y,1,1,ivory)
- if(season===3)box(x+Math.sin(t+i)*2,(y+t*v)%64,v>3?2:1,1,milk)}
+ if(season===2){if(y<25)box(x,y,1,1,ivory)}
+ else shopArt.particles.push([x,y,v,i])}
+ c=shopArt.shelves.getContext('2d')
  // Street-facing mullions and the carved cabinet
  for(let x of [13,72,155,224]){box(x,1,6,60,dark);box(x+1,1,2,58,wood)}
  for(let x of [0,171]){
@@ -429,6 +506,14 @@ function market(season,finds,t){
  pot(10,48,24);pot(163,49,14);pot(234,49,19)
  for(let x of [45,137,194]){
  box(x-5,51,20,5,wood);box(x-4,51,19,2,gold);box(x-6,47,20,4,'61988e');box(x-4,48,17,1,ivory)}
+ }
+ c=target
+ c.drawImage(shopArt.sky,0,0)
+ for(const [x,y,v,i] of shopArt.particles){
+  if(season===1)box(x,(y+t*(16+v))%62,1,4,'b2dbec')
+  else box(x+Math.sin(t+i)*2,(y+t*v)%64,v>3?2:1,1,milk)
+ }
+ c.drawImage(shopArt.shelves,0,0)
  finds.slice(-3).forEach((v,i)=>sprite(c,v,[42,132,189][i],32))
  // The cat sits behind the counter, tail sweeping toward the cup
  let tail=Math.round(2*Math.sin(t*2))
@@ -453,6 +538,137 @@ function market(season,finds,t){
  // A small ticket with the stall number
  box(212,42,14,13,dark);box(213,43,12,11,ivory)
  for(let j of [45,49])box(215,j,8,2,mid)
+}
+
+// Every successful order adds objects to the cabinet. Favourites persist on the counter
+// while other stalls are open, including across daily/campaign switches.
+const deliveries=[
+ 'Mila put the mill beside the stove. Two cups are already warming.',
+ 'Sol saved you a window seat under the little moon.',
+ 'June slipped the first photo into your bag. It’s the cat.',
+ 'Nell set the clock to opening time. Fresh pages smell like rain.',
+ 'Lou took the bow off the bag and pinned it in her hair.',
+ 'Max put the record on and gave the fern a seat by the window.',
+ 'Rae fitted the train right under the tiny village tree.',
+ 'Kit left a booth open for the last people coming off shift.',
+ 'Una wore the comb and the pendant. The mirror caught every light.',
+ 'Finn saved a seat for the cat. It immediately sat on the suitcase.',
+ 'Mel has time for a second cup. The clock runs seven minutes fast.',
+ 'Ari hung a key behind the counter. The shop is yours to come back to.'
+]
+const sets=[
+ ['Morning shift',[0,4,6,14]],['The cat’s flat',[1,5,10,13]],
+ ['At the pictures',[2,3,7,15]],['After hours',[9,11,17,18]],
+ ['Parcel for two',[8,12,16,19]],['First snowfall',[20,21,22,23]]]
+function arrangement(){
+ return [...state.pins,...active().found.filter(x=>!state.pins.includes(x)).slice().reverse()].slice(0,3)
+}
+function favourites(){
+ const holder=document.createElement('div')
+ holder.className='pins'
+ const c=document.createElement('canvas');c.width=240;c.height=72
+ c.setAttribute('role','img')
+ c.setAttribute('aria-label','Shop counter · '+(state.pins.map(k=>plates[k].name).join(', ')||'No favourites yet'))
+ c.getContext('2d').drawImage($('window'),0,0)
+ holder.append(c)
+ const note=document.createElement('p')
+ note.textContent=state.pins.length?state.pins.map(k=>plates[k].name).join('  ·  '):'Pin up to three finds to the shop counter.'
+ holder.append(note);$('options').append(holder)
+}
+function showFind(i){
+ const {name,story}=plates[i]
+ modal(name,story)
+ let stand=document.createElement('div');stand.className='stand';stand.append(item(i))
+ $('options').append(stand)
+ let active=state.pins.includes(i)
+ const toggle=j=>{
+ if(active)state.pins=state.pins.filter(k=>k!==i)
+ else if(j!==undefined)state.pins[j]=i
+ else state.pins.push(i)
+ lastArt='';paint();showFind(i)
+ }
+ favourites()
+ if(active||state.pins.length<3)option(active?'Take off the counter':'Display in my shop',()=>toggle(),'bright')
+ else state.pins.forEach((k,j)=>option('Replace '+plates[k].name,()=>toggle(j)))
+ option('All finds',album)
+}
+function album(){
+ const complete=sets.filter(([,a])=>a.every(x=>state.album.includes(x))).length
+ modal('Keepsakes',state.album.length+' / 24 finds · '+complete+' / 6 sets')
+ favourites()
+ if(state.stars[11])option('Use the shop key · Change view',arrangeWindow,'bright')
+ const intro=document.createElement('p')
+ intro.textContent=state.album.length?'Choose a find for a closer look.':'Fill an order to take home everything in your bag.'
+ $('options').append(intro)
+ for(let [name,items] of sets){
+ const heading=document.createElement('h3')
+ let n=items.filter(k=>state.album.includes(k)).length
+ heading.textContent=name+(n===4?'  ✓':'  ·  '+n+'/4')
+ for(const [j,list] of catalog.entries()){
+ if(n===4||j===3)continue
+ const missing=items.find(x=>!state.album.includes(x)&&list.includes(x))
+ if(missing!==undefined){heading.title='Try '+seasons[j][0];break}
+ }
+ $('options').append(heading)
+ const g=document.createElement('div');g.className='collection'
+ items.forEach(i=>{
+ let b=document.createElement('button')
+ b.append(item(i))
+ const known=state.album.includes(i)
+ if(known){
+ b.append(plates[i].name)
+ b.onclick=()=>showFind(i)
+ if(state.pins.includes(i))b.dataset.pinned='yes'
+ }else{
+ const loc=catalog.findIndex(table=>table.includes(i))
+ b.disabled=true
+ b.textContent=''
+ b.append(item(i),'Stalls '+(loc*3+1)+'–'+(loc*3+3))
+ b.setAttribute('aria-label','Uncollected item, stalls '+(loc*3+1)+' to '+(loc*3+3))
+ }
+ g.append(b)
+ })
+ $('options').append(g)
+ }
+}
+
+// Ari's key opens a choice of backdrops for the counter. It changes the
+// artwork only. The current stall, deck and daily order stay the same.
+function shopSeason(){
+ return state.stars[11]&&Number.isInteger(state.window)&&seasons[state.window]?state.window:model().season
+}
+function arrangeWindow(){
+ if(!state.stars[11])return
+ modal('Your shop key','Keep your favourite view behind the counter. Orders and tags stay the same.')
+ favourites()
+ const labels=['Follow the stall',...seasons.map(s=>s[0])]
+ labels.forEach((label,i)=>{
+  const picked=(state.window??-1)===i-1
+  const b=option(label,()=>{
+   if(i===0)delete state.window
+   else state.window=i-1
+   lastArt='';paint();arrangeWindow()
+   $('options').querySelector('[aria-pressed=true]').focus({preventScroll:true})
+  },picked?'bright':'')
+  if(i)b.classList.add('season')
+  b.setAttribute('aria-pressed',String(picked))
+ })
+ option('All finds',album)
+}
+function windowArt(time){
+ const season=shopSeason()
+ market(season,arrangement(),time)
+ if(!state.stars[11])return
+ const c=$('window').getContext('2d')
+ c.fillStyle='#2c1831';c.fillRect(67,7,2,18)
+ c.fillStyle='#ffcd79';c.fillRect(68,8,1,14)
+ sprite(c,16,60,19)
+ if(total()!==36)return
+ // A gold rosette on the tabby's collar for a perfect market.
+ c.fillStyle='#6c2940';c.fillRect(100,45,8,7)
+ c.fillStyle='#df435b';c.fillRect(101,49,2,5);c.fillRect(105,49,2,5)
+ c.fillStyle='#ffb854';c.fillRect(101,46,6,5);c.fillRect(102,45,4,7)
+ c.fillStyle='#fff9b2';c.fillRect(102,47,4,2);c.fillRect(103,46,2,4)
 }
 
 'use strict'
@@ -505,6 +721,41 @@ try{
  else throw Error()
  }
 }catch{storage=false}
+if(!Array.isArray(state.pins)||!state.pins.every(v=>state.album.includes(v))||new Set(state.pins).size!==state.pins.length||state.pins.length>3)state.pins=[]
+if(!state.tables)state.tables={}
+if(typeof state.tables!=='object'||Array.isArray(state.tables)||!Object.entries(state.tables).every(([k,r])=>valid(r)&&String(r.i)===k&&!r.day)){
+ state.tables={};storage=false
+}
+function dayName(id){
+ const d=String(id)
+ return new Date(+d.slice(0,4),Number(d.slice(4,6))-1,+d.slice(6)).toLocaleDateString('en-US',{month:'short',day:'numeric'})
+}
+// Keep the most recent week of interrupted hunts, independently of the campaign.
+// A saved v2 table may still be parked in the original daily slot.
+if(state.hunts&&(!Array.isArray(state.hunts)||state.hunts.some(r=>!valid(r)||!r.day))){
+ state.hunts=[];storage=false
+}
+function rankOn(day){
+ const rank=state.bestDay?.day===day?state.bestDay.rank:state.recent?.[day]
+ return [1,2,3].includes(rank)?rank:0
+}
+function finishHunt(day,stars){
+ const rank=Math.max(stars,rankOn(day))
+ const recent=new Map()
+ for(const [key,value] of Object.entries(state.recent||{})){
+  if(/^20[0-9]{6}$/.test(key)&&[1,2,3].includes(value))recent.set(key,value)
+ }
+ if(state.bestDay&&rankOn(state.bestDay.day))recent.set(String(state.bestDay.day),state.bestDay.rank)
+ recent.set(String(day),rank)
+ state.recent=Object.fromEntries([...recent].sort(([x],[y])=>y.localeCompare(x)).slice(0,8))
+ // Solving an older table after midnight must not displace today's medal.
+ if(day===dailyId()||!rankOn(dailyId()))state.bestDay={day,rank}
+}
+function parked(){
+ const hunts=(state.hunts||[]).slice()
+ if(state.daily)hunts.push(state.daily)
+ return hunts
+}
 function persist(){
  if(storage&&!stale)try{
  if(localStorage.getItem(key)!==stored){stale=true}else{const t=JSON.stringify(state);localStorage.setItem(key,t);stored=t}
@@ -515,9 +766,10 @@ function persist(){
 const active=()=>state.run,model=()=>layout(active().i,active().day)
 function complete(r=active()){return layout(r.i,r.day).wanted.every(v=>r.found.includes(v))}
 function left(){return model().limit-active().miss+(active().help==='refill'?2:0)}
+const goalType=r=>r.day?r.day%4:Math.floor(r.i/3)
 function challenge(r=active()){
  const {wanted}=layout(r.i,r.day)
- let rule=r.day?Math.floor(r.day%4):Math.floor(r.i/3)
+ let rule=goalType(r)
  let n=r.day?1:r.i%3
  let numbered=r.found.filter(v=>wanted.includes(v))
  const aligned=numbered.every((v,i)=>wanted[i]===v)
@@ -528,6 +780,17 @@ function challenge(r=active()){
  ['Pack the list first, in order',aligned&&complete(r)&&r.found.slice(0,wanted.length).every(v=>wanted.includes(v)),aligned&&r.found.slice(0,wanted.length).every(v=>wanted.includes(v))]]
  return tests[rule]
 }
+function nextTry(r){
+ if(r.help)return 'The '+(r.help==='peek'?'cat matched a pair':'coffee added two tries')+'. For three stars, keep the token and meet the goal above.'
+ const {wanted}=layout(r.i,r.day),short=k=>plates[k].name.toLowerCase()
+ const type=goalType(r)
+ if(type===0)return 'Your longest chain was '+r.top+'. Save pairs you know, then match '+(3+(r.day?1:r.i%3))+' in a row.'
+ if(type===2)return r.miss+' misses this time. Replay keeps every tag in place.'
+ const ordered=type===3?r.found:r.found.filter(x=>wanted.includes(x))
+ const j=wanted.findIndex((k,i)=>k!==ordered[i])
+ if(j<0)return 'Try again without spending a token.'
+ return 'Pair '+(j+1)+(type===1?' on the list':'')+' was the '+short(ordered[j])+'. Find the '+short(wanted[j])+' there instead. Replay keeps the same layout.'
+}
 function awards(r=active()){return +complete(r)+ +(r.found.length===8)+ +(r.found.length===8&&challenge(r)[1]&&!r.help)}
 function total(){return range(12).reduce((n,i)=>n+(state.stars[i]||0),0)}
 function settle(){
@@ -536,7 +799,7 @@ function settle(){
  if(!complete()){r.status='closed';msg='';return}
  r.status='sold';r.up=[]
  const rank=awards()
- if(r.day){state.bestDay={day:r.day,rank:Math.max(rank,state.bestDay?.day===r.day?state.bestDay.rank:0)}}
+ if(r.day)finishHunt(r.day,rank)
  else state.stars[r.i]=Math.max(rank,state.stars[r.i]||0)
  state.album=[...new Set(state.album.concat(r.found))]
  msg=''
@@ -575,12 +838,24 @@ function trade(kind){
 }
 function switchTo(i,day=0){
  let r=active()
- if(day&&!r.day)state.market=r
- if(!day&&r.day)state.daily=r
- if(day)state.run=state.daily?.day===day?state.daily:deal(0,day)
- else state.run=state.market?.i===i&&r.day?state.market:deal(i)
- state[state.run.day?'daily':'market']=null
- msg='';paint()
+ if(!r.day){
+  if(day)state.market=r
+  else state.tables[r.i]=r
+ }else{
+  if(state.daily)(state.hunts??=[]).push(state.daily)
+  state.daily=r
+  if(!day&&state.market)state.tables[state.market.i]=state.market
+ }
+ if(day){
+  const hunts=parked()
+  state.run=hunts.find(v=>v.day===day)||deal(0,day)
+  state.hunts=hunts.filter(v=>v.day!==day&&v.status!=='sold').slice(-7)
+  state.daily=null
+ }else{
+  state.run=state.tables[i]||deal(i)
+  delete state.tables[i];state.market=null
+ }
+ msg='';paint();window.scrollTo(0,0)
 }
 function retry(){
  let r=active();state.run=deal(r.i,r.day);msg='Same layout. A fresh try.';paint()
@@ -593,18 +868,33 @@ function item(k){
 const tiles=range(16).map(i=>{
  const b=document.createElement('button')
  b.className='tag'
- b.onclick=()=>turn(i)
+ b.onclick=e=>{
+  turn(i)
+  if(e.detail||!b.disabled)return
+  if(active().status!=='play')$('resultTitle').focus()
+  else tiles.slice(i+1).concat(tiles.slice(0,i)).find(el=>!el.disabled)?.focus()
+ }
+ b.onkeydown=e=>{
+  if(e.altKey||e.metaKey||e.ctrlKey)return
+  const step={ArrowRight:1,ArrowLeft:-1,ArrowDown:4,ArrowUp:-4}[e.key]
+  if(!step)return
+  e.preventDefault()
+  for(let j=i+step;j>=0&&j<16;j+=step){
+   if(Math.abs(step)===1&&(j>>2)!==(i>>2))break
+   if(!tiles[j].disabled){tiles[j].focus();break}
+  }
+ }
  $('tray').append(b)
  return b
 })
-let lastArt='',lastTime=0,frame=0
+let lastArt='',wake=0,frame=0
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 function draw(t=0){
  if(document.hidden||$('dialog').open||reduced.matches)return
- if(t-lastTime>110){market(model().season,active().found,t/1000);lastTime=t}
- frame=requestAnimationFrame(draw)
+ if(t)windowArt(t/1000)
+ wake=setTimeout(()=>{frame=requestAnimationFrame(draw)},105)
 }
-function animate(){cancelAnimationFrame(frame);market(model().season,active().found,0);draw()}
+function animate(){clearTimeout(wake);cancelAnimationFrame(frame);windowArt(0);draw()}
 document.addEventListener('visibilitychange',animate)
 reduced.addEventListener?.('change',animate)
 function paint(){
@@ -612,11 +902,11 @@ function paint(){
  persist()
  $('location').textContent=(r.day?'Daily hunt':seasons[d.season][0]+' · '+(r.i+1)+'/12')
  $('case').textContent='Album '+state.album.length+'/24'
- $('order').textContent=r.day?'Today’s list':requests[r.i][0]
+ $('order').textContent=r.day?(r.day===dailyId()?'Today’s list':dayName(r.day)+' · hunt'):requests[r.i][0]
  $('wanted').replaceChildren()
  for(const k of d.wanted){
  let hit=r.found.includes(k),label=document.createElement('span')
- label.className=hit?'got':''
+ label.setAttribute('role','listitem');label.className=hit?'got':''
  label.append(item(k),plates[k].name.split(' ').at(-1))
  label.setAttribute('aria-label',plates[k].name+(hit?', packed':', wanted'))
  $('wanted').append(label)
@@ -626,7 +916,12 @@ function paint(){
  $('counter').textContent=left()+(left()===1?' miss left':' misses left')
  $('counter').classList.toggle('low',left()<=2)
  $('streak').textContent=r.found.length+'/8 pairs · '+r.combo+' streak'
- if(lastArt!==[r.day,r.i,...r.found].join('/')){lastArt=[r.day,r.i,...r.found].join('/');animate()}
+ const frameKey=[r.day,r.i,shopSeason(),state.stars[11],total(),...r.found].join('/')
+ if(lastArt!==frameKey){
+  lastArt=frameKey
+  $('window').setAttribute('aria-label','Ginger tabby at the '+seasons[shopSeason()][0]+' counter'+(total()===36?' wearing a gold rosette':''))
+  animate()
+ }
  tiles.forEach((b,i)=>{
  let k=d.deck[i],matched=r.found.includes(k),show=matched||r.up.includes(i)
  let title='Tag '+(i+1)+', '+(show?plates[k].name+(matched?', packed':''):r.seen.includes(i)?'seen':'unseen')
@@ -652,11 +947,15 @@ function paint(){
  let stars=awards()
  $('resultTitle').textContent=sold?(r.day?'Daily delivery!':r.i===11?'The last delivery!':'Parcel packed!'):'Market closed'
  $('rank').textContent=sold?'★'.repeat(stars)+'☆'.repeat(3-stars):'☾'
- $('resultText').textContent=sold?(stars===1?'One star for the order. Match all eight pairs for two.':stars===2?'All eight pairs! For the third star, save your token and meet the challenge. '+rule+'.':'Full set, challenge met, no token. Perfect!'):'No misses left. Retry the same table and use your cat token before the last miss.'
+ $('resultText').textContent=sold?(stars===1?'One star for the order. Match all eight pairs for two.':stars===2?nextTry(r):'Full set, challenge met, no token. Perfect!'):r.help?'No misses left. Retry the same table and start with a pair you remember.':'No misses left. Use your cat token before the last miss on this same table.'
  $('contents').replaceChildren()
  r.found.forEach(k=>$('contents').append(item(k)))
+ $('thanks').textContent=sold?(r.day?(r.day===dailyId()?'The shutters are down. A new order arrives tomorrow.':'Catch up with today’s hunt on the market map.'):deliveries[r.i]):''
+ if(sold&&!r.day&&r.i===11)$('thanks').textContent+=' Choose a view in your album.'
+ if(sold&&!r.day&&total()===36&&stars===3)$('resultText').textContent='36 stars! The tabby wears your gold rosette.'
+ $('thanks').hidden=!sold
  $('next').textContent=!sold?'Try again':r.day?'Back to market':r.i===11?'Market map':'Next stall →'
- $('again').hidden=!sold
+ $('again').hidden=!sold;$('browse').hidden=!r.day&&sold&&r.i===11
  $('summary').textContent=sold?r.found.length+' pairs delivered · Best streak '+r.top:'Missing '+d.wanted.filter(k=>!r.found.includes(k)).map(k=>plates[k].name).join(', ')
  }
 }
@@ -688,32 +987,19 @@ function aid(){
 }
 function map(){
  const r=active(),day=dailyId()
- modal('Market map',total()+' / 36 stars · Deliver each order to open the next stall.')
- option(r.day&&day===r.day?'Today’s hunt · in play':state.daily?.day===day?'Continue today’s hunt':state.bestDay?.day===day?'Today’s hunt · '+'★'.repeat(state.bestDay.rank):'Play today’s hunt',()=>switchTo(0,day),'bright').disabled=r.day===day
+ modal('Market map',total()+' / 36 stars · Deliver an order to unlock the next stall. Started tables stay as you left them.')
+ const today=parked().find(v=>v.day===day)
+ const older=parked().reverse().find(v=>v.day!==day&&v.seen.length&&v.status!=='sold')
+ option(r.day&&day===r.day&&r.status==='play'?'Today’s hunt · in play':today&&today.status!=='sold'?'Continue today’s hunt':rankOn(day)?'Today’s hunt · '+'★'.repeat(rankOn(day)):'Play today’s hunt',()=>switchTo(0,day),'bright').disabled=r.day===day
+ if(older)option('Resume '+dayName(older.day)+' · hunt',()=>switchTo(0,older.day))
  for(let i=0;i<12;i++){
  let a=state.stars[i]||0
- const locked=i>0&&!state.stars[i-1],here=!r.day&&r.i===i,back=r.day&&state.market?.i===i
+ const locked=i>0&&!state.stars[i-1],here=!r.day&&r.i===i,back=r.day&&state.market?.i===i||state.tables[i]?.seen?.length&&state.tables[i].status==='play'
  let b=option((i+1)+'. '+requests[i][0]+' '+(here?'· here':back?'· resume':locked?'· locked':'★'.repeat(a)),()=>{
- if(!r.day&&r.status==='play'&&(r.up.length||r.seen.length)){
- modal('Switch stalls?','Your stars and album stay. This table will start over.')
- option('Switch stalls',()=>switchTo(i),'bright');option('Stay here',()=>{})
- }else switchTo(i)
+ switchTo(i)
  },'stop')
  b.disabled=locked||here
  }
-}
-function album(){
- modal('Keepsakes',state.album.length+' of 24 · Items you take home after filling an order.')
- const g=document.createElement('div');g.className='collection'
- plates.forEach(({name,story},i)=>{
- let b=document.createElement('button')
- b.append(item(i))
- let known=state.album.includes(i);b.disabled=!known
- b.append(known?name:'?')
- b.onclick=()=>{$('copy').textContent=story;$('dialog').scrollTop=0}
- g.append(b)
- })
- $('options').append(g)
 }
 $('dialog').onclose=animate
 $('close').onclick=()=>$('dialog').close()
@@ -724,15 +1010,18 @@ $('reset').onclick=()=>{
  option('Retry table',retry,'bright');option('Keep playing',()=>{})
 }
 $('again').onclick=retry
-$('next').onclick=()=>{
+$('next').onclick=e=>{
  const r=active()
  if(r.status==='closed')retry()
  else if(r.day)switchTo(state.market?.i||0)
  else if(r.i===11)map()
  else switchTo(r.i+1)
+ if(!e.detail&&!$('dialog').open&&!$('tray').hidden)tiles.find(t=>!t.disabled)?.focus()
 }
-$('aid').onclick=aid;$('case').onclick=album;$('how').onclick=explain;$('map').onclick=map
+$('browse').onclick=map;$('aid').onclick=aid;$('case').onclick=album;$('how').onclick=explain;$('map').onclick=map
 window.addEventListener('storage',e=>{if(e.key===key&&e.newValue!==stored){stale=true;persist()}})
 paint()
+
+protectResult($('tray'),()=>!$('result').hidden&&$('result'))
 
 </script></html>

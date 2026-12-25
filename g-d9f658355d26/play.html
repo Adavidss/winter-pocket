@@ -50,7 +50,7 @@ canvas{display:block;image-rendering:pixelated;image-rendering:crisp-edges;width
 .shelf.tray .empty{top:70%}
 .book{color:#1c1727;position:relative;display:flex;align-items:center;justify-content:center;border-radius:3px 1px 2px 3px;font:bold clamp(14px,4vw,18px)/1 Georgia,serif;flex:none;height:calc((100% - 6px)/4);border-block:1px solid #0004;box-shadow:inset 0 2px #ffedd14d,inset 0 -3px #190f2038,0 1px 1px #0c1018;background-image:linear-gradient(90deg,#281b324d 0 4%,transparent 4% 7%,#fff8 7% 9%,transparent 9% 11%,#fff7 11% 12%,transparent 12% 85%,#53373177 85% 88%,#ffe8b6 88% 96%,#41203355 96%)}
 .book:nth-child(even){margin:0 3px 0 1px}
-.book .emblem{font:700 11px/1 ui-monospace,monospace;position:absolute;left:21%;opacity:.7}
+.book .emblem{font:700 11px/1 ui-monospace,monospace;position:absolute;left:21%;opacity:.94}
 .book:after{content:"";position:absolute;width:13%;height:3px;right:19%;top:calc(50% - 2px);border-block:1px solid #26132188}
 .book.A{background-color:#ff9b85}.book.B{background-color:#87c8ec}.book.C{background-color:#ffd571}.book.D{background-color:#7ed7ad}.book.E{background-color:#c8a7ef}.book.F{background-color:#f4a8c8}
 .picked .book:first-of-type{transform:translateY(-4px);outline:2px solid #fff4ac;outline-offset:0}
@@ -174,6 +174,30 @@ dialog::backdrop{background:#100919bb}#pane{padding:16px}#pane>p{margin:10px 0}
 .levels button.gilt{box-shadow:inset 4px 0 #fdd580,inset 6px 0 #905223,0 2px 0 #190c1a;background:#563138;border-color:#ba885b}
 .spark{position:absolute;z-index:4;top:42%;left:50%;height:4px;width:4px;background:#ffecbf;box-shadow:-2px 0 #ffd271,2px 0 #ffd271,0 2px #ffd271,0 -2px #ffd271;pointer-events:none}
 @media(max-width:360px){#badge{font-size:16px}.levels button{font-size:15px}.levels small{font-size:10px}}
+
+@media(min-width:386px) and (max-width:540px) and (min-height:721px) and (max-height:760px){
+ #scene canvas{max-height:68px}
+}
+
+/* Let larger type flow onto another line without narrowing touch targets. */
+footer{flex-wrap:wrap}
+footer button:not(#help){min-width:min-content}
+header{flex-wrap:wrap}
+#library{min-width:max-content}
+.shelf{height:auto;min-height:var(--row)}
+.shelf .book{height:calc((var(--row) - 33px)/4);min-height:1.05em}
+#board .shelf{padding-top:0}
+.shelf .index{position:static;margin:0 auto auto 2px;line-height:1.2;min-height:1.2em;max-width:100%;white-space:normal;flex-wrap:wrap}
+.shelf .book{min-height:calc(1em + 2px)}
+#board{grid-auto-rows:1fr}
+/* On a shallow tray keep the capacity label inside the bottom lip. */
+.shelf.tray .empty{top:auto;bottom:5px;transform:none;line-height:1}
+#pane .close{padding:0;line-height:1}
+#pane .top:has(.chapters){display:grid;grid-template-columns:1fr auto;gap:6px}
+.chapters{grid-column:1/-1;display:flex;gap:6px}
+.chapters button{min-width:44px;flex:1;font-size:16px}
+.chapters button[aria-current]{background:var(--gold);color:#311b21}
+@media(max-height:415px){#pane .top:has(.chapters) h2{font-size:19px}}
 </style>
 <main>
 <header><div><div class="tag">Randi’s reading room</div><h1>Shelf Shuffle</h1></div><button id="library">Library</button></header>
@@ -309,7 +333,7 @@ const pages=[
 // Book club panorama, drawn one pixel at a time. The view changes with the chapter.
 const room=$('room').getContext('2d'),snow=$('snow').getContext('2d')
 const motion=matchMedia('(prefers-reduced-motion: reduce)')
-let scene=-1,animation=0,last=0
+let scene=-1,animation=0,snowTimer=0
 function panorama(ch){
  if(ch===scene)return
  scene=ch
@@ -437,11 +461,10 @@ function panorama(ch){
  snow.clearRect(0,0,240,60);animateRoom()
 }
 function animateRoom(){
- cancelAnimationFrame(animation)
+ clearTimeout(snowTimer);cancelAnimationFrame(animation)
  if(document.hidden||motion.matches||!$('scene').offsetHeight||$('modal').open){snow.clearRect(0,0,240,60);return}
  const tick=t=>{
-  if(t-last>85){
-   last=t
+  {
    snow.clearRect(0,0,240,60)
    snow.fillStyle='#fffcdeaa'
    for(let j=0;j<20;j++){
@@ -456,7 +479,7 @@ function animateRoom(){
    }
    if(t%3900<530){snow.fillStyle='#fff6c1';snow.fillRect(158,15,8,1)}
   }
-  animation=requestAnimationFrame(tick)
+  snowTimer=setTimeout(()=>{animation=requestAnimationFrame(tick)},90)
  }
  animation=requestAnimationFrame(tick)
 }
@@ -520,6 +543,26 @@ function stillLife(n){
  else{candle(3);tower(18)}
  frame.append(el)
  return frame
+}
+
+// A finishing tap can put a reward action under the same fingertip.
+// Give just that button a short release interval. Keyboard completions,
+// taps elsewhere and any pre-existing disabled controls are unaffected.
+function protectResult(grid,overlay){
+ grid.addEventListener('click',event=>{
+  if(!event.detail)return
+  const result=overlay()
+  if(!result)return
+  for(const button of result.querySelectorAll('button:enabled')){
+   const r=button.getBoundingClientRect()
+   if(!r.width||!r.height)continue
+   const dx=Math.max(0,r.left-event.clientX,event.clientX-r.right)
+   const dy=Math.max(0,r.top-event.clientY,event.clientY-r.bottom)
+   if(Math.hypot(dx,dy)>18)continue
+   button.disabled=true
+   setTimeout(()=>{button.disabled=false},235)
+  }
+ })
 }
 
 const KEY='winter.randi.2', symbols=['✿','◆','✦','☾','✧','♥']
@@ -759,6 +802,7 @@ function action(text,fn,cls=''){
 const modal=$('modal'),pane=$('pane')
 modal.addEventListener('close',animateRoom)
 function panel(text){
+ modal.onscroll=null
  pane.replaceChildren()
  const head=writeText('div','','line top'),h=writeText('h2',text)
  h.id='heading';head.append(h)
@@ -805,6 +849,44 @@ function story(){
  }
  if(count<20)pane.append(writeText('p',count?'You have found '+count+' of 20 pages.':'Complete the first puzzle to find a page.'))
  buttons(action('Return to library',library,'primary'))
+ const cards=Array.from(pane.querySelectorAll('.note'))
+ if(cards.length<2)return
+ const head=pane.querySelector('.top')
+ const nav=writeText('nav','','chapters')
+ nav.setAttribute('aria-label','Story chapters')
+ head.append(nav)
+ let current=-1
+ function mark(i){
+  if(i===current)return
+  current=i
+  Array.from(nav.children).forEach((b,k)=>{
+   if(k===i)b.setAttribute('aria-current','location')
+   else b.removeAttribute('aria-current')
+  })
+  if(i!==(save.bookmark??0)){save.bookmark=i;record()}
+ }
+ function jump(i){
+  const top=cards[i].getBoundingClientRect().top-modal.getBoundingClientRect().top
+  modal.scrollTop=i===0?0:modal.scrollTop+top-head.offsetHeight-7
+  mark(i)
+ }
+ cards.forEach((card,i)=>{
+  card.id='chapter-'+i
+  const button=action(i+1,()=>jump(i))
+  button.setAttribute('aria-label','Chapter '+(i+1)+' · '+chapters[i][0])
+  button.setAttribute('aria-controls',card.id)
+  nav.append(button)
+ })
+ jump(Number.isInteger(save.bookmark)&&cards[save.bookmark]?save.bookmark:0)
+ modal.onscroll=()=>{
+  if(!modal.open||!nav.isConnected)return
+  // Mark the chapter crossing the reading line. Only chapter changes save.
+  const edge=head.getBoundingClientRect().bottom+24
+  let i=0
+  while(i+1<cards.length&&cards[i+1].getBoundingClientRect().top<=edge)i++
+  if(modal.scrollTop+modal.clientHeight>=modal.scrollHeight-1)i=cards.length-1
+  mark(i)
+ }
 }
 function library(){
  panel('Reading room')
@@ -859,6 +941,8 @@ window.addEventListener('storage',e=>{
 })
 load()
 switchTo(save.current)
+
+protectResult($('board'),()=>!!$('badge')&&$('modal').open&&$('modal'))
 
 })()
 </script></html>

@@ -64,7 +64,7 @@ canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
 #hint{font-size:13px;line-height:1.4;color:var(--muted);text-align:center;padding:7px 1px 0}
 footer{display:flex;justify-content:center;gap:9px;margin-top:4px}
 footer button{background:transparent;border:0;text-decoration:underline;text-underline-offset:3px;font-size:14px;font-weight:500;color:var(--muted)}
-#save{text-align:center;font-size:13px;color:var(--hot)}
+#latest{width:100%;margin-top:4px}#save{text-align:center;font-size:13px;color:var(--hot)}
 dialog{width:min(95vw,460px);max-height:90svh;border:1px solid #615978;padding:0 16px 16px;background:#1b1a30;color:var(--fg);border-radius:16px;overscroll-behavior:contain}
 dialog::backdrop{background:#060617c9}
 dialog header{position:sticky;z-index:2;top:0;background:#1b1a30;padding:12px 0 8px;border-bottom:1px solid var(--line)}
@@ -102,10 +102,38 @@ main{display:grid;max-width:990px;grid-template-columns:1fr 1fr;column-gap:15px}
 header,.footer{grid-column:1/-1}.deck{margin-top:4px}#banner{margin:4px 0}
 }
 @media (max-height:580px) and (max-width:539px){main{padding-bottom:3px}.rail{margin-block:5px}.score b{font-size:21px}#msg{min-height:2.2em;padding:1px 0}.move{min-height:82px}.pred{margin-top:4px}.deck{margin-bottom:5px}#hint{padding-top:3px}#wind{margin-top:4px}header{margin-bottom:0}footer button{font-size:13px}}
+
+#moves.recover{position:relative}
+#moves.recover:after{content:'';position:absolute;height:3px;bottom:0;left:0;right:0;background:var(--gold);pointer-events:none;transform-origin:left;animation:recover .41s linear}
+@keyframes recover{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+button[aria-disabled="true"]{cursor:wait;filter:saturate(.55) brightness(.8)}
+@media(max-height:590px) and (min-width:540px){
+ main{padding:4px max(10px,env(safe-area-inset-right)) 3px max(10px,env(safe-area-inset-left))}
+ header{margin-bottom:1px}.deck{padding-block:3px}
+ .footer footer{margin-top:0}#wind{min-height:44px;margin-top:5px}
+ #hint{font-size:12px;line-height:1.18;min-height:26px}
+ .move{min-height:76px;padding-block:4px}
+}
+@media(max-height:340px) and (min-width:540px){#hint{display:none}}
+#tryMoves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#tryMoves button{padding:8px 1px;font-size:14px;display:grid;align-content:center;gap:4px}
+#tryMoves span,#tryMoves b{font-size:12px}
+#tryMoves button[aria-pressed=true],#tryWind[aria-pressed=true]{background:var(--ice);color:var(--base)}
+.beforePlay,#forecast{border-radius:9px;padding:10px;background:#111128;font-size:14px}
+.beforePlay{color:var(--gold);font-weight:750}
+#forecast[data-outcome="1"] p{color:var(--ice)}
+#forecast[data-outcome="-1"] p{color:var(--hot)}
+#forecast p{font-weight:700}
+
+/* Let larger type flow onto another line without narrowing touch targets. */
+main>header,footer,.deck{flex-wrap:wrap}
+#moves{display:flex;flex-wrap:wrap}
+#moves .move{flex:1 0 calc((100% - 12px)/3);min-width:min-content}
 </style></head>
 <body><main>
 <header><h1>MAT <span>NIGHT</span></h1><button id="map">Tour</button><button id="help" aria-label="How to play">?</button></header>
 <section aria-label="Mat">
+<p id="save" role="status"></p><button hidden id="latest">Open saved tour</button>
 <div class="line" id="banner"><span id="venue"></span><span id="bout"></span></div>
 <div class="bowl"><div class="score"><span class="cool">You <b id="ours">0</b></span><small id="count"></small><span class="warm"><b id="rivals">0</b><em id="rival"></em></span></div>
 <canvas id="ring" width="256" height="100" aria-hidden="true"></canvas>
@@ -121,7 +149,7 @@ header,.footer{grid-column:1/-1}.deck{margin-top:4px}#banner{margin:4px 0}
 </div>
 <div id="result" hidden><h2 id="verdict" tabindex="-1"></h2><p id="medal"></p><p id="summary"></p><div class="actions"><button id="again">Rematch</button><button class="primary" id="advance">Next bout</button></div></div>
 </section>
-<div class="footer"><footer><button id="log">Scorecard</button><button id="coach">Corner advice</button><button id="restart">Restart</button></footer><p id="save" role="status"></p></div>
+<div class="footer"><footer><button id="log">Scorecard</button><button id="coach">Corner advice</button><button id="restart">Restart</button></footer></div>
 </main>
 <dialog id="sheet" aria-labelledby="heading"><header><h2 id="heading"></h2><button id="close" aria-label="Close">×</button></header><div id="content"></div></dialog>
 <script>
@@ -371,7 +399,7 @@ function draw(now){
 let timer
 function refresh(){
  clearTimeout(timer);cancelAnimationFrame(frame)
- if(document.hidden)return
+ if(document.hidden||$('sheet').open)return
  if(motion.matches)animation=null
  draw(performance.now())
  if(animation)frame=requestAnimationFrame(refresh)
@@ -419,6 +447,55 @@ function belt(now){
  pen.restore()
 }
 
+// A private what-if at the last winnable position. This never writes to the
+// player profile or awards a practice win. The original score survives closing.
+function studyExchange(history){
+ const {deck,index}=game,at=history.length,was=active().history[at]
+ const base=play(deck,history).state
+ const same=code=>(code>=3?'Second wind + ':'')+techniques[code%3]
+ panel('Rewind play '+(at+1),
+  '<p>'+title(index)+' played <b>'+described(deck[at])+'</b>. You used '+same(was)+'.</p>'+
+  '<div class="beforePlay">You '+base.mine+' – '+base.theirs+' '+title(index)+' · Ground '+signed(base.edge)+'</div>'+
+  '<p class="muted">Try a different response. Your scorecard stays as played.</p>'+
+  '<div id="tryMoves"></div><button id="tryWind" class="wide">Second wind</button>'+
+  '<div role="status" id="forecast"></div>')
+ let boost=false
+ const wind=$('tryWind'),output=$('forecast')
+ const buttons=techniques.map((name,i)=>{
+  const b=document.createElement('button')
+  $('tryMoves').append(b)
+  b.onclick=()=>{
+   const next=preview(base,deck[at],i,boost)
+   const state=take(base,next)
+   const plan=analyze(deck,state)
+   const end=result(state,deck),left=plan.route.length
+   buttons.forEach((el,k)=>el.setAttribute('aria-pressed',String(i===k)))
+   const canWin=end===1?'That wins the bout.':end===-1?'They win the bout.':end===0?'The bell rings on a draw.':
+    plan.outcome===1?'You can win in '+left+' more '+(left===1?'play.':'plays.'):
+    plan.outcome===0?'Best possible finish is a draw.':'No winning finish. Try another response.'
+   const future=end!==null?'':'Next is '+described(deck[state.round])+'. '+techniques[(deck[state.round][0]+1)%3]+' will have '+state.grip[(deck[state.round][0]+1)%3]+' grip.'
+   output.innerHTML='<b>'+reason(next)+' · '+format(next)+'</b><p>'+canWin+'</p>'+future
+   output.dataset.outcome=String(plan.outcome)
+  }
+  return b
+ })
+ function reset(){
+  output.textContent='Compare the choices from the same position.'
+  delete output.dataset.outcome
+  buttons.forEach((b,i)=>{
+   let next=preview(base,deck[at],i,boost)
+   b.setAttribute('aria-pressed','false')
+   b.innerHTML='<strong>'+techniques[i]+'</strong><span>'+next.base+' grip</span><b>'+verdict(next)+'</b>'
+  })
+  wind.setAttribute('aria-pressed',String(boost))
+  wind.disabled=!base.wind
+  wind.textContent=base.wind?'Second wind · '+(boost?'on':'off'):'Second wind already used'
+ }
+ wind.onclick=()=>{boost=!boost;reset()}
+ reset()
+ choice('Back to result',()=>$('sheet').close())
+}
+
 const key='winter.christopher.mat.v2'
 const pref=()=>({index:0,history:[],best:Array(24).fill(0),wins:0,losses:0,draws:0,friendly:false,open:null,practiceWins:0})
 let profile=pref(),storageOK=true,legacy=0,lastSave=null
@@ -444,10 +521,24 @@ function warn(){
 }
 try{profile=restore()}catch{warn()}
 try{const entry=JSON.parse(localStorage.getItem('winter.christopher.1'));if(Number.isSafeInteger(entry?.best)&&entry.best>0)legacy=entry.best}catch{}
+function checkTour(){
+ if(!storageOK)return false
+ try{
+  if(localStorage.getItem(key)===lastSave)return true
+  storageOK=false
+  $('save').textContent='Another tab changed the tour. This tab is now practice only.'
+  $('latest').hidden=false
+ }catch{warn()}
+ return false
+}
+window.addEventListener('storage',e=>{if(e.key===key||e.key===null)checkTour()})
+window.addEventListener('pageshow',e=>{if(e.persisted)checkTour()})
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkTour()})
+$('latest').onclick=()=>location.reload()
 function save(){
  if(!storageOK)return
  try{
-  if(localStorage.getItem(key)!==lastSave){warn();$('save').textContent='Another tab changed this tour. Reload to see it. This tab is no longer saving.';return}
+  if(!checkTour())return
   const serialized=JSON.stringify(profile)
   localStorage.setItem(key,serialized);lastSave=serialized
  }catch{warn()}
@@ -486,6 +577,17 @@ function openMat(roll=false){
  profile.friendly=true;resume()
 }
 function returnTour(){profile.friendly=false;resume()}
+// Keep keyboard focus on the control. Guard both move tiles and rematch buttons
+// against the second half of a double tap during an exchange.
+let pendingGrip=0
+function showLock(){
+ clearTimeout(pendingGrip)
+ const delay=Math.ceil(unlock-performance.now())
+ const wait=delay>0
+ $('moves').classList.toggle('recover',wait&&!motion.matches)
+ for(const b of [...$('moves').children,$('again'),$('advance')])b.setAttribute('aria-disabled',String(wait))
+ if(wait)pendingGrip=setTimeout(showLock,delay)
+}
 function act(pick){
  if(game.outcome!==null||performance.now()<unlock)return
  const code=pick+(armed?3:0),old=game.state
@@ -556,21 +658,24 @@ function render(){
   if(!profile.friendly&&win&&index===23)$('summary').textContent+=' You cleared both tours!'
   $('advance').textContent=profile.friendly?(win?'New spar':'Tour'):win&&!final?(index===11?'Night tour':'Next bout'):'Tour'
  }
+ showLock()
  refresh()
 }
 $('wind').onclick=()=>{if(game.state.wind&&game.outcome===null){armed=!armed;render()}}
-$('again').onclick=()=>start(game.index)
-$('advance').onclick=()=>profile.friendly?(game.outcome===1?openMat(true):showTour()):game.outcome===1&&game.index<23?start(game.index+1):showTour()
+$('again').onclick=()=>{if(performance.now()>=unlock)start(game.index)}
+$('advance').onclick=()=>performance.now()<unlock?undefined:profile.friendly?(game.outcome===1?openMat(true):showTour()):game.outcome===1&&game.index<23?start(game.index+1):showTour()
 function panel(name,content){
  $('heading').textContent=name;$('content').innerHTML=content
  if(!$('sheet').open)$('sheet').showModal()
  $('sheet').scrollTop=0
+ refresh()
  $('close').focus({preventScroll:true})
 }
 function choice(title,fn,primary=false){
  let b=document.createElement('button');b.className='wide'+(primary?' primary':'')
  b.textContent=title;b.onclick=fn;$('content').append(b)
 }
+$('sheet').addEventListener('close',refresh)
 $('close').onclick=()=>$('sheet').close()
 $('help').onclick=()=>panel('How to wrestle',
  '<h3>Take the mat</h3><p>You are blue. Tap one move per play. The bottom line on each button tells you exactly what will happen. Positive numbers move you right, negative numbers move you left.</p>'+
@@ -598,15 +703,18 @@ $('log').onclick=()=>{
 $('coach').onclick=()=>{
  const {index,deck,outcome,state}=game
  let plan=outcome===null?analyze(deck,state):null
+ let rewind=null
  let text=''
  if(!plan||plan.outcome!==1){
   const h=active().history.slice()
   do{h.pop();plan=analyze(deck,play(deck,h).state)}while(plan.outcome!==1&&h.length)
+  if(outcome!==null)rewind=h
   text='<h3>Review play '+(h.length+1)+'</h3><p>'+(outcome===null?'There’s no winning line from here. ':'')+'On the rematch, try changing your choice on play '+(h.length+1)+'.</p>'
  }
  let code=plan.route[0]
  panel('In your corner',text+'<p>Scout the next two moves. A smaller gain now may leave a winning counter ready for later.</p>')
  choice('Show one move',()=>panel('One winning move',text+'<h3>'+(code>=3?'Second wind + ':'')+techniques[code%3]+'</h3><p>This keeps a path to victory open. Count the bars you’ll need for the following move.</p>'))
+ if(rewind)choice('Try other moves on play '+(rewind.length+1),()=>studyExchange(rewind),true)
 }
 function confirmStart(index){
  if(!active().history.length||game.outcome!==null)return start(index)

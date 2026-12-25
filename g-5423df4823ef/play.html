@@ -54,6 +54,22 @@ dialog::backdrop{background:#030912de}dialog p{margin:12px 0;color:#d6e5e7}#choi
 @media(max-height:630px) and (max-width:799px){#grove{height:62px}#ribbon{padding:4px 8px}#ribbon h2{font-size:19px}#rules{font-size:11px;letter-spacing:-.4px}#board{--side:clamp(50px,min(calc((100vw - 24px)/var(--cols)),calc(37svh/var(--rows))),74px)}.lamp{margin:2px}#feedback{padding:3px;min-height:47px;font-size:13px}#result{margin-top:4px;padding:3px;border:0}#grade{font-size:16px;line-height:1.1}#message{font-size:12px;line-height:1.25}body[data-five="true"] #grove{height:44px}body[data-five="true"] #rules{margin:1px 0 0}body[data-five="true"] .line{padding-block:4px}}
 @media(min-width:800px) and (min-height:540px){#board{--side:min(100px,calc(42vw/var(--cols)),calc(58svh/var(--rows)))}}
 @media(orientation:landscape) and (min-width:550px) and (max-height:539px){main{padding:6px 12px;max-width:940px;width:100%;display:grid;grid-template-columns:4fr 5fr;gap:12px;align-items:center}#grove{height:20svh}#board{--side:clamp(48px,min(calc(49vw/var(--cols)),calc(56svh/var(--rows))),75px)}.lamp{margin:2px}h1{font-size:21px}header{gap:2px}#feedback{padding:3px;min-height:40px;font-size:13px}.line{padding:3px}#result{margin:2px;padding:3px}.bar button{font-size:12px;padding:4px}#ribbon h2{font-size:17px}}
+
+#rules{display:flex;gap:3px 9px;flex-wrap:wrap}#rules span{white-space:nowrap}
+.friend{display:flex;gap:10px;font-size:14px;line-height:1.35;align-items:center;color:#bededb;padding:8px 9px;border-radius:10px;background:#20364c}
+.friend b{display:block;color:#ffeaaa;margin-bottom:2px}.friend canvas{image-rendering:pixelated;width:69px;flex-shrink:0}
+@media (max-width:375px){#rules{font-size:11px;gap:1px 7px}}
+/* Keep both rafts and the whole lantern arc visible on short phones. */
+body.festival #grove{height:auto;max-height:22svh;object-fit:contain;object-position:center;background:#111c44}
+@media(max-height:630px){body.festival #rules{display:none}}
+dialog{padding-top:0;scroll-padding-top:74px;overscroll-behavior:contain}
+dialog>header{position:sticky;top:0;z-index:5;padding:9px 0;background:#102333;border-bottom:1px solid #ffffff2b;gap:8px}
+dialog #close{flex:0 0 44px}
+
+/* Let larger type flow onto another line without narrowing touch targets. */
+#controls{flex-wrap:wrap}
+#controls button{min-width:min-content}
+main header,.line{flex-wrap:wrap}
 </style><main><div><header><h1>Firefly Hollow</h1><button id=map>Trail</button><button id=help aria-label="Lantern guide">?</button></header>
 <canvas id=grove width=252 height=82 aria-label="Lanterns outside a forest village" role=img></canvas>
 <div id=ribbon><small id=place></small><h2 id=level></h2><p id=rules></p></div></div>
@@ -61,7 +77,7 @@ dialog::backdrop{background:#030912de}dialog p{margin:12px 0;color:#d6e5e7}#choi
 <div id=board role=group aria-label="Lantern puzzle"></div>
 <p id=feedback role=status></p>
 <div class=bar id=controls><button id=undo>Undo</button><button id=hint>Hint</button><button id=aim>Preview off</button><button id=restart>Restart</button></div>
-<section id=result hidden><div aria-live=polite><div id=grade></div><p id=message></p></div><div class=bar><button id=retry>Retry</button><button class=gold id=next>Next →</button></div></section>
+<section id=result hidden><div aria-live=polite><div id=grade role="heading" aria-level="3" tabindex="-1"></div><p id=message></p></div><div class=bar><button id=retry>Retry</button><button class=gold id=next>Next →</button></div></section>
 <p id=save hidden></p>
 </section></main>
 <dialog id=sheet aria-labelledby=heading><header><h2 id=heading></h2><button id=close aria-label="Close">×</button></header><p id=note></p><div id=choices></div></dialog>
@@ -152,6 +168,194 @@ function make(i,day=0){
  return state
 }
 
+// The reward lives in the pond itself. Keepers appear as their bank lights up.
+// Patterns are authored at one device-independent pixel and drawn with integer fills.
+const keepers=[
+ ['Reed Bank','Pip','A tree frog in a very large hat.','A reed leans over the water. Pip hops on and waves goodnight.',
+ ['12202b','dff58a','74c278','347061','ffcc76','fff6cf','d46261'],`
+       00
+      0440
+    00455400
+   0454444440
+  045444445440
+  000000000000
+   0110000110
+  015010010510
+  011010010110
+  022222222220
+   0230000320
+  003211112300
+ 02023555532020
+ 02223011032220
+  000000000000`],
+ ['Moon Garden','Fleck','A silk moth with two little moons.','Fleck folds its moons in half and settles into the last warm window.',
+ ['241f37','ffdfaf','f3a4a1','da608e','97539b','fff6d1','664581'],`
+    0       0
+     0     0
+0000  0   0  0000
+011200 000 002110
+01233205150233210
+ 023540151045320
+  0244022204420
+  0666033306660
+ 042330111033240
+ 024440222044420
+  0446022206440
+   060 020 060
+   00   0   00`],
+ ['Paper Woods','Kite','A fox the colour of the last red leaf.','Kite leaves a trail of paw prints. They stop beside your lantern.',
+ ['281c2e','ffb657','e7713d','b34147','784053','fff1c0','f9d486'],`
+ 0         0
+ 30       03
+ 230     032
+ 25300000352     00
+ 22321112322    0550
+ 02111111120   05550
+ 01201110210   02220
+  053111350   012220
+   0550550   012230
+    05550200022230
+    0255222222230
+   0226522222330
+   023562332330
+  022003203230
+  000 000 000`],
+ ['Glass Falls','Ripple','A river dragon who carries the morning sky.','Ripple lifts the whole string of lights. Somewhere beyond the trees, the sun comes up.',
+ ['101e3a','7ad8f1','3c91cb','505da9','ffc879','e0fffc','6af6ce'],`
+   4     4
+   44   44
+ 0 040 040 0
+ 21001110012
+ 02116161120
+  010111010
+  010151010
+  022555220     40
+   0033300     040
+   01252240    020
+   021552244 02120
+  022155112400120
+  022225511112220
+ 000220022222300
+   000  00000`]
+].map(([place,name,title,line,pal,body])=>({place,name,title,line,pal,rows:body.split('\n').slice(1)}))
+function animal(c,k,x,y,z=1,hidden=false,t=0){
+ const {rows,pal}=keepers[k],w=Math.max(...rows.map(r=>r.length))
+ const left=Math.round(x-w*z/2)
+ const height=rows.length
+ rows.forEach((row,j)=>{
+  for(let i=0;i<row.length;i++){
+   const v=row[i]
+   if(v===' ')continue
+   let u=i*z
+   if(k===1&&Math.abs(i-8)>1)u=Math.round((8+(i-8)*(.85+.15*Math.cos(t*6)))*z)
+   c.fillStyle='#'+(hidden?pal[0]:pal[+v])
+   c.fillRect(left+u,y+(j-height)*z,z,z)
+  }
+ })
+}
+function showKeeper(c,k,t,p){
+ if(!p)return
+ const x=[87,121,77,88][k]
+ let y=[73,35,64,72][k]
+ const motion=t>0&&!still.matches
+ if(k===0&&motion)y-=Math.round(5*Math.max(0,Math.sin(t*3))**7)
+ if(k===1&&motion)y-=Math.round(4*Math.sin(t*2))
+ if(k===3&&motion)y+=Math.round(Math.sin(t*3))
+ if(k!==1){
+  c.fillStyle='#0b1a29';c.fillRect(x-12,73-(k===2?9:0),23,2)
+  c.fillStyle='#548083';c.fillRect(x-8,72-(k===2?9:0),14,1)
+ }
+ animal(c,k,x,y,1,p<3,t)
+ if(p<3){
+ c.fillStyle='#fffbb9';c.fillRect(x-2,y-8,1,1);c.fillRect(x+2,y-8,1,1)
+ }
+ if(p>=6){
+ c.fillStyle='#ffdf75'
+ for(let j=0;j<3;j++){
+ const xx=x+Math.round(13*Math.cos(2.09*j+t)),yy=y-10+Math.round(9*Math.sin(2.09*j+t))
+ c.fillRect(xx-1,yy,3,1);c.fillRect(xx,yy-1,1,3)
+ }
+ }
+}
+function features(k,R){
+ if(k===0){
+ // The little landing and a rowboat below the reed bank.
+ for(let x=190;x<231;x+=8){ink(x,57,2,11,6);ink(x,57,1,8,7)}
+ ink(185,59,67,3,6);ink(185,58,67,1,8)
+ for(let j=0;j<4;j++)ink(187+j,63+j,24-2*j,1,j===0?9:5)
+ streak(194,67,201,59,8)
+ }else if(k===1){
+ // A footbridge with wisteria and reflections.
+ for(let j=0;j<70;j++){
+  let x=144+j,y=52-Math.round(6*Math.sin(Math.PI*j/70))
+  ink(x,y,1,3,5);ink(x,y,1,1,8);ink(x,y-6,1,1,7)
+  if(j%9===0)ink(x,y-7,2,14,6)
+ }
+ for(let i=0;i<35;i++){
+  let x=R(48)+(i%2?0:204),y=R(20)
+  for(let j=0;j<R(8)+8;j++){
+   ink(x,y+j,2,1,j<6?7:8)
+   if(j%3===0)ink(x-1,y+j,1,1,'efb0c7')
+  }
+ }
+ }else if(k===2){
+ // The paper forest has a timber gate and kites.
+ for(let x of [145,187]){ink(x,30,5,30,5);ink(x,31,2,27,'bd5842')}
+ ink(139,31,57,4,6);ink(143,35,50,2,8)
+ ink(146,40,44,2,6)
+ for(let j=0;j<5;j++){ink(137+j,26+j,6,1,6);ink(191-j,26+j,6,1,6)}
+ for(let i=0;i<22;i++){
+  let x=R(54)+(i%2?0:198),y=R(56)
+  ink(x,y,3,1,8);ink(x-1,y-1,2,1,2)
+ }
+ }else{
+ // Two cataracts framing the silver disk.
+ for(let x of [73,183]){
+  const w=x===73?24:29
+  for(let j=0;j<w;j++){
+   let y=27+Math.floor(5*Math.sin(j*.3))
+   ink(x+j,y,1,58-y,4)
+   if(j>4&&j<w-4){
+    ink(x+j,y+2,1,57-y,j%6>1?7:8)
+    ink(x+j,y+1,1,3,9);ink(x+j,54+R(3),2,2,9)
+   }
+  }
+  for(let j=0;j<9;j++)ink(x+R(w),55+R(5),5,1,9)
+ }
+ }
+}
+function keeperCard(parent,k,count){
+ let div=document.createElement('div');div.className='friend'
+ const c=document.createElement('canvas');c.width=69;c.height=54;c.setAttribute('aria-hidden','true')
+ animal(c.getContext('2d'),k,34,50,3,count<3)
+ let text=document.createElement('div')
+ let who=document.createElement('b');who.textContent=count>=3?keepers[k].name:'A quiet visitor'
+ let copy=document.createElement('div')
+ copy.textContent=count>=6?keepers[k].line:count>=3?keepers[k].title+' Light this bank for its farewell.':'Light three paths to see who lives here.'
+ text.append(who,copy)
+ div.append(c,text);parent.append(div)
+}
+
+// A reunion on the last bank. Two reed rafts flank the keeper and Ripple.
+// Only the final shot uses this grouping. The four paths keep their own inhabitants.
+function reunion(context,t,perfect){
+ for(const [i,x] of [[0,48],[2,205]]){
+  ink(x-12,73,24,2,'081738')
+  ink(x-9,72,18,1,'efc791')
+  ink(x-7,76,13,1,7)
+  animal(context,i,x,72-(i===0?Math.round(4*Math.max(0,Math.sin(t*3))**7):0),1,false,t)
+ }
+ animal(context,1,156,41+Math.round(3*Math.sin(t*2)),1,false,t)
+ if(!perfect)return
+ // Each gold lantern stands for one fully mastered bank.
+ for(let j=0;j<4;j++){
+  const x=[44,84,166,206][j], y=[28,18,18,28][j]+Math.round(2*Math.sin(t+j))
+  ink(x-2,y,5,8,'69334c');ink(x-3,y+1,7,6,'ff9956')
+  ink(x-2,y+1,5,5,'ffcd68');ink(x-1,y+2,3,4,'ffffcc')
+  ink(x,y+8,1,3,'ffad69');ink(x-1,y+10,3,1,'ffe983')
+ }
+}
+
 const dusk=[
  ['0d1e34','23516a','55a594','8fc396','113a48','0c2935','071a2c','27575a','75b69a','f5e788'],
  ['201d42','6b4d87','b1729a','fbb295','372c59','281f45','12192e','554179','c082aa','fff1ae'],
@@ -159,7 +363,7 @@ const dusk=[
  ['111c44','2a427c','7579bf','b6c5ea','172e58','11253e','0a1933','356c8a','6cbed0','eaffcf']]
 const forest=document.getElementById('grove'),fw=forest.width,fh=forest.height,staticLayer=document.createElement('canvas')
 staticLayer.width=fw;staticLayer.height=fh
-let g=staticLayer.getContext('2d'),palette=dusk[0],sparks=[],settings='',tick=0
+let g=staticLayer.getContext('2d'),palette=dusk[0],sparks=[],settings='',wake=0
 function ink(x,y,w,h,col){
  g.fillStyle='#'+(typeof col==='number'?palette[col]:col)
  g.fillRect(Math.round(x),Math.round(y),w,h)
@@ -233,6 +437,7 @@ function scenery(region,part){
  ink(x,55,2,9,6);ink(x+1,55,1,6,7)
  }
  ink(42,55,98,2,6);ink(42,54,98,1,8)
+ features(region,R)
  // Arching tree boughs with hanging lights
  for(const side of [1,-1]){
  const xx=x=>side===1?x:fw-x
@@ -265,7 +470,7 @@ function scenery(region,part){
  }
  for(let i=0;i<6;i++){
  const x=[43,60,78,175,191,213][i],y=[29,23,15,12,18,28][i]
- ink(x,0,1,y,6);ink(x-3,y-1,7,2,6);ink(x-2,y+1,5,6,i<=part?9:7)
+ ink(x,0,1,y,6);ink(x-3,y-1,7,2,6);ink(x-2,y+1,5,6,i<part?9:7)
  ink(x-2,y+7,5,1,6);ink(x,y+8,1,2,8)
  }
  for(let i=0;i<26;i++){
@@ -291,20 +496,27 @@ function compose(t){
  ink(u-1,z,3,1,9);ink(u,z-1,1,3,9)
  }else ink(u,z,1,1,8)
  }
+ const [k,n]=settings.split('-').map(Number)
+ showKeeper(g,k,t,n)
+ if(k===3)for(let j=0;j<12;j++)ink((j%2?79:190)+j,32+Math.floor((3*j+t*19)%22),1,3,9)
+ if(festival)reunion(g,t,festival===2)
  if(t%6>5.76){ink(118,58,6,4,6);ink(130,58,6,4,6)}
  for(let i=0;i<9;i++)ink(169+Math.sin(t+i)*12,59+i*2,3+Math.sin(i)*2,1,3)
 }
-let frame=0
+let frame=0,festival=0
 function loop(t=0){
  if(document.hidden||by('sheet').open||still.matches)return
- if(t-tick>95){compose(t/1000);tick=t}
- frame=requestAnimationFrame(loop)
+ if(t)compose(t/1000)
+ wake=setTimeout(()=>{frame=requestAnimationFrame(loop)},90)
 }
-function backdrop(region,part){
+function backdrop(region,part,ending=0){
+ festival=ending
+ document.body.classList.toggle("festival",!!festival)
+ forest.setAttribute('aria-label',festival?'Pip, Fleck, Kite and Ripple together at Glass Falls'+(festival===2?' beneath four gold lanterns':''):'Lanterns outside a forest village')
  if(settings!==region+'-'+part){
  scenery(region,part);settings=region+'-'+part
  }
- cancelAnimationFrame(frame);compose(0);loop()
+ clearTimeout(wake);cancelAnimationFrame(frame);compose(0);loop()
 }
 
 'use strict'
@@ -350,6 +562,7 @@ const stars=()=>run.used?1:run.moves.length===game.par?3:2
 const kinds={'+':['Cross','itself and adjacent lanterns in a cross'],X:['Moth','itself and the four diagonals'],'|':['Reed','itself, above and below'],'-':['Thread','itself, left and right'],O:['Arch','a cross and the other arch']}
 const glyph={'+':'+',X:'×','|':'↕','-':'↔',O:'◎'}
 function load(id){
+ const changing=currentId!==undefined&&String(id)!==currentId
  save.current=currentId=String(id)
  day=currentId.startsWith('D')?Number(currentId.slice(1)):0
  index=day?dailyIndex(day):Number(id)
@@ -378,7 +591,10 @@ function load(id){
  b.className='lamp';b.style.gridArea=(y+1)+'/'+(x+1)
  b.innerHTML='<span class="glass" aria-hidden="true"><span>'+glyph[type]+'</span></span>'
  b.dataset.unit=type
- b.onclick=()=>select(j)
+ b.onclick=e=>{
+  select(j)
+  if(!e.detail&&(done()||out()))by('grade').focus()
+ }
  b.onpointerenter=e=>{if(e.pointerType==='mouse'&&!save.aim&&!done()&&!out()&&tip<0)highlight(j)}
  b.onpointerleave=()=>{if(!save.aim&&tip<0)highlight(-1)}
  b.onfocus=()=>{if(!save.aim&&b.matches(':focus-visible')&&!done()&&!out()&&tip<0)highlight(j)}
@@ -397,10 +613,11 @@ function load(id){
  })
  root.append(fragment)
  document.body.dataset.area=area;document.body.dataset.five=game.h===5
- by('place').textContent=day?'Nightly walk':paths[area*6][0]+' · '+(index+1)+'/24'
+ by('place').textContent=day?'Nightly walk · '+shortDate(currentId):paths[area*6][0]+' · '+(index+1)+'/24'
  by('level').textContent=day?'Midnight bloom':game.name
- by('rules').textContent=[...new Set(game.tiles.map(t=>t.type))].map(k=>glyph[k]+' '+kinds[k][0]).join('  ')
+ by('rules').replaceChildren(...[...new Set(game.tiles.map(t=>t.type))].map(k=>{const s=document.createElement('span');s.textContent=glyph[k]+' '+kinds[k][0];return s}))
  paint()
+ if(changing)window.scrollTo(0,0)
 }
 function describe(i){let t=game.tiles[i];return String.fromCharCode(65+t.y)+(t.x+1)}
 function highlight(i){
@@ -486,17 +703,31 @@ function paint(message=''){
  buttons.forEach((b,i)=>b.classList.toggle('guide',(initial&&i===4)||tip===i))
  by('result').hidden=!closed
  if(closed){
+ by('grade').setAttribute('aria-label',out()?'Dusk fell':'This attempt earned '+stars()+(stars()===1?' star':' stars')+' out of 3')
  by('grade').textContent=out()?'Dusk fell':('★'.repeat(stars())+'☆'.repeat(3-stars()))
- by('message').textContent=out()?dark+' still dark. Undo your last tap or restart.':(!day&&index===23?'The whole hollow glows! ':day?'Tonight’s path is lit! ':'All lit! ')+run.moves.length+(run.moves.length===1?' tap · ':' taps · ')+(run.used?'Guided walk':stars()===3?'Perfect path':'Par '+game.par)
+ by('message').textContent=out()?dark+' still dark. Undo your last tap or restart.':(!day&&index===23?'The whole hollow glows! ':day?'Night path lit! ':'All lit! ')+run.moves.length+(run.moves.length===1?' tap · ':' taps · ')+(run.used?'Guided walk':stars()===3?'Perfect path':'Par '+game.par)
+ if(done()&&!day&&index%6===5)by('message').textContent=keepers[area].name+' joined the trail · '+run.moves.length+' taps'
+ if(done()&&!day&&index%6===2)by('message').textContent='You found '+keepers[area].name+'! · '+run.moves.length+' taps'
  by('next').textContent=out()?'Undo':day?'Trail map':index===23?'See the trail':'Next →'
  }
  const earned=Array.from({length:6},(_,j)=>save.record[area*6+j]).filter(Boolean).length
- backdrop(area,earned)
+ let finish=0
+ if(done()&&!day&&index===23){
+  finish=paths.every((_,i)=>save.record[i]?.stars===3)?2:1
+  by('message').textContent=finish===2?'72 stars · Four gold lanterns for four friends.':'The whole hollow glows! All four friends came home.'
+ }
+ // The stars above describe this attempt. Keep a weaker replay distinct
+ // from the best stored award, even when a guardian scene is playing.
+ if(done()&&save.record[currentId].stars>stars()){
+  const best=finish===2?'Still 72/72 overall':save.record[currentId].stars+'-star best saved'
+  by('message').textContent=(run.used?'Hint used':run.moves.length+' taps')+' · '+best
+ }
+ backdrop(area,earned,finish)
 }
 function reset(){save.runs[currentId]={moves:[],used:false};load(currentId)}
 function dialog(name,copy){
  by('heading').textContent=name;by('note').textContent=copy;by('choices').replaceChildren()
- by('sheet').showModal();by('sheet').scrollTop=0;cancelAnimationFrame(frame)
+ by('sheet').showModal();by('sheet').scrollTop=0;clearTimeout(wake);cancelAnimationFrame(frame)
 }
 function choice(text,fn){
  let b=document.createElement('button');b.textContent=text;b.onclick=()=>{by('sheet').close();fn()};by('choices').append(b);return b
@@ -506,13 +737,18 @@ function retry(){
  dialog('Restart this path?','Play the same puzzle from the beginning. Your best stars stay on the trail.')
  choice('Restart',reset);choice('Keep playing',()=>{})
 }
+function shortDate(id){
+ return new Date(+id.slice(1,5),Number(id.slice(5,7))-1,+id.slice(7)).toLocaleDateString('en-US',{month:'short',day:'numeric'})
+}
 function map(){
  const ids=paths.map((_,i)=>String(i)),n=ids.reduce((s,k)=>s+(save.record[k]?.stars||0),0)
- dialog('Trail map',n+' / 72 stars · Your moves are saved on every path. Finish a puzzle to open the next.')
+ dialog('Trail map',n+' / 72 stars · '+(n===72?'All paths mastered. Four lanterns shine at Glass Falls.':save.record[23]?'Earn three stars on every path to light the gold lanterns.':'Your moves are saved on every path. Finish a puzzle to open the next.'))
  let daily='D'+stamp()
  choice('Nightly walk · '+(save.record[daily]?'★'.repeat(save.record[daily].stars):save.runs[daily]?.moves.length?'Resume':'A new puzzle each day'),()=>load(daily)).className='gold'
+ const older=Object.keys(save.runs).filter(k=>k.startsWith('D')&&k!==daily&&k!==currentId&&save.runs[k].moves.length&&!save.record[k]).sort().at(-1)
+ if(older)choice('Resume '+shortDate(older)+' · night walk',()=>load(older))
  ids.forEach((id,i)=>{
- if(!(i%6)){let h=document.createElement('h3');h.textContent=paths[i][0];by('choices').append(h)}
+ if(!(i%6)){let h=document.createElement('h3');h.textContent=paths[i][0];by('choices').append(h);keeperCard(by('choices'),i/6,ids.slice(i,i+6).filter(k=>save.record[k]).length)}
  const locked=i>0&&!save.record[i-1],rank=save.record[id]?.stars
  const b=choice(i+1+'. '+paths[i][1]+' '+(locked?'· locked':rank?'★'.repeat(rank):save.runs[id]?.moves.length?'· resume':''),()=>load(id))
  b.className='route';b.disabled=locked
@@ -530,14 +766,20 @@ function help(){
  }
  by('choices').append(guide);choice('Back to the hollow',()=>{})
 }
-by('sheet').onclose=()=>{cancelAnimationFrame(frame);loop()}
+by('sheet').onclose=()=>{clearTimeout(wake);cancelAnimationFrame(frame);loop()}
 by('close').onclick=()=>by('sheet').close()
 by('aim').onclick=()=>{save.aim=!save.aim;tip=preview=-1;paint(save.aim?'Preview on · Tap a lantern twice to play.':'Single tap · Each touch plays a move.')}
 by('restart').onclick=by('retry').onclick=retry
-by('next').onclick=()=>out()?undo():day||index===23?map():load(index+1)
+by('next').onclick=e=>{
+ const previous=out()?run.moves.at(-1):0
+ if(out())undo()
+ else if(day||index===23)return map()
+ else load(index+1)
+ if(!e.detail)buttons[previous]?.focus()
+}
 by('map').onclick=map;by('help').onclick=help
 by('undo').onclick=undo;by('hint').onclick=advise
-function changed(){if(document.hidden)cancelAnimationFrame(frame);else{cancelAnimationFrame(frame);compose(0);loop()}}
+function changed(){clearTimeout(wake);cancelAnimationFrame(frame);if(!document.hidden){compose(0);loop()}}
 document.addEventListener('visibilitychange',changed);still.addEventListener?.('change',changed)
 addEventListener('storage',e=>{if(e.key===key&&e.newValue!==old){conflict=true;store()}})
 load(save.current)
